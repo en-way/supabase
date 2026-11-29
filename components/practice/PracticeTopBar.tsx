@@ -53,7 +53,7 @@ export function PracticeTopBar({
   onCycleFontSize,
 }: PracticeTopBarProps) {
   return (
-    <div className="sticky top-16 z-sticky flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-surface/90 backdrop-blur-xl p-3.5 sm:p-4 rounded-2xl border border-border shadow-1 transition-colors duration-200">
+    <div className="lg:sticky lg:top-16 lg:z-sticky flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-surface/95 backdrop-blur-xl p-3.5 sm:p-4 rounded-2xl border border-border shadow-1 transition-colors duration-200">
       <div className="flex items-center gap-3 min-w-0">
         <Link
           href="/"
@@ -98,7 +98,7 @@ export function PracticeTopBar({
         </div>
       </div>
 
-      <div className="flex items-center gap-1.5 sm:gap-2 self-end sm:self-center shrink-0">
+      <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 self-end sm:self-center shrink-0">
         <Button
           variant={isZenMode ? "primary" : "secondary"}
           size="sm"

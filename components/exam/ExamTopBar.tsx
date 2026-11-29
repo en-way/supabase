@@ -56,7 +56,7 @@ export function ExamTopBar({
   onRetake,
 }: ExamTopBarProps) {
   return (
-    <div className="sticky top-16 z-sticky bg-surface/90 backdrop-blur-xl border border-border p-3.5 sm:px-6 rounded-2xl shadow-1 flex items-center justify-between gap-3 sm:gap-4 no-print transition-colors duration-200">
+    <div className="lg:sticky lg:top-16 lg:z-sticky bg-surface/95 backdrop-blur-xl border border-border p-3.5 sm:px-6 rounded-2xl shadow-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 no-print transition-colors duration-200">
       <div className="flex items-center gap-3 min-w-0">
         <Link
           href="/"
@@ -115,7 +115,7 @@ export function ExamTopBar({
         </div>
       </div>
 
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 self-end sm:self-center shrink-0">
         {!isPrintMode && (
           <Button
             variant="secondary"
@@ -210,7 +210,7 @@ export function ExamTopBar({
             </Button>
           </>
         ) : (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <Button variant="secondary" size="sm" onClick={onRetake}>
               <RotateCcw className="w-3.5 h-3.5" />
               <span>重新测验</span>

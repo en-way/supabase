@@ -662,9 +662,9 @@ function ExamLobbyContent() {
       </Card>
 
       {/* Category Tabs & Quick Refresh */}
-      <div className="flex items-center justify-between gap-3 border-b border-border pb-2.5">
+      <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 border-b border-border pb-2.5">
         <div
-          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
+          className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar pb-0.5 w-full sm:w-auto min-w-0"
           role="tablist"
           aria-label="真题科目分类"
         >
@@ -673,7 +673,7 @@ function ExamLobbyContent() {
             role="tab"
             aria-selected={activeCat === "all"}
             onClick={() => handleCatChange("all")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+            className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
               activeCat === "all"
                 ? "bg-primary text-primary-fg shadow-1"
                 : "text-fg-muted hover:text-fg hover:bg-surface-2"
@@ -688,7 +688,7 @@ function ExamLobbyContent() {
               role="tab"
               aria-selected={activeCat === cat.id}
               onClick={() => handleCatChange(cat.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+              className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                 activeCat === cat.id
                   ? "bg-primary text-primary-fg shadow-1"
                   : "text-fg-muted hover:text-fg hover:bg-surface-2"
@@ -705,7 +705,7 @@ function ExamLobbyContent() {
           onClick={handleForceRefresh}
           disabled={loading}
           title="清除本地短期缓存，秒级同步最新发布的真题与考卷"
-          className="shrink-0"
+          className="ml-auto sm:ml-0 shrink-0"
         >
           <RefreshCw
             className={`w-3.5 h-3.5 ${loading ? "animate-spin text-primary" : "text-fg-subtle"}`}

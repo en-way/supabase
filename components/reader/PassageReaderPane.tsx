@@ -83,13 +83,21 @@ export function PassageReaderPane({
         isPrintMode
           ? "h-auto overflow-visible"
           : isZenMode
-            ? "overflow-hidden lg:sticky lg:top-16 h-[calc(100dvh-10rem)] min-h-[360px] lg:h-[calc(100dvh-5.5rem)]"
-            : "overflow-hidden lg:sticky lg:top-36 h-[calc(100dvh-12rem)] min-h-[360px] lg:h-[78vh]"
+            ? "overflow-visible lg:overflow-hidden lg:sticky lg:top-16 h-auto lg:h-[calc(100dvh-5.5rem)] min-h-[320px]"
+            : "overflow-visible lg:overflow-hidden lg:sticky lg:top-36 h-auto lg:h-[78vh] min-h-[320px]"
       } print-page transition-colors duration-200`}
     >
       {/* Passage Header: Tabs + Typography Controls */}
-      <div className="px-4 sm:px-5 py-2.5 border-b border-border bg-surface-2/70 flex items-center justify-between gap-2 shrink-0 no-print">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0">
+      <div
+        className={`px-3.5 sm:px-5 py-2.5 border-b border-border bg-surface-2/70 flex ${
+          showTabs ? "flex-wrap sm:flex-nowrap" : "flex-nowrap"
+        } items-center justify-between gap-2 shrink-0 no-print`}
+      >
+        <div
+          className={`flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0 ${
+            showTabs ? "w-full sm:w-auto sm:flex-1" : "flex-1"
+          }`}
+        >
           <BookOpen className="w-3.5 h-3.5 text-fg-subtle shrink-0" />
           {showTabs ? (
             passages.map((p, idx) => (
@@ -97,7 +105,7 @@ export function PassageReaderPane({
                 key={p.id}
                 type="button"
                 onClick={() => onSelectPassage?.(p.id)}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+                className={`px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                   activePassageId === p.id
                     ? "bg-primary text-primary-fg shadow-1"
                     : "bg-surface text-fg-muted hover:text-fg border border-border"
@@ -114,7 +122,11 @@ export function PassageReaderPane({
         </div>
 
         {/* Font Size & Line Height Controls */}
-        <div className="flex items-center gap-1 text-xs text-fg-muted shrink-0">
+        <div
+          className={`flex items-center gap-1 text-xs text-fg-muted shrink-0 ${
+            showTabs ? "ml-auto sm:ml-0" : ""
+          }`}
+        >
           <button
             type="button"
             onClick={() => onUpdateFontSize((prev) => Math.max(13, prev - 1))}
@@ -153,7 +165,9 @@ export function PassageReaderPane({
       <div
         ref={containerRef}
         className={`flex-1 p-5 sm:p-7 ${
-          isPrintMode ? "overflow-visible space-y-8" : "overflow-y-auto overscroll-contain"
+          isPrintMode
+            ? "overflow-visible space-y-8"
+            : "overflow-visible lg:overflow-y-auto lg:overscroll-contain"
         } select-text text-fg`}
       >
         {displayPassages.map((p) => {
@@ -250,7 +264,7 @@ export function PassageReaderPane({
       </div>
 
       {/* Mobile Return to Questions Bar */}
-      <div className="lg:hidden p-3 border-t border-border bg-surface-2/80 flex justify-between items-center shrink-0 no-print">
+      <div className="lg:hidden p-3 border-t border-border bg-surface-2/80 flex flex-wrap justify-between items-center gap-2 shrink-0 no-print">
         <span className="text-xs text-fg-muted">阅读完毕？随时返回作答</span>
         <button
           type="button"

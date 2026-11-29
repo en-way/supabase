@@ -179,7 +179,7 @@ function ExamContent() {
             ref={(el) => {
               questionRefs.current[q.id] = el;
             }}
-            className="scroll-mt-44"
+            className="scroll-mt-36"
           >
             <Card
               onClick={() => setFocusedIndex(idx)}
@@ -322,19 +322,66 @@ function ExamContent() {
     </div>
   );
 
+  const tabPillContent = (
+    <div className="flex items-center bg-surface-2 p-1 rounded-xl border border-border shadow-1">
+      <button
+        type="button"
+        onClick={() => setMobileTab("passage")}
+        className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
+          mobileTab === "passage"
+            ? "bg-surface text-primary shadow-1"
+            : "text-fg-muted"
+        }`}
+      >
+        <BookOpen className="w-3.5 h-3.5" />
+        <span>阅读材料 ({passages.length})</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => setMobileTab("questions")}
+        className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
+          mobileTab === "questions"
+            ? "bg-surface text-primary shadow-1"
+            : "text-fg-muted"
+        }`}
+      >
+        <FileText className="w-3.5 h-3.5" />
+        <span>
+          试卷作答 ({answeredCount}/{questions.length})
+        </span>
+      </button>
+    </div>
+  );
+
+  const mobileTabSwitcher =
+    passages.length > 0 && !isSubmitted && !isPrintMode
+      ? isZenMode
+        ? <div className="lg:hidden">{tabPillContent}</div>
+        : (
+          <div className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/95 backdrop-blur-md border-b border-border/50 no-print">
+            {tabPillContent}
+          </div>
+        )
+      : null;
+
   return (
-    <div className="space-y-6 pb-20 animate-in fade-in duration-200">
+    <div className="space-y-6 pb-24 lg:pb-6 animate-in fade-in duration-200">
       {isZenMode && !isPrintMode ? (
-        <ZenFloatingBar
-          modeLabel="专注考场"
-          title={exam.title}
-          metaText={`${formatExamTimer(remainingSeconds)} · 已答 ${answeredCount}/${questions.length} 题`}
-          onOpenAnswerSheet={() => setShowMobileAnswerSheet(true)}
-          answerSheetLabel={`${answeredCount}/${questions.length}`}
-          disableAnswerSheet={isTimeUp}
-          onOpenShortcuts={() => setShowShortcutsModal(true)}
-          onExitZen={() => setIsZenMode(false)}
-        />
+        <div className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/95 backdrop-blur-md border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print">
+          <ZenFloatingBar
+            sticky={false}
+            modeLabel="专注考场"
+            title={exam.title}
+            metaText={`${formatExamTimer(remainingSeconds)} · 已答 ${answeredCount}/${questions.length} 题`}
+            mobileCompactText={`${formatExamTimer(remainingSeconds)} · ${answeredCount}/${questions.length}`}
+            onOpenAnswerSheet={() => setShowMobileAnswerSheet(true)}
+            answerSheetLabel={`${answeredCount}/${questions.length}`}
+            disableAnswerSheet={isTimeUp}
+            onOpenShortcuts={() => setShowShortcutsModal(true)}
+            onExitZen={() => setIsZenMode(false)}
+          />
+          {mobileTabSwitcher}
+        </div>
       ) : (
         <ExamTopBar
           exam={exam}
@@ -405,36 +452,7 @@ function ExamContent() {
             </div>
           )}
 
-          {passages.length > 0 && !isSubmitted && !isPrintMode && (
-            <div className="lg:hidden sticky top-[4.5rem] z-sticky flex items-center bg-surface-2/95 backdrop-blur-md p-1 rounded-xl border border-border shadow-1 no-print">
-              <button
-                type="button"
-                onClick={() => setMobileTab("passage")}
-                className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
-                  mobileTab === "passage"
-                    ? "bg-surface text-primary shadow-1"
-                    : "text-fg-muted"
-                }`}
-              >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>阅读材料 ({passages.length})</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setMobileTab("questions")}
-                className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
-                  mobileTab === "questions"
-                    ? "bg-surface text-primary shadow-1"
-                    : "text-fg-muted"
-                }`}
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span>
-                  试卷作答 ({answeredCount}/{questions.length})
-                </span>
-              </button>
-            </div>
-          )}
+          {!isZenMode && mobileTabSwitcher}
 
           {isPrintMode ? (
             <div className="max-w-4xl mx-auto space-y-8">

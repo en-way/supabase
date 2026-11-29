@@ -218,6 +218,47 @@ function PracticeContent() {
     </div>
   );
 
+  const tabPillContent = (
+    <div className="flex items-center bg-surface-2 p-1 rounded-xl border border-border shadow-1">
+      <button
+        type="button"
+        onClick={() => setPracticeMobileTab("passage")}
+        className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
+          practiceMobileTab === "passage"
+            ? "bg-surface text-primary shadow-1"
+            : "text-fg-muted"
+        }`}
+      >
+        <BookOpen className="w-3.5 h-3.5" />
+        <span>阅读篇章材料</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => setPracticeMobileTab("question")}
+        className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
+          practiceMobileTab === "question"
+            ? "bg-surface text-primary shadow-1"
+            : "text-fg-muted"
+        }`}
+      >
+        <HelpCircle className="w-3.5 h-3.5" />
+        <span>
+          本题研习 ({currentIndex + 1}/{questions.length})
+        </span>
+      </button>
+    </div>
+  );
+
+  const mobileTabSwitcher = relatedPassage
+    ? isZenMode
+      ? <div className="lg:hidden">{tabPillContent}</div>
+      : (
+        <div className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/95 backdrop-blur-md border-b border-border/50 no-print">
+          {tabPillContent}
+        </div>
+      )
+    : null;
+
   return (
     <div
       onTouchStart={handleTouchStart}
@@ -227,64 +268,40 @@ function PracticeContent() {
       }`}
     >
       {isZenMode ? (
-        <ZenFloatingBar
-          modeLabel="专注模式"
-          title={exam?.title}
-          metaText={`题号 ${currentIndex + 1} / ${questions.length} · 正确率 ${accuracy}%`}
-          mobileCompactText={`专注 · ${currentIndex + 1}/${questions.length}`}
-          onOpenAnswerSheet={() => setShowAnswerSheet(true)}
-          answerSheetLabel="答题卡"
-          onOpenShortcuts={() => setShowShortcutsModal(true)}
-          onExitZen={() => setIsZenMode(false)}
-        />
-      ) : (
-        <PracticeTopBar
-          exam={exam}
-          currentIndex={currentIndex}
-          totalQuestions={totalQuestions}
-          answeredCount={answeredCount}
-          progressPercent={progressPercent}
-          currentScore={currentScore}
-          accuracy={accuracy}
-          isZenMode={isZenMode}
-          fontSize={fontSize}
-          onToggleZen={() => setIsZenMode((p) => !p)}
-          onOpenShortcuts={() => setShowShortcutsModal(true)}
-          onOpenAnswerSheet={() => setShowAnswerSheet(true)}
-          onResetPractice={handleResetPractice}
-          onCycleFontSize={cycleFontSize}
-        />
-      )}
-
-      {relatedPassage && (
-        <div className="lg:hidden sticky top-[4.5rem] z-sticky flex items-center bg-surface-2/95 backdrop-blur-md p-1 rounded-xl border border-border shadow-1 no-print">
-          <button
-            type="button"
-            onClick={() => setPracticeMobileTab("passage")}
-            className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
-              practiceMobileTab === "passage"
-                ? "bg-surface text-primary shadow-1"
-                : "text-fg-muted"
-            }`}
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>阅读篇章材料</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setPracticeMobileTab("question")}
-            className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
-              practiceMobileTab === "question"
-                ? "bg-surface text-primary shadow-1"
-                : "text-fg-muted"
-            }`}
-          >
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>
-              本题研习 ({currentIndex + 1}/{questions.length})
-            </span>
-          </button>
+        <div className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/95 backdrop-blur-md border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print">
+          <ZenFloatingBar
+            sticky={false}
+            modeLabel="专注模式"
+            title={exam?.title}
+            metaText={`题号 ${currentIndex + 1} / ${questions.length} · 正确率 ${accuracy}%`}
+            mobileCompactText={`专注 · ${currentIndex + 1}/${questions.length}`}
+            onOpenAnswerSheet={() => setShowAnswerSheet(true)}
+            answerSheetLabel="答题卡"
+            onOpenShortcuts={() => setShowShortcutsModal(true)}
+            onExitZen={() => setIsZenMode(false)}
+          />
+          {mobileTabSwitcher}
         </div>
+      ) : (
+        <>
+          <PracticeTopBar
+            exam={exam}
+            currentIndex={currentIndex}
+            totalQuestions={totalQuestions}
+            answeredCount={answeredCount}
+            progressPercent={progressPercent}
+            currentScore={currentScore}
+            accuracy={accuracy}
+            isZenMode={isZenMode}
+            fontSize={fontSize}
+            onToggleZen={() => setIsZenMode((p) => !p)}
+            onOpenShortcuts={() => setShowShortcutsModal(true)}
+            onOpenAnswerSheet={() => setShowAnswerSheet(true)}
+            onResetPractice={handleResetPractice}
+            onCycleFontSize={cycleFontSize}
+          />
+          {mobileTabSwitcher}
+        </>
       )}
 
       {relatedPassage ? (
