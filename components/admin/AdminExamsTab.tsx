@@ -1,10 +1,11 @@
-import { Clock, Eye, EyeOff, FileEdit, Plus, Trash2 } from "lucide-react";
+import { Clock, Eye, EyeOff, FileEdit, History, Plus, Trash2 } from "lucide-react";
 import type { ExamRecord } from "@/types/exam";
 
 interface AdminExamsTabProps {
   exams: ExamRecord[];
   isSuperAdmin: boolean;
   onOpenEdit: (exam: ExamRecord) => void;
+  onOpenSnapshots?: (exam: ExamRecord) => void;
   onTogglePublish: (exam: ExamRecord) => void;
   onDeleteExam: (exam: ExamRecord) => void;
   onSwitchToImport: () => void;
@@ -14,6 +15,7 @@ export function AdminExamsTab({
   exams,
   isSuperAdmin,
   onOpenEdit,
+  onOpenSnapshots,
   onTogglePublish,
   onDeleteExam,
   onSwitchToImport,
@@ -93,14 +95,34 @@ export function AdminExamsTab({
                       </span>
                     </td>
                     <td className="p-4 text-right space-x-2 whitespace-nowrap">
-                      {(isSuperAdmin || (e.approval_status !== "approved" && !e.is_published)) && (
+                      {(() => {
+                        const isProposalEdit =
+                          !isSuperAdmin && (e.approval_status === "approved" || Boolean(e.is_published));
+                        return (
+                          <button
+                            type="button"
+                            onClick={() => onOpenEdit(e)}
+                            title={
+                              isProposalEdit
+                                ? "编辑已发布真题并提交超管审批"
+                                : "修改材料、题目与完整 JSON 文件"
+                            }
+                            className="inline-flex items-center space-x-1 px-2.5 py-1 text-xs font-semibold text-primary bg-primary-soft hover:opacity-90 rounded-lg border border-primary/30 transition-colors"
+                          >
+                            <FileEdit className="w-3.5 h-3.5" />
+                            <span>{isProposalEdit ? "提审修改" : "修改材料/JSON"}</span>
+                          </button>
+                        );
+                      })()}
+                      {isSuperAdmin && onOpenSnapshots && (
                         <button
-                          onClick={() => onOpenEdit(e)}
-                          title="修改材料、题目与完整 JSON 文件"
-                          className="inline-flex items-center space-x-1 px-2.5 py-1 text-xs font-semibold text-primary bg-primary-soft hover:bg-indigo-100 rounded-lg border border-primary/30 transition-colors"
+                          type="button"
+                          onClick={() => onOpenSnapshots(e)}
+                          title="3 档手动存档与安全回滚"
+                          className="inline-flex items-center space-x-1 px-2.5 py-1 text-xs font-semibold text-info bg-info-soft hover:opacity-90 rounded-lg border border-info/30 transition-colors"
                         >
-                          <FileEdit className="w-3.5 h-3.5" />
-                          <span>修改材料/JSON</span>
+                          <History className="w-3.5 h-3.5" />
+                          <span>3档存档</span>
                         </button>
                       )}
                       {isSuperAdmin && (
@@ -185,13 +207,29 @@ export function AdminExamsTab({
                   </div>
 
                   <div className="flex items-center gap-2 pt-1 border-t border-border">
-                    {(isSuperAdmin || (e.approval_status !== "approved" && !e.is_published)) && (
+                    {(() => {
+                      const isProposalEdit =
+                        !isSuperAdmin && (e.approval_status === "approved" || Boolean(e.is_published));
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => onOpenEdit(e)}
+                          className="flex-1 py-1.5 px-2.5 text-xs font-semibold text-primary bg-primary-soft hover:opacity-90 rounded-lg border border-primary/30 flex items-center justify-center space-x-1 transition-colors"
+                        >
+                          <FileEdit className="w-3.5 h-3.5" />
+                          <span>{isProposalEdit ? "提审修改" : "修改JSON"}</span>
+                        </button>
+                      );
+                    })()}
+                    {isSuperAdmin && onOpenSnapshots && (
                       <button
-                        onClick={() => onOpenEdit(e)}
-                        className="flex-1 py-1.5 px-2.5 text-xs font-semibold text-primary bg-primary-soft hover:bg-indigo-100 rounded-lg border border-primary/30 flex items-center justify-center space-x-1 transition-colors"
+                        type="button"
+                        onClick={() => onOpenSnapshots(e)}
+                        className="p-2 rounded-lg text-xs font-semibold text-info bg-info-soft border border-info/30 transition-colors flex items-center justify-center"
+                        title="3档存档与回滚"
+                        aria-label="3档存档与回滚"
                       >
-                        <FileEdit className="w-3.5 h-3.5" />
-                        <span>修改JSON</span>
+                        <History className="w-3.5 h-3.5" />
                       </button>
                     )}
                     {isSuperAdmin && (

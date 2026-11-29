@@ -89,9 +89,104 @@ export interface ImportExamInput {
 }
 
 export type AdminSaveExamRpcResult = {
+  success?: boolean;
+  exam_id?: string;
   passages_count?: number;
   questions_count?: number;
 } | null;
+
+export interface CanonicalQuestionPayload {
+  id?: string;
+  q_type: string;
+  stem: string;
+  options: RawQuestionOptions;
+  correct_answer: string;
+  explanation: string;
+  points: number;
+  sort_order: number;
+}
+
+export interface CanonicalPassagePayload {
+  id?: string;
+  section_type: string;
+  title: string;
+  content: string;
+  sort_order: number;
+  questions: CanonicalQuestionPayload[];
+}
+
+export interface CanonicalExamPayload {
+  title: string;
+  category_id: string;
+  year: number;
+  exam_type: string;
+  duration_minutes: number;
+  total_score: number;
+  pass_score: number;
+  passages: CanonicalPassagePayload[];
+}
+
+export interface ExamEditBundle {
+  exam_id: string;
+  is_published: boolean;
+  approval_status: string;
+  payload: CanonicalExamPayload;
+  payload_hash: string;
+}
+
+export type ExamEditRequestStatus = "pending" | "approved" | "rejected" | "withdrawn";
+
+export interface ExamEditRequestRecord {
+  id: string;
+  exam_id: string;
+  submitted_by: string;
+  status: ExamEditRequestStatus;
+  proposed_payload: CanonicalExamPayload;
+  base_hash: string;
+  change_summary: string;
+  reviewed_by?: string | null;
+  review_note?: string | null;
+  reviewed_at?: string | null;
+  created_at: string;
+  updated_at: string;
+  exams?: {
+    id: string;
+    title: string;
+    category_id: string;
+    year: number;
+  } | null;
+  submitter?: {
+    username: string;
+    nickname?: string | null;
+  } | null;
+}
+
+export interface ExamSnapshotRecord {
+  id: string;
+  exam_id: string;
+  slot_no: 1 | 2 | 3;
+  snapshot_payload: CanonicalExamPayload;
+  payload_hash: string;
+  note: string;
+  created_by?: string | null;
+  created_at: string;
+}
+
+export interface ExamSyncActionRpcResult {
+  success?: boolean;
+  request_id?: string;
+  exam_id?: string;
+  updated_existing?: boolean;
+  backup_slot?: number | null;
+  restored_slot?: number;
+  slot_no?: number;
+  payload_hash?: string;
+  passages_count?: number;
+  questions_count?: number;
+  save_result?: AdminSaveExamRpcResult;
+  sync_ok?: boolean;
+  sync_message?: string;
+}
 
 export function getAdminErrorMessage(err: unknown, fallback: string): string {
   if (err instanceof Error && err.message) return err.message;

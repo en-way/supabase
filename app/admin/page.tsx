@@ -34,6 +34,7 @@ import {
   type AdminSettingsState,
   type AdminTab,
   type ExamApprovalActionType,
+  type ExamEditRequestRecord,
 } from "@/components/admin/types";
 
 const AdminTabLoadingFallback = () => (
@@ -69,6 +70,10 @@ const AdminExamEditModal = dynamic(
   () => import("@/components/admin/AdminExamEditModal").then((m) => m.AdminExamEditModal),
   { ssr: false, loading: () => null }
 );
+const AdminExamSnapshotsModal = dynamic(
+  () => import("@/components/admin/AdminExamSnapshotsModal").then((m) => m.AdminExamSnapshotsModal),
+  { ssr: false, loading: () => null }
+);
 
 const DEFAULT_SETTINGS: AdminSettingsState = {
   maxStudentsLimit: 0,
@@ -96,6 +101,7 @@ export default function AdminPage() {
   const [exams, setExams] = useState<ExamRecord[]>([]);
   const [userList, setUserList] = useState<UserProfile[]>([]);
   const [pendingExams, setPendingExams] = useState<ExamRecord[]>([]);
+  const [editRequests, setEditRequests] = useState<ExamEditRequestRecord[]>([]);
   const [onlineCount, setOnlineCount] = useState<number>(0);
 
   const [serverSettings, setServerSettings] = useState<AdminSettingsState>(DEFAULT_SETTINGS);
@@ -132,6 +138,7 @@ export default function AdminPage() {
   const [sentinelStatus, setSentinelStatus] = useState(() => getCircuitBreakerState());
 
   const [editingExam, setEditingExam] = useState<ExamRecord | null>(null);
+  const [snapshotExam, setSnapshotExam] = useState<ExamRecord | null>(null);
   const mountedRef = useRef(true);
 
   const showNotification = useCallback((type: "success" | "error", text: string) => {
@@ -178,6 +185,36 @@ export default function AdminPage() {
       setPendingExams(
         rows.filter((e) => e.approval_status === "pending_upload" || e.approval_status === "pending_delete")
       );
+    }
+  }, []);
+
+  const loadEditRequests = useCallback(async () => {
+    try {
+      const { data, error } = await supabase
+        .from("exam_edit_requests")
+        .select(
+          "id, exam_id, submitted_by, status, proposed_payload, base_hash, change_summary, reviewed_by, review_note, reviewed_at, created_at, updated_at, exams(id, title, category_id, year), submitter:profiles!exam_edit_requests_submitted_by_fkey(username, nickname)"
+        )
+        .order("created_at", { ascending: false })
+        .limit(100);
+
+      if (error) {
+        const fallback = await supabase
+          .from("exam_edit_requests")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(100);
+        if (!fallback.error && fallback.data && mountedRef.current) {
+          setEditRequests(fallback.data as ExamEditRequestRecord[]);
+        }
+        return;
+      }
+
+      if (data && mountedRef.current) {
+        setEditRequests(data as unknown as ExamEditRequestRecord[]);
+      }
+    } catch (err) {
+      console.warn("Load exam edit requests failed:", err);
     }
   }, []);
 
@@ -278,9 +315,15 @@ export default function AdminPage() {
       if (profileRole === "super_admin" || profileRole === "admin") {
         setCurrentRole(profileRole);
         if (profileRole === "super_admin") {
-          await Promise.all([loadExams(), loadUsers(), loadSettings(), loadPasswordRequests()]);
+          await Promise.all([
+            loadExams(),
+            loadEditRequests(),
+            loadUsers(),
+            loadSettings(),
+            loadPasswordRequests(),
+          ]);
         } else {
-          await loadExams();
+          await Promise.all([loadExams(), loadEditRequests()]);
         }
       } else {
         setCurrentRole("student");
@@ -295,7 +338,7 @@ export default function AdminPage() {
         noticeTimerRef.current = null;
       }
     };
-  }, [router, loadExams, loadUsers, loadSettings, loadPasswordRequests]);
+  }, [router, loadExams, loadEditRequests, loadUsers, loadSettings, loadPasswordRequests]);
 
   // Load pre-rendered analytics snapshot from Storage Bucket (0 DB CPU) for Super Admin
   useEffect(() => {
@@ -518,6 +561,8 @@ export default function AdminPage() {
   }
 
   const isSuperAdmin = currentRole === "super_admin";
+  const pendingEditRequestsCount = editRequests.filter((r) => r.status === "pending").length;
+  const totalPendingApprovalsCount = pendingExams.length + pendingEditRequestsCount;
 
   return (
     <div className="space-y-6 animate-in fade-in duration-150">
@@ -575,7 +620,7 @@ export default function AdminPage() {
             真题试卷 ({exams.length})
           </button>
 
-          {isSuperAdmin && (
+          {isSuperAdmin ? (
             <>
               <button
                 onClick={() => setActiveTab("approvals")}
@@ -586,9 +631,9 @@ export default function AdminPage() {
                 }`}
               >
                 <span>考务审批</span>
-                {pendingExams.length > 0 && (
+                {totalPendingApprovalsCount > 0 && (
                   <span className="px-1.5 py-0.5 bg-danger text-white text-[10px] font-bold rounded-full">
-                    {pendingExams.length}
+                    {totalPendingApprovalsCount}
                   </span>
                 )}
               </button>
@@ -610,6 +655,22 @@ export default function AdminPage() {
                 )}
               </button>
             </>
+          ) : (
+            <button
+              onClick={() => setActiveTab("approvals")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 ${
+                activeTab === "approvals"
+                  ? "bg-primary text-primary-fg font-bold shadow-1"
+                  : "text-fg-muted hover:text-fg"
+              }`}
+            >
+              <span>我的修改提案</span>
+              {pendingEditRequestsCount > 0 && (
+                <span className="px-1.5 py-0.5 bg-warning text-primary-fg text-[10px] font-bold rounded-full">
+                  {pendingEditRequestsCount}
+                </span>
+              )}
+            </button>
           )}
 
           <button
@@ -656,17 +717,28 @@ export default function AdminPage() {
           exams={exams}
           isSuperAdmin={isSuperAdmin}
           onOpenEdit={(exam) => setEditingExam(exam)}
+          onOpenSnapshots={isSuperAdmin ? (exam) => setSnapshotExam(exam) : undefined}
           onTogglePublish={handleTogglePublish}
           onDeleteExam={handleDeleteExam}
           onSwitchToImport={() => setActiveTab("import")}
         />
       )}
 
-      {isSuperAdmin && activeTab === "approvals" && (
+      {activeTab === "approvals" && (
         <AdminApprovalsTab
+          isSuperAdmin={isSuperAdmin}
           pendingExams={pendingExams}
-          onRefresh={loadExams}
+          editRequests={editRequests}
+          onRefresh={() => {
+            loadExams();
+            loadEditRequests();
+          }}
+          onReloadAll={() => {
+            loadExams();
+            loadEditRequests();
+          }}
           onApprovalAction={handleApprovalAction}
+          onNotify={showNotification}
         />
       )}
 
@@ -731,8 +803,24 @@ export default function AdminPage() {
         <AdminExamEditModal
           exam={editingExam}
           currentRole={currentRole}
+          currentUserId={currentUser?.id}
           onClose={() => setEditingExam(null)}
-          onSaved={loadExams}
+          onSaved={() => {
+            loadExams();
+            loadEditRequests();
+          }}
+          onNotify={showNotification}
+        />
+      )}
+
+      {isSuperAdmin && snapshotExam && (
+        <AdminExamSnapshotsModal
+          exam={snapshotExam}
+          onClose={() => setSnapshotExam(null)}
+          onRestored={() => {
+            loadExams();
+            loadEditRequests();
+          }}
           onNotify={showNotification}
         />
       )}

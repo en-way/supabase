@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
@@ -8,18 +10,24 @@ import {
   Info,
   Loader2,
   Save,
+  Send,
   Sparkles,
   X,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
-import type { ExamRecord, PassageRecord, QuestionRecord } from "@/types/exam";
+import type { ExamRecord } from "@/types/exam";
 import type { UserRole } from "@/types/user";
 import {
   getAdminErrorMessage,
   type AdminSaveExamRpcResult,
+  type CanonicalExamPayload,
+  type CanonicalPassagePayload,
   type EditExamFormData,
   type EditPassageFormItem,
+  type ExamEditBundle,
+  type ExamEditRequestRecord,
+  type ExamSyncActionRpcResult,
   type ImportExamInput,
   type ImportPassageInput,
   type ImportQuestionInput,
@@ -28,6 +36,7 @@ import {
 interface AdminExamEditModalProps {
   exam: ExamRecord | null;
   currentRole: UserRole | null;
+  currentUserId?: string;
   onClose: () => void;
   onSaved: () => void;
   onNotify: (type: "success" | "error", text: string) => void;
@@ -48,6 +57,7 @@ const DEFAULT_EDIT_FORM_DATA: EditExamFormData = {
 export function AdminExamEditModal({
   exam,
   currentRole,
+  currentUserId,
   onClose,
   onSaved,
   onNotify,
@@ -58,6 +68,10 @@ export function AdminExamEditModal({
   const [jsonSyntaxError, setJsonSyntaxError] = useState<string | null>(null);
   const [editFormData, setEditFormData] = useState<EditExamFormData>(DEFAULT_EDIT_FORM_DATA);
   const [editJsonText, setEditJsonText] = useState("");
+  const [baseHash, setBaseHash] = useState<string>("");
+  const [changeSummary, setChangeSummary] = useState<string>("");
+  const [existingPendingReq, setExistingPendingReq] = useState<ExamEditRequestRecord | null>(null);
+  const [canonicalPassages, setCanonicalPassages] = useState<CanonicalPassagePayload[]>([]);
 
   const mountedRef = useRef(true);
   const editLoadSeqRef = useRef(0);
@@ -73,6 +87,43 @@ export function AdminExamEditModal({
     };
   }, []);
 
+  const isProposalMode = Boolean(
+    exam &&
+      currentRole !== "super_admin" &&
+      (exam.approval_status === "approved" || exam.is_published)
+  );
+
+  const applyPayloadToEditors = (targetExamId: string, payload: CanonicalExamPayload) => {
+    const passagesList = Array.isArray(payload.passages) ? payload.passages : [];
+    setCanonicalPassages(passagesList);
+
+    const formPassages: EditPassageFormItem[] = passagesList.map((p, idx) => ({
+      id: p.id,
+      title: p.title || "",
+      section_type: p.section_type || "reading",
+      content: p.content || "",
+      sort_order: p.sort_order ?? idx + 1,
+    }));
+
+    setEditFormData({
+      id: targetExamId,
+      title: payload.title || "",
+      category_id: payload.category_id || "ky1",
+      year: Number(payload.year || 2024),
+      exam_type: payload.exam_type || "real",
+      duration_minutes: Number(payload.duration_minutes || 75),
+      total_score: Number(payload.total_score || 60),
+      pass_score: Number(payload.pass_score ?? 36),
+      passages: formPassages,
+    });
+
+    const editorJson = {
+      id: targetExamId,
+      ...payload,
+    };
+    setEditJsonText(JSON.stringify(editorJson, null, 2));
+  };
+
   useEffect(() => {
     if (!exam) return;
     const targetExam = exam;
@@ -81,98 +132,50 @@ export function AdminExamEditModal({
     setEditLoading(true);
     setEditTab("form");
     setJsonSyntaxError(null);
+    setBaseHash("");
+    setChangeSummary("");
+    setExistingPendingReq(null);
 
     async function loadDetail() {
       try {
-        const { data: fullExamRaw, error: examErr } = await supabase
-          .from("exams")
-          .select(
-            "id, title, category_id, year, exam_type, duration_minutes, total_score, pass_score, is_published, approval_status"
-          )
-          .eq("id", targetExam.id)
-          .single();
-        if (examErr || !fullExamRaw) throw examErr || new Error("试卷详情不存在");
-
-        const { data: passagesRaw, error: passErr } = await supabase
-          .from("passages")
-          .select("id, exam_id, title, content, section_type, sort_order")
-          .eq("exam_id", targetExam.id)
-          .order("sort_order", { ascending: true });
-        if (passErr) throw passErr;
-
-        const { data: questionsRaw, error: qErr } = await supabase
-          .from("questions")
-          .select(
-            "id, exam_id, passage_id, category_id, q_type, stem, options, correct_answer, explanation, points, sort_order"
-          )
-          .eq("exam_id", targetExam.id)
-          .order("sort_order", { ascending: true });
-        if (qErr) throw qErr;
-
+        const { data: bundleRaw, error: bundleErr } = await supabase.rpc(
+          "admin_get_exam_edit_bundle",
+          { p_exam_id: targetExam.id }
+        );
+        if (bundleErr || !bundleRaw) {
+          throw bundleErr || new Error("获取试卷编辑数据包失败");
+        }
         if (!mountedRef.current || seq !== editLoadSeqRef.current) return;
 
-        const fullExam = fullExamRaw as ExamRecord;
-        const passagesData = (passagesRaw as PassageRecord[] | null) || [];
-        const questionsData = (questionsRaw as QuestionRecord[] | null) || [];
+        const bundle = bundleRaw as ExamEditBundle;
+        setBaseHash(bundle.payload_hash || "");
+        applyPayloadToEditors(targetExam.id, bundle.payload);
 
-        const passages: EditPassageFormItem[] = passagesData.map((p) => ({
-          id: p.id,
-          title: p.title || "",
-          section_type: p.section_type || "reading",
-          content: p.content || "",
-          sort_order: p.sort_order || 1,
-        }));
+        if (
+          currentRole !== "super_admin" &&
+          currentUserId &&
+          (bundle.approval_status === "approved" || bundle.is_published)
+        ) {
+          const { data: pendingRow } = await supabase
+            .from("exam_edit_requests")
+            .select("*")
+            .eq("exam_id", targetExam.id)
+            .eq("submitted_by", currentUserId)
+            .eq("status", "pending")
+            .maybeSingle();
 
-        setEditFormData({
-          id: fullExam.id,
-          title: fullExam.title || "",
-          category_id: fullExam.category_id || "ky1",
-          year: fullExam.year || 2024,
-          exam_type: fullExam.exam_type || "real",
-          duration_minutes: fullExam.duration_minutes || 75,
-          total_score: fullExam.total_score || 60,
-          pass_score: fullExam.pass_score ?? 36,
-          passages,
-        });
-
-        const fullExamJson = {
-          id: fullExam.id,
-          title: fullExam.title,
-          category_id: fullExam.category_id,
-          year: fullExam.year,
-          exam_type: fullExam.exam_type,
-          duration_minutes: fullExam.duration_minutes,
-          total_score: fullExam.total_score,
-          pass_score: fullExam.pass_score,
-          is_published: fullExam.is_published,
-          passages: passagesData.map((p) => {
-            const pQuestions = questionsData
-              .filter((q) => q.passage_id === p.id)
-              .map((q) => ({
-                id: q.id,
-                q_type: q.q_type,
-                stem: q.stem,
-                options: q.options,
-                correct_answer: q.correct_answer,
-                explanation: q.explanation,
-                points: q.points,
-                sort_order: q.sort_order,
-              }));
-            return {
-              id: p.id,
-              section_type: p.section_type,
-              title: p.title,
-              content: p.content,
-              sort_order: p.sort_order,
-              questions: pQuestions,
-            };
-          }),
-        };
-
-        setEditJsonText(JSON.stringify(fullExamJson, null, 2));
+          if (mountedRef.current && seq === editLoadSeqRef.current && pendingRow) {
+            const req = pendingRow as ExamEditRequestRecord;
+            setExistingPendingReq(req);
+            setChangeSummary(req.change_summary || "");
+          }
+        }
       } catch (err: unknown) {
         if (mountedRef.current && seq === editLoadSeqRef.current) {
-          onNotifyRef.current("error", `获取试卷材料失败: ${getAdminErrorMessage(err, "未知错误")}`);
+          onNotifyRef.current(
+            "error",
+            `获取试卷材料失败: ${getAdminErrorMessage(err, "未知错误")}`
+          );
         }
       } finally {
         if (mountedRef.current && seq === editLoadSeqRef.current) {
@@ -182,32 +185,192 @@ export function AdminExamEditModal({
     }
 
     loadDetail();
-  }, [exam]);
+  }, [exam, currentRole, currentUserId]);
 
   if (!exam) return null;
 
-  const handleSaveFormEdit = async () => {
-    if (currentRole !== "super_admin" && (exam.approval_status === "approved" || exam.is_published)) {
-      onNotify("error", "已审核发布的试卷仅超级管理员可修改内容");
-      return;
-    }
+  const validateFormBasics = (): { durationNum: number; totalScoreNum: number; passScoreNum: number } | null => {
     const durationNum = Number(editFormData.duration_minutes);
     const totalScoreNum = Number(editFormData.total_score);
     const passScoreNum = Number(editFormData.pass_score);
+    if (!editFormData.title.trim()) {
+      onNotify("error", "试卷标题不能为空");
+      return null;
+    }
     if (!Number.isFinite(durationNum) || durationNum <= 0) {
       onNotify("error", "考试时长必须大于 0 分钟");
-      return;
+      return null;
     }
     if (!Number.isFinite(totalScoreNum) || totalScoreNum <= 0) {
       onNotify("error", "试卷满分必须大于 0 分");
-      return;
+      return null;
     }
     if (!Number.isFinite(passScoreNum) || passScoreNum < 0) {
       onNotify("error", "及格线不能为负数");
-      return;
+      return null;
     }
+    return { durationNum, totalScoreNum, passScoreNum };
+  };
+
+  const buildCanonicalPayloadFromForm = (): CanonicalExamPayload | null => {
+    const nums = validateFormBasics();
+    if (!nums) return null;
+
+    const mergedPassages: CanonicalPassagePayload[] = editFormData.passages.map((p, idx) => {
+      const originP =
+        canonicalPassages.find((cp) => p.id && cp.id === p.id) || canonicalPassages[idx];
+      return {
+        id: p.id,
+        section_type: p.section_type || originP?.section_type || "reading",
+        title: p.title.trim() || `Passage ${idx + 1}`,
+        content: p.content,
+        sort_order: p.sort_order ?? idx + 1,
+        questions: originP?.questions || [],
+      };
+    });
+
+    return {
+      title: editFormData.title.trim(),
+      category_id: editFormData.category_id,
+      year: Number(editFormData.year || exam.year),
+      exam_type: editFormData.exam_type || "real",
+      duration_minutes: nums.durationNum,
+      total_score: nums.totalScoreNum,
+      pass_score: nums.passScoreNum,
+      passages: mergedPassages,
+    };
+  };
+
+  const parseCanonicalPayloadFromJson = (): CanonicalExamPayload => {
+    let parsedRaw: unknown;
+    try {
+      parsedRaw = JSON.parse(editJsonText);
+    } catch (parseErr: unknown) {
+      setJsonSyntaxError(`JSON 语法解析错误: ${getAdminErrorMessage(parseErr, "格式有误")}`);
+      throw new Error("JSON 语法格式有误，请修正后再保存");
+    }
+
+    if (!parsedRaw || typeof parsedRaw !== "object" || Array.isArray(parsedRaw)) {
+      throw new Error("JSON 顶层结构必须为对象");
+    }
+
+    const parsed = parsedRaw as ImportExamInput;
+    const cleanTitle = typeof parsed.title === "string" ? parsed.title.trim() : "";
+    const cleanCatId = typeof parsed.category_id === "string" ? parsed.category_id.trim() : "";
+    if (!cleanTitle || !cleanCatId || !Array.isArray(parsed.passages)) {
+      throw new Error("JSON 缺少必要结构字段 (title, category_id, passages)");
+    }
+
+    const normalizedPassages: CanonicalPassagePayload[] = parsed.passages.map(
+      (p: ImportPassageInput, pIdx: number) => ({
+        id: typeof p?.id === "string" && p.id.trim() ? p.id.trim() : undefined,
+        section_type: p?.section_type || "reading",
+        title: typeof p?.title === "string" && p.title.trim() ? p.title : `Passage ${pIdx + 1}`,
+        content: typeof p?.content === "string" ? p.content : "",
+        sort_order: typeof p?.sort_order === "number" ? p.sort_order : pIdx + 1,
+        questions: Array.isArray(p?.questions)
+          ? p.questions.map((q: ImportQuestionInput, qIdx: number) => {
+              const stem = typeof q?.stem === "string" ? q.stem.trim() : "";
+              const correct = typeof q?.correct_answer === "string" ? q.correct_answer.trim() : "";
+              const pts = q?.points !== undefined && q?.points !== null ? Number(q.points) : 2.0;
+              if (!stem) {
+                throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题缺少题干 stem`);
+              }
+              if (!correct) {
+                throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题缺少正确答案 correct_answer`);
+              }
+              if (q?.options === undefined || q?.options === null) {
+                throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题缺少 options 选项`);
+              }
+              if (!Number.isFinite(pts) || pts < 0) {
+                throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题分值 points 必须为非负数字`);
+              }
+              return {
+                id: typeof q?.id === "string" && q.id.trim() ? q.id.trim() : undefined,
+                q_type: q?.q_type || "reading_item",
+                stem,
+                options: q.options,
+                correct_answer: correct,
+                explanation:
+                  typeof q?.explanation === "string" && q.explanation.trim()
+                    ? q.explanation
+                    : "暂无详细解析",
+                points: pts,
+                sort_order: typeof q?.sort_order === "number" ? q.sort_order : qIdx + 1,
+              };
+            })
+          : [],
+      })
+    );
+
+    const duration = Number(parsed.duration_minutes || 75);
+    const totalScore = Number(parsed.total_score || 60);
+    const passScore =
+      parsed.pass_score !== undefined && parsed.pass_score !== null
+        ? Number(parsed.pass_score)
+        : 36;
+    if (!Number.isFinite(duration) || duration <= 0) {
+      throw new Error("考试时长 duration_minutes 必须大于 0");
+    }
+    if (!Number.isFinite(totalScore) || totalScore <= 0) {
+      throw new Error("试卷总分 total_score 必须大于 0");
+    }
+    if (!Number.isFinite(passScore) || passScore < 0) {
+      throw new Error("及格线 pass_score 不能为负数");
+    }
+
+    return {
+      title: cleanTitle,
+      category_id: cleanCatId,
+      year: Number(parsed.year || exam.year),
+      exam_type: parsed.exam_type || "real",
+      duration_minutes: duration,
+      total_score: totalScore,
+      pass_score: passScore,
+      passages: normalizedPassages,
+    };
+  };
+
+  const submitProposalPayload = async (payload: CanonicalExamPayload) => {
+    const summaryText =
+      changeSummary.trim() ||
+      (editTab === "form" ? "修改试卷基础信息与篇章材料" : "通过 JSON 编辑器修订试题与材料");
+
+    const { data: rpcRaw, error: rpcErr } = await supabase.rpc(
+      "admin_submit_exam_edit_request",
+      {
+        p_exam_id: exam.id,
+        p_proposed_payload: payload,
+        p_base_hash: baseHash,
+        p_change_summary: summaryText,
+      }
+    );
+    if (rpcErr) throw rpcErr;
+
+    const res = (rpcRaw as ExamSyncActionRpcResult | null) ?? null;
+    onNotify(
+      "success",
+      res?.updated_existing
+        ? "已更新您对该试卷的待审修改提案，请等待超级管理员审批！"
+        : "已成功提交修改提案！经超级管理员审批通过后正式写入线上并同步。"
+    );
+    onClose();
+    onSaved();
+  };
+
+  const handleSaveFormEdit = async () => {
+    const nums = validateFormBasics();
+    if (!nums) return;
+
     setIsSavingEdit(true);
     try {
+      if (isProposalMode) {
+        const fullPayload = buildCanonicalPayloadFromForm();
+        if (!fullPayload) return;
+        await submitProposalPayload(fullPayload);
+        return;
+      }
+
       const { error: examErr } = await supabase
         .from("exams")
         .update({
@@ -215,9 +378,9 @@ export function AdminExamEditModal({
           category_id: editFormData.category_id,
           year: Number(editFormData.year),
           exam_type: editFormData.exam_type,
-          duration_minutes: Number(editFormData.duration_minutes),
-          total_score: Number(editFormData.total_score),
-          pass_score: Number(editFormData.pass_score),
+          duration_minutes: nums.durationNum,
+          total_score: nums.totalScoreNum,
+          pass_score: nums.passScoreNum,
         })
         .eq("id", editFormData.id);
       if (examErr) throw examErr;
@@ -252,78 +415,12 @@ export function AdminExamEditModal({
     setJsonSyntaxError(null);
 
     try {
-      if (currentRole !== "super_admin" && (exam.approval_status === "approved" || exam.is_published)) {
-        throw new Error("已审核发布的试卷仅超级管理员可修改内容");
+      const normalizedPayload = parseCanonicalPayloadFromJson();
+
+      if (isProposalMode) {
+        await submitProposalPayload(normalizedPayload);
+        return;
       }
-
-      let parsedRaw: unknown;
-      try {
-        parsedRaw = JSON.parse(editJsonText);
-      } catch (parseErr: unknown) {
-        setJsonSyntaxError(`JSON 语法解析错误: ${getAdminErrorMessage(parseErr, "格式有误")}`);
-        throw new Error("JSON 语法格式有误，请修正后再保存");
-      }
-
-      if (!parsedRaw || typeof parsedRaw !== "object" || Array.isArray(parsedRaw)) {
-        throw new Error("JSON 顶层结构必须为对象");
-      }
-
-      const parsed = parsedRaw as ImportExamInput;
-      const cleanTitle = typeof parsed.title === "string" ? parsed.title.trim() : "";
-      const cleanCatId = typeof parsed.category_id === "string" ? parsed.category_id.trim() : "";
-      if (!cleanTitle || !cleanCatId || !Array.isArray(parsed.passages)) {
-        throw new Error("JSON 缺少必要结构字段 (title, category_id, passages)");
-      }
-
-      const normalizedPassages = parsed.passages.map((p: ImportPassageInput, pIdx: number) => ({
-        id: typeof p?.id === "string" && p.id.trim() ? p.id.trim() : undefined,
-        section_type: p?.section_type || "reading",
-        title: typeof p?.title === "string" && p.title.trim() ? p.title : `Passage ${pIdx + 1}`,
-        content: typeof p?.content === "string" ? p.content : "",
-        sort_order: typeof p?.sort_order === "number" ? p.sort_order : pIdx + 1,
-        questions: Array.isArray(p?.questions)
-          ? p.questions.map((q: ImportQuestionInput, qIdx: number) => {
-              const stem = typeof q?.stem === "string" ? q.stem.trim() : "";
-              const correct = typeof q?.correct_answer === "string" ? q.correct_answer.trim() : "";
-              const pts = q?.points !== undefined && q?.points !== null ? Number(q.points) : 2.0;
-              if (!stem) {
-                throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题缺少题干 stem`);
-              }
-              if (!correct) {
-                throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题缺少正确答案 correct_answer`);
-              }
-              if (q?.options === undefined || q?.options === null) {
-                throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题缺少 options 选项`);
-              }
-              if (!Number.isFinite(pts) || pts < 0) {
-                throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题分值 points 必须为非负数字`);
-              }
-              return {
-                id: typeof q?.id === "string" && q.id.trim() ? q.id.trim() : undefined,
-                q_type: q?.q_type || "reading_item",
-                stem,
-                options: q.options,
-                correct_answer: correct,
-                explanation:
-                  typeof q?.explanation === "string" && q.explanation.trim() ? q.explanation : "暂无详细解析",
-                points: pts,
-                sort_order: typeof q?.sort_order === "number" ? q.sort_order : qIdx + 1,
-              };
-            })
-          : [],
-      }));
-
-      const normalizedPayload = {
-        title: cleanTitle,
-        category_id: cleanCatId,
-        year: Number(parsed.year || exam.year),
-        exam_type: parsed.exam_type || "real",
-        duration_minutes: Number(parsed.duration_minutes || 75),
-        total_score: Number(parsed.total_score || 60),
-        pass_score:
-          parsed.pass_score !== undefined && parsed.pass_score !== null ? Number(parsed.pass_score) : 36,
-        passages: normalizedPassages,
-      };
 
       const { data: rpcRaw, error: rpcErr } = await supabase.rpc("admin_save_exam_payload", {
         p_exam_id: exam.id,
@@ -332,11 +429,14 @@ export function AdminExamEditModal({
       if (rpcErr) throw rpcErr;
 
       const rpcRes = (rpcRaw as AdminSaveExamRpcResult) ?? null;
-      const pCount = rpcRes?.passages_count ?? normalizedPassages.length;
+      const pCount = rpcRes?.passages_count ?? normalizedPayload.passages.length;
       const qCount =
         rpcRes?.questions_count ??
-        normalizedPassages.reduce((sum, p) => sum + p.questions.length, 0);
-      onNotify("success", `已事务原子保存 ${pCount} 篇材料与 ${qCount} 道试题（保留现有题目 UUID）！`);
+        normalizedPayload.passages.reduce((sum, p) => sum + p.questions.length, 0);
+      onNotify(
+        "success",
+        `已事务原子保存 ${pCount} 篇材料与 ${qCount} 道试题（保留现有题目 UUID）！`
+      );
       onClose();
       onSaved();
     } catch (err: unknown) {
@@ -372,19 +472,32 @@ export function AdminExamEditModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-      <div className="bg-surface rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-border animate-in fade-in zoom-in-95 duration-150 overflow-hidden">
+    <div
+      className="fixed inset-0 z-modal bg-overlay backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-label="编辑试卷材料与完整数据"
+    >
+      <div className="bg-surface rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-pop border border-border animate-in fade-in zoom-in-95 duration-150 overflow-hidden">
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-border flex items-center justify-between shrink-0 bg-surface-2">
-          <div className="flex items-center space-x-3">
-            <div className="p-2.5 bg-primary-soft text-primary rounded-2xl border border-indigo-100">
+          <div className="flex items-center space-x-3 min-w-0">
+            <div className="p-2.5 bg-primary-soft text-primary rounded-2xl border border-primary/25 shrink-0">
               <FileEdit className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <h3 className="font-bold text-fg text-base">编辑试卷材料与完整数据</h3>
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-success-soft text-success">
-                  管理员后台
+            <div className="min-w-0">
+              <div className="flex items-center flex-wrap gap-2">
+                <h3 className="font-bold text-fg text-base">
+                  {isProposalMode ? "修订已发布真题（提交审批流）" : "编辑试卷材料与完整数据"}
+                </h3>
+                <span
+                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                    isProposalMode
+                      ? "bg-warning-soft text-warning"
+                      : "bg-success-soft text-success"
+                  }`}
+                >
+                  {isProposalMode ? "普通管理员 · 需超管审批" : currentRole === "super_admin" ? "超管直改即时生效" : "未发布草稿编辑"}
                 </span>
               </div>
               <p className="text-xs text-fg-muted mt-0.5 truncate max-w-md">
@@ -394,13 +507,60 @@ export function AdminExamEditModal({
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-fg-subtle hover:text-slate-700 hover:bg-surface-2 transition-colors"
+            className="p-2 rounded-xl text-fg-subtle hover:text-fg hover:bg-surface transition-colors shrink-0"
             title="关闭窗口"
+            aria-label="关闭编辑窗口"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
+
+        {/* Proposal Mode Banner & Change Summary */}
+        {isProposalMode && !editLoading && (
+          <div className="px-5 py-3 bg-warning-soft border-b border-warning/30 space-y-2.5 shrink-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-fg">
+              <div className="flex items-start gap-2">
+                <Info className="w-4 h-4 text-warning shrink-0 mt-0.5" />
+                <div className="space-y-0.5">
+                  <p className="font-bold">
+                    该试卷已审核上架，您的修改将提交至独立提案队列，经超级管理员 Diff 核验批准后才会写入主表并同步上线。
+                  </p>
+                  {existingPendingReq && (
+                    <p className="text-[11px] text-warning font-semibold">
+                      提示：您已有一条待审提案（提交于 {new Date(existingPendingReq.created_at).toLocaleString()}），再次提交将自动覆盖更新该待审提案。
+                    </p>
+                  )}
+                </div>
+              </div>
+              {existingPendingReq && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    applyPayloadToEditors(exam.id, existingPendingReq.proposed_payload);
+                    setChangeSummary(existingPendingReq.change_summary || "");
+                    onNotify("success", "已载入您上次提交的待审提案内容");
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-surface border border-warning/40 text-warning text-[11px] font-bold hover:bg-surface-2 transition-colors shrink-0"
+                >
+                  载入我的待审草稿
+                </button>
+              )}
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+              <label className="text-xs font-bold text-fg shrink-0">修改说明：</label>
+              <input
+                type="text"
+                value={changeSummary}
+                onChange={(e) => setChangeSummary(e.target.value)}
+                placeholder="请简要描述本次勘误或调整内容（例如：修正 2018 Q32 选项文本与解析）"
+                className="flex-1 px-3 py-1.5 bg-surface border border-border text-fg placeholder:text-fg-subtle rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-primary/40"
+              />
+            </div>
+          </div>
+        )}
 
         {/* Sub-Header Tabs */}
         <div className="flex items-center justify-between px-5 pt-3 pb-2 border-b border-border shrink-0 bg-surface">
@@ -410,8 +570,8 @@ export function AdminExamEditModal({
               onClick={() => setEditTab("form")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
                 editTab === "form"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-fg-muted hover:text-slate-800 hover:bg-surface-2"
+                  ? "bg-primary text-primary-fg shadow-sm"
+                  : "text-fg-muted hover:text-fg hover:bg-surface-2"
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
@@ -423,8 +583,8 @@ export function AdminExamEditModal({
               onClick={() => setEditTab("json")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
                 editTab === "json"
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-fg-muted hover:text-slate-800 hover:bg-surface-2"
+                  ? "bg-primary text-primary-fg shadow-sm"
+                  : "text-fg-muted hover:text-fg hover:bg-surface-2"
               }`}
             >
               <Code2 className="w-3.5 h-3.5" />
@@ -440,13 +600,13 @@ export function AdminExamEditModal({
                 className="px-2.5 py-1 text-xs font-semibold text-fg-muted hover:bg-surface-2 rounded-lg transition-colors flex items-center space-x-1"
                 title="格式化 JSON 缩进"
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                <Sparkles className="w-3.5 h-3.5 text-warning" />
                 <span>格式化</span>
               </button>
               <button
                 type="button"
                 onClick={handleDownloadCurrentJson}
-                className="px-2.5 py-1 text-xs font-semibold text-primary hover:bg-indigo-50 rounded-lg transition-colors flex items-center space-x-1"
+                className="px-2.5 py-1 text-xs font-semibold text-primary hover:bg-primary-soft rounded-lg transition-colors flex items-center space-x-1"
                 title="下载当前试卷完整 JSON 文件到本地"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -457,14 +617,13 @@ export function AdminExamEditModal({
         </div>
 
         {/* Modal Body */}
-        <div className="p-5 flex-1 overflow-y-auto space-y-4">
+        <div className="p-5 flex-1 overflow-y-auto overscroll-contain space-y-4">
           {editLoading ? (
             <div className="flex flex-col items-center justify-center py-20 space-y-3">
               <Loader2 className="w-7 h-7 text-primary animate-spin" />
               <p className="text-xs text-fg-subtle">正在同步加载试卷全部篇章与试题数据...</p>
             </div>
           ) : editTab === "form" ? (
-            /* Tab 1: Form View */
             <div className="space-y-5">
               {/* Basic Metadata Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 bg-surface-2 p-4 rounded-2xl border border-border">
@@ -474,7 +633,7 @@ export function AdminExamEditModal({
                     type="text"
                     value={editFormData.title}
                     onChange={(e) => setEditFormData({ ...editFormData, title: e.target.value })}
-                    className="w-full px-3 py-2 bg-white border border-border text-fg rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 bg-surface border border-border text-fg rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/40"
                   />
                 </div>
 
@@ -482,8 +641,10 @@ export function AdminExamEditModal({
                   <label className="block text-xs font-bold text-fg mb-1">科目分类</label>
                   <select
                     value={editFormData.category_id}
-                    onChange={(e) => setEditFormData({ ...editFormData, category_id: e.target.value })}
-                    className="w-full px-3 py-2 bg-white border border-border text-fg rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    onChange={(e) =>
+                      setEditFormData({ ...editFormData, category_id: e.target.value })
+                    }
+                    className="w-full px-3 py-2 bg-surface border border-border text-fg rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/40"
                   >
                     <option value="ky1">考研英语一 (KY-1)</option>
                     <option value="ky2">考研英语二 (KY-2)</option>
@@ -495,8 +656,10 @@ export function AdminExamEditModal({
                   <input
                     type="number"
                     value={editFormData.year}
-                    onChange={(e) => setEditFormData({ ...editFormData, year: Number(e.target.value) })}
-                    className="w-full px-3 py-2 bg-white border border-border text-fg rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    onChange={(e) =>
+                      setEditFormData({ ...editFormData, year: Number(e.target.value) })
+                    }
+                    className="w-full px-3 py-2 bg-surface border border-border text-fg rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/40"
                   />
                 </div>
 
@@ -507,8 +670,13 @@ export function AdminExamEditModal({
                   <input
                     type="number"
                     value={editFormData.duration_minutes}
-                    onChange={(e) => setEditFormData({ ...editFormData, duration_minutes: Number(e.target.value) })}
-                    className="w-full px-3 py-2 bg-white border border-border text-fg rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    onChange={(e) =>
+                      setEditFormData({
+                        ...editFormData,
+                        duration_minutes: Number(e.target.value),
+                      })
+                    }
+                    className="w-full px-3 py-2 bg-surface border border-border text-fg rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/40"
                   />
                 </div>
 
@@ -520,17 +688,27 @@ export function AdminExamEditModal({
                     <input
                       type="number"
                       value={editFormData.total_score}
-                      onChange={(e) => setEditFormData({ ...editFormData, total_score: Number(e.target.value) })}
+                      onChange={(e) =>
+                        setEditFormData({
+                          ...editFormData,
+                          total_score: Number(e.target.value),
+                        })
+                      }
                       placeholder="满分"
-                      className="w-1/2 px-3 py-2 bg-white border border-border text-fg rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-1/2 px-3 py-2 bg-surface border border-border text-fg rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/40"
                     />
-                    <span className="text-slate-400 text-xs">/</span>
+                    <span className="text-fg-subtle text-xs">/</span>
                     <input
                       type="number"
                       value={editFormData.pass_score}
-                      onChange={(e) => setEditFormData({ ...editFormData, pass_score: Number(e.target.value) })}
+                      onChange={(e) =>
+                        setEditFormData({
+                          ...editFormData,
+                          pass_score: Number(e.target.value),
+                        })
+                      }
                       placeholder="及格"
-                      className="w-1/2 px-3 py-2 bg-white border border-border text-fg rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-1/2 px-3 py-2 bg-surface border border-border text-fg rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/40"
                     />
                   </div>
                 </div>
@@ -543,7 +721,9 @@ export function AdminExamEditModal({
                     篇章材料列表 ({editFormData.passages.length} 篇)
                   </h4>
                   <span className="text-[11px] text-fg-subtle">
-                    管理员可在此直接校对与修改阅读材料原文
+                    {isProposalMode
+                      ? "修改将保留全部现有题目与 UUID，提审后由超管核验生效"
+                      : "管理员可在此直接校对与修改阅读材料原文"}
                   </span>
                 </div>
 
@@ -557,9 +737,13 @@ export function AdminExamEditModal({
                         <span className="px-2 py-0.5 rounded-md font-mono font-bold text-[10px] bg-surface-2 text-fg">
                           Passage #{pIdx + 1}
                         </span>
-                        <span className="text-[10px] uppercase font-semibold text-slate-400">{p.section_type}</span>
+                        <span className="text-[10px] uppercase font-semibold text-fg-subtle">
+                          {p.section_type}
+                        </span>
                       </div>
-                      <span className="text-[10px] text-slate-400">{p.content?.length || 0} 字符</span>
+                      <span className="text-[10px] text-fg-subtle">
+                        {p.content?.length || 0} 字符
+                      </span>
                     </div>
 
                     <div>
@@ -575,7 +759,7 @@ export function AdminExamEditModal({
                           );
                           setEditFormData({ ...editFormData, passages: updated });
                         }}
-                        className="w-full px-3 py-1.5 bg-white border border-border text-fg rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-3 py-1.5 bg-surface border border-border text-fg rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-primary/40"
                       />
                     </div>
 
@@ -592,7 +776,7 @@ export function AdminExamEditModal({
                           );
                           setEditFormData({ ...editFormData, passages: updated });
                         }}
-                        className="w-full px-3 py-2 bg-surface-2 border border-border text-fg rounded-xl text-xs font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-3 py-2 bg-surface-2 border border-border text-fg rounded-xl text-xs font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-primary/40"
                       />
                     </div>
                   </div>
@@ -600,13 +784,14 @@ export function AdminExamEditModal({
               </div>
             </div>
           ) : (
-            /* Tab 2: Raw JSON Editor */
             <div className="space-y-3">
-              <div className="p-3 bg-indigo-50/60 border border-indigo-100 rounded-2xl text-xs text-indigo-900 flex items-start space-x-2">
-                <Info className="w-4 h-4 shrink-0 mt-0.5 text-primary" />
+              <div className="p-3 bg-info-soft border border-info/25 rounded-2xl text-xs text-fg flex items-start space-x-2">
+                <Info className="w-4 h-4 shrink-0 mt-0.5 text-info" />
                 <p className="leading-relaxed">
-                  <strong>试卷完整 JSON 代码编辑器</strong>：普通管理员可在此直接对试卷元数据、篇章、以及所有试题题目、选项、标准答案、解析等进行任意修改。点击右上方可随时
-                  <strong>下载该 JSON 文件</strong>或<strong>格式化</strong>。保存时系统将自动校验语法并更新数据库。
+                  <strong>试卷完整 JSON 代码编辑器</strong>：可在此对试卷元数据、篇章及所有试题、选项、答案、解析进行修改。
+                  {isProposalMode
+                    ? " 请勿擅自改动既有 id (UUID)，提交后将生成结构化 Diff 供超管审批。"
+                    : " 保存时将按 UUID 事务原子更新数据库。"}
                 </p>
               </div>
 
@@ -617,7 +802,7 @@ export function AdminExamEditModal({
                 </div>
               )}
 
-              <div className="relative rounded-2xl overflow-hidden border border-slate-300 shadow-inner">
+              <div className="relative rounded-2xl overflow-hidden border border-border shadow-inner">
                 <textarea
                   rows={20}
                   value={editJsonText}
@@ -625,7 +810,7 @@ export function AdminExamEditModal({
                     setEditJsonText(e.target.value);
                     if (jsonSyntaxError) setJsonSyntaxError(null);
                   }}
-                  className="w-full p-4 bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"
+                  className="w-full p-4 bg-surface-2 text-fg font-mono text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-primary/40 resize-y"
                   placeholder={'{\n  "title": ...\n}'}
                 />
               </div>
@@ -638,7 +823,7 @@ export function AdminExamEditModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-fg-muted hover:bg-surface-2 rounded-xl transition-colors"
+            className="px-4 py-2 text-xs font-semibold text-fg-muted hover:bg-surface rounded-xl transition-colors"
           >
             取消
           </button>
@@ -648,21 +833,41 @@ export function AdminExamEditModal({
               <button
                 type="button"
                 onClick={handleSaveFormEdit}
-                disabled={isSavingEdit || !editFormData.title.trim()}
+                disabled={isSavingEdit || editLoading || !editFormData.title.trim()}
                 className="px-5 py-2.5 text-xs font-bold bg-primary hover:opacity-95 text-primary-fg rounded-xl shadow-sm flex items-center space-x-1.5 transition-colors disabled:opacity-50"
               >
-                {isSavingEdit ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                <span>保存基础与篇章材料修改</span>
+                {isSavingEdit ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : isProposalMode ? (
+                  <Send className="w-4 h-4" />
+                ) : (
+                  <Save className="w-4 h-4" />
+                )}
+                <span>
+                  {isProposalMode
+                    ? "提交修改审批（超管批准后生效）"
+                    : "保存基础与篇章材料修改"}
+                </span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={handleSaveJsonEdit}
-                disabled={isSavingEdit || !editJsonText.trim()}
-                className="px-5 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-sm flex items-center space-x-1.5 transition-colors disabled:opacity-50"
+                disabled={isSavingEdit || editLoading || !editJsonText.trim()}
+                className="px-5 py-2.5 text-xs font-bold bg-primary hover:opacity-95 text-primary-fg rounded-xl shadow-sm flex items-center space-x-1.5 transition-colors disabled:opacity-50"
               >
-                {isSavingEdit ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                <span>保存并同步更新试题与材料</span>
+                {isSavingEdit ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : isProposalMode ? (
+                  <Send className="w-4 h-4" />
+                ) : (
+                  <Save className="w-4 h-4" />
+                )}
+                <span>
+                  {isProposalMode
+                    ? "提交修改审批（超管批准后生效）"
+                    : "保存并同步更新试题与材料"}
+                </span>
               </button>
             )}
           </div>
