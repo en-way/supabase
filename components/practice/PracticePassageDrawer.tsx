@@ -137,7 +137,7 @@ export function PracticePassageDrawer({
             <div className="whitespace-pre-line">{passage.content}</div>
           ) : (
             paras.map((paraText: string, pIdx: number) => (
-              <div key={pIdx} className="mb-4 text-justify">
+              <div key={pIdx} className="mb-4 text-left">
                 {!isCloze && (
                   <span className="inline-flex items-center justify-center select-none text-[10px] font-mono font-bold text-fg-subtle bg-surface-2 border border-border rounded px-1.5 py-0.5 mr-2 align-middle">
                     P{pIdx + 1}

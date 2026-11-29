@@ -192,7 +192,7 @@ export function PassageReaderPane({
 
               <div
                 style={{ fontSize: `${fontSize}px`, lineHeight: String(lineHeight) }}
-                className="reading-prose text-justify select-text text-fg"
+                className="reading-prose text-left select-text text-fg"
               >
                 {isCloze && onBlankClick ? (
                   <div className="space-y-4">
@@ -254,7 +254,7 @@ export function PassageReaderPane({
                   <PassageHighlighter
                     passageId={p.id}
                     content={p.content}
-                    className="text-justify"
+                    className="text-left"
                   />
                 )}
               </div>
