@@ -1,8 +1,18 @@
 import { createClient } from "@supabase/supabase-js";
 import { sentinelFetch } from "@/lib/quotaSentinel";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://pghybspsjtzihpzpahcf.supabase.co";
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBnaHlic3BzanR6aWhwenBhaGNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3NjQ2OTgsImV4cCI6MjEwNTM0MDY5OH0.64uRYk9fCvrEfn4ifhk-PSd1ypGjVz_PTiHwgBPiHpM";
+const rawSupabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+const rawSupabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+
+if (!rawSupabaseUrl || !rawSupabaseAnonKey) {
+  console.error(
+    "[Supabase] Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY. " +
+      "Refusing to fall back to production credentials; configure .env.local or deployment secrets."
+  );
+}
+
+const supabaseUrl = rawSupabaseUrl || "https://missing-supabase-env.invalid";
+const supabaseAnonKey = rawSupabaseAnonKey || "missing-supabase-anon-key";
 
 /**
  * 0-WebSocket 极致配额保护桩（Stub）

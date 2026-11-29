@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { getSafeAnnouncementHref } from "@/lib/safeUrl";
 import type { AnnouncementType, SystemAnnouncementRow } from "@/types/user";
 import {
   Info,
@@ -23,24 +24,6 @@ export interface AnnouncementData {
 }
 
 const STORAGE_KEY = "enway_dismissed_announcement_ts";
-
-function getSafeAnnouncementHref(rawUrl?: string): string | null {
-  if (!rawUrl) return null;
-  const trimmed = rawUrl.trim();
-  if (!trimmed) return null;
-  if (trimmed.startsWith("/") && !trimmed.startsWith("//") && !trimmed.startsWith("/\\") && !trimmed.includes("\\")) {
-    return trimmed;
-  }
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-      return parsed.toString();
-    }
-  } catch {
-    return null;
-  }
-  return null;
-}
 
 function normalizeAnnouncementType(raw?: string | null): AnnouncementType {
   if (raw === "warning" || raw === "alert") return raw;

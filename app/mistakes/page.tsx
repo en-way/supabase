@@ -340,7 +340,6 @@ export default function MistakesPage() {
 
   const handleToggle = (qId: string) => {
     toggleMistakeMastered(qId);
-    loadLocalMistakes();
     if (sideBySideItem && sideBySideItem.mistake.questionId === qId) {
       setSideBySideItem({
         ...sideBySideItem,
@@ -358,7 +357,6 @@ export default function MistakesPage() {
       if (sideBySideItem && sideBySideItem.mistake.questionId === qId) {
         setSideBySideItem(null);
       }
-      loadLocalMistakes();
     }
   };
 
@@ -376,7 +374,6 @@ export default function MistakesPage() {
   const handleConfirmMastered = (qId: string) => {
     toggleMistakeMastered(qId, true);
     setCongratsId(null);
-    loadLocalMistakes();
     if (sideBySideItem && sideBySideItem.mistake.questionId === qId) {
       setSideBySideItem({
         ...sideBySideItem,

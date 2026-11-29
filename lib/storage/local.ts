@@ -63,11 +63,26 @@ const LEGACY_LAST_RECONCILE_KEY = "enway_last_reconcile_ts";
 const LOGIN_SYNCING_TS_KEY = "enway_login_syncing_ts";
 const LOGIN_SYNC_TIMEOUT_MS = 30_000;
 
-export function normalizeLearningState(parsed: unknown): LocalLearningState {
-  const isPlainObj = (val: unknown): val is Record<string, unknown> =>
-    Boolean(val) && typeof val === "object" && !Array.isArray(val);
+const FORBIDDEN_OBJECT_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
-  if (!isPlainObj(parsed)) {
+function isPlainRecord(val: unknown): val is Record<string, unknown> {
+  return Boolean(val) && typeof val === "object" && !Array.isArray(val);
+}
+
+function sanitizeStringMap(raw: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!isPlainRecord(raw)) return out;
+  for (const [k, v] of Object.entries(raw)) {
+    if (FORBIDDEN_OBJECT_KEYS.has(k)) continue;
+    if (typeof v === "string") {
+      out[k] = v;
+    }
+  }
+  return out;
+}
+
+export function normalizeLearningState(parsed: unknown): LocalLearningState {
+  if (!isPlainRecord(parsed)) {
     return {
       mistakes: [],
       vocabulary: [],
@@ -78,13 +93,160 @@ export function normalizeLearningState(parsed: unknown): LocalLearningState {
     };
   }
 
+  const mistakes: MistakeItem[] = [];
+  if (Array.isArray(parsed.mistakes)) {
+    for (const item of parsed.mistakes) {
+      if (!isPlainRecord(item) || typeof item.questionId !== "string" || !item.questionId.trim()) {
+        continue;
+      }
+      const normalized: MistakeItem = {
+        questionId: item.questionId,
+        examId: typeof item.examId === "string" ? item.examId : undefined,
+        categoryId: typeof item.categoryId === "string" ? item.categoryId : undefined,
+        wrongAnswer: typeof item.wrongAnswer === "string" && item.wrongAnswer ? item.wrongAnswer : "未作答",
+        wrongCount:
+          typeof item.wrongCount === "number" && Number.isFinite(item.wrongCount) && item.wrongCount > 0
+            ? Math.floor(item.wrongCount)
+            : 1,
+        isMastered: Boolean(item.isMastered),
+        lastWrongAt: typeof item.lastWrongAt === "string" ? item.lastWrongAt : "",
+      };
+      if (typeof item.stem === "string") normalized.stem = item.stem;
+      if (Array.isArray(item.options)) normalized.options = normalizeOptions(item.options);
+      if (typeof item.correctAnswer === "string") normalized.correctAnswer = item.correctAnswer;
+      if (typeof item.explanation === "string") normalized.explanation = item.explanation;
+      mistakes.push(normalized);
+    }
+  }
+
+  const vocabulary: VocabItem[] = [];
+  if (Array.isArray(parsed.vocabulary)) {
+    for (const item of parsed.vocabulary) {
+      if (!isPlainRecord(item) || typeof item.word !== "string" || !item.word.trim()) {
+        continue;
+      }
+      vocabulary.push({
+        word: item.word.trim().toLowerCase(),
+        phonetic: typeof item.phonetic === "string" ? item.phonetic : undefined,
+        translation: typeof item.translation === "string" ? item.translation : "",
+        context: typeof item.context === "string" ? item.context : undefined,
+        addedAt: typeof item.addedAt === "string" ? item.addedAt : "",
+        mastered: Boolean(item.mastered),
+        reviewCount:
+          typeof item.reviewCount === "number" && Number.isFinite(item.reviewCount) && item.reviewCount >= 0
+            ? Math.floor(item.reviewCount)
+            : 0,
+        lastReviewedAt: typeof item.lastReviewedAt === "string" ? item.lastReviewedAt : undefined,
+      });
+    }
+  }
+
+  const favorites: FavoriteItem[] = [];
+  if (Array.isArray(parsed.favorites)) {
+    for (const item of parsed.favorites) {
+      if (!isPlainRecord(item) || typeof item.questionId !== "string" || !item.questionId.trim()) {
+        continue;
+      }
+      const normalized: FavoriteItem = {
+        questionId: item.questionId,
+        examId: typeof item.examId === "string" ? item.examId : "",
+        note: typeof item.note === "string" ? item.note : "",
+        addedAt: typeof item.addedAt === "string" ? item.addedAt : "",
+      };
+      if (typeof item.stem === "string") normalized.stem = item.stem;
+      if (Array.isArray(item.options)) normalized.options = normalizeOptions(item.options);
+      if (typeof item.correctAnswer === "string") normalized.correctAnswer = item.correctAnswer;
+      if (typeof item.explanation === "string") normalized.explanation = item.explanation;
+      favorites.push(normalized);
+    }
+  }
+
+  const examResults: Record<string, ExamResult> = {};
+  if (isPlainRecord(parsed.examResults)) {
+    for (const [key, val] of Object.entries(parsed.examResults)) {
+      if (FORBIDDEN_OBJECT_KEYS.has(key) || !isPlainRecord(val)) continue;
+      const examId = typeof val.examId === "string" && val.examId ? val.examId : key;
+      const sanitizedAnswers: Record<string, { userAnswer: string; isCorrect: boolean }> = {};
+      if (isPlainRecord(val.answers)) {
+        for (const [qId, ansVal] of Object.entries(val.answers)) {
+          if (FORBIDDEN_OBJECT_KEYS.has(qId) || !isPlainRecord(ansVal)) continue;
+          sanitizedAnswers[qId] = {
+            userAnswer: typeof ansVal.userAnswer === "string" ? ansVal.userAnswer : "",
+            isCorrect: Boolean(ansVal.isCorrect),
+          };
+        }
+      }
+      examResults[key] = {
+        examId,
+        examTitle: typeof val.examTitle === "string" ? val.examTitle : "",
+        score: typeof val.score === "number" && Number.isFinite(val.score) ? val.score : 0,
+        totalScore:
+          typeof val.totalScore === "number" && Number.isFinite(val.totalScore) ? val.totalScore : 60,
+        isPassed: Boolean(val.isPassed),
+        durationSeconds:
+          typeof val.durationSeconds === "number" && Number.isFinite(val.durationSeconds)
+            ? Math.max(0, val.durationSeconds)
+            : 0,
+        submittedAt: typeof val.submittedAt === "string" ? val.submittedAt : "",
+        answers: sanitizedAnswers,
+      };
+    }
+  }
+
+  const examDrafts: Record<string, ExamDraft> = {};
+  if (isPlainRecord(parsed.examDrafts)) {
+    for (const [key, val] of Object.entries(parsed.examDrafts)) {
+      if (FORBIDDEN_OBJECT_KEYS.has(key) || !isPlainRecord(val)) continue;
+      examDrafts[key] = {
+        examId: typeof val.examId === "string" && val.examId ? val.examId : key,
+        answers: sanitizeStringMap(val.answers),
+        remainingSeconds:
+          typeof val.remainingSeconds === "number" && Number.isFinite(val.remainingSeconds)
+            ? Math.max(0, val.remainingSeconds)
+            : 4500,
+        focusedIndex:
+          typeof val.focusedIndex === "number" && Number.isFinite(val.focusedIndex)
+            ? Math.max(0, Math.floor(val.focusedIndex))
+            : 0,
+        lastUpdated: typeof val.lastUpdated === "string" ? val.lastUpdated : "",
+      };
+    }
+  }
+
+  const practiceDrafts: Record<string, PracticeDraft> = {};
+  if (isPlainRecord(parsed.practiceDrafts)) {
+    for (const [key, val] of Object.entries(parsed.practiceDrafts)) {
+      if (FORBIDDEN_OBJECT_KEYS.has(key) || !isPlainRecord(val)) continue;
+      const draft: PracticeDraft = {
+        examId: typeof val.examId === "string" && val.examId ? val.examId : key,
+        answers: sanitizeStringMap(val.answers),
+        currentIndex:
+          typeof val.currentIndex === "number" && Number.isFinite(val.currentIndex)
+            ? Math.max(0, Math.floor(val.currentIndex))
+            : 0,
+        lastUpdated: typeof val.lastUpdated === "string" ? val.lastUpdated : "",
+      };
+      if (typeof val.score === "number" && Number.isFinite(val.score)) draft.score = val.score;
+      if (typeof val.correctCount === "number" && Number.isFinite(val.correctCount)) {
+        draft.correctCount = Math.max(0, Math.floor(val.correctCount));
+      }
+      if (typeof val.totalQuestions === "number" && Number.isFinite(val.totalQuestions)) {
+        draft.totalQuestions = Math.max(0, Math.floor(val.totalQuestions));
+      }
+      if (typeof val.answeredCount === "number" && Number.isFinite(val.answeredCount)) {
+        draft.answeredCount = Math.max(0, Math.floor(val.answeredCount));
+      }
+      practiceDrafts[key] = draft;
+    }
+  }
+
   return {
-    mistakes: Array.isArray(parsed.mistakes) ? (parsed.mistakes.filter(Boolean) as MistakeItem[]) : [],
-    vocabulary: Array.isArray(parsed.vocabulary) ? (parsed.vocabulary.filter(Boolean) as VocabItem[]) : [],
-    favorites: Array.isArray(parsed.favorites) ? (parsed.favorites.filter(Boolean) as FavoriteItem[]) : [],
-    examResults: isPlainObj(parsed.examResults) ? (parsed.examResults as Record<string, ExamResult>) : {},
-    examDrafts: isPlainObj(parsed.examDrafts) ? (parsed.examDrafts as Record<string, ExamDraft>) : {},
-    practiceDrafts: isPlainObj(parsed.practiceDrafts) ? (parsed.practiceDrafts as Record<string, PracticeDraft>) : {},
+    mistakes,
+    vocabulary,
+    favorites,
+    examResults,
+    examDrafts,
+    practiceDrafts,
   };
 }
 

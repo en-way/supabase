@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import type { ExamRecord, PassageRecord, QuestionRecord } from "@/types/exam";
 import type { UserRole } from "@/types/user";
 import {
@@ -62,6 +63,8 @@ export function AdminExamEditModal({
   const editLoadSeqRef = useRef(0);
   const onNotifyRef = useRef(onNotify);
   onNotifyRef.current = onNotify;
+
+  useBodyScrollLock(Boolean(exam));
 
   useEffect(() => {
     mountedRef.current = true;
@@ -186,6 +189,21 @@ export function AdminExamEditModal({
   const handleSaveFormEdit = async () => {
     if (currentRole !== "super_admin" && (exam.approval_status === "approved" || exam.is_published)) {
       onNotify("error", "已审核发布的试卷仅超级管理员可修改内容");
+      return;
+    }
+    const durationNum = Number(editFormData.duration_minutes);
+    const totalScoreNum = Number(editFormData.total_score);
+    const passScoreNum = Number(editFormData.pass_score);
+    if (!Number.isFinite(durationNum) || durationNum <= 0) {
+      onNotify("error", "考试时长必须大于 0 分钟");
+      return;
+    }
+    if (!Number.isFinite(totalScoreNum) || totalScoreNum <= 0) {
+      onNotify("error", "试卷满分必须大于 0 分");
+      return;
+    }
+    if (!Number.isFinite(passScoreNum) || passScoreNum < 0) {
+      onNotify("error", "及格线不能为负数");
       return;
     }
     setIsSavingEdit(true);

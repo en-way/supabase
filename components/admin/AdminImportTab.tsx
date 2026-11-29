@@ -38,6 +38,7 @@ export function AdminImportTab({
 }: AdminImportTabProps) {
   const [jsonText, setJsonText] = useState("");
   const [importStatus, setImportStatus] = useState<string>("");
+  const [isImporting, setIsImporting] = useState(false);
   const isSuperAdmin = currentRole === "super_admin";
 
   const handleDownloadTemplate = () => {
@@ -83,6 +84,8 @@ export function AdminImportTab({
   };
 
   const handleBatchImport = async () => {
+    if (isImporting) return;
+    setIsImporting(true);
     setImportStatus("正在解析 JSON...");
     try {
       const parsedRaw: unknown = JSON.parse(jsonText);
@@ -179,6 +182,8 @@ export function AdminImportTab({
       onImported();
     } catch (err: unknown) {
       setImportStatus(`❌ 导入失败: ${getAdminErrorMessage(err, "未知错误")}`);
+    } finally {
+      setIsImporting(false);
     }
   };
 
@@ -225,11 +230,11 @@ export function AdminImportTab({
         </span>
         <button
           onClick={handleBatchImport}
-          disabled={!jsonText.trim()}
+          disabled={!jsonText.trim() || isImporting}
           className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-xs font-bold rounded-xl shadow-md shadow-indigo-200 flex items-center space-x-2 transition-all"
         >
           <Upload className="w-4 h-4" />
-          <span>开始整卷导入</span>
+          <span>{isImporting ? "正在导入..." : "开始整卷导入"}</span>
         </button>
       </div>
     </div>

@@ -18,6 +18,8 @@ import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useKeyboardGuard } from "@/hooks/useKeyboardGuard";
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
 
+const DEFAULT_EXAM_DURATION_MINUTES = 75;
+
 export function formatExamTimer(seconds: number): string {
   const safe = Math.max(0, seconds);
   const m = Math.floor(safe / 60);
@@ -50,6 +52,16 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
   const passageContainerRef = useRef<HTMLDivElement | null>(null);
   const isSubmittingRef = useRef(false);
   const autoSubmitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const jumpScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (jumpScrollTimerRef.current) {
+        clearTimeout(jumpScrollTimerRef.current);
+        jumpScrollTimerRef.current = null;
+      }
+    };
+  }, []);
 
   useEffect(() => {
     document.body.classList.toggle("enway-zen-mode", isZenMode);
@@ -65,6 +77,10 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       if (autoSubmitTimerRef.current) {
         clearTimeout(autoSubmitTimerRef.current);
         autoSubmitTimerRef.current = null;
+      }
+      if (jumpScrollTimerRef.current) {
+        clearTimeout(jumpScrollTimerRef.current);
+        jumpScrollTimerRef.current = null;
       }
       questionRefs.current = {};
       setFocusedIndex(0);
@@ -93,7 +109,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       const isPrint = modeParam === "print";
       const draft = getExamDraft(loadedExamId);
       const pastResult = getExamResult(loadedExamId);
-      const defaultDuration = (examData?.duration_minutes || 75) * 60;
+      const defaultDuration = (examData?.duration_minutes || DEFAULT_EXAM_DURATION_MINUTES) * 60;
 
       if (isPrint) {
         setAnswers({});
@@ -227,7 +243,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     const finalScore = Math.round(earnedRawPoints * 10) / 10;
     const passed = finalScore >= passLine;
 
-    const examDuration = Number(curExam?.duration_minutes || 60);
+    const examDuration = Number(curExam?.duration_minutes || DEFAULT_EXAM_DURATION_MINUTES);
     const examRes: ExamResult = {
       examId: curExam.id,
       examTitle: curExam.title,
@@ -312,6 +328,10 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       if (autoSubmitTimerRef.current) {
         clearTimeout(autoSubmitTimerRef.current);
         autoSubmitTimerRef.current = null;
+      }
+      if (jumpScrollTimerRef.current) {
+        clearTimeout(jumpScrollTimerRef.current);
+        jumpScrollTimerRef.current = null;
       }
     };
   }, [loading, isSubmitted, isPrintMode]);
@@ -403,6 +423,9 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
   const keydownRef = useRef({
     questions,
     focusedIndex,
+    isPrintMode,
+    showMobileAnswerSheet,
+    hasBlockingOverlay: showSubmitReviewSheet || showShortcutsModal || reportOnlyMode,
     isOverlayOpen:
       showMobileAnswerSheet ||
       showSubmitReviewSheet ||
@@ -412,6 +435,9 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
   keydownRef.current = {
     questions,
     focusedIndex,
+    isPrintMode,
+    showMobileAnswerSheet,
+    hasBlockingOverlay: showSubmitReviewSheet || showShortcutsModal || reportOnlyMode,
     isOverlayOpen:
       showMobileAnswerSheet ||
       showSubmitReviewSheet ||
@@ -420,7 +446,14 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
   };
 
   useKeyboardGuard((e: KeyboardEvent) => {
-    const { questions: qs, focusedIndex: fIdx, isOverlayOpen } = keydownRef.current;
+    const {
+      questions: qs,
+      focusedIndex: fIdx,
+      isPrintMode: inPrintMode,
+      showMobileAnswerSheet: answerSheetOpen,
+      hasBlockingOverlay,
+      isOverlayOpen,
+    } = keydownRef.current;
     if (!qs || qs.length === 0) return;
 
     const key = e.key.toUpperCase();
@@ -438,20 +471,22 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     }
 
     if (e.key === "?" || key === "H") {
+      if (inPrintMode) return;
       e.preventDefault();
       setShowShortcutsModal((prev) => !prev);
       return;
     }
 
-    if (key === "Z" && !isOverlayOpen) {
+    if (key === "Z" && !isOverlayOpen && !inPrintMode) {
       e.preventDefault();
       setIsZenMode((prev) => !prev);
       return;
     }
 
     if (key === "M" || e.key === "Tab") {
+      if (inPrintMode) return;
       e.preventDefault();
-      if (!latestRef.current.isTimeUp) {
+      if (!latestRef.current.isTimeUp && (answerSheetOpen || !hasBlockingOverlay)) {
         setShowMobileAnswerSheet((prev) => !prev);
       }
       return;
@@ -566,7 +601,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       setReportOnlyMode(false);
       setIsTimeUp(false);
       setResult(null);
-      setRemainingSeconds((exam?.duration_minutes || 60) * 60);
+      setRemainingSeconds((exam?.duration_minutes || DEFAULT_EXAM_DURATION_MINUTES) * 60);
       setFocusedIndex(0);
       isSubmittingRef.current = false;
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -591,7 +626,13 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     if (closeDrawer) {
       setMobileTab("questions");
       setShowMobileAnswerSheet(false);
-      setTimeout(() => scrollToQuestion(targetQ.id), 50);
+      if (jumpScrollTimerRef.current) {
+        clearTimeout(jumpScrollTimerRef.current);
+      }
+      jumpScrollTimerRef.current = setTimeout(() => {
+        jumpScrollTimerRef.current = null;
+        scrollToQuestion(targetQ.id);
+      }, 50);
     } else {
       scrollToQuestion(targetQ.id);
     }

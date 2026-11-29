@@ -41,7 +41,7 @@ jobs:
       - name: Install Node Dependencies
         run: npm install --prefer-offline --no-audit
 
-      - name: Execute Full Supabase Sync & 17-Assertion Quality Gate
+      - name: Execute Full Supabase Sync & 139-Assertion Quality Gate
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://pghybspsjtzihpzpahcf.supabase.co' }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://pghybspsjtzihpzpahcf.supabase.co' }}

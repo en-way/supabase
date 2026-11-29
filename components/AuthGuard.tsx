@@ -9,38 +9,7 @@ import {
   isLoginSyncInProgress,
 } from "@/lib/storage";
 import { Skeleton } from "@/components/ui/Feedback";
-
-const KNOWN_STATIC_ROUTES = /^\/(mistakes|vocabulary|profile|exam|practice|login|admin)$/;
-
-function normalizeRouteTrailingSlash(pathname: string): string {
-  return KNOWN_STATIC_ROUTES.test(pathname) ? `${pathname}/` : pathname;
-}
-
-function getSafeRedirectTarget(): string {
-  if (typeof window === "undefined") return "/";
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const r = params.get("redirect");
-    if (!r) return "/";
-
-    if (r.startsWith("//") || r.startsWith("/\\") || r.includes("\\")) {
-      return "/";
-    }
-
-    const parsed = new URL(r, window.location.origin);
-    if (parsed.origin !== window.location.origin) {
-      return "/";
-    }
-
-    if (parsed.pathname === "/login" || parsed.pathname === "/login/" || parsed.pathname.startsWith("/login")) {
-      return "/";
-    }
-
-    return normalizeRouteTrailingSlash(parsed.pathname) + parsed.search;
-  } catch {
-    return "/";
-  }
-}
+import { getSafeRedirectTarget, normalizeRouteTrailingSlash } from "@/lib/safeUrl";
 
 export default function AuthGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();

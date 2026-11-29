@@ -234,7 +234,7 @@ async function main() {
   const pythonBin = process.platform === "win32" ? "python" : "python3";
   const verifyGates = [
     {
-      name: "118项法医级文本校对断言",
+      name: "127项法医级文本校对断言",
       script: path.join(__dirname, "verify_deep_text_calibration.py"),
     },
     {

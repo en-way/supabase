@@ -88,6 +88,9 @@ export async function uploadBackupToCloud(): Promise<CloudBackupActionResult> {
 
     // 🛡️ 防滥用校验：拉取当前云端轻量摘要指纹比对
     const cloudInfo = await fetchCloudBackupInfo();
+    if (cloudInfo.error) {
+      console.warn("[Storage Backup] Pre-check cloud backup info failed, proceeding with upload:", cloudInfo.error);
+    }
     if (cloudInfo.exists && cloudInfo.dataHash && cloudInfo.dataHash === localDataHash) {
       console.log("[Storage Backup] 🛡️ 本地数据与云端存档哈希完全一致，硬阻断上传以节省配额。");
       return {
@@ -144,14 +147,21 @@ export async function uploadBackupToCloud(): Promise<CloudBackupActionResult> {
       dataHash: localDataHash,
     };
 
-    const { error: dbErr } = await supabase
-      .from("user_backups")
-      .upsert({
-        user_id: user.id,
-        summary,
-        file_path: filePath,
-        updated_at: new Date().toISOString(),
-      });
+    const upsertPayload = {
+      user_id: user.id,
+      summary,
+      file_path: filePath,
+      updated_at: new Date().toISOString(),
+    };
+
+    let { error: dbErr } = await supabase.from("user_backups").upsert(upsertPayload);
+
+    // Storage 对象已落盘，若元数据表因瞬时网络抖动写入失败，执行 1 次轻量自动重试以降低两步漂移概率
+    if (dbErr) {
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      const retryRes = await supabase.from("user_backups").upsert(upsertPayload);
+      dbErr = retryRes.error;
+    }
 
     if (dbErr) {
       return {

@@ -16,6 +16,7 @@ import {
   parseFormattedDefinition,
 } from "@/lib/dictionary";
 import { useKeyboardGuard } from "@/hooks/useKeyboardGuard";
+import { triggerHaptic } from "@/hooks/useReaderPrefs";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -100,14 +101,6 @@ export default function VocabularyPage() {
       }
     };
   }, []);
-
-  const triggerHaptic = (ms: number = 10) => {
-    if (typeof window !== "undefined" && "vibrate" in navigator) {
-      try {
-        navigator.vibrate(ms);
-      } catch {}
-    }
-  };
 
   const handleSwitchMode = (mode: "list" | "flashcard") => {
     setViewMode(mode);

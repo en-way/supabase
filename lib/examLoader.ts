@@ -297,9 +297,10 @@ export async function fetchExamLobbyData(): Promise<ExamLobbyData> {
 
     // 2. Tier 2: Fetch from Cloudflare Pages static CDN (CacheStorage miss bypasses stale browser HTTP cache)
     try {
+      const fetchCacheMode: RequestCache = getCurrentExamVersion() ? "reload" : "no-store";
       const [catRes, examRes] = await Promise.all([
-        fetch(withVersionQuery("/data/categories.json"), { cache: "reload" }),
-        fetch(withVersionQuery("/data/exams.json"), { cache: "reload" }),
+        fetch(withVersionQuery("/data/categories.json"), { cache: fetchCacheMode }),
+        fetch(withVersionQuery("/data/exams.json"), { cache: fetchCacheMode }),
       ]);
 
       if (isJsonResponse(catRes) && isJsonResponse(examRes)) {
@@ -414,8 +415,9 @@ export async function fetchExamDetailWithFallback(examId: string): Promise<ExamD
 
     // 3. Tier 3: Try Cloudflare Pages static CDN mirror (versioned URL + reload bypasses stale HTTP disk cache)
     try {
+      const fetchCacheMode: RequestCache = getCurrentExamVersion() ? "reload" : "no-store";
       const res = await fetch(withVersionQuery(staticUrl), {
-        cache: "reload",
+        cache: fetchCacheMode,
       });
       if (isJsonResponse(res)) {
         const clone = res.clone();

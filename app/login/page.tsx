@@ -15,6 +15,7 @@ import {
   setLoginSyncInProgress,
 } from "@/lib/storage";
 import { clearPendingSubmissionTasks } from "@/lib/submissionQueue";
+import { getSafeRedirectTarget } from "@/lib/safeUrl";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Spinner } from "@/components/ui/Feedback";
@@ -30,42 +31,6 @@ import {
   Lock,
   HelpCircle,
 } from "lucide-react";
-
-const KNOWN_STATIC_ROUTES = /^\/(mistakes|vocabulary|profile|exam|practice|login|admin)$/;
-
-function normalizeRouteTrailingSlash(pathname: string): string {
-  return KNOWN_STATIC_ROUTES.test(pathname) ? `${pathname}/` : pathname;
-}
-
-function getSafeRedirectTarget(): string {
-  if (typeof window === "undefined") return "/";
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const r = params.get("redirect");
-    if (!r) return "/";
-
-    if (r.startsWith("//") || r.startsWith("/\\") || r.includes("\\")) {
-      return "/";
-    }
-
-    const parsed = new URL(r, window.location.origin);
-    if (parsed.origin !== window.location.origin) {
-      return "/";
-    }
-
-    if (
-      parsed.pathname === "/login" ||
-      parsed.pathname === "/login/" ||
-      parsed.pathname.startsWith("/login")
-    ) {
-      return "/";
-    }
-
-    return normalizeRouteTrailingSlash(parsed.pathname) + parsed.search;
-  } catch {
-    return "/";
-  }
-}
 
 export default function LoginPage() {
   const router = useRouter();

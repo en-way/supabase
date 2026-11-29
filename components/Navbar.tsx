@@ -33,24 +33,7 @@ import {
   Moon,
 } from "lucide-react";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
-
-function getSafeAnnouncementHref(rawUrl?: string | null): string | null {
-  if (!rawUrl) return null;
-  const trimmed = rawUrl.trim();
-  if (!trimmed) return null;
-  if (trimmed.startsWith("/") && !trimmed.startsWith("//") && !trimmed.startsWith("/\\") && !trimmed.includes("\\")) {
-    return trimmed;
-  }
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-      return parsed.toString();
-    }
-  } catch {
-    return null;
-  }
-  return null;
-}
+import { getSafeAnnouncementHref } from "@/lib/safeUrl";
 
 export default function Navbar() {
   const pathname = usePathname();

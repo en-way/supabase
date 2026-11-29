@@ -241,16 +241,75 @@ export function resetSentinelState() {
 /**
  * 判断请求是否属于特权豁免通道（例如账号安全登出、正式交卷）
  */
+function getRequestMethod(input: RequestInfo | URL, init?: RequestInit): string {
+  const raw =
+    init?.method ||
+    (typeof Request !== "undefined" && input instanceof Request ? input.method : "GET");
+  return (raw || "GET").toUpperCase();
+}
+
+function isIdempotentMethod(method: string): boolean {
+  return method === "GET" || method === "HEAD";
+}
+
+function getRequestSignal(input: RequestInfo | URL, init?: RequestInit): AbortSignal | undefined {
+  if (init?.signal) return init.signal;
+  if (typeof Request !== "undefined" && input instanceof Request && input.signal) {
+    return input.signal;
+  }
+  return undefined;
+}
+
+function createAbortError(): Error {
+  if (typeof DOMException !== "undefined") {
+    return new DOMException("The operation was aborted.", "AbortError");
+  }
+  const err = new Error("The operation was aborted.");
+  err.name = "AbortError";
+  return err;
+}
+
+function isAbortError(err: unknown, signal?: AbortSignal): boolean {
+  if (signal?.aborted) return true;
+  if (typeof err === "object" && err !== null && "name" in err) {
+    return (err as { name?: unknown }).name === "AbortError";
+  }
+  return false;
+}
+
+function sleepWithAbort(ms: number, signal?: AbortSignal): Promise<void> {
+  if (signal?.aborted) {
+    return Promise.reject(createAbortError());
+  }
+  return new Promise((resolve, reject) => {
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(createAbortError());
+    };
+    const timer = setTimeout(() => {
+      if (signal) {
+        signal.removeEventListener("abort", onAbort);
+      }
+      resolve();
+    }, ms);
+    if (signal) {
+      signal.addEventListener("abort", onAbort, { once: true });
+    }
+  });
+}
+
 function isExemptRequest(input: RequestInfo | URL, init?: RequestInit): boolean {
   try {
     const urlStr = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    const method = getRequestMethod(input, init);
     // 1. 退出登录接口
     if (urlStr.includes("/auth/v1/logout")) {
       return true;
     }
-    // 2. 高优先级考场离线交卷云备份作用域
+    // 2. 高优先级考场离线交卷云备份作用域（仅豁免备份写入/元数据更新，不放行无关并发读请求）
     if (
       highPriorityDepth > 0 &&
+      (method === "POST" || method === "PUT" || method === "PATCH") &&
       (urlStr.includes("/storage/v1/object/user-backups/") || urlStr.includes("/rest/v1/user_backups"))
     ) {
       return true;
@@ -407,15 +466,21 @@ export async function sentinelFetch(
         });
         const excess = windowCount - SOFT_LIMIT;
         const backoffMs = Math.min(1000, excess * 150 + Math.floor(Math.random() * 100));
-        await new Promise((resolve) => setTimeout(resolve, backoffMs));
+        await sleepWithAbort(backoffMs, getRequestSignal(input, init));
       }
     }
 
-    // 3. 执行物理网络请求（具备针对云端 429/503/504 的指数退避自愈重试机制）
+    // 3. 执行物理网络请求（仅针对幂等 GET/HEAD 请求执行指数退避重试；429/503/504 重试耗尽立即熔断）
+    const method = getRequestMethod(input, init);
+    const canAutoRetry = isIdempotentMethod(method);
+    const signal = getRequestSignal(input, init);
     const MAX_EXTERNAL_RETRIES = 2;
     let attempt = 0;
 
     while (true) {
+      if (signal?.aborted) {
+        throw createAbortError();
+      }
       try {
         const res = await fetch(input, init);
         mutateStats((s) => {
@@ -437,24 +502,36 @@ export async function sentinelFetch(
           return res;
         }
 
-        // 如果遇到云端 429/503/504 且尚有重试机会
-        if ((res.status === 429 || res.status === 503 || res.status === 504) && attempt < MAX_EXTERNAL_RETRIES) {
-          let delayMs = 1000 * Math.pow(2, attempt) + Math.floor(Math.random() * 500);
-          const parsedRetryAfter = parseRetryAfterMs(res.headers?.get ? res.headers.get("Retry-After") : null);
-          if (parsedRetryAfter !== null) {
-            delayMs = parsedRetryAfter;
+        // 如果遇到云端 429/503/504
+        if (res.status === 429 || res.status === 503 || res.status === 504) {
+          if (canAutoRetry && attempt < MAX_EXTERNAL_RETRIES) {
+            let delayMs = 1000 * Math.pow(2, attempt) + Math.floor(Math.random() * 500);
+            const parsedRetryAfter = parseRetryAfterMs(res.headers?.get ? res.headers.get("Retry-After") : null);
+            if (parsedRetryAfter !== null) {
+              delayMs = parsedRetryAfter;
+            }
+            attempt++;
+            await sleepWithAbort(delayMs, signal);
+            syncCircuitFromStorage(Date.now());
+            if (!isExempt && circuitState === "OPEN") {
+              return res;
+            }
+            continue;
           }
-          attempt++;
-          await new Promise((r) => setTimeout(r, delayMs));
-          syncCircuitFromStorage(Date.now());
-          if (!isExempt && circuitState === "OPEN") {
-            return res;
+
+          // 重试耗尽（或非幂等请求不可重试）：立即触发熔断保护，避免限流风暴
+          if (!isExempt) {
+            tripCircuitBreaker(false);
           }
-          continue;
+          return res;
         }
 
         return res;
       } catch (err) {
+        if (isAbortError(err, signal)) {
+          throw err;
+        }
+
         mutateStats((s) => {
           s.totalRequests += 1;
         });
@@ -464,10 +541,10 @@ export async function sentinelFetch(
           throw err;
         }
 
-        if (attempt < MAX_EXTERNAL_RETRIES) {
+        if (canAutoRetry && attempt < MAX_EXTERNAL_RETRIES) {
           const backoff = 1000 * Math.pow(2, attempt) + Math.floor(Math.random() * 500);
           attempt++;
-          await new Promise((r) => setTimeout(r, backoff));
+          await sleepWithAbort(backoff, signal);
           syncCircuitFromStorage(Date.now());
           if (!isExempt && circuitState === "OPEN") {
             throw err;

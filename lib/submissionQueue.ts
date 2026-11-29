@@ -26,6 +26,8 @@ export interface SubmissionTask {
 const STORAGE_QUEUE_KEY = "enway_offline_submission_tasks";
 let isFlushing = false;
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
+let enqueueTimer: ReturnType<typeof setTimeout> | null = null;
+let queueEpoch = 0;
 
 // 读取队列中的待处理任务
 export function getPendingSubmissionTasks(): SubmissionTask[] {
@@ -58,9 +60,14 @@ function savePendingSubmissionTasks(tasks: SubmissionTask[]) {
  * 清理本地挂起的离线交卷与备份任务（供安全退出或跨账号切换调用）
  */
 export function clearPendingSubmissionTasks() {
+  queueEpoch += 1;
   if (flushTimer) {
     clearTimeout(flushTimer);
     flushTimer = null;
+  }
+  if (enqueueTimer) {
+    clearTimeout(enqueueTimer);
+    enqueueTimer = null;
   }
   savePendingSubmissionTasks([]);
 }
@@ -105,7 +112,11 @@ export function enqueueSubmissionTask(
 
   // 异步触发非阻塞队列刷新（带 0~1500ms 随机微抖动）
   const jitterMs = Math.floor(Math.random() * 1500);
-  setTimeout(() => {
+  if (enqueueTimer) {
+    clearTimeout(enqueueTimer);
+  }
+  enqueueTimer = setTimeout(() => {
+    enqueueTimer = null;
     flushSubmissionQueue();
   }, jitterMs);
 
@@ -127,6 +138,7 @@ export async function flushSubmissionQueue(): Promise<{
   }
 
   isFlushing = true;
+  const startEpoch = queueEpoch;
   let processed = 0;
   let failed = 0;
 
@@ -137,12 +149,17 @@ export async function flushSubmissionQueue(): Promise<{
     }
 
     const now = Date.now();
-    const remainingTasks: SubmissionTask[] = [];
+    const processedIds = new Set<string>();
+    const updatedById = new Map<string, SubmissionTask>();
 
     for (const task of tasks) {
+      if (startEpoch !== queueEpoch) {
+        return { processed, failed };
+      }
+
       // 若尚未到达重试冷静期，保留并在稍后重试
       if (now < task.nextRetryAt) {
-        remainingTasks.push(task);
+        updatedById.set(task.id, task);
         continue;
       }
 
@@ -152,12 +169,12 @@ export async function flushSubmissionQueue(): Promise<{
         if (!session?.user) {
           // 未登录状态：延长退避至 10 分钟，等待重新登录事件唤醒
           task.nextRetryAt = Date.now() + 10 * 60 * 1000;
-          remainingTasks.push(task);
+          updatedById.set(task.id, task);
           continue;
         }
       } catch {
         task.nextRetryAt = Date.now() + 60 * 1000;
-        remainingTasks.push(task);
+        updatedById.set(task.id, task);
         continue;
       }
 
@@ -169,23 +186,25 @@ export async function flushSubmissionQueue(): Promise<{
             if (backupRes.error?.includes("未登录")) {
               // User is logged out — delay 10 minutes without burning retry budget
               task.nextRetryAt = Date.now() + 10 * 60 * 1000;
-              remainingTasks.push(task);
+              updatedById.set(task.id, task);
               continue;
             }
             throw new Error(backupRes.error);
           }
           processed += 1;
+          processedIds.add(task.id);
         } else if (task.type === "cloud_backup") {
           const backupRes = await uploadBackupToCloud();
           if (!backupRes.success) {
             if (backupRes.error?.includes("未登录")) {
               task.nextRetryAt = Date.now() + 10 * 60 * 1000;
-              remainingTasks.push(task);
+              updatedById.set(task.id, task);
               continue;
             }
             throw new Error(backupRes.error);
           }
           processed += 1;
+          processedIds.add(task.id);
         }
       } catch (err: unknown) {
         failed += 1;
@@ -200,19 +219,36 @@ export async function flushSubmissionQueue(): Promise<{
         const jitter = Math.floor(Math.random() * 2000);
         task.nextRetryAt = Date.now() + baseDelay + jitter;
 
-        remainingTasks.push(task);
+        updatedById.set(task.id, task);
       }
     }
 
-    savePendingSubmissionTasks(remainingTasks);
+    // 若刷新期间发生退出/清空队列，禁止把旧快照写回 localStorage
+    if (startEpoch !== queueEpoch) {
+      return { processed, failed };
+    }
+
+    // 按 task.id 与最新 localStorage 队列合并，杜绝覆盖刷新期间新入队的交卷任务
+    const latestTasks = getPendingSubmissionTasks();
+    const mergedTasks: SubmissionTask[] = [];
+    for (const latest of latestTasks) {
+      if (processedIds.has(latest.id)) {
+        continue;
+      }
+      const updated = updatedById.get(latest.id);
+      mergedTasks.push(updated ? { ...latest, ...updated } : latest);
+    }
+
+    savePendingSubmissionTasks(mergedTasks);
 
     // 若仍有未完成任务，预约下一次自动检查
-    if (remainingTasks.length > 0) {
+    if (mergedTasks.length > 0) {
       const nextWakeup = Math.min(
-        ...remainingTasks.map((t) => Math.max(1000, t.nextRetryAt - Date.now()))
+        ...mergedTasks.map((t) => Math.max(1000, t.nextRetryAt - Date.now()))
       );
       if (flushTimer) clearTimeout(flushTimer);
       flushTimer = setTimeout(() => {
+        flushTimer = null;
         flushSubmissionQueue();
       }, Math.max(2000, nextWakeup));
     }

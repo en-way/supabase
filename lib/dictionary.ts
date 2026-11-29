@@ -127,7 +127,8 @@ export function parseRawItem(raw: RawDictValue): { d: string; b?: string; p?: st
 // Lightweight LRU cache + persistent offline CacheStorage bucket
 const MAX_RESOLVED_WORDS = 500;
 const MAX_LOADED_PACKS = 8;
-const DICT_CACHE_NAME = "enway-dict-v2";
+const DICT_SHARD_VERSION = "v2";
+const DICT_CACHE_NAME = `enway-dict-${DICT_SHARD_VERSION}`;
 const LEGACY_DICT_CACHE_NAME = "enway-dict-v1";
 let legacyCacheCleaned = false;
 
@@ -251,7 +252,7 @@ export async function loadLetterPack(letter: string): Promise<Record<string, Raw
     return pending;
   }
 
-  const url = `/dict/${char}.json`;
+  const url = `/dict/${char}.json?v=${DICT_SHARD_VERSION}`;
   const task = (async () => {
     try {
       // Tier 2: Offline persistent CacheStorage
@@ -491,7 +492,8 @@ function resolveWordFromPack(
 function buildCompoundEntry(
   clean: string,
   parts: Array<{ part: string; entry: DictEntry }>,
-  audio: { us: string; uk: string }
+  audio: { us: string; uk: string },
+  persistCache = true
 ): DictEntry {
   const definition = parts.map((p) => `${p.part}：${p.entry.definition}`).join("\n");
   const entry: DictEntry = {
@@ -502,7 +504,9 @@ function buildCompoundEntry(
     ukAudioUrl: audio.uk,
     isOnline: false,
   };
-  putResolvedWord(clean, entry);
+  if (persistCache) {
+    putResolvedWord(clean, entry);
+  }
   return entry;
 }
 
@@ -598,10 +602,14 @@ export async function lookupWordAsync(rawWord: string): Promise<DictEntry | null
   if (clean.includes("-")) {
     const subWords = clean.split("-").filter((p) => p.length >= 2);
     if (subWords.length >= 2) {
+      let hasFailedShard = false;
       const partResults = await Promise.all(
         subWords.map(async (sub) => {
           const subPack = await loadLetterPack(sub[0]);
-          if (!subPack) return null;
+          if (!subPack) {
+            hasFailedShard = true;
+            return null;
+          }
           const subEntry = resolveWordFromPack(sub, subPack, getAudioUrls(sub));
           return subEntry ? { part: sub, entry: subEntry } : null;
         })
@@ -610,7 +618,19 @@ export async function lookupWordAsync(rawWord: string): Promise<DictEntry | null
         (x): x is { part: string; entry: DictEntry } => x !== null
       );
       if (validParts.length > 0) {
-        return buildCompoundEntry(clean, validParts, audio);
+        // 若存在子分片加载失败，仅返回临时结果而不写入 LRU，确保网络恢复后下次查词可自愈补全
+        return buildCompoundEntry(clean, validParts, audio, !hasFailedShard);
+      }
+      if (hasFailedShard) {
+        return {
+          word: clean,
+          pos: "离线加载中",
+          definition: "复合词部分分片加载稍慢或离线，请检查网络后重试",
+          audioUrl: audio.us,
+          usAudioUrl: audio.us,
+          ukAudioUrl: audio.uk,
+          isOnline: false,
+        };
       }
     }
   }
