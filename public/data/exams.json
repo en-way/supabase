@@ -1,8 +1,8 @@
 [
   {
-    "id": "59181a61-cd5e-560e-b413-d3ecd3fc1e32",
-    "category_id": "ky2",
-    "title": "2025年 全国硕士研究生招生考试 英语（二）真题",
+    "id": "c75ee9ef-ec21-5396-b3bf-4e30260d2918",
+    "category_id": "ky1",
+    "title": "2025年全国硕士研究生招生考试英语（一）真题",
     "year": 2025,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -24,9 +24,9 @@
     ]
   },
   {
-    "id": "c75ee9ef-ec21-5396-b3bf-4e30260d2918",
-    "category_id": "ky1",
-    "title": "2025年 全国硕士研究生招生考试 英语（一）真题",
+    "id": "59181a61-cd5e-560e-b413-d3ecd3fc1e32",
+    "category_id": "ky2",
+    "title": "2025年全国硕士研究生招生考试英语（二）真题",
     "year": 2025,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -50,7 +50,7 @@
   {
     "id": "f303f3fb-abfe-477f-a2e5-8dcd1ba78ef0",
     "category_id": "ky1",
-    "title": "2024年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2024年全国硕士研究生招生考试英语（一）真题",
     "year": 2024,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -74,7 +74,7 @@
   {
     "id": "9286880b-8738-4d73-8697-e70bdd8257c6",
     "category_id": "ky2",
-    "title": "2024年 全国硕士研究生招生考试 英语（二）真题",
+    "title": "2024年全国硕士研究生招生考试英语（二）真题",
     "year": 2024,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -96,9 +96,9 @@
     ]
   },
   {
-    "id": "0a5fc663-29a1-504d-981d-49763767e394",
-    "category_id": "ky2",
-    "title": "2023年 全国硕士研究生招生考试 英语（二）真题",
+    "id": "b5992dc7-d0ac-56ce-8845-aa2c58675802",
+    "category_id": "ky1",
+    "title": "2023年全国硕士研究生招生考试英语（一）真题",
     "year": 2023,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -120,9 +120,9 @@
     ]
   },
   {
-    "id": "b5992dc7-d0ac-56ce-8845-aa2c58675802",
-    "category_id": "ky1",
-    "title": "2023年 全国硕士研究生招生考试 英语（一）真题",
+    "id": "0a5fc663-29a1-504d-981d-49763767e394",
+    "category_id": "ky2",
+    "title": "2023年全国硕士研究生招生考试英语（二）真题",
     "year": 2023,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -146,7 +146,7 @@
   {
     "id": "6d676d85-a38a-5fe4-9506-31de03b648b6",
     "category_id": "ky1",
-    "title": "2022年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2022年全国硕士研究生招生考试英语（一）真题",
     "year": 2022,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -170,32 +170,8 @@
   {
     "id": "cc4bf627-e456-538f-87e2-4a99ebb613ed",
     "category_id": "ky2",
-    "title": "2022年 全国硕士研究生招生考试 英语（二）真题",
+    "title": "2022年全国硕士研究生招生考试英语（二）真题",
     "year": 2022,
-    "exam_type": "real",
-    "duration_minutes": 75,
-    "total_score": 60,
-    "pass_score": 36,
-    "is_published": true,
-    "created_at": "2026-10-02T14:12:25.356941+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
-  },
-  {
-    "id": "4ebd819e-c832-5890-9048-ba16040a5607",
-    "category_id": "ky2",
-    "title": "2021年 全国硕士研究生招生考试 英语（二）真题",
-    "year": 2021,
     "exam_type": "real",
     "duration_minutes": 75,
     "total_score": 60,
@@ -218,8 +194,56 @@
   {
     "id": "e7dfeb60-9e71-5912-8e2c-0828e345b98c",
     "category_id": "ky1",
-    "title": "2021年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2021年全国硕士研究生招生考试英语（一）真题",
     "year": 2021,
+    "exam_type": "real",
+    "duration_minutes": 75,
+    "total_score": 60,
+    "pass_score": 36,
+    "is_published": true,
+    "created_at": "2026-10-02T14:12:25.356941+00:00",
+    "approval_status": "approved",
+    "created_by": null,
+    "questions": [
+      {
+        "count": 45
+      }
+    ],
+    "passages": [
+      {
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": "4ebd819e-c832-5890-9048-ba16040a5607",
+    "category_id": "ky2",
+    "title": "2021年全国硕士研究生招生考试英语（二）真题",
+    "year": 2021,
+    "exam_type": "real",
+    "duration_minutes": 75,
+    "total_score": 60,
+    "pass_score": 36,
+    "is_published": true,
+    "created_at": "2026-10-02T14:12:25.356941+00:00",
+    "approval_status": "approved",
+    "created_by": null,
+    "questions": [
+      {
+        "count": 45
+      }
+    ],
+    "passages": [
+      {
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": "f56943c1-0ba8-58fe-b7d3-061352345067",
+    "category_id": "ky1",
+    "title": "2020年全国硕士研究生招生考试英语（一）真题",
+    "year": 2020,
     "exam_type": "real",
     "duration_minutes": 75,
     "total_score": 60,
@@ -242,56 +266,8 @@
   {
     "id": "ee996af1-3aaa-5380-9465-08125c4db713",
     "category_id": "ky2",
-    "title": "2020年 全国硕士研究生招生考试 英语（二）真题",
+    "title": "2020年全国硕士研究生招生考试英语（二）真题",
     "year": 2020,
-    "exam_type": "real",
-    "duration_minutes": 75,
-    "total_score": 60,
-    "pass_score": 36,
-    "is_published": true,
-    "created_at": "2026-10-09T15:07:11.336494+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
-  },
-  {
-    "id": "f56943c1-0ba8-58fe-b7d3-061352345067",
-    "category_id": "ky1",
-    "title": "2020年 全国硕士研究生招生考试 英语（一）真题",
-    "year": 2020,
-    "exam_type": "real",
-    "duration_minutes": 75,
-    "total_score": 60,
-    "pass_score": 36,
-    "is_published": true,
-    "created_at": "2026-10-02T14:12:25.356941+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
-  },
-  {
-    "id": "0c9161be-007f-5eef-87e7-977c93b9e486",
-    "category_id": "ky2",
-    "title": "2019年 全国硕士研究生招生考试 英语（二）真题",
-    "year": 2019,
     "exam_type": "real",
     "duration_minutes": 75,
     "total_score": 60,
@@ -314,7 +290,7 @@
   {
     "id": "5bcba462-0a1e-59b2-9fcb-c171d242db3b",
     "category_id": "ky1",
-    "title": "2019年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2019年全国硕士研究生招生考试英语（一）真题",
     "year": 2019,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -336,10 +312,10 @@
     ]
   },
   {
-    "id": "8868dd40-75bf-590b-98a4-a516c5e1c161",
+    "id": "0c9161be-007f-5eef-87e7-977c93b9e486",
     "category_id": "ky2",
-    "title": "2018年 全国硕士研究生招生考试 英语（二）真题",
-    "year": 2018,
+    "title": "2019年全国硕士研究生招生考试英语（二）真题",
+    "year": 2019,
     "exam_type": "real",
     "duration_minutes": 75,
     "total_score": 60,
@@ -362,7 +338,7 @@
   {
     "id": "e95fe05a-07f4-53d1-a11f-9b636acc6469",
     "category_id": "ky1",
-    "title": "2018年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2018年全国硕士研究生招生考试英语（一）真题",
     "year": 2018,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -384,9 +360,33 @@
     ]
   },
   {
+    "id": "8868dd40-75bf-590b-98a4-a516c5e1c161",
+    "category_id": "ky2",
+    "title": "2018年全国硕士研究生招生考试英语（二）真题",
+    "year": 2018,
+    "exam_type": "real",
+    "duration_minutes": 75,
+    "total_score": 60,
+    "pass_score": 36,
+    "is_published": true,
+    "created_at": "2026-10-09T15:07:11.336494+00:00",
+    "approval_status": "approved",
+    "created_by": null,
+    "questions": [
+      {
+        "count": 45
+      }
+    ],
+    "passages": [
+      {
+        "count": 6
+      }
+    ]
+  },
+  {
     "id": "4fd42872-4822-5786-8d16-0317051bf03d",
     "category_id": "ky1",
-    "title": "2017年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2017年全国硕士研究生招生考试英语（一）真题",
     "year": 2017,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -410,7 +410,7 @@
   {
     "id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
     "category_id": "ky2",
-    "title": "2017年 全国硕士研究生招生考试 英语（二）真题",
+    "title": "2017年全国硕士研究生招生考试英语（二）真题",
     "year": 2017,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -434,7 +434,7 @@
   {
     "id": "666cdb4e-7fd3-53c2-8c91-a12fa3160c09",
     "category_id": "ky1",
-    "title": "2016年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2016年全国硕士研究生招生考试英语（一）真题",
     "year": 2016,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -458,7 +458,7 @@
   {
     "id": "65f67ba3-fe8c-5113-be4d-48917cef6c59",
     "category_id": "ky2",
-    "title": "2016年 全国硕士研究生招生考试 英语（二）真题",
+    "title": "2016年全国硕士研究生招生考试英语（二）真题",
     "year": 2016,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -482,7 +482,7 @@
   {
     "id": "865e5af8-24a4-58e1-bc9e-640f32d8e946",
     "category_id": "ky1",
-    "title": "2015年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2015年全国硕士研究生招生考试英语（一）真题",
     "year": 2015,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -506,32 +506,8 @@
   {
     "id": "17ca33c3-66f2-5ae0-a1ba-847f507dd6e4",
     "category_id": "ky2",
-    "title": "2015年 全国硕士研究生招生考试 英语（二）真题",
+    "title": "2015年全国硕士研究生招生考试英语（二）真题",
     "year": 2015,
-    "exam_type": "real",
-    "duration_minutes": 75,
-    "total_score": 60,
-    "pass_score": 36,
-    "is_published": true,
-    "created_at": "2026-10-09T15:07:11.336494+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
-  },
-  {
-    "id": "307952b3-040c-5ab4-a893-687e97d737ec",
-    "category_id": "ky2",
-    "title": "2014年 全国硕士研究生招生考试 英语（二）真题",
-    "year": 2014,
     "exam_type": "real",
     "duration_minutes": 75,
     "total_score": 60,
@@ -554,7 +530,7 @@
   {
     "id": "240cc48a-439b-5d27-8464-f7dc53e060dc",
     "category_id": "ky1",
-    "title": "2014年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2014年全国硕士研究生入学统一考试英语（一）真题",
     "year": 2014,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -576,9 +552,33 @@
     ]
   },
   {
+    "id": "307952b3-040c-5ab4-a893-687e97d737ec",
+    "category_id": "ky2",
+    "title": "2014年全国硕士研究生招生考试英语（二）真题",
+    "year": 2014,
+    "exam_type": "real",
+    "duration_minutes": 75,
+    "total_score": 60,
+    "pass_score": 36,
+    "is_published": true,
+    "created_at": "2026-10-09T15:07:11.336494+00:00",
+    "approval_status": "approved",
+    "created_by": null,
+    "questions": [
+      {
+        "count": 45
+      }
+    ],
+    "passages": [
+      {
+        "count": 6
+      }
+    ]
+  },
+  {
     "id": "6c56eb6e-75e7-54d2-a03e-3ad93fc61fa5",
     "category_id": "ky1",
-    "title": "2013年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2013年全国硕士研究生入学统一考试英语（一）真题",
     "year": 2013,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -602,32 +602,8 @@
   {
     "id": "1ac5713f-fb5d-560f-a22a-3c5c3431d03f",
     "category_id": "ky2",
-    "title": "2013年 全国硕士研究生招生考试 英语（二）真题",
+    "title": "2013年全国硕士研究生入学统一考试英语（二）真题",
     "year": 2013,
-    "exam_type": "real",
-    "duration_minutes": 75,
-    "total_score": 60,
-    "pass_score": 36,
-    "is_published": true,
-    "created_at": "2026-10-09T15:07:11.336494+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
-  },
-  {
-    "id": "2d124f8f-f9af-5b94-9cc9-0087a76ee289",
-    "category_id": "ky2",
-    "title": "2012年 全国硕士研究生招生考试 英语（二）真题",
-    "year": 2012,
     "exam_type": "real",
     "duration_minutes": 75,
     "total_score": 60,
@@ -650,7 +626,7 @@
   {
     "id": "baa66182-74ec-5a78-b2d2-077ffdcad9dc",
     "category_id": "ky1",
-    "title": "2012年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2012年全国硕士研究生入学统一考试英语（一）真题",
     "year": 2012,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -672,10 +648,10 @@
     ]
   },
   {
-    "id": "53a52573-0afc-51a4-86b6-b2f321cbe6a8",
+    "id": "2d124f8f-f9af-5b94-9cc9-0087a76ee289",
     "category_id": "ky2",
-    "title": "2011年 全国硕士研究生招生考试 英语（二）真题",
-    "year": 2011,
+    "title": "2012年全国硕士研究生入学统一考试英语（二）真题",
+    "year": 2012,
     "exam_type": "real",
     "duration_minutes": 75,
     "total_score": 60,
@@ -698,7 +674,7 @@
   {
     "id": "111d6c78-81a1-53dc-a039-dad4c94ebd35",
     "category_id": "ky1",
-    "title": "2011年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2011年全国硕士研究生入学统一考试英语（一）真题",
     "year": 2011,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -720,10 +696,10 @@
     ]
   },
   {
-    "id": "207d2963-734a-52bd-9fa3-6c341efb5974",
+    "id": "53a52573-0afc-51a4-86b6-b2f321cbe6a8",
     "category_id": "ky2",
-    "title": "2010年 全国硕士研究生招生考试 英语（二）真题",
-    "year": 2010,
+    "title": "2011年全国硕士研究生入学统一考试英语（二）真题",
+    "year": 2011,
     "exam_type": "real",
     "duration_minutes": 75,
     "total_score": 60,
@@ -746,7 +722,7 @@
   {
     "id": "e5abf09b-e94d-5994-b944-7c5711cd4e4d",
     "category_id": "ky1",
-    "title": "2010年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2010年全国硕士研究生入学统一考试英语（一）真题",
     "year": 2010,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -768,9 +744,33 @@
     ]
   },
   {
+    "id": "207d2963-734a-52bd-9fa3-6c341efb5974",
+    "category_id": "ky2",
+    "title": "2010年全国硕士研究生入学统一考试英语（二）真题",
+    "year": 2010,
+    "exam_type": "real",
+    "duration_minutes": 75,
+    "total_score": 60,
+    "pass_score": 36,
+    "is_published": true,
+    "created_at": "2026-10-09T15:07:11.336494+00:00",
+    "approval_status": "approved",
+    "created_by": null,
+    "questions": [
+      {
+        "count": 45
+      }
+    ],
+    "passages": [
+      {
+        "count": 6
+      }
+    ]
+  },
+  {
     "id": "9369aa41-c91e-548c-bf99-1ad46a07ac25",
     "category_id": "ky1",
-    "title": "2009年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2009年全国硕士研究生入学统一考试英语（一）真题",
     "year": 2009,
     "exam_type": "real",
     "duration_minutes": 75,
@@ -794,7 +794,7 @@
   {
     "id": "d80926ab-1841-5d1f-a999-56773986c46d",
     "category_id": "ky1",
-    "title": "2008年 全国硕士研究生招生考试 英语（一）真题",
+    "title": "2008年全国硕士研究生入学统一考试英语（一）真题",
     "year": 2008,
     "exam_type": "real",
     "duration_minutes": 75,

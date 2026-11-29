@@ -924,7 +924,7 @@
       "passage_id": "7d25728e-7009-5ba8-8311-b2bb304a2a43",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "The RHS thinks that plastic grass",
+      "stem": "The RHS thinks that plastic grass ________.",
       "options": [
         {
           "key": "A",
@@ -952,7 +952,7 @@
         }
       ],
       "correct_answer": "A",
-      "explanation": "［考点提炼］细节事实题（机构态度观点定位）。\n［精准定位］根据题干关键词 RHS 及 plastic grass 定位至第一段末句及第二段。文中明确指出皇家园艺学会（RHS）禁止人造草坪参加切尔西花展，原因正是塑料草坪对环境与生物多样性造成破坏（the damage plastic grass does to the environment and biodiversity / Artificial grass... is just not in line with our ethos）。由此可知 RHS 认为塑料草坪对环境有害，故［A］is harmful to the environment 正确。\n［错项排除］［B］园艺界热点话题偏离禁令背后的实质批判；［C］在花展中被过度赞美与“已遭官方禁止参展”直接相反；［D］毁坏伦敦西部景观属于偷换概念，RHS 是从生态与生物多样性层面抵制，而非仅仅抱怨视觉景观。",
+      "explanation": "［考点提炼］细节事实题（机构态度观点定位）。\n［精准定位］根据题干关键词 RHS 及 plastic grass 定位至第一段末句及第二段。文中明确指出皇家园艺学会（RHS）禁止人造草坪参加切尔西花展，原因正是塑料草坪对环境与生物多样性造成破坏（the damage plastic grass does to the environment and biodiversity / fake grass is just not in line with our ethos）。由此可知 RHS 认为塑料草坪对环境有害，故［A］is harmful to the environment 正确。\n［错项排除］［B］园艺界热点话题偏离禁令背后的实质批判；［C］在花展中被过度赞美与“已遭官方禁止参展”直接相反；［D］毁坏伦敦西部景观属于偷换概念，RHS 是从生态与生物多样性层面抵制，而非仅仅抱怨视觉景观。",
       "points": 2.0,
       "sort_order": 21,
       "answer": "A",
@@ -965,7 +965,7 @@
       "passage_id": "7d25728e-7009-5ba8-8311-b2bb304a2a43",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "The petitions mentioned in Paragraph 3 reveal the campaigners'",
+      "stem": "The petitions mentioned in Paragraph 3 reveal the campaigners' ________.",
       "options": [
         {
           "key": "A",
@@ -1006,7 +1006,7 @@
       "passage_id": "7d25728e-7009-5ba8-8311-b2bb304a2a43",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "In Paragraph 4, supporters of fake grass point out",
+      "stem": "In Paragraph 4, supporters of fake grass point out ________.",
       "options": [
         {
           "key": "A",
@@ -1088,7 +1088,7 @@
       "passage_id": "7d25728e-7009-5ba8-8311-b2bb304a2a43",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "It can be learned from the text that fake grass",
+      "stem": "It can be learned from the text that fake grass ________.",
       "options": [
         {
           "key": "A",
@@ -1170,7 +1170,7 @@
       "passage_id": "c595f087-f1cd-5ec1-a8f2-8287ae4c2458",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "Increased privatization of the campgrounds may",
+      "stem": "Increased privatization of the campgrounds may ________.",
       "options": [
         {
           "key": "A",
@@ -1211,7 +1211,7 @@
       "passage_id": "c595f087-f1cd-5ec1-a8f2-8287ae4c2458",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "According to Paragraph 5, most respondents in the survey would",
+      "stem": "According to Paragraph 5, most respondents in the survey would ________.",
       "options": [
         {
           "key": "A",
@@ -1252,7 +1252,7 @@
       "passage_id": "c595f087-f1cd-5ec1-a8f2-8287ae4c2458",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "The national parks are valuable in that they",
+      "stem": "The national parks are valuable in that they ________.",
       "options": [
         {
           "key": "A",
@@ -1293,7 +1293,7 @@
       "passage_id": "c595f087-f1cd-5ec1-a8f2-8287ae4c2458",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "It can be concluded from the text that the national park system",
+      "stem": "It can be concluded from the text that the national park system ________.",
       "options": [
         {
           "key": "A",
@@ -1498,7 +1498,7 @@
       "passage_id": "ac3b8992-ddf1-5679-a19b-43e41c84a443",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "Neither Sparrow nor Storm would agree that",
+      "stem": "Neither Sparrow nor Storm would agree that ________.",
       "options": [
         {
           "key": "A",
@@ -1539,7 +1539,7 @@
       "passage_id": "34109d29-7b4c-588c-b5f8-0e0c3603004c",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "According to Paragraph 1, children growing into adolescence tend to",
+      "stem": "According to Paragraph 1, children growing into adolescence tend to ________.",
       "options": [
         {
           "key": "A",
@@ -1580,7 +1580,7 @@
       "passage_id": "34109d29-7b4c-588c-b5f8-0e0c3603004c",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "It can be learned from Paragraph 2 that Crone's study",
+      "stem": "It can be learned from Paragraph 2 that Crone's study ________.",
       "options": [
         {
           "key": "A",
@@ -1662,7 +1662,7 @@
       "passage_id": "34109d29-7b4c-588c-b5f8-0e0c3603004c",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "It can be learned from the last two paragraphs that teenagers",
+      "stem": "It can be learned from the last two paragraphs that teenagers ________.",
       "options": [
         {
           "key": "A",

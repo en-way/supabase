@@ -924,7 +924,7 @@
       "passage_id": "5ecb8b51-008e-4dbd-9669-ba9955006bfe",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "Coyle argues in her new book that economic growth should",
+      "stem": "Coyle argues in her new book that economic growth should ________.",
       "options": [
         {
           "key": "A",
@@ -965,7 +965,7 @@
       "passage_id": "5ecb8b51-008e-4dbd-9669-ba9955006bfe",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "According to Paragraph 2, digital technologies should be used to",
+      "stem": "According to Paragraph 2, digital technologies should be used to ________.",
       "options": [
         {
           "key": "A",
@@ -1047,7 +1047,7 @@
       "passage_id": "5ecb8b51-008e-4dbd-9669-ba9955006bfe",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "Several American cities are mentioned to show",
+      "stem": "Several American cities are mentioned to show ________.",
       "options": [
         {
           "key": "A",
@@ -1075,7 +1075,7 @@
         }
       ],
       "correct_answer": "A",
-      "explanation": "［考点提炼］例证目的题（例证结构前后关联定位）。\n［精准定位］根据题干关键词 Several American cities 定位至第五、六段。第五段列举旧金山、圣何塞、波士顿等寥寥数座城市便吸纳了全美约三分之二的人工智能相关资产（two-thirds of the nation's AI assets）；第六段首句立即点破该例证的核心论证意图：少数城市的垄断主导地位意味着财富的地域失衡（geographical disparities in wealth）将继续加剧。可见举例意在凸显 AI 技术在美国地理分布上的高度不均，故［A］the uneven distribution of AI technologies in the US 正确。\n［错项排除］［B］对美国科技就业前景感到失望与文本呼吁重塑应用方向相悖；［C］区域经济快速发展及［D］AI 资产日益重要均把少数城市的极端集中误当作全美普遍态势或重点偏离。",
+      "explanation": "［考点提炼］例证目的题（例证结构前后关联定位）。\n［精准定位］根据题干关键词 Several American cities 定位至第五、六段。第五段列举旧金山、圣何塞、波士顿和西雅图等 8 座城市吸纳了全美约 38% 的科技岗位，而仅 15 座城市就占据了全美三分之二的人工智能资产与能力（two-thirds of the AI assets and capabilities in the United States）；第六段首句立即点破该例证的核心论证意图：少数城市的垄断主导地位意味着财富的地域失衡（geographical disparities in wealth）将继续加剧。可见举例意在凸显 AI 技术在美国地理分布上的高度不均，故［A］the uneven distribution of AI technologies in the US 正确。\n［错项排除］［B］对美国科技就业前景感到失望与文本呼吁重塑应用方向相悖；［C］区域经济快速发展及［D］AI 资产日益重要均把少数城市的极端集中误当作全美普遍态势或重点偏离。",
       "points": 2.0,
       "sort_order": 24,
       "answer": "A",
@@ -1088,7 +1088,7 @@
       "passage_id": "5ecb8b51-008e-4dbd-9669-ba9955006bfe",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "With regard to Coyle’s concern, the author suggests",
+      "stem": "With regard to Coyle’s concern, the author suggests ________.",
       "options": [
         {
           "key": "A",
@@ -1116,7 +1116,7 @@
         }
       ],
       "correct_answer": "D",
-      "explanation": "［考点提炼］作者观点与建议定位题（末段收束定位）。\n［精准定位］根据题干关键词 Coyle's concern 与 author suggests 定位至文章最后一段。作者借对“只关心替代人工而漠视分配公平”的反思指出：我们需要拓宽数字想象力（broaden our digital imaginations），重新构想那些不只是淘汰岗位的 AI 技术，让它们在人类与机械各自擅长的领域里扩展新机遇（expand opportunities）。这实质是主张重新界定人工智能技术的社会功能定位，故［D］redefining the role of AI technologies 正确。\n［错项排除］［A］筹资开启新项目与［B］鼓励 AI 科研合作在末段均无着落；［C］防范 AI 副作用泛泛而谈，未能切中作者提倡“赋能扩展机会而非单一替代人工”的建设性转折主旨。",
+      "explanation": "［考点提炼］作者观点与建议定位题（末段收束定位）。\n［精准定位］根据题干关键词 Coyle's concern 与 author suggests 定位至文章最后一段。作者借对“只关心替代人工而漠视分配公平”的反思指出：我们需要拓宽数字想象力（broaden our digital imaginations），重新构想那些不只是淘汰岗位的 AI 技术，让它们在全国各地最关切的领域（如医疗、教育和制造业）扩展新机遇（expand opportunities）。这实质是主张重新界定人工智能技术的社会功能定位，故［D］redefining the role of AI technologies 正确。\n［错项排除］［A］筹资开启新项目与［B］鼓励 AI 科研合作在末段均无着落；［C］防范 AI 副作用泛泛而谈，未能切中作者提倡“赋能扩展机会而非单一替代人工”的建设性转折主旨。",
       "points": 2.0,
       "sort_order": 25,
       "answer": "D",
@@ -1129,7 +1129,7 @@
       "passage_id": "96ab343a-fe75-4ea3-b145-46bd2944c9cc",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "It can be learned from Paragraph 1 that the UK needs to",
+      "stem": "It can be learned from Paragraph 1 that the UK needs to ________.",
       "options": [
         {
           "key": "A",
@@ -1170,7 +1170,7 @@
       "passage_id": "96ab343a-fe75-4ea3-b145-46bd2944c9cc",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "According to Confor, the UK government’s fresh incentives",
+      "stem": "According to Confor, the UK government’s fresh incentives ________.",
       "options": [
         {
           "key": "A",
@@ -1198,7 +1198,7 @@
         }
       ],
       "correct_answer": "A",
-      "explanation": "［考点提炼］观点细节题（行业机构对现行政策的评估）。\n［精准定位］根据题干关键词 Confor 与 fresh incentives 定位至第二段首句。在提及政府于气候减排计划下最新宣布的鼓励植树政策（fresh incentives for tree planting）后，Confor 负责人直言“但这些举措远远不够（don't go far enough），未能有效倡导植树造林提升木材供给的益处”，而前段首句已警示英国正因缺林少木面临未来建筑危机（a future construction crisis）。可见这些新激励远远不足以化解建筑危机，故［A］can hardly address a construction crisis 正确。\n［错项排除］［B］时机不当将政策力度不足错改成了时间节点错误；［C］误导土地所有者在第二段并未指明；［D］推行成本高昂在后文未曾讨论。",
+      "explanation": "［考点提炼］观点细节题（行业机构对现行政策的评估）。\n［精准定位］根据题干关键词 Confor 与 fresh incentives 定位至第二段首句。在提及英国政府最新推出的鼓励土地所有者多种树的激励举措（fresh incentives from the UK government for landowners to grow more trees）后，Confor 负责人直言“但这些举措远远不够（don't go far enough），未能有效倡导植树造林提升木材供给的益处”，而前段首句已警示英国正因缺林少木面临未来建筑危机（a future construction crisis）。可见这些新激励远远不足以化解建筑危机，故［A］can hardly address a construction crisis 正确。\n［错项排除］［B］时机不当将政策力度不足错改成了时间节点错误；［C］误导土地所有者在第二段并未指明；［D］推行成本高昂在后文未曾讨论。",
       "points": 2.0,
       "sort_order": 27,
       "answer": "A",
@@ -1211,7 +1211,7 @@
       "passage_id": "96ab343a-fe75-4ea3-b145-46bd2944c9cc",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "The UK’s exposure to fluctuating wood prices is a result of",
+      "stem": "The UK’s exposure to fluctuating wood prices is a result of ________.",
       "options": [
         {
           "key": "A",
@@ -1239,7 +1239,7 @@
         }
       ],
       "correct_answer": "B",
-      "explanation": "［考点提炼］因果细节题（历史成因追踪定位）。\n［精准定位］根据题干关键词 exposure to fluctuating wood prices 定位至第二段末句。Confor 负责人指出：几十年来我们始终未担负起投资本土木材供应的责任（have not taken responsibility for investing in our domestic wood supply），致使国家轻易暴露在动荡的国际市场价格与供应链断裂风险之下。Options 中［B］inadequate investment in growing wood（对林木种植投资不足）精准对应原文未投资本土供材的历史短板，故正确。\n［错项排除］［A］对木材进口的无所作为将缺口根源“本土缺投资”偷换为“政府不管进口”；［C］国内木材贸易商竞争及［D］逐利动机均属无中生有。",
+      "explanation": "［考点提炼］因果细节题（历史成因追踪定位）。\n［精准定位］根据题干关键词 exposure to fluctuating wood prices 定位至第二段末句。Confor 负责人指出：几十年来我们始终未担负起投资本土木材供应的责任（have not taken responsibility for investing in our domestic wood supply），致使国家轻易暴露在动荡的国际市场价格与供应链断裂风险之下。选项［B］inadequate investment in growing wood（对林木种植投资不足）精准对应原文未投资本土供材的历史短板，故正确。\n［错项排除］［A］对木材进口的无所作为将缺口根源“本土缺投资”偷换为“政府不管进口”；［C］国内木材贸易商竞争及［D］逐利动机均属无中生有。",
       "points": 2.0,
       "sort_order": 28,
       "answer": "B",
@@ -1280,7 +1280,7 @@
         }
       ],
       "correct_answer": "D",
-      "explanation": "［考点提炼］细节理解题（行业供应链障碍定位）。\n［精准定位］根据题干询问英国木材短缺的成因，定位至第三段末句。该段分析缺木的多重原因，包括对生产力林业的陈旧认知（outdated perceptions of productive forestry）、灰松鼠对树木的啃食破坏（decimation of trees by grey squirrels），以及农民与土地所有者对投资长期植树项目的顾虑重重、犹豫不决（significant hesitation on behalf of farmers and other landowners to invest in longer-term planting projects）。选项［D］Farmers' unwillingness to plant trees 准确提炼这一主观畏难障碍，故正确。\n［错项排除］［A］建筑业木材消耗过量与第一段提倡木结构减排环保趋势冲突；［B］自然种植条件不利与英国气候宜林（第二段仅说人为投资失责）不符；［C］木材行业技术过时偷换了原文对生产性林业的“陈旧观念（outdated perceptions of productive forestry）”，文中并未指称行业技术本身落伍。",
+      "explanation": "［考点提炼］细节理解题（行业供应链障碍定位）。\n［精准定位］根据题干询问英国木材短缺的成因，定位至第三段末句。该段分析缺木的多重原因，包括对生产力林业的陈旧认知（outdated perceptions of productive forestry）、灰松鼠对树木的啃食破坏（decimation of trees by grey squirrels），以及农民与土地所有者对投资长期植树项目的顾虑重重、犹豫不决（significant hesitation on behalf of farmers and other landowners to invest in longer-term planting projects）。选项［D］Farmers' unwillingness to plant trees 准确提炼这一主观畏难障碍，故正确。\n［错项排除］［A］建筑业木材消耗过量与第三段以本土木材建造低碳住宅的倡导方向冲突；［B］自然种植条件不利与英国拥有宜林的理想条件（第三段首句明确指出 The UK has ideal conditions for growing wood，仅第二段指出是人为投资失责所致）不符；［C］木材行业技术过时偷换了原文对生产性林业的“陈旧观念（outdated perceptions of productive forestry）”，文中并未指称行业技术本身落伍。",
       "points": 2.0,
       "sort_order": 29,
       "answer": "D",
@@ -1334,7 +1334,7 @@
       "passage_id": "aa217ca1-a312-4c16-ae1d-f13a10b513bf",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "According to Paragraph 1, keeping unsafe aging drivers off the road",
+      "stem": "According to Paragraph 1, keeping unsafe aging drivers off the road ________.",
       "options": [
         {
           "key": "A",
@@ -1375,7 +1375,7 @@
       "passage_id": "aa217ca1-a312-4c16-ae1d-f13a10b513bf",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "The American Medical Association’s advice",
+      "stem": "The American Medical Association’s advice ________.",
       "options": [
         {
           "key": "A",
@@ -1416,7 +1416,7 @@
       "passage_id": "aa217ca1-a312-4c16-ae1d-f13a10b513bf",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "According to Dugan, efforts to keep older drivers safe",
+      "stem": "According to Dugan, efforts to keep older drivers safe ________.",
       "options": [
         {
           "key": "A",
@@ -1457,7 +1457,7 @@
       "passage_id": "aa217ca1-a312-4c16-ae1d-f13a10b513bf",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "Some older drivers have trouble driving because they tend to",
+      "stem": "Some older drivers have trouble driving because they tend to ________.",
       "options": [
         {
           "key": "A",
@@ -1485,7 +1485,7 @@
         }
       ],
       "correct_answer": "B",
-      "explanation": "［考点提炼］因果细节题（驾驶困难生理原因定位）。\n［精准定位］根据题干提问部分老人驾车困难的原因，定位至第五段。该段第二句直接道出常见诱因：一些老年人在驾车时感到吃力，是因为他们无法灵活转头，或是不记得自己正要开往哪里（can't turn their heads or remember where they are going），或是反应速度变慢而无法躲避危险。其中“记不起目的地”正体现记忆力衰退，故［B］have a weakened memory 正确。\n［错项排除］［A］固守坏驾驶习惯、［C］忍受慢性疼痛以及［D］忽视汽车日常保养在原文第五段生理与认知退化说明中均无根据。",
+      "explanation": "［考点提炼］因果细节题（驾驶困难生理原因定位）。\n［精准定位］根据题干提问部分老人驾车困难的原因，定位至第五段。该段第二句直接道出常见诱因：一些老年人在驾车时感到吃力，是因为他们无法灵活转头，或是不记得自己正要开往哪里（can't turn their heads or remember where they are going），或是身高变矮却尚未相应充分调好座椅位置以致难以轻松踩到踏板（haven't changed their seat settings sufficiently to reach car pedals easily）。其中“记不起目的地”正体现记忆力衰退，故［B］have a weakened memory 正确。\n［错项排除］［A］固守坏驾驶习惯、［C］忍受慢性疼痛以及［D］忽视汽车日常保养在原文第五段生理与认知退化说明中均无根据。",
       "points": 2.0,
       "sort_order": 34,
       "answer": "B",
@@ -1498,7 +1498,7 @@
       "passage_id": "aa217ca1-a312-4c16-ae1d-f13a10b513bf",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "Dugan thinks that the solution to the problems of crashes may lie in",
+      "stem": "Dugan thinks that the solution to the problems of crashes may lie in ________.",
       "options": [
         {
           "key": "A",
@@ -1539,7 +1539,7 @@
       "passage_id": "28ff6ad9-13d7-42d6-abfa-066d999f0d66",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "The research findings are cited in Paragraph 1 to show",
+      "stem": "The research findings are cited in Paragraph 1 to show ________.",
       "options": [
         {
           "key": "A",
@@ -1567,7 +1567,7 @@
         }
       ],
       "correct_answer": "A",
-      "explanation": "［考点提炼］例证目的题（数据支撑现象定位）。\n［精准定位］根据题干关键词 research findings 与 Paragraph 1 定位至第一段。文章首句即指出手机里往往装着不止一款健康类 APP，随即通过调研机构数据（2021 年市面上有逾 35 万款健康应用，仅 2020 年就上线 9 万款）予以量化夯实。引用庞大增长数据意在生动展示如今健康类 APP 的极度普及与盛行，故［A］the prevalence of health apps 正确。\n［错项排除］［B］公众对健康的高度担忧及［C］智能手机本身的普及率均偏离例证主体“健康应用程序的数量爆炸与普及”；［D］泛言科技进步同样不如［A］紧扣全篇聚焦的健康应用监管主题。",
+      "explanation": "［考点提炼］例证目的题（数据支撑现象定位）。\n［精准定位］根据题干关键词 research findings 与 Paragraph 1 定位至第一段。文章首句即指出手机里往往装着不止一款健康类 APP，随即通过调研机构数据（市面上已有 35 万款健康应用，仅 2020 年一年就上线了 9 万款）予以量化夯实。引用庞大增长数据意在生动展示如今健康类 APP 的极度普及与盛行，故［A］the prevalence of health apps 正确。\n［错项排除］［B］公众对健康的高度担忧及［C］智能手机本身的普及率均偏离例证主体“健康应用程序的数量爆炸与普及”；［D］泛言科技进步同样不如［A］紧扣全篇聚焦的健康应用监管主题。",
       "points": 2.0,
       "sort_order": 36,
       "answer": "A",
@@ -1608,7 +1608,7 @@
         }
       ],
       "correct_answer": "A",
-      "explanation": "［考点提炼］推理判断题（现行医疗隐私法规漏洞定位）。\n［精准定位］根据题干询问作者对现有健康隐私法律的暗示，定位至第二段。该段指出如 HIPAA 等现行法律严格规范传统医院、诊所、药房及医保商，但这些新兴健康 APP 与科技公司所采集的海量个人健康数据却通常无法享受到同等的法律保护（typically does not receive the same legal protections）。由此合理推出，现有健康隐私法案覆盖面过窄，亟待扩展完善以涵盖新应用，故［A］Its coverage needs to be extended 正确。\n［错项排除］［B］执法力度需加强将“法律压根没覆盖管辖新应用”曲解为原有条文执行不力；［C］遏制了医疗不当行为及［D］令保险公司失望均无正文依据。",
+      "explanation": "［考点提炼］推理判断题（现行医疗隐私法规漏洞定位）。\n［精准定位］根据题干询问作者对现有健康隐私法律的暗示，定位至第二段。该段指出如《健康保险流通与责任法案》（Health Insurance Portability and Accountability Act）等现行健康隐私法主要关注医院、医生诊室、诊所及保险公司在线存储医疗记录的方式，但这些新兴健康 APP 与科技公司所采集的海量个人健康数据却通常无法享受到同等的法律保护（typically does not receive the same legal protections）。由此合理推出，现有健康隐私法案覆盖面过窄，亟待扩展完善以涵盖新应用，故［A］Its coverage needs to be extended 正确。\n［错项排除］［B］执法力度需加强将“法律压根没覆盖管辖新应用”曲解为原有条文执行不力；［C］遏制了医疗不当行为及［D］令保险公司失望均无正文依据。",
       "points": 2.0,
       "sort_order": 37,
       "answer": "A",
@@ -1621,7 +1621,7 @@
       "passage_id": "28ff6ad9-13d7-42d6-abfa-066d999f0d66",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "Before sharing its users’ health information, Flo Health is required to",
+      "stem": "Before sharing its users’ health information, Flo Health is required to ________.",
       "options": [
         {
           "key": "A",
@@ -1649,7 +1649,7 @@
         }
       ],
       "correct_answer": "D",
-      "explanation": "［考点提炼］细节事实题（典型判例监管要求定位）。\n［精准定位］根据题干关键词 Flo Health 与 sharing its users' health information 定位至第三段末句。在联邦贸易委员会（FTC）对生殖健康经期跟踪应用 Flo Health 违约向脸书等第三方泄露用户私密数据的执法和解中，FTC 强制要求该公司在今后分享任何用户健康信息前，必须事先取得用户的“明示肯定同意（get app users' express affirmative consent）”。选项［D］obtain their explicit permission（获取明确许可）精准对应，故正确。\n［错项排除］［A］须先获得 FTC 逐案审批将原本“须征得用户本人明确同意”的主体错换成监管机构；［B］寻找合资格第三方及［C］清除无关个人资料均违背法律强调的授权前置原则。",
+      "explanation": "［考点提炼］细节事实题（典型判例监管要求定位）。\n［精准定位］根据题干关键词 Flo Health 与 sharing its users' health information 定位至第三段末句。在联邦贸易委员会（FTC）针对健康应用公司 Flo Health 未经授权掌控并向第三方共享用户敏感生育健康数据（sensitive fertility data）的执法和解中，FTC 强制要求该公司在今后分享任何用户健康信息前，必须事先取得用户的“明示肯定同意（get app users' express affirmative consent）”。选项［D］obtain their explicit permission（获取明确许可）精准对应，故正确。\n［错项排除］［A］须先获得 FTC 逐案审批将原本“须征得用户本人明确同意”的主体错换成监管机构；［B］寻找合资格第三方及［C］清除无关个人资料均违背法律强调的授权前置原则。",
       "points": 2.0,
       "sort_order": 38,
       "answer": "D",
@@ -1690,7 +1690,7 @@
         }
       ],
       "correct_answer": "B",
-      "explanation": "［考点提炼］细节理解题（监管机构现实困境定位）。\n［精准定位］根据题干询问 FTC 当前面临的挑战，定位至第四段末句。文中首先说明 FTC 的职责涵盖防止行业普遍存在的欺骗与不公平行为，随后紧接着强调：但这些健康 APP 铺天盖地涌向市场的惊人速度本身，便足见这一监管挑战是何等巨大（the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is）。选项［B］The rapid increase in new health apps 直接照应前句新应用飙升速度，故正确。\n［错项排除］［A］健康信息本身的复杂性、［C］应用的隐蔽欺诈性与［D］难以量化消费者损害虽可能属实务难点，但本段末句指出的具体巨量挑战明确定格于“高速涌入市场的新应用浪潮”。",
+      "explanation": "［考点提炼］细节理解题（监管机构现实困境定位）。\n［精准定位］根据题干询问 FTC 当前面临的挑战，定位至第四段末句。文中首先指出《联邦贸易委员会法》第 5 条授权 FTC 对不公平或欺骗性行为（unfair or deceptive acts）发起执法行动，随后紧接着强调：但这些健康 APP 铺天盖地涌向市场的惊人速度本身，便足见这一监管挑战是何等巨大（the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is）。选项［B］The rapid increase in new health apps 直接照应前句新应用飙升速度，故正确。\n［错项排除］［A］健康信息本身的复杂性、［C］应用的隐蔽欺诈性与［D］难以量化消费者损害虽可能属实务难点，但本段末句指出的具体巨量挑战明确定格于“高速涌入市场的新应用浪潮”。",
       "points": 2.0,
       "sort_order": 39,
       "answer": "B",
@@ -1703,7 +1703,7 @@
       "passage_id": "28ff6ad9-13d7-42d6-abfa-066d999f0d66",
       "category_id": "ky2",
       "q_type": "reading_item",
-      "stem": "It can be learned from the last paragraph that health data protection",
+      "stem": "It can be learned from the last paragraph that health data protection ________.",
       "options": [
         {
           "key": "A",

@@ -403,7 +403,7 @@ def main():
                     26:'A', 27:'C', 28:'C', 29:'B', 30:'D',
                     31:'D', 32:'A', 33:'B', 34:'C', 35:'B',
                     36:'B', 37:'C', 38:'A', 39:'D', 40:'C',
-                    41:'F', 42:'C', 43:'G', 44:'A', 45:'B'
+                    41:'F', 42:'E', 43:'G', 44:'C', 45:'D'
                 }
                 for q_no, exp_a in gold_ans.items():
                     act_a = q_list[q_no-1].get('answer')
@@ -3575,7 +3575,7 @@ def main():
                     if ans != expected[so]:
                         part_b_anomalies.append((title, so, ans, expected[so]))
                 if yr == 2013 and cat == 'ky2':
-                    expected = {41: 'F', 42: 'C', 43: 'G', 44: 'A', 45: 'B'}
+                    expected = {41: 'F', 42: 'E', 43: 'G', 44: 'C', 45: 'D'}
                     if ans != expected[so]:
                         part_b_anomalies.append((title, so, ans, expected[so]))
                     if 'regarding' in stem:

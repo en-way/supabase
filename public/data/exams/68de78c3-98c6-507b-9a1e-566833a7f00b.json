@@ -940,7 +940,7 @@
       "sort_order": 21,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "According to Paragraph 1, Parkrun has",
+      "stem": "According to Paragraph 1, Parkrun has ________.",
       "options": [
         {
           "key": "A",
@@ -982,7 +982,7 @@
       "sort_order": 22,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "The author believes that London's Olympic \"legacy\" has failed to",
+      "stem": "The author believes that London's Olympic \"legacy\" has failed to ________.",
       "options": [
         {
           "key": "A",
@@ -1024,7 +1024,7 @@
       "sort_order": 23,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "Parkrun is different from Olympic games in that it",
+      "stem": "Parkrun is different from Olympic games in that it ________.",
       "options": [
         {
           "key": "A",
@@ -1055,8 +1055,8 @@
       "correct_answer": "C",
       "score": 2.0,
       "points": 2.0,
-      "explanation": "［考点提炼］对比细节题（第三段）。\n［解题思路］第三段指出奥运会将大众参与与培养精英混为一谈，过分强调获胜与精英主义（The stress on success over taking part... proven a failure）。与此形成鲜明对比的是，Parkrun 不追求精英成绩，不评判任何人，即不强调精英主义（does not emphasize elitism）。\n［错项排除］[A]项发现人才属于奥运体系的追求；[B]项聚焦大众比赛与 Parkrun 不设门槛、重在参与的理念相违背；[D]项与第一段明确提到的 first-timers in trainers 相矛盾。",
-      "analysis": "［考点提炼］对比细节题（第三段）。\n［解题思路］第三段指出奥运会将大众参与与培养精英混为一谈，过分强调获胜与精英主义（The stress on success over taking part... proven a failure）。与此形成鲜明对比的是，Parkrun 不追求精英成绩，不评判任何人，即不强调精英主义（does not emphasize elitism）。\n［错项排除］[A]项发现人才属于奥运体系的追求；[B]项聚焦大众比赛与 Parkrun 不设门槛、重在参与的理念相违背；[D]项与第一段明确提到的 first-timers in trainers 相矛盾。"
+      "explanation": "［考点提炼］对比细节题（第三段）。\n［解题思路］第三段指出奥运会将大众参与与培养精英混为一谈，过分强调获胜与精英主义（The stress on success over taking part was intimidating for newcomers）。与此形成鲜明对比的是，Parkrun 欢迎所有普通跑者，并不追求少数精英成绩，即不强调精英主义（does not emphasize elitism）。\n［错项排除］[A]项发现人才属于奥运体系的追求；[B]项聚焦大众比赛与 Parkrun 不设门槛、重在参与的理念相违背；[D]项与第三段明确提到的欢迎“气喘吁吁的新手（a puffed-out first-timer being clapped over the line）”相矛盾。",
+      "analysis": "［考点提炼］对比细节题（第三段）。\n［解题思路］第三段指出奥运会将大众参与与培养精英混为一谈，过分强调获胜与精英主义（The stress on success over taking part was intimidating for newcomers）。与此形成鲜明对比的是，Parkrun 欢迎所有普通跑者，并不追求少数精英成绩，即不强调精英主义（does not emphasize elitism）。\n［错项排除］[A]项发现人才属于奥运体系的追求；[B]项聚焦大众比赛与 Parkrun 不设门槛、重在参与的理念相违背；[D]项与第三段明确提到的欢迎“气喘吁吁的新手（a puffed-out first-timer being clapped over the line）”相矛盾。"
     },
     {
       "id": "750b56ea-a1b4-5a37-9425-12e9938a25ac",
@@ -1066,7 +1066,7 @@
       "sort_order": 24,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "With regard to mass sports, the author holds that governments should",
+      "stem": "With regard to mass sports, the author holds that governments should ________.",
       "options": [
         {
           "key": "A",
@@ -1108,7 +1108,7 @@
       "sort_order": 25,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "The author's attitude to what UK governments have done for sports is",
+      "stem": "The author's attitude to what UK governments have done for sports is ________.",
       "options": [
         {
           "key": "A",
@@ -1150,7 +1150,7 @@
       "sort_order": 26,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "According to Jenny Radesky, digital products are designed to",
+      "stem": "According to Jenny Radesky, digital products are designed to ________.",
       "options": [
         {
           "key": "A",
@@ -1192,7 +1192,7 @@
       "sort_order": 27,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "Radesky's food-testing exercise shows that mothers' use of devices",
+      "stem": "Radesky's food-testing exercise shows that mothers' use of devices ________.",
       "options": [
         {
           "key": "A",
@@ -1234,7 +1234,7 @@
       "sort_order": 28,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "Radesky cites the \"still face experiment\" to show that",
+      "stem": "Radesky cites the \"still face experiment\" to show that ________.",
       "options": [
         {
           "key": "A",
@@ -1276,7 +1276,7 @@
       "sort_order": 29,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "The oppressive ideology mentioned by Tronick requires parents to",
+      "stem": "The oppressive ideology mentioned by Tronick requires parents to ________.",
       "options": [
         {
           "key": "A",
@@ -1318,7 +1318,7 @@
       "sort_order": 30,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "According to Tronick, kids' use of screens may",
+      "stem": "According to Tronick, kids' use of screens may ________.",
       "options": [
         {
           "key": "A",
@@ -1360,7 +1360,7 @@
       "sort_order": 31,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "One of the reasons for high-school graduates not taking a gap year is that",
+      "stem": "One of the reasons for high-school graduates not taking a gap year is that ________.",
       "options": [
         {
           "key": "A",
@@ -1402,7 +1402,7 @@
       "sort_order": 32,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "Studies from the US and Australia imply that taking a gap year helps",
+      "stem": "Studies from the US and Australia imply that taking a gap year helps ________.",
       "options": [
         {
           "key": "A",
@@ -1444,7 +1444,7 @@
       "sort_order": 33,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "The word \"acclimation\" (Para. 3) is closest in meaning to",
+      "stem": "The word \"acclimation\" (Para. 3) is closest in meaning to ________.",
       "options": [
         {
           "key": "A",
@@ -1486,7 +1486,7 @@
       "sort_order": 34,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "A gap year may save money for students by helping them",
+      "stem": "A gap year may save money for students by helping them ________.",
       "options": [
         {
           "key": "A",
@@ -1528,7 +1528,7 @@
       "sort_order": 35,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "The most suitable title for this text would be",
+      "stem": "The most suitable title for this text would be ________.",
       "options": [
         {
           "key": "A",
@@ -1570,7 +1570,7 @@
       "sort_order": 36,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "More frequent wildfires have become a national concern because in 2015 they",
+      "stem": "More frequent wildfires have become a national concern because in 2015 they ________.",
       "options": [
         {
           "key": "A",
@@ -1612,7 +1612,7 @@
       "sort_order": 37,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "Moritz calls for the use of \"a magnifying glass\" to",
+      "stem": "Moritz calls for the use of \"a magnifying glass\" to ________.",
       "options": [
         {
           "key": "A",
@@ -1654,7 +1654,7 @@
       "sort_order": 38,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "While admitting that climate is a key element, Moritz notes that",
+      "stem": "While admitting that climate is a key element, Moritz notes that ________.",
       "options": [
         {
           "key": "A",
@@ -1696,7 +1696,7 @@
       "sort_order": 39,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "The overly simplified view Moritz mentions is a result of failing to",
+      "stem": "The overly simplified view Moritz mentions is a result of failing to ________.",
       "options": [
         {
           "key": "A",
@@ -1738,7 +1738,7 @@
       "sort_order": 40,
       "question_type": "reading_item",
       "q_type": "reading_item",
-      "stem": "Professor Balch points out that fire is something man should",
+      "stem": "Professor Balch points out that fire is something man should ________.",
       "options": [
         {
           "key": "A",
