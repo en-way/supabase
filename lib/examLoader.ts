@@ -66,7 +66,9 @@ function isJsonResponse(res: Response): boolean {
 
 let hasCheckedVersion = false;
 let lastVersionCheckTime = 0;
+let activeExamVersion = "";
 const VERSION_CHECK_THROTTLE_MS = 10 * 60 * 1000; // 10 minutes throttle
+const VERSION_CHECK_TIMEOUT_MS = 1500;
 
 let cacheEpoch = 0;
 let revalidateTimer: ReturnType<typeof setTimeout> | null = null;
@@ -88,6 +90,17 @@ function safeSetItem(key: string, value: string): void {
   } catch {
     // Ignore storage access errors in restricted environments
   }
+}
+
+function getCurrentExamVersion(): string {
+  return activeExamVersion || safeGetItem("enway_exam_version") || "";
+}
+
+function withVersionQuery(url: string): string {
+  const version = getCurrentExamVersion();
+  if (!version) return url;
+  const sep = url.includes("?") ? "&" : "?";
+  return `${url}${sep}v=${encodeURIComponent(version)}`;
 }
 
 async function purgeExamCaches(): Promise<boolean> {
@@ -127,8 +140,15 @@ export async function checkAndUpdateExamVersion(force = false): Promise<boolean>
   }
 
   pendingVersionCheck = (async () => {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeoutId = controller
+      ? setTimeout(() => controller.abort(), VERSION_CHECK_TIMEOUT_MS)
+      : null;
     try {
-      const res = await fetch("/data/version.json", { cache: "no-cache" });
+      const res = await fetch("/data/version.json", {
+        cache: "no-cache",
+        signal: controller?.signal,
+      });
       if (!isJsonResponse(res)) return false;
       const payload = await res.json();
       const version = typeof payload?.version === "string" ? payload.version.trim() : "";
@@ -136,26 +156,37 @@ export async function checkAndUpdateExamVersion(force = false): Promise<boolean>
 
       hasCheckedVersion = true;
       lastVersionCheckTime = Date.now();
+      activeExamVersion = version;
 
       const storedVersion = safeGetItem("enway_exam_version");
-      if (storedVersion && storedVersion !== version) {
-        console.log(`[ExamLoader] Upgrading exam mirror cache: ${storedVersion} -> ${version}`);
+      if (storedVersion !== version) {
+        if (storedVersion) {
+          console.log(`[ExamLoader] Upgrading exam mirror cache: ${storedVersion} -> ${version}`);
+        }
         await purgeExamCaches();
         safeSetItem("enway_exam_version", version);
-        window.dispatchEvent(new CustomEvent("enway_exam_version_updated", { detail: { version } }));
-        return true;
+        if (storedVersion) {
+          window.dispatchEvent(new CustomEvent("enway_exam_version_updated", { detail: { version } }));
+          return true;
+        }
+        return false;
       }
 
-      safeSetItem("enway_exam_version", version);
       return false;
     } catch {
       return false;
     } finally {
+      if (timeoutId !== null) clearTimeout(timeoutId);
       pendingVersionCheck = null;
     }
   })();
 
   return pendingVersionCheck;
+}
+
+async function ensureExamVersionChecked(): Promise<void> {
+  if (typeof window === "undefined" || hasCheckedVersion) return;
+  await checkAndUpdateExamVersion().catch(() => {});
 }
 
 // Background foreground wake-up listener for PWA and mobile tabs
@@ -181,8 +212,8 @@ function revalidateLobbyInBackground() {
     if (startEpoch !== cacheEpoch) return;
     try {
       const [catRes, examRes] = await Promise.all([
-        fetch("/data/categories.json", { cache: "reload" }),
-        fetch("/data/exams.json", { cache: "reload" }),
+        fetch(withVersionQuery("/data/categories.json"), { cache: "reload" }),
+        fetch(withVersionQuery("/data/exams.json"), { cache: "reload" }),
       ]);
       if (startEpoch !== cacheEpoch) return;
       if (isJsonResponse(catRes) && isJsonResponse(examRes)) {
@@ -220,18 +251,16 @@ function revalidateLobbyInBackground() {
  *   Tier 3: Supabase fallback
  */
 export async function fetchExamLobbyData(): Promise<ExamLobbyData> {
-  // Silent version update check
-  if (!hasCheckedVersion && typeof window !== "undefined") {
-    checkAndUpdateExamVersion().catch(() => {});
+  if (pendingLobbyFetch) {
+    return pendingLobbyFetch;
   }
+
+  // Ensure version check settles once per session before reading CacheStorage
+  await ensureExamVersionChecked();
 
   // Tier 1a: Instant memory cache
   if (lobbyMemoryCache) {
     return lobbyMemoryCache;
-  }
-
-  if (pendingLobbyFetch) {
-    return pendingLobbyFetch;
   }
 
   const startEpoch = cacheEpoch;
@@ -266,11 +295,11 @@ export async function fetchExamLobbyData(): Promise<ExamLobbyData> {
       console.warn("[ExamLoader] CacheStorage lookup failed:", err);
     }
 
-    // 2. Tier 2: Fetch from Cloudflare Pages static CDN
+    // 2. Tier 2: Fetch from Cloudflare Pages static CDN (CacheStorage miss bypasses stale browser HTTP cache)
     try {
       const [catRes, examRes] = await Promise.all([
-        fetch("/data/categories.json", { cache: "default" }),
-        fetch("/data/exams.json", { cache: "default" }),
+        fetch(withVersionQuery("/data/categories.json"), { cache: "reload" }),
+        fetch(withVersionQuery("/data/exams.json"), { cache: "reload" }),
       ]);
 
       if (isJsonResponse(catRes) && isJsonResponse(examRes)) {
@@ -348,24 +377,24 @@ export async function fetchExamLobbyData(): Promise<ExamLobbyData> {
 export async function fetchExamDetailWithFallback(examId: string): Promise<ExamDetailData | null> {
   if (!examId) return null;
 
-  if (!hasCheckedVersion && typeof window !== "undefined") {
-    checkAndUpdateExamVersion().catch(() => {});
-  }
-
-  // Tier 1: In-memory cache hit
-  if (examDetailMemoryCache[examId]) {
-    return examDetailMemoryCache[examId];
-  }
-
   const pending = pendingExamFetches[examId];
   if (pending) {
     return pending;
   }
 
-  const startEpoch = cacheEpoch;
   const staticUrl = `/data/exams/${encodeURIComponent(examId)}.json`;
 
   const task = (async (): Promise<ExamDetailData | null> => {
+    // Ensure version check settles once per session before reading CacheStorage
+    await ensureExamVersionChecked();
+
+    // Tier 1: In-memory cache hit
+    if (examDetailMemoryCache[examId]) {
+      return examDetailMemoryCache[examId];
+    }
+
+    const startEpoch = cacheEpoch;
+
     // Tier 2: Browser persistent CacheStorage
     try {
       const cachedRes = await getCachedResponse(staticUrl);
@@ -383,10 +412,10 @@ export async function fetchExamDetailWithFallback(examId: string): Promise<ExamD
       console.warn(`[ExamLoader] Error reading CacheStorage for ${staticUrl}:`, err);
     }
 
-    // Tier 3: Try Cloudflare Pages static CDN mirror
+    // 3. Tier 3: Try Cloudflare Pages static CDN mirror (versioned URL + reload bypasses stale HTTP disk cache)
     try {
-      const res = await fetch(staticUrl, {
-        cache: "default",
+      const res = await fetch(withVersionQuery(staticUrl), {
+        cache: "reload",
       });
       if (isJsonResponse(res)) {
         const clone = res.clone();
@@ -463,5 +492,7 @@ export async function fetchExamDetailWithFallback(examId: string): Promise<ExamD
  * Manually invalidates or clears the static cache
  */
 export async function clearStaticExamCache(): Promise<boolean> {
-  return purgeExamCaches();
+  const purged = await purgeExamCaches();
+  await checkAndUpdateExamVersion(true).catch(() => false);
+  return purged;
 }
