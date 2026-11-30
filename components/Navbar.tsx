@@ -482,15 +482,26 @@ export default function Navbar() {
                         </button>
 
                         {activeAnnouncement.announcement_link_text && safeAnnouncementHref && (
-                          <a
-                            href={safeAnnouncementHref}
-                            target={/^https?:\/\//i.test(safeAnnouncementHref) ? "_blank" : undefined}
-                            rel="noopener noreferrer"
-                            className="px-3 py-1 bg-primary hover:bg-primary-hover text-primary-fg rounded-md text-xs font-semibold flex items-center gap-1 shadow-1 transition-colors"
-                          >
-                            <span>{activeAnnouncement.announcement_link_text}</span>
-                            <ChevronRight className="w-3.5 h-3.5" />
-                          </a>
+                          /^https?:\/\//i.test(safeAnnouncementHref) ? (
+                            <a
+                              href={safeAnnouncementHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-3 py-1 bg-primary hover:bg-primary-hover text-primary-fg rounded-md text-xs font-semibold flex items-center gap-1 shadow-1 transition-colors"
+                            >
+                              <span>{activeAnnouncement.announcement_link_text}</span>
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            </a>
+                          ) : (
+                            <Link
+                              href={safeAnnouncementHref}
+                              onClick={() => setShowAnnouncementDetail(false)}
+                              className="px-3 py-1 bg-primary hover:bg-primary-hover text-primary-fg rounded-md text-xs font-semibold flex items-center gap-1 shadow-1 transition-colors"
+                            >
+                              <span>{activeAnnouncement.announcement_link_text}</span>
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            </Link>
+                          )
                         )}
                       </div>
                     </div>

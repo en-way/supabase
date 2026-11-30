@@ -9,12 +9,13 @@
  */
 
 import { supabase } from "./supabase";
-import { uploadBackupToCloud } from "./storage";
+import { getLastLocalUserId, isLoginSyncInProgress, uploadBackupToCloud } from "./storage";
 import { runWithHighPriority } from "./quotaSentinel";
 import type { SubmissionTaskPayload } from "@/types/storage";
 
 export interface SubmissionTask {
   id: string;
+  userId?: string;
   type: "exam_result" | "cloud_backup";
   payload: SubmissionTaskPayload;
   attempts: number;
@@ -24,19 +25,41 @@ export interface SubmissionTask {
 }
 
 const STORAGE_QUEUE_KEY = "enway_offline_submission_tasks";
+const TASK_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const TASK_MAX_ATTEMPTS = 20;
 let isFlushing = false;
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
 let enqueueTimer: ReturnType<typeof setTimeout> | null = null;
 let queueEpoch = 0;
 
-// 读取队列中的待处理任务
+function isValidSubmissionTask(raw: unknown): raw is SubmissionTask {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return false;
+  const obj = raw as Record<string, unknown>;
+  if (typeof obj.id !== "string" || !obj.id) return false;
+  if (obj.type !== "exam_result" && obj.type !== "cloud_backup") return false;
+  if (typeof obj.attempts !== "number" || !Number.isFinite(obj.attempts) || obj.attempts < 0) return false;
+  if (typeof obj.nextRetryAt !== "number" || !Number.isFinite(obj.nextRetryAt)) return false;
+  if (typeof obj.createdAt !== "string") return false;
+  if (obj.userId !== undefined && typeof obj.userId !== "string") return false;
+  return true;
+}
+
+// 读取队列中的待处理任务（清洗异常结构、过期与超次任务）
 export function getPendingSubmissionTasks(): SubmissionTask[] {
   if (typeof window === "undefined") return [];
   try {
     const raw = localStorage.getItem(STORAGE_QUEUE_KEY);
     if (!raw) return [];
-    const tasks: SubmissionTask[] = JSON.parse(raw);
-    return Array.isArray(tasks) ? tasks : [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const now = Date.now();
+    return parsed.filter((item): item is SubmissionTask => {
+      if (!isValidSubmissionTask(item)) return false;
+      if (item.attempts >= TASK_MAX_ATTEMPTS) return false;
+      const createdTs = Date.parse(item.createdAt);
+      if (Number.isFinite(createdTs) && now - createdTs > TASK_MAX_AGE_MS) return false;
+      return true;
+    });
   } catch {
     return [];
   }
@@ -97,9 +120,11 @@ export function enqueueSubmissionTask(
     }
     return t.type === "cloud_backup";
   };
+  const currentUserId = getLastLocalUserId() || undefined;
   const existingTask = tasks.find(isSameTask);
   const newTask: SubmissionTask = {
     id: taskId,
+    userId: currentUserId,
     type,
     payload,
     attempts: existingTask ? existingTask.attempts : 0,
@@ -133,6 +158,9 @@ export async function flushSubmissionQueue(): Promise<{
   if (isFlushing || typeof window === "undefined") {
     return { processed: 0, failed: 0 };
   }
+  if (isLoginSyncInProgress()) {
+    return { processed: 0, failed: 0 };
+  }
   if (typeof navigator !== "undefined" && !navigator.onLine) {
     return { processed: 0, failed: 0 };
   }
@@ -163,11 +191,12 @@ export async function flushSubmissionQueue(): Promise<{
         continue;
       }
 
-      // 预检登录态：若未登录，直接挂起任务并延后重试，绝不调用 RPC 造成无效网络轰炸
+      // 预检登录态与归属账号：绝不允许将上一位用户的离线任务上传至新登录账号
+      let sessionUserId: string | null = null;
       try {
         const { data: { session } } = await supabase.auth.getSession();
-        if (!session?.user) {
-          // 未登录状态：延长退避至 10 分钟，等待重新登录事件唤醒
+        sessionUserId = session?.user?.id || null;
+        if (!sessionUserId) {
           task.nextRetryAt = Date.now() + 10 * 60 * 1000;
           updatedById.set(task.id, task);
           continue;
@@ -178,13 +207,22 @@ export async function flushSubmissionQueue(): Promise<{
         continue;
       }
 
+      const lastLocalUid = getLastLocalUserId();
+      if (
+        isLoginSyncInProgress() ||
+        (lastLocalUid && lastLocalUid !== sessionUserId) ||
+        (task.userId && task.userId !== sessionUserId)
+      ) {
+        // Drop mismatched account task so User A's local data never overwrites User B's cloud backup
+        processedIds.add(task.id);
+        continue;
+      }
+
       try {
         if (task.type === "exam_result") {
-          // 1. 尝试执行云端备份同步（启用高优先级豁免通道；活跃打点由 uploadBackupToCloud 节流完成）
           const backupRes = await runWithHighPriority(() => uploadBackupToCloud());
           if (!backupRes.success) {
             if (backupRes.error?.includes("未登录")) {
-              // User is logged out — delay 10 minutes without burning retry budget
               task.nextRetryAt = Date.now() + 10 * 60 * 1000;
               updatedById.set(task.id, task);
               continue;
@@ -204,6 +242,9 @@ export async function flushSubmissionQueue(): Promise<{
             throw new Error(backupRes.error);
           }
           processed += 1;
+          processedIds.add(task.id);
+        } else {
+          // Discard unrecognized task types so they never spin
           processedIds.add(task.id);
         }
       } catch (err: unknown) {
@@ -271,15 +312,20 @@ if (typeof window !== "undefined") {
     }
   });
 
-  // 监听用户登录事件：登录成功后立即重设未完成任务的冷静期并主动刷新队列
+  // 监听用户登录事件：仅当非登录切换期且本地归属一致时才唤醒当前用户的待处理任务
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_IN" && session?.user) {
+      if (isLoginSyncInProgress()) return;
+      const lastLocalUid = getLastLocalUserId();
+      if (lastLocalUid && lastLocalUid !== session.user.id) return;
+
       const pending = getPendingSubmissionTasks();
-      if (pending.length > 0) {
-        pending.forEach((t) => {
+      const ownPending = pending.filter((t) => !t.userId || t.userId === session.user.id);
+      if (ownPending.length > 0) {
+        ownPending.forEach((t) => {
           t.nextRetryAt = Date.now();
         });
-        savePendingSubmissionTasks(pending);
+        savePendingSubmissionTasks(ownPending);
         flushSubmissionQueue();
       }
     }

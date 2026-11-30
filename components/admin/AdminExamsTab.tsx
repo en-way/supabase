@@ -1,9 +1,11 @@
-import { Clock, Eye, EyeOff, FileEdit, History, Plus, Trash2 } from "lucide-react";
+import { Clock, Eye, EyeOff, FileEdit, History, Plus, RefreshCw, Trash2 } from "lucide-react";
 import type { ExamRecord } from "@/types/exam";
 
 interface AdminExamsTabProps {
   exams: ExamRecord[];
   isSuperAdmin: boolean;
+  isSyncingCloudflare?: boolean;
+  onManualSync?: () => void;
   onOpenEdit: (exam: ExamRecord) => void;
   onOpenSnapshots?: (exam: ExamRecord) => void;
   onTogglePublish: (exam: ExamRecord) => void;
@@ -14,6 +16,8 @@ interface AdminExamsTabProps {
 export function AdminExamsTab({
   exams,
   isSuperAdmin,
+  isSyncingCloudflare = false,
+  onManualSync,
   onOpenEdit,
   onOpenSnapshots,
   onTogglePublish,
@@ -22,15 +26,29 @@ export function AdminExamsTab({
 }: AdminExamsTabProps) {
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-base font-bold text-fg">题库试卷总览</h3>
-        <button
-          onClick={onSwitchToImport}
-          className="px-3.5 py-2 rounded-xl bg-primary hover:opacity-95 text-primary-fg text-xs font-bold flex items-center space-x-1.5 shadow-sm"
-        >
-          <Plus className="w-3.5 h-3.5" />
-          <span>导入新试卷</span>
-        </button>
+        <div className="flex items-center gap-2">
+          {isSuperAdmin && onManualSync && (
+            <button
+              type="button"
+              onClick={onManualSync}
+              disabled={isSyncingCloudflare}
+              className="px-3 py-2 rounded-xl bg-surface-2 hover:bg-border/60 disabled:opacity-50 text-fg border border-border text-xs font-semibold flex items-center space-x-1.5 transition-colors"
+              title="手动触发 Cloudflare 边缘静态镜像同步与重新构建"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isSyncingCloudflare ? "animate-spin" : ""}`} />
+              <span>{isSyncingCloudflare ? "同步触发中..." : "同步边缘镜像"}</span>
+            </button>
+          )}
+          <button
+            onClick={onSwitchToImport}
+            className="px-3.5 py-2 rounded-xl bg-primary hover:opacity-95 text-primary-fg text-xs font-bold flex items-center space-x-1.5 shadow-sm"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>导入新试卷</span>
+          </button>
+        </div>
       </div>
 
       <div className="bg-surface rounded-2xl border border-border overflow-hidden shadow-sm">

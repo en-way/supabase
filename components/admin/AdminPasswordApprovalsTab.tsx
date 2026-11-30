@@ -116,7 +116,7 @@ export function AdminPasswordApprovalsTab({
                     <button
                       onClick={() => onReviewPassword(req.id, false)}
                       disabled={isProcessing}
-                      className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-danger rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition-colors"
+                      className="px-3.5 py-2 bg-surface-2 hover:bg-border/60 border border-border disabled:opacity-50 text-danger rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition-colors"
                     >
                       <X className="w-3.5 h-3.5" />
                       <span>驳回</span>

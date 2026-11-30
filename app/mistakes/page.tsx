@@ -293,9 +293,15 @@ export default function MistakesPage() {
         fetchOnlineQuestionDetails(nextMistakes);
       }
     });
+    const handleVersionUpdated = () => {
+      Object.keys(questionDetailsCache).forEach((k) => delete questionDetailsCache[k]);
+      loadLocalMistakes();
+    };
+    window.addEventListener("enway_exam_version_updated", handleVersionUpdated);
     return () => {
       mountedRef.current = false;
       unsubscribe();
+      window.removeEventListener("enway_exam_version_updated", handleVersionUpdated);
       if (toastTimerRef.current !== null) {
         clearTimeout(toastTimerRef.current);
         toastTimerRef.current = null;

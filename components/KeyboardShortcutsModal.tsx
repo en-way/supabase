@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { Keyboard, X, ArrowLeft, ArrowRight, ArrowUp, ArrowDown, BookOpen, Bookmark, Maximize2, HelpCircle } from "lucide-react";
+import { Keyboard, X } from "lucide-react";
 
 interface KeyboardShortcutsModalProps {
   isOpen: boolean;
@@ -24,16 +24,6 @@ export default function KeyboardShortcutsModal({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
-
-  // Lock body scroll when modal is active
-  useEffect(() => {
-    if (!isOpen) return;
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
-  }, [isOpen]);
 
   if (!isOpen) return null;
 

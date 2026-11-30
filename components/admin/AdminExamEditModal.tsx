@@ -359,48 +359,23 @@ export function AdminExamEditModal({
   };
 
   const handleSaveFormEdit = async () => {
-    const nums = validateFormBasics();
-    if (!nums) return;
+    const fullPayload = buildCanonicalPayloadFromForm();
+    if (!fullPayload) return;
 
     setIsSavingEdit(true);
     try {
       if (isProposalMode) {
-        const fullPayload = buildCanonicalPayloadFromForm();
-        if (!fullPayload) return;
         await submitProposalPayload(fullPayload);
         return;
       }
 
-      const { error: examErr } = await supabase
-        .from("exams")
-        .update({
-          title: editFormData.title.trim(),
-          category_id: editFormData.category_id,
-          year: Number(editFormData.year),
-          exam_type: editFormData.exam_type,
-          duration_minutes: nums.durationNum,
-          total_score: nums.totalScoreNum,
-          pass_score: nums.passScoreNum,
-        })
-        .eq("id", editFormData.id);
-      if (examErr) throw examErr;
+      const { error: rpcErr } = await supabase.rpc("admin_save_exam_payload", {
+        p_exam_id: exam.id,
+        p_payload: fullPayload,
+      });
+      if (rpcErr) throw rpcErr;
 
-      const passageUpdates = editFormData.passages
-        .filter((p): p is EditPassageFormItem & { id: string } => Boolean(p.id))
-        .map((p) =>
-          supabase
-            .from("passages")
-            .update({
-              title: p.title.trim(),
-              content: p.content,
-            })
-            .eq("id", p.id)
-        );
-      const updateResults = await Promise.all(passageUpdates);
-      const fail = updateResults.find((r) => r.error);
-      if (fail?.error) throw fail.error;
-
-      onNotify("success", "试卷与篇章材料已成功保存更新！");
+      onNotify("success", "试卷与篇章材料已原子事务保存更新（保留原 UUID）！");
       onClose();
       onSaved();
     } catch (err: unknown) {

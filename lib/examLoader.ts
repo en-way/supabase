@@ -21,10 +21,35 @@ if (hasCacheStorage) {
   });
 }
 
-// In-memory session cache for loaded exam packages (Tier 1: 0ms)
-const examDetailMemoryCache: Record<string, ExamDetailData> = {};
+// In-memory session cache for loaded exam packages (Tier 1: 0ms, LRU capped)
+const MAX_EXAM_MEMORY_CACHE = 20;
+const examDetailMemoryCache = new Map<string, ExamDetailData>();
 let lobbyMemoryCache: ExamLobbyData | null = null;
 let hasRevalidatedLobby = false;
+
+function putExamMemoryCache(examId: string, data: ExamDetailData) {
+  if (examDetailMemoryCache.has(examId)) {
+    examDetailMemoryCache.delete(examId);
+  } else if (examDetailMemoryCache.size >= MAX_EXAM_MEMORY_CACHE) {
+    const oldestKey = examDetailMemoryCache.keys().next().value;
+    if (oldestKey !== undefined) examDetailMemoryCache.delete(oldestKey);
+  }
+  examDetailMemoryCache.set(examId, data);
+}
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit = {},
+  timeoutMs = 8000
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 /**
  * Reads a cached Response object from browser CacheStorage
@@ -74,7 +99,7 @@ let cacheEpoch = 0;
 let revalidateTimer: ReturnType<typeof setTimeout> | null = null;
 let pendingVersionCheck: Promise<boolean> | null = null;
 let pendingLobbyFetch: Promise<ExamLobbyData> | null = null;
-const pendingExamFetches: Record<string, Promise<ExamDetailData | null> | undefined> = {};
+const pendingExamFetches = new Map<string, Promise<ExamDetailData | null>>();
 
 function safeGetItem(key: string): string | null {
   try {
@@ -112,12 +137,8 @@ async function purgeExamCaches(): Promise<boolean> {
   lobbyMemoryCache = null;
   hasRevalidatedLobby = false;
   pendingLobbyFetch = null;
-  for (const k of Object.keys(examDetailMemoryCache)) {
-    delete examDetailMemoryCache[k];
-  }
-  for (const k of Object.keys(pendingExamFetches)) {
-    delete pendingExamFetches[k];
-  }
+  examDetailMemoryCache.clear();
+  pendingExamFetches.clear();
   if (!hasCacheStorage) return false;
   try {
     return await caches.delete(CACHE_NAME);
@@ -212,8 +233,8 @@ function revalidateLobbyInBackground() {
     if (startEpoch !== cacheEpoch) return;
     try {
       const [catRes, examRes] = await Promise.all([
-        fetch(withVersionQuery("/data/categories.json"), { cache: "reload" }),
-        fetch(withVersionQuery("/data/exams.json"), { cache: "reload" }),
+        fetchWithTimeout(withVersionQuery("/data/categories.json"), { cache: "reload" }),
+        fetchWithTimeout(withVersionQuery("/data/exams.json"), { cache: "reload" }),
       ]);
       if (startEpoch !== cacheEpoch) return;
       if (isJsonResponse(catRes) && isJsonResponse(examRes)) {
@@ -299,8 +320,8 @@ export async function fetchExamLobbyData(): Promise<ExamLobbyData> {
     try {
       const fetchCacheMode: RequestCache = getCurrentExamVersion() ? "reload" : "no-store";
       const [catRes, examRes] = await Promise.all([
-        fetch(withVersionQuery("/data/categories.json"), { cache: fetchCacheMode }),
-        fetch(withVersionQuery("/data/exams.json"), { cache: fetchCacheMode }),
+        fetchWithTimeout(withVersionQuery("/data/categories.json"), { cache: fetchCacheMode }),
+        fetchWithTimeout(withVersionQuery("/data/exams.json"), { cache: fetchCacheMode }),
       ]);
 
       if (isJsonResponse(catRes) && isJsonResponse(examRes)) {
@@ -378,7 +399,7 @@ export async function fetchExamLobbyData(): Promise<ExamLobbyData> {
 export async function fetchExamDetailWithFallback(examId: string): Promise<ExamDetailData | null> {
   if (!examId) return null;
 
-  const pending = pendingExamFetches[examId];
+  const pending = pendingExamFetches.get(examId);
   if (pending) {
     return pending;
   }
@@ -390,8 +411,9 @@ export async function fetchExamDetailWithFallback(examId: string): Promise<ExamD
     await ensureExamVersionChecked();
 
     // Tier 1: In-memory cache hit
-    if (examDetailMemoryCache[examId]) {
-      return examDetailMemoryCache[examId];
+    const memHit = examDetailMemoryCache.get(examId);
+    if (memHit) {
+      return memHit;
     }
 
     const startEpoch = cacheEpoch;
@@ -404,7 +426,7 @@ export async function fetchExamDetailWithFallback(examId: string): Promise<ExamD
         if (data && data.exam && Array.isArray(data.passages) && Array.isArray(data.questions)) {
           data.fromStaticMirror = true;
           if (startEpoch === cacheEpoch) {
-            examDetailMemoryCache[examId] = data;
+            putExamMemoryCache(examId, data);
           }
           return data;
         }
@@ -416,7 +438,7 @@ export async function fetchExamDetailWithFallback(examId: string): Promise<ExamD
     // 3. Tier 3: Try Cloudflare Pages static CDN mirror (versioned URL + reload bypasses stale HTTP disk cache)
     try {
       const fetchCacheMode: RequestCache = getCurrentExamVersion() ? "reload" : "no-store";
-      const res = await fetch(withVersionQuery(staticUrl), {
+      const res = await fetchWithTimeout(withVersionQuery(staticUrl), {
         cache: fetchCacheMode,
       });
       if (isJsonResponse(res)) {
@@ -426,7 +448,7 @@ export async function fetchExamDetailWithFallback(examId: string): Promise<ExamD
           data.fromStaticMirror = true;
           if (startEpoch === cacheEpoch) {
             putCachedResponse(staticUrl, clone);
-            examDetailMemoryCache[examId] = data;
+            putExamMemoryCache(examId, data);
           }
           return data;
         }
@@ -442,7 +464,7 @@ export async function fetchExamDetailWithFallback(examId: string): Promise<ExamD
         .select("id, category_id, title, year, exam_type, duration_minutes, total_score, pass_score")
         .eq("id", examId)
         .eq("is_published", true)
-        .eq("approval_status", "approved")
+        .in("approval_status", ["approved", "pending_delete"])
         .single();
       if (examErr) throw examErr;
       if (!examData) return null;
@@ -471,7 +493,7 @@ export async function fetchExamDetailWithFallback(examId: string): Promise<ExamD
       };
 
       if (startEpoch === cacheEpoch) {
-        examDetailMemoryCache[examId] = result;
+        putExamMemoryCache(examId, result);
       }
       return result;
     } catch (err) {
@@ -480,12 +502,12 @@ export async function fetchExamDetailWithFallback(examId: string): Promise<ExamD
     }
   })();
 
-  pendingExamFetches[examId] = task;
+  pendingExamFetches.set(examId, task);
   try {
     return await task;
   } finally {
-    if (pendingExamFetches[examId] === task) {
-      delete pendingExamFetches[examId];
+    if (pendingExamFetches.get(examId) === task) {
+      pendingExamFetches.delete(examId);
     }
   }
 }

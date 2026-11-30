@@ -84,6 +84,10 @@ export default function DictionaryPopover() {
   const activeWordRef = useRef<string>("");
   const activeRangeRef = useRef<Range | null>(null);
   const currentAudioRef = useRef<HTMLAudioElement | null>(null);
+  const isOpenRef = useRef<boolean>(isOpen);
+  isOpenRef.current = isOpen;
+  const selectedWordRef = useRef<string>(selectedWord);
+  selectedWordRef.current = selectedWord;
 
   const stopActiveAudio = useCallback(() => {
     if (currentAudioRef.current) {
@@ -299,7 +303,10 @@ export default function DictionaryPopover() {
         return;
       }
 
-      if (isOpen && selectedWord.toLowerCase() === clean.toLowerCase()) {
+      if (
+        isOpenRef.current &&
+        selectedWordRef.current.toLowerCase() === clean.toLowerCase()
+      ) {
         return;
       }
 
@@ -363,7 +370,7 @@ export default function DictionaryPopover() {
       document.removeEventListener("selectionchange", handleSelectionChange);
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
-  }, [isOpen, selectedWord, triggerWordLookup]);
+  }, [triggerWordLookup]);
 
   const handlePlayAudio = (type: "us" | "uk") => {
     if (!selectedWord) return;

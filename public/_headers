@@ -7,43 +7,39 @@
   X-XSS-Protection: 1; mode=block
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' https://dict.youdao.com blob:; connect-src 'self' https://*.supabase.co; font-src 'self' data:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https://dict.youdao.com blob:; connect-src 'self' https://pghybspsjtzihpzpahcf.supabase.co; font-src 'self' data:; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
 
 # Immutable 26-Letter Dictionary Shards: 1 Year Edge & Client Cache
 /dict/*
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=31536000, immutable
-  Access-Control-Allow-Origin: *
 
-# Static Individual Exam Details: 1 Year Edge & Client Cache (Immutable historical exams)
-/data/exams/*
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=31536000, immutable
-  Access-Control-Allow-Origin: *
-
-# Version check for static exam mirror (revalidate frequently)
-/data/version.json
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=60, must-revalidate
-  Access-Control-Allow-Origin: *
-
-# Specific static lobby index files: short edge cache with quick revalidation
-/data/categories.json
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=300, s-maxage=300, stale-while-revalidate=3600
-  Access-Control-Allow-Origin: *
-
-/data/exams.json
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=300, s-maxage=300, stale-while-revalidate=3600
-  Access-Control-Allow-Origin: *
-
-# Fallback for other data assets
+# Base fallback for data assets (placed BEFORE specific rules so detach override works cleanly)
 /data/*
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  Access-Control-Allow-Origin: *
+
+# Version check for static exam mirror (revalidate frequently)
+/data/version.json
+  ! Cache-Control
+  Cache-Control: public, max-age=60, must-revalidate
+
+# Specific static lobby index files: short edge cache with quick revalidation
+/data/categories.json
+  ! Cache-Control
+  Cache-Control: public, max-age=300, s-maxage=300, stale-while-revalidate=3600
+
+/data/exams.json
+  ! Cache-Control
+  Cache-Control: public, max-age=300, s-maxage=300, stale-while-revalidate=3600
+
+# Static Individual Exam Details: 1 Year Edge & Client Cache (version-query busted)
+/data/exams/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 
 # Next.js Static Chunks and Fingerprinted Bundles
 /_next/static/*
@@ -60,4 +56,3 @@
 /icon.svg
   Content-Type: image/svg+xml; charset=utf-8
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
-  Access-Control-Allow-Origin: *

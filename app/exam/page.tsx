@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useMemo } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
@@ -92,6 +92,14 @@ function ExamContent() {
     jumpToQuestionIndex,
   } = session;
 
+  const optionsByQuestionId = useMemo(() => {
+    const map = new Map<string, ReturnType<typeof normalizeOptions>>();
+    for (const q of questions) {
+      map.set(q.id, normalizeOptions(q.options));
+    }
+    return map;
+  }, [questions]);
+
   if (loading) {
     return (
       <div className="py-24 flex flex-col items-center justify-center gap-3 text-fg-muted">
@@ -171,7 +179,7 @@ function ExamContent() {
         const isQAnswered = Boolean(userAns);
         const isQCorrect = userAns === q.correct_answer;
         const isFocused = idx === focusedIndex;
-        const options = normalizeOptions(q.options);
+        const options = optionsByQuestionId.get(q.id) || [];
 
         return (
           <div

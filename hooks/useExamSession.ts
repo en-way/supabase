@@ -7,7 +7,7 @@ import {
   getExamDraft,
   getExamResult,
   normalizeOptions,
-  recordMistake,
+  recordMistakesBatch,
   saveExamDraft,
   saveExamResult,
   type ExamResult,
@@ -208,6 +208,12 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     let earnedRawPoints = 0;
     let totalRawPoints = 0;
     const detailAnswers: Record<string, { userAnswer: string; isCorrect: boolean }> = {};
+    const mistakesBatch: Array<{
+      questionId: string;
+      examId?: string;
+      categoryId?: string;
+      wrongAnswer: string;
+    }> = [];
 
     curQuestions.forEach((q) => {
       const uAns = curAnswers[q.id] || "";
@@ -218,7 +224,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       if (isCorr) {
         earnedRawPoints += qPts;
       } else {
-        recordMistake({
+        mistakesBatch.push({
           questionId: q.id,
           examId: curExam.id,
           categoryId: curExam.category_id,
@@ -231,6 +237,10 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
         isCorrect: isCorr,
       };
     });
+
+    if (mistakesBatch.length > 0) {
+      recordMistakesBatch(mistakesBatch);
+    }
 
     const examTotal = Number(
       totalRawPoints > 0 ? totalRawPoints : curExam.total_score || 60
@@ -257,7 +267,6 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
 
     saveExamResult(examRes);
     enqueueSubmissionTask("exam_result", { examId: curExam.id, score: finalScore });
-    clearExamDraft(curExam.id);
     setResult(examRes);
     setIsSubmitted(true);
     setReportOnlyMode(true);
@@ -311,20 +320,32 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       };
     }
 
-    const timer = setInterval(() => {
-      const cur = latestRef.current.remainingSeconds;
-      if (cur <= 1) {
+    const deadlineMs = Date.now() + latestRef.current.remainingSeconds * 1000;
+
+    const syncCountdown = () => {
+      const nextSec = Math.max(0, Math.ceil((deadlineMs - Date.now()) / 1000));
+      if (nextSec <= 0) {
         clearInterval(timer);
         triggerTimeUpAutoSubmit();
         return;
       }
-      const nextSec = cur - 1;
-      latestRef.current.remainingSeconds = nextSec;
-      setRemainingSeconds(nextSec);
-    }, 1000);
+      if (nextSec !== latestRef.current.remainingSeconds) {
+        latestRef.current.remainingSeconds = nextSec;
+        setRemainingSeconds(nextSec);
+      }
+    };
+
+    const timer = setInterval(syncCountdown, 1000);
+    const handleVisibilitySync = () => {
+      if (document.visibilityState === "visible") {
+        syncCountdown();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilitySync);
 
     return () => {
       clearInterval(timer);
+      document.removeEventListener("visibilitychange", handleVisibilitySync);
       if (autoSubmitTimerRef.current) {
         clearTimeout(autoSubmitTimerRef.current);
         autoSubmitTimerRef.current = null;
@@ -349,16 +370,14 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     return () => clearInterval(draftInterval);
   }, [examId, isSubmitted, loading, isPrintMode]);
 
-  // 3. BeforeUnload Exit Protection
+  // 3. BeforeUnload Exit Protection (only persist when at least 1 answer exists so untouched visits don't mask pastResult)
   useEffect(() => {
     if (!examId || isSubmitted || loading || isPrintMode) return;
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
       const { answers: curAns, remainingSeconds: curSec, focusedIndex: curIdx } =
         latestRef.current;
-      if (examId) {
+      if (examId && Object.keys(curAns).length > 0) {
         saveExamDraft(examId, curAns, curSec, curIdx);
-      }
-      if (Object.keys(curAns).length > 0) {
         e.preventDefault();
         e.returnValue = "";
       }
@@ -534,16 +553,19 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     }
   }, !loading);
 
+  const activePassageIdRef = useRef(activePassageId);
+  activePassageIdRef.current = activePassageId;
+
   // Two-way auto-synchronization: switch left reading canvas when question changes
   useEffect(() => {
     if (questions.length === 0 || passages.length === 0) return;
     const currentQ = questions[focusedIndex];
-    if (currentQ?.passage_id && currentQ.passage_id !== activePassageId) {
+    const currentActiveId = activePassageIdRef.current;
+    if (currentQ?.passage_id && currentQ.passage_id !== currentActiveId) {
       setActivePassageId(currentQ.passage_id);
     }
-    const curP = passages.find(
-      (p) => p.id === (currentQ?.passage_id || activePassageId)
-    );
+    const targetPassageId = currentQ?.passage_id || currentActiveId;
+    const curP = passages.find((p) => p.id === targetPassageId);
     const isCloze =
       curP &&
       (curP.title.includes("Use of English") ||
@@ -558,7 +580,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       }, 50);
       return () => clearTimeout(timer);
     }
-  }, [focusedIndex, questions, passages, activePassageId]);
+  }, [focusedIndex, questions, passages]);
 
   useBodyScrollLock(showMobileAnswerSheet || showSubmitReviewSheet || showShortcutsModal);
 

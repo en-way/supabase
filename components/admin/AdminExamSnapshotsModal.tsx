@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   AlertTriangle,
   Archive,
@@ -18,7 +19,6 @@ import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import type { ExamRecord } from "@/types/exam";
-import { ExamDiffViewer } from "./ExamDiffViewer";
 import {
   getAdminErrorMessage,
   type CanonicalExamPayload,
@@ -27,11 +27,21 @@ import {
   type ExamSyncActionRpcResult,
 } from "./types";
 
+const ExamDiffViewer = dynamic(
+  () => import("./ExamDiffViewer").then((mod) => mod.ExamDiffViewer),
+  { ssr: false }
+);
+
 interface AdminExamSnapshotsModalProps {
   exam: ExamRecord | null;
   onClose: () => void;
   onRestored: () => void;
-  onNotify: (type: "success" | "error", text: string) => void;
+  onRetrySync?: () => void;
+  onNotify: (
+    type: "success" | "warning" | "error",
+    text: string,
+    options?: { actionLabel?: string; onAction?: () => void; persistent?: boolean }
+  ) => void;
 }
 
 const SLOTS: Array<1 | 2 | 3> = [1, 2, 3];
@@ -49,6 +59,7 @@ export function AdminExamSnapshotsModal({
   exam,
   onClose,
   onRestored,
+  onRetrySync,
   onNotify,
 }: AdminExamSnapshotsModalProps) {
   const [loading, setLoading] = useState(false);
@@ -195,15 +206,27 @@ export function AdminExamSnapshotsModal({
       if (error) throw error;
 
       const res = (rpcRaw as ExamSyncActionRpcResult | null) ?? null;
-      const syncHint = res?.sync_ok
-        ? `；边缘同步：${res.sync_message || "已触发"}`
-        : res?.sync_message
-          ? `（主表已恢复，边缘同步提示：${res.sync_message}）`
+      if (res && res.sync_ok === false) {
+        onNotify(
+          "warning",
+          `已安全回滚至槽位 ${restoreTargetSlot}（原题目 UUID 已 100% 保留），但边缘同步未触发或异常：${res.sync_message || "请手动重试边缘同步"}`,
+          onRetrySync
+            ? {
+                actionLabel: "重试边缘同步",
+                onAction: onRetrySync,
+                persistent: true,
+              }
+            : { persistent: true }
+        );
+      } else {
+        const syncHint = res?.sync_message
+          ? `；边缘同步：${res.sync_message}`
           : "";
-      onNotify(
-        "success",
-        `已安全回滚至槽位 ${restoreTargetSlot}（原题目 UUID 已 100% 保留）${syncHint}`
-      );
+        onNotify(
+          "success",
+          `已安全回滚至槽位 ${restoreTargetSlot}（原题目 UUID 已 100% 保留）${syncHint}`
+        );
+      }
       setRestoreTargetSlot(null);
       setRestoreBackupSlot("");
       await loadData(exam.id);

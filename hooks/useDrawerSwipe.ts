@@ -90,6 +90,12 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
     (e: React.TouchEvent, onClose: () => void) => {
       if (!drawerTouchStartRef.current || isDismissing) return;
       const touch = e.changedTouches[0];
+      if (!touch) {
+        drawerTouchStartRef.current = null;
+        setIsDragging(false);
+        setDragOffsetY(0);
+        return;
+      }
       const deltaX = touch.clientX - drawerTouchStartRef.current.x;
       const deltaY = touch.clientY - drawerTouchStartRef.current.y;
       drawerTouchStartRef.current = null;
@@ -112,6 +118,12 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
     },
     [isDismissing, thresholdY, ratio, dismissDelayMs, clearDismissTimer]
   );
+
+  const handleDrawerTouchCancel = useCallback(() => {
+    drawerTouchStartRef.current = null;
+    setIsDragging(false);
+    setDragOffsetY(0);
+  }, []);
 
   const panelStyle: React.CSSProperties = isDismissing
     ? {
@@ -152,5 +164,6 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
     handleDrawerTouchStart,
     handleDrawerTouchMove,
     handleDrawerTouchEnd,
+    handleDrawerTouchCancel,
   };
 }

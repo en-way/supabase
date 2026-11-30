@@ -22,6 +22,9 @@ import re
 import sys
 import glob
 import io
+import json
+import base64
+import subprocess
 
 if sys.platform == "win32":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
@@ -70,21 +73,22 @@ def check_3_password_reset_approval_security():
 def check_4_search_path_security():
     """断言 4: 所有 SECURITY DEFINER 存储过程 100% 显式锁死 search_path"""
     mig_files = glob.glob(os.path.join(REPO_ROOT, "supabase", "migrations", "*.sql"))
-    definer_pat = re.compile(r'CREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+public\.([a-zA-Z0-9_]+)\s*\(', re.I)
-    
-    # Check each migration that creates functions
+    search_path_pat = re.compile(r'SET\s+search_path\b', re.I)
+
     for f in mig_files:
         with open(f, "r", encoding="utf-8", errors="ignore") as fp:
-            content = fp.read()
-        lines = content.splitlines()
+            lines = fp.read().splitlines()
         for idx, line in enumerate(lines):
-            stripped = line.strip()
-            if stripped.startswith("--"):
-                continue
-            if "SECURITY DEFINER" in line:
-                # Search within surrounding 10 lines for search_path
-                context = "\n".join(lines[max(0, idx-5):min(len(lines), idx+6)])
-                assert "search_path" in context, f"迁移文件 {os.path.basename(f)}: 发现 SECURITY DEFINER 缺少 search_path 锁定: {line.strip()}"
+            code_part = line.split("--", 1)[0]
+            if re.search(r'\bSECURITY\s+DEFINER\b', code_part, re.I):
+                context_lines = [
+                    l.split("--", 1)[0]
+                    for l in lines[max(0, idx - 5):min(len(lines), idx + 6)]
+                ]
+                context = "\n".join(context_lines)
+                assert search_path_pat.search(context), (
+                    f"迁移文件 {os.path.basename(f)}: 发现 SECURITY DEFINER 缺少 search_path 锁定: {line.strip()}"
+                )
     return "已验证所有 SECURITY DEFINER 存储过程均已显式配置 search_path，防 Schema 劫持"
 
 def check_5_client_reconcile_fuses():
@@ -122,7 +126,7 @@ def check_6_keyboard_input_guard():
     return "已验证 practice 和 exam 会话 Hook 通过 useKeyboardGuard 完全隔离 input、textarea、IME 和 contenteditable"
 
 def check_7_static_security_headers():
-    """断言 7: Cloudflare Pages 静态安全头配置 (DENY/nosniff/XSS/HSTS)"""
+    """断言 7: Cloudflare Pages 静态安全头配置 (DENY/nosniff/CSP/Referrer/Permissions/COOP/CORP/HSTS)"""
     headers_path = os.path.join(REPO_ROOT, "public", "_headers")
     assert os.path.exists(headers_path), "public/_headers 不存在"
     with open(headers_path, "r", encoding="utf-8") as fp:
@@ -131,7 +135,12 @@ def check_7_static_security_headers():
     assert "X-Content-Type-Options: nosniff" in hdrs, "缺少 X-Content-Type-Options: nosniff MIME嗅探防护"
     assert "X-XSS-Protection: 1; mode=block" in hdrs, "缺少 X-XSS-Protection 跨站脚本防护"
     assert "Strict-Transport-Security" in hdrs, "缺少 HSTS 强制安全传输"
-    return "已验证 public/_headers 包含 DENY、nosniff、X-XSS-Protection 与 HSTS 生产级安全头"
+    assert "Content-Security-Policy:" in hdrs, "缺少 Content-Security-Policy 内容安全策略"
+    assert "Referrer-Policy:" in hdrs, "缺少 Referrer-Policy 防来源泄露头"
+    assert "Permissions-Policy:" in hdrs, "缺少 Permissions-Policy 权限最小化头"
+    assert "Cross-Origin-Opener-Policy: same-origin" in hdrs, "缺少 Cross-Origin-Opener-Policy 跨源隔离头"
+    assert "Cross-Origin-Resource-Policy: same-origin" in hdrs, "缺少 Cross-Origin-Resource-Policy 跨源资源隔离头"
+    return "已验证 public/_headers 包含 DENY、nosniff、CSP、Referrer-Policy、Permissions-Policy、COOP/CORP 与 HSTS 生产级安全头"
 
 def check_8_handle_new_user_quota_and_role():
     """断言 8: handle_new_user 严格将后续注册用户锁定为 student 角色"""
@@ -146,27 +155,69 @@ def check_8_handle_new_user_quota_and_role():
     assert has_role_lock, "handle_new_user 未严格执行除首个超管外默认 student 锁定"
     return "已验证 handle_new_user 在存在超级管理员后强制指派 student 角色，忽略前台参数"
 
+def _decode_jwt_role(token: str) -> str:
+    try:
+        payload_b64 = token.split(".")[1]
+        payload_b64 += "=" * (-len(payload_b64) % 4)
+        payload = json.loads(base64.urlsafe_b64decode(payload_b64).decode("utf-8"))
+        return str(payload.get("role", ""))
+    except Exception:
+        return ""
+
 def check_9_zero_secrets_in_code():
-    """断言 9: 全库跟踪源码无任何 hardcoded 密钥或凭证泄露"""
+    """断言 9: 全库跟踪源码与 CI 工作流无任何 hardcoded 密钥、JWT 或凭证泄露"""
     priv_key_pat = re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----')
-    service_role_secret_pat = re.compile(r'service_role["\']?\s*,\s*["\']?eyJ[a-zA-Z0-9_\-\.]{30,}')
-    
-    # Scan all ts/tsx/mjs/py/sql files in repo
-    for root, dirs, files in os.walk(REPO_ROOT):
-        if any(d in root for d in ["node_modules", ".next", ".git", ".temp", "scratch"]):
+    jwt_pat = re.compile(r'eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}')
+    pat_tokens = [
+        re.compile(r'\bsbp_[0-9a-f]{40}\b'),
+        re.compile(r'\bgh[pous]_[A-Za-z0-9]{36,}\b'),
+        re.compile(r'\bgithub_pat_[A-Za-z0-9_]{20,}\b'),
+    ]
+    allowed_exts = {".ts", ".tsx", ".js", ".mjs", ".py", ".sql", ".json", ".yml", ".yaml", ".sh", ".toml"}
+
+    candidate_files = []
+    try:
+        res = subprocess.run(
+            ["git", "ls-files"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        for rel in res.stdout.splitlines():
+            rel = rel.strip()
+            if not rel:
+                continue
+            ext = os.path.splitext(rel)[1].lower()
+            if ext in allowed_exts or rel.startswith(".env"):
+                candidate_files.append(os.path.join(REPO_ROOT, rel))
+    except Exception:
+        for root, dirs, files in os.walk(REPO_ROOT):
+            dirs[:] = [d for d in dirs if d not in ("node_modules", ".next", "out", ".git", ".temp", "scratch")]
+            for fname in files:
+                ext = os.path.splitext(fname)[1].lower()
+                if ext in allowed_exts:
+                    candidate_files.append(os.path.join(root, fname))
+
+    for fpath in candidate_files:
+        if not os.path.isfile(fpath):
             continue
-        for fname in files:
-            ext = os.path.splitext(fname)[1].lower()
-            if ext in [".ts", ".tsx", ".js", ".mjs", ".py", ".sql", ".json"]:
-                fpath = os.path.join(root, fname)
-                try:
-                    with open(fpath, "r", encoding="utf-8", errors="ignore") as fp:
-                        txt = fp.read()
-                    assert not priv_key_pat.search(txt), f"文件 {fname} 包含私钥格式内容"
-                    assert not service_role_secret_pat.search(txt), f"文件 {fname} 疑似泄露 service_role 真实密钥"
-                except UnicodeDecodeError:
-                    pass
-    return "已验证代码库 0 处硬编码 service_role 密钥与私钥泄露，环境变量与 Secrets 隔离生效"
+        rel_name = os.path.relpath(fpath, REPO_ROOT)
+        try:
+            with open(fpath, "r", encoding="utf-8", errors="ignore") as fp:
+                txt = fp.read()
+            assert not priv_key_pat.search(txt), f"文件 {rel_name} 包含私钥格式内容"
+            for tok_pat in pat_tokens:
+                assert not tok_pat.search(txt), f"文件 {rel_name} 包含硬编码平台令牌"
+            for m in jwt_pat.finditer(txt):
+                role = _decode_jwt_role(m.group(0))
+                assert role != "service_role", f"文件 {rel_name} 泄露 service_role JWT"
+                if role == "anon":
+                    raise AssertionError(f"文件 {rel_name} 存在硬编码 Supabase anon JWT")
+        except UnicodeDecodeError:
+            pass
+    return "已验证代码库与工作流 0 处硬编码密钥、JWT、平台令牌与私钥泄露，Secrets 隔离生效"
 
 def check_10_storage_quota_resilience():
     """断言 10: LocalStorage 具备 QuotaExceededError 优雅降级防护"""

@@ -93,29 +93,53 @@ export function AdminImportTab({
         throw new Error("JSON 格式不符合规范，缺少必要字段 (title, category_id, passages)");
       }
       const data = parsedRaw as ImportExamInput;
-      if (!data.title || !data.category_id || !Array.isArray(data.passages)) {
+      if (!data.title?.trim() || !data.category_id?.trim() || !Array.isArray(data.passages)) {
         throw new Error("JSON 格式不符合规范，缺少必要字段 (title, category_id, passages)");
       }
 
-      const categoryId = data.category_id;
+      const categoryId = data.category_id.trim();
       const passagesInput = data.passages;
+      if (passagesInput.length > 50) {
+        throw new Error("单套试卷篇章数量不得超过 50 篇");
+      }
+
+      let totalQuestionsCount = 0;
+      passagesInput.forEach((p, i) => {
+        if (!p || typeof p !== "object") {
+          throw new Error(`第 ${i + 1} 个篇章格式无效`);
+        }
+        if (p.section_type && !["reading", "cloze", "single"].includes(p.section_type)) {
+          throw new Error(`第 ${i + 1} 个篇章的 section_type 无效: ${p.section_type}`);
+        }
+        if (Array.isArray(p.questions)) {
+          totalQuestionsCount += p.questions.length;
+          if (totalQuestionsCount > 500) {
+            throw new Error("单套试卷题目总数不得超过 500 题");
+          }
+          p.questions.forEach((q, qIdx) => {
+            if (!q || typeof q !== "object" || !q.stem?.trim() || !q.correct_answer?.trim()) {
+              throw new Error(`第 ${i + 1} 篇第 ${qIdx + 1} 题缺少题干或正确答案`);
+            }
+          });
+        }
+      });
 
       setImportStatus("正在写入试卷主表...");
       const isSuper = currentRole === "super_admin";
       const approvalStatus = isSuper ? "approved" : "pending_upload";
-      const isPublished = isSuper;
 
+      // Insert as unpublished draft first so partial passage/question failures never expose an empty published exam
       const { data: examData, error: examErr } = await supabase
         .from("exams")
         .insert({
-          title: data.title,
+          title: data.title.trim(),
           category_id: categoryId,
           year: data.year || new Date().getFullYear(),
           exam_type: data.exam_type || "real",
           duration_minutes: data.duration_minutes || 75,
           total_score: data.total_score || 60,
           pass_score: data.pass_score ?? 36,
-          is_published: isPublished,
+          is_published: false,
           approval_status: approvalStatus,
           created_by: currentUserId,
         })
@@ -153,9 +177,9 @@ export function AdminImportTab({
                 passage_id: passageData.id,
                 category_id: categoryId,
                 q_type: q.q_type || "reading_item",
-                stem: q.stem || "",
+                stem: q.stem?.trim() || "",
                 options: q.options ?? [],
-                correct_answer: q.correct_answer || "",
+                correct_answer: q.correct_answer?.trim() || "",
                 explanation: q.explanation || "暂无详细解析",
                 points: q.points !== undefined && q.points !== null ? Number(q.points) : 2.0,
                 sort_order: qIdx + 1,
@@ -171,6 +195,11 @@ export function AdminImportTab({
       }
 
       if (isSuper) {
+        const { error: pubErr } = await supabase
+          .from("exams")
+          .update({ is_published: true })
+          .eq("id", createdExamId);
+        if (pubErr) throw pubErr;
         setImportStatus("✅ 试卷与题目导入成功！已由超级管理员直接发布。");
         onNotify("success", "试卷导入并自动发布成功！");
       } else {

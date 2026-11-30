@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import type { QuestionRecord } from "@/types/exam";
 
 interface AnswerSheetSectionsProps {
@@ -11,7 +12,7 @@ interface AnswerSheetSectionsProps {
   buttonSize?: "compact" | "drawer";
 }
 
-export function AnswerSheetSections({
+export const AnswerSheetSections = memo(function AnswerSheetSections({
   questions,
   answers,
   activeIndex,
@@ -99,4 +100,4 @@ export function AnswerSheetSections({
       ))}
     </div>
   );
-}
+});

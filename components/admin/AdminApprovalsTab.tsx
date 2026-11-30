@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import {
   AlertTriangle,
   Check,
@@ -19,7 +20,6 @@ import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import type { ExamRecord } from "@/types/exam";
-import { ExamDiffViewer } from "./ExamDiffViewer";
 import {
   getAdminErrorMessage,
   type ExamApprovalActionType,
@@ -29,6 +29,11 @@ import {
   type ExamSyncActionRpcResult,
 } from "./types";
 
+const ExamDiffViewer = dynamic(
+  () => import("./ExamDiffViewer").then((mod) => mod.ExamDiffViewer),
+  { ssr: false }
+);
+
 interface AdminApprovalsTabProps {
   isSuperAdmin: boolean;
   pendingExams: ExamRecord[];
@@ -36,7 +41,12 @@ interface AdminApprovalsTabProps {
   onRefresh: () => void;
   onReloadAll: () => void;
   onApprovalAction: (examId: string, actionType: ExamApprovalActionType) => void;
-  onNotify: (type: "success" | "error", text: string) => void;
+  onRetrySync?: () => void;
+  onNotify: (
+    type: "success" | "warning" | "error",
+    text: string,
+    options?: { actionLabel?: string; onAction?: () => void; persistent?: boolean }
+  ) => void;
 }
 
 const STATUS_BADGE: Record<
@@ -56,6 +66,7 @@ export function AdminApprovalsTab({
   onRefresh,
   onReloadAll,
   onApprovalAction,
+  onRetrySync,
   onNotify,
 }: AdminApprovalsTabProps) {
   const pendingEditRequests = editRequests.filter((r) => r.status === "pending");
@@ -142,20 +153,33 @@ export function AdminApprovalsTab({
           p_review_note: approveNote.trim(),
           p_force_overwrite: forceOverwrite,
           p_backup_slot: backupSlot ? Number(backupSlot) : null,
+          p_expected_proposed_hash: approvingReq.proposed_hash ?? null,
         }
       );
       if (error) throw error;
 
       const res = (rpcRaw as ExamSyncActionRpcResult | null) ?? null;
-      const syncHint = res?.sync_ok
-        ? `；边缘同步：${res.sync_message || "已触发"}`
-        : res?.sync_message
-          ? `（主表已更新，边缘同步提示：${res.sync_message}）`
+      if (res && res.sync_ok === false) {
+        onNotify(
+          "warning",
+          `已批准修改提案并写入主表（保留原 UUID），但边缘同步未触发或异常：${res.sync_message || "请手动重试边缘同步"}`,
+          onRetrySync
+            ? {
+                actionLabel: "重试边缘同步",
+                onAction: onRetrySync,
+                persistent: true,
+              }
+            : { persistent: true }
+        );
+      } else {
+        const syncHint = res?.sync_message
+          ? `；边缘同步：${res.sync_message}`
           : "";
-      onNotify(
-        "success",
-        `已批准修改提案并写入主表（保留原 UUID）${syncHint}`
-      );
+        onNotify(
+          "success",
+          `已批准修改提案并写入主表（保留原 UUID）${syncHint}`
+        );
+      }
       setApprovingReq(null);
       setExpandedRequestId(null);
       setBundleByExamId((prev) => {
@@ -194,12 +218,18 @@ export function AdminApprovalsTab({
     if (!window.confirm("确定要撤回这条待审修改提案吗？")) return;
     setWithdrawingId(req.id);
     try {
-      const { error } = await supabase
+      const { data: withdrawnRows, error } = await supabase
         .from("exam_edit_requests")
         .update({ status: "withdrawn", updated_at: new Date().toISOString() })
         .eq("id", req.id)
-        .eq("status", "pending");
+        .eq("status", "pending")
+        .select("id");
       if (error) throw error;
+      if (!withdrawnRows || withdrawnRows.length === 0) {
+        onNotify("warning", "该提案已被审批或处理，无法撤回");
+        onReloadAll();
+        return;
+      }
       onNotify("success", "已成功撤回修改提案");
       onReloadAll();
     } catch (err: unknown) {

@@ -1,20 +1,28 @@
 "use client";
 
 import React, { useEffect } from "react";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import MobileTabBar from "@/components/MobileTabBar";
-import DictionaryPopover from "@/components/DictionaryPopover";
+
+const DictionaryPopover = dynamic(
+  () => import("@/components/DictionaryPopover"),
+  { ssr: false }
+);
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isLogin =
     pathname === "/login" || pathname === "/login/" || pathname?.startsWith("/login");
+  const isAdmin =
+    pathname === "/admin" || pathname === "/admin/" || pathname?.startsWith("/admin");
   const isExam =
     pathname === "/exam" || pathname === "/exam/" || pathname?.startsWith("/exam");
   const isPractice =
     pathname === "/practice" || pathname === "/practice/" || pathname?.startsWith("/practice");
   const isImmersive = Boolean(isLogin || isExam || isPractice);
+  const enableDictionary = !isLogin && !isAdmin;
 
   useEffect(() => {
     document.body.dataset.chrome = isImmersive ? "immersive" : "default";
@@ -36,7 +44,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <MobileTabBar />
-      <DictionaryPopover />
+      {enableDictionary && <DictionaryPopover />}
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Activity,
   Crown,
@@ -18,6 +18,8 @@ import { formatRelativeTime, isUserOnline } from "./types";
 
 interface AdminUsersTabProps {
   userList: UserProfile[];
+  totalUsersCount?: number;
+  totalStudentsCount?: number;
   onlineCount: number;
   maxStudentsLimit: number;
   pendingPasswordCount: number;
@@ -30,6 +32,8 @@ interface AdminUsersTabProps {
 
 export function AdminUsersTab({
   userList,
+  totalUsersCount,
+  totalStudentsCount,
   onlineCount,
   maxStudentsLimit,
   pendingPasswordCount,
@@ -42,28 +46,35 @@ export function AdminUsersTab({
   const [userSortOrder, setUserSortOrder] = useState<"active_desc" | "created_desc">("active_desc");
   const [userSearchTerm, setUserSearchTerm] = useState("");
 
-  const sortedUsers = [...userList].sort((a, b) => {
-    const aOnline = isUserOnline(a);
-    const bOnline = isUserOnline(b);
-    if (userSortOrder === "active_desc") {
-      if (aOnline && !bOnline) return -1;
-      if (!aOnline && bOnline) return 1;
-      const aTime = a.last_active_at ? new Date(a.last_active_at).getTime() : 0;
-      const bTime = b.last_active_at ? new Date(b.last_active_at).getTime() : 0;
-      return bTime - aTime;
-    }
-    const aCreated = a.created_at ? new Date(a.created_at).getTime() : 0;
-    const bCreated = b.created_at ? new Date(b.created_at).getTime() : 0;
-    return bCreated - aCreated;
-  });
-
-  const filteredUsers = sortedUsers.filter((u) => {
-    if (!userSearchTerm.trim()) return true;
+  const filteredUsers = useMemo(() => {
     const term = userSearchTerm.trim().toLowerCase();
-    const matchUsername = u.username?.toLowerCase().includes(term);
-    const matchNickname = u.nickname?.toLowerCase().includes(term);
-    return matchUsername || matchNickname;
-  });
+    const matched = term
+      ? userList.filter(
+          (u) =>
+            u.username?.toLowerCase().includes(term) ||
+            u.nickname?.toLowerCase().includes(term)
+        )
+      : [...userList];
+
+    return matched.sort((a, b) => {
+      if (userSortOrder === "active_desc") {
+        const aOnline = isUserOnline(a);
+        const bOnline = isUserOnline(b);
+        if (aOnline && !bOnline) return -1;
+        if (!aOnline && bOnline) return 1;
+        const aTime = a.last_active_at ? new Date(a.last_active_at).getTime() : 0;
+        const bTime = b.last_active_at ? new Date(b.last_active_at).getTime() : 0;
+        return bTime - aTime;
+      }
+      const aCreated = a.created_at ? new Date(a.created_at).getTime() : 0;
+      const bCreated = b.created_at ? new Date(b.created_at).getTime() : 0;
+      return bCreated - aCreated;
+    });
+  }, [userList, userSearchTerm, userSortOrder]);
+
+  const displayedTotalUsers = totalUsersCount ?? userList.length;
+  const displayedStudentCount =
+    totalStudentsCount ?? userList.filter((u) => u.role === "student").length;
 
   return (
     <div className="space-y-5">
@@ -84,8 +95,8 @@ export function AdminUsersTab({
                 {onlineCount || userList.filter(isUserOnline).length}{" "}
                 <span className="text-xs font-medium text-fg-muted font-sans">人活跃在线</span>
               </div>
-              <p className="text-[10px] text-emerald-700/80">
-                ⚡ 5分钟轻量活跃打点 · 0 长连接消耗 (0/200)
+              <p className="text-[10px] text-success/80">
+                ⚡ 20分钟轻量活跃打点 · 0 长连接消耗 (0/200)
               </p>
             </div>
             <div className="w-10 h-10 rounded-xl bg-success-soft text-success flex items-center justify-center font-bold">
@@ -98,7 +109,7 @@ export function AdminUsersTab({
             <div className="space-y-1">
               <span className="text-xs font-bold text-fg-muted">已注册学员</span>
               <div className="text-2xl font-black text-fg font-mono tracking-tight">
-                {userList.filter((u) => u.role === "student").length}
+                {displayedStudentCount}
                 {maxStudentsLimit > 0 && (
                   <span className="text-xs font-normal text-fg-subtle font-sans">
                     {" "}
@@ -107,7 +118,7 @@ export function AdminUsersTab({
                 )}
               </div>
               <p className="text-[10px] text-fg-subtle">
-                全站总账号: {userList.length} 人 (含管理特权席位)
+                全站总账号: {displayedTotalUsers} 人 (含管理特权席位)
               </p>
             </div>
             <div className="w-10 h-10 rounded-xl bg-primary-soft text-primary flex items-center justify-center font-bold">
@@ -174,8 +185,8 @@ export function AdminUsersTab({
               onClick={() => setUserSortOrder("active_desc")}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
                 userSortOrder === "active_desc"
-                  ? "bg-white text-slate-900 shadow-xs"
-                  : "text-fg-muted"
+                  ? "bg-surface text-fg shadow-xs"
+                  : "text-fg-muted hover:text-fg"
               }`}
             >
               按在线时间
@@ -184,8 +195,8 @@ export function AdminUsersTab({
               onClick={() => setUserSortOrder("created_desc")}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
                 userSortOrder === "created_desc"
-                  ? "bg-white text-slate-900 shadow-xs"
-                  : "text-fg-muted"
+                  ? "bg-surface text-fg shadow-xs"
+                  : "text-fg-muted hover:text-fg"
               }`}
             >
               按注册时间

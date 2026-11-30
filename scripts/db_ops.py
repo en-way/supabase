@@ -1,30 +1,43 @@
 import os
+import re
 import sys
 import glob
 import json
+import time
 import urllib.request
 import urllib.error
 
 def load_env():
     env_vars = {}
-    env_path = os.path.join(os.path.dirname(__file__), '..', '.env')
-    if os.path.exists(env_path):
-        with open(env_path, 'r', encoding='utf-8') as f:
-            for line in f:
-                line = line.strip()
-                if line and not line.startswith('#') and '=' in line:
-                    k, v = line.split('=', 1)
-                    env_vars[k.strip()] = v.strip()
+    root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+    for fname in ('.env', '.env.local'):
+        env_path = os.path.join(root_dir, fname)
+        if os.path.exists(env_path):
+            with open(env_path, 'r', encoding='utf-8') as f:
+                for line in f:
+                    line = line.strip()
+                    if line and not line.startswith('#') and '=' in line:
+                        k, v = line.split('=', 1)
+                        v = v.strip().strip('"').strip("'")
+                        env_vars[k.strip()] = v
+    for k, v in os.environ.items():
+        if k not in env_vars or not env_vars[k]:
+            env_vars[k] = v
     return env_vars
 
 ENV = load_env()
-PROJECT_REF = ENV.get('SUPABASE_PROJECT_REF', 'pghybspsjtzihpzpahcf')
-ACCESS_TOKEN = ENV.get('SUPABASE_ACCESS_TOKEN', '')
-
-import time
+PROJECT_REF = ENV.get('SUPABASE_PROJECT_REF', '').strip()
+if not PROJECT_REF:
+    supa_url = ENV.get('SUPABASE_URL') or ENV.get('NEXT_PUBLIC_SUPABASE_URL') or ''
+    m = re.match(r'^https://([a-z0-9-]+)\.supabase\.co', supa_url)
+    if m:
+        PROJECT_REF = m.group(1)
+ACCESS_TOKEN = ENV.get('SUPABASE_ACCESS_TOKEN', '').strip()
 
 def run_sql(query: str):
     """Execute raw SQL against Supabase project using the Management API."""
+    if not PROJECT_REF or not ACCESS_TOKEN:
+        raise RuntimeError("Missing SUPABASE_PROJECT_REF or SUPABASE_ACCESS_TOKEN in .env / environment.")
     url = f"https://api.supabase.com/v1/projects/{PROJECT_REF}/database/query"
     for attempt in range(5):
         try:
@@ -42,8 +55,8 @@ def run_sql(query: str):
         except urllib.error.HTTPError as e:
             error_body = e.read().decode('utf-8')
             raise RuntimeError(f"HTTP {e.code}: {error_body}")
-        except Exception as e:
-            if attempt == 3:
+        except Exception:
+            if attempt == 4:
                 raise
             time.sleep(1.5)
 
@@ -120,8 +133,11 @@ def apply_migrations():
         print("No migration files found in supabase/migrations/.")
         return
 
+    mig_name_re = re.compile(r'^[0-9]{14}_[a-zA-Z0-9_]+\.sql$')
     for fpath in files:
         fname = os.path.basename(fpath)
+        if not mig_name_re.match(fname):
+            raise ValueError(f"Invalid migration filename format: {fname}")
         version = fname.split('_')[0]
         if version in applied:
             print(f"Skipping already applied: {fname}")
@@ -134,10 +150,12 @@ def apply_migrations():
         # Run migration SQL
         run_sql(sql_content)
 
-        # Record migration
+        # Record migration (escape single quotes defensively)
+        safe_version = version.replace("'", "''")
+        safe_fname = fname.replace("'", "''")
         record_sql = f"""
         INSERT INTO supabase_migrations.schema_migrations (version, name)
-        VALUES ('{version}', '{fname}')
+        VALUES ('{safe_version}', '{safe_fname}')
         ON CONFLICT (version) DO NOTHING;
         """
         run_sql(record_sql)

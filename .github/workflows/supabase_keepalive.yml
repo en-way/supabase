@@ -6,10 +6,13 @@ on:
     - cron: '0 4 */3 * *'
   workflow_dispatch: # Allows one-click manual test from GitHub Actions tab
 
+permissions: {}
+
 jobs:
   keepalive:
     name: Heartbeat Ping
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions: {}
     steps:
       - name: Ping Supabase PostgreSQL Database
@@ -23,7 +26,7 @@ jobs:
           fi
 
           echo "Sending lightweight keepalive query to Supabase..."
-          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+          HTTP_STATUS=$(curl -s --connect-timeout 10 --max-time 30 -o /dev/null -w "%{http_code}" \
             -H "apikey: $SUPABASE_ANON_KEY" \
             -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
             "$SUPABASE_URL/rest/v1/system_settings?select=id&limit=1")

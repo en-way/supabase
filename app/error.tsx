@@ -24,10 +24,15 @@ export default function GlobalError({
 
     // Auto-heal when a new version was deployed and old chunks return 404
     if (isChunkError && typeof window !== "undefined") {
-      const lastReload = Number(sessionStorage.getItem("enway_chunk_reload_ts") || "0");
+      let lastReload = 0;
+      try {
+        lastReload = Number(sessionStorage.getItem("enway_chunk_reload_ts") || "0");
+      } catch {}
       if (Date.now() - lastReload > 8000) {
         setIsAutoReloading(true);
-        sessionStorage.setItem("enway_chunk_reload_ts", String(Date.now()));
+        try {
+          sessionStorage.setItem("enway_chunk_reload_ts", String(Date.now()));
+        } catch {}
         const timer = setTimeout(() => {
           window.location.reload();
         }, 1200);

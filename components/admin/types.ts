@@ -11,8 +11,11 @@ export type AdminTab =
   | "settings";
 
 export interface AdminNotice {
-  type: "success" | "error";
+  type: "success" | "warning" | "error";
   text: string;
+  actionLabel?: string;
+  onAction?: () => void;
+  persistent?: boolean;
 }
 
 export interface AdminSettingsState {
@@ -142,6 +145,7 @@ export interface ExamEditRequestRecord {
   submitted_by: string;
   status: ExamEditRequestStatus;
   proposed_payload: CanonicalExamPayload;
+  proposed_hash?: string | null;
   base_hash: string;
   change_summary: string;
   reviewed_by?: string | null;

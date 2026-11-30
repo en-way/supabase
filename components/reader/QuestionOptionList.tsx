@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import type { QuestionOption } from "@/types/exam";
 import { CheckCircle2, XCircle } from "lucide-react";
 
@@ -13,7 +14,7 @@ interface QuestionOptionListProps {
   showCheckIcons?: boolean;
 }
 
-export function QuestionOptionList({
+export const QuestionOptionList = memo(function QuestionOptionList({
   options,
   selectedAnswer,
   correctAnswer,
@@ -115,4 +116,4 @@ export function QuestionOptionList({
       })}
     </div>
   );
-}
+});

@@ -1,5 +1,7 @@
 import type { ExamCardStats, LocalLearningState } from "@/types/storage";
 
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
 // ------------------- Exam Card Summary Statistics -------------------
 export function getExamCardStats(
   examId: string,
@@ -7,8 +9,19 @@ export function getExamCardStats(
   examQuestionCount: number,
   localState: LocalLearningState | null
 ): ExamCardStats {
-  const result = localState?.examResults?.[examId];
-  const practice = localState?.practiceDrafts?.[examId];
+  const safeKey = Boolean(examId) && !FORBIDDEN_KEYS.has(examId);
+  const result =
+    safeKey &&
+    localState?.examResults &&
+    Object.prototype.hasOwnProperty.call(localState.examResults, examId)
+      ? localState.examResults[examId]
+      : undefined;
+  const practice =
+    safeKey &&
+    localState?.practiceDrafts &&
+    Object.prototype.hasOwnProperty.call(localState.practiceDrafts, examId)
+      ? localState.practiceDrafts[examId]
+      : undefined;
 
   let hasExamRecord = false;
   let examScore = 0;

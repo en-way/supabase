@@ -27,6 +27,44 @@ function getErrorMessage(err: unknown, fallback: string): string {
 
 // ------------------- Cloud Backup & Restore via Supabase 1GB Storage -------------------
 
+const MAX_COMPRESSED_BACKUP_BYTES = 2 * 1024 * 1024;
+const MAX_DECOMPRESSED_BACKUP_BYTES = 5 * 1024 * 1024;
+
+let activeUploadPromise: Promise<CloudBackupActionResult> | null = null;
+let activeDownloadPromise: Promise<CloudBackupActionResult> | null = null;
+
+async function readStreamWithLimit(
+  stream: ReadableStream<Uint8Array>,
+  maxBytes: number
+): Promise<string> {
+  const reader = stream.getReader();
+  const decoder = new TextDecoder("utf-8");
+  const chunks: string[] = [];
+  let totalBytes = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBytes) {
+        try {
+          await reader.cancel("Backup payload exceeds decompressed size limit");
+        } catch {}
+        throw new Error("CLOUD_BACKUP_TOO_LARGE");
+      }
+      chunks.push(decoder.decode(value, { stream: true }));
+    }
+    chunks.push(decoder.decode());
+    return chunks.join("");
+  } finally {
+    try {
+      reader.releaseLock();
+    } catch {}
+  }
+}
+
 /**
  * 提取去除了瞬态草稿（examDrafts / practiceDrafts）的纯净研习数据，
  * 保证数据指纹在跨设备比对时的纯粹性与稳定性。
@@ -69,6 +107,16 @@ export function getSanitizedLearningBackup(state: LocalLearningState): Sanitized
 }
 
 export async function uploadBackupToCloud(): Promise<CloudBackupActionResult> {
+  if (activeUploadPromise) {
+    return activeUploadPromise;
+  }
+  activeUploadPromise = executeUploadBackupToCloud().finally(() => {
+    activeUploadPromise = null;
+  });
+  return activeUploadPromise;
+}
+
+async function executeUploadBackupToCloud(): Promise<CloudBackupActionResult> {
   try {
     // Use getSession() (reads local JWT) instead of getUser() (triggers a network request)
     const { data: { session }, error: sessionErr } = await supabase.auth.getSession();
@@ -76,7 +124,11 @@ export async function uploadBackupToCloud(): Promise<CloudBackupActionResult> {
       return { success: false, error: "未登录，无法备份到云端" };
     }
     const user = session.user;
-    if (!getLastLocalUserId()) {
+    const lastLocalUid = getLastLocalUserId();
+    if (lastLocalUid && lastLocalUid !== user.id) {
+      return { success: false, error: "账号切换尚未完成，已拦截跨账号覆盖云端备份" };
+    }
+    if (!lastLocalUid) {
       setLastLocalUserId(user.id);
     }
 
@@ -101,15 +153,17 @@ export async function uploadBackupToCloud(): Promise<CloudBackupActionResult> {
     }
 
     const jsonString = JSON.stringify(cleanBackupState);
+    const plainBlob = new Blob([jsonString], { type: "application/json" });
+    if (plainBlob.size > MAX_DECOMPRESSED_BACKUP_BYTES) {
+      return { success: false, error: "本地存档体积超出 5MB 安全上限，无法上传" };
+    }
 
     // 🗜️ Free Quota Optimization: Native Gzip compression before uploading to Storage Bucket
     let blob: Blob;
     let usedGzip = false;
     if (typeof CompressionStream !== "undefined") {
       try {
-        const stream = new Blob([jsonString], { type: "application/json" })
-          .stream()
-          .pipeThrough(new CompressionStream("gzip"));
+        const stream = plainBlob.stream().pipeThrough(new CompressionStream("gzip"));
         const rawBlob = await new Response(stream).blob();
         blob = new Blob([await rawBlob.arrayBuffer()], { type: "application/json" });
         usedGzip = true;
@@ -118,10 +172,14 @@ export async function uploadBackupToCloud(): Promise<CloudBackupActionResult> {
           "[Storage Backup] CompressionStream gzip failed, falling back to plain JSON:",
           gzipErr
         );
-        blob = new Blob([jsonString], { type: "application/json" });
+        blob = plainBlob;
       }
     } else {
-      blob = new Blob([jsonString], { type: "application/json" });
+      blob = plainBlob;
+    }
+
+    if (usedGzip && blob.size > MAX_COMPRESSED_BACKUP_BYTES) {
+      return { success: false, error: "压缩后的云端备份超出 2MB 安全上限，无法上传" };
     }
 
     const filePath = `${user.id}/backup.json`;
@@ -180,6 +238,16 @@ export async function uploadBackupToCloud(): Promise<CloudBackupActionResult> {
 }
 
 export async function downloadBackupFromCloud(): Promise<CloudBackupActionResult> {
+  if (activeDownloadPromise) {
+    return activeDownloadPromise;
+  }
+  activeDownloadPromise = executeDownloadBackupFromCloud().finally(() => {
+    activeDownloadPromise = null;
+  });
+  return activeDownloadPromise;
+}
+
+async function executeDownloadBackupFromCloud(): Promise<CloudBackupActionResult> {
   try {
     // Use getSession() (reads local JWT cache) first to avoid unnecessary network latency/errors
     const { data: { session } } = await supabase.auth.getSession();
@@ -241,11 +309,15 @@ export async function downloadBackupFromCloud(): Promise<CloudBackupActionResult
       };
     }
 
-    // 🗜️ Smart decompression: auto-detects gzip magic bytes 0x1f 0x8b, fully backward-compatible
+    // 🗜️ Smart decompression: auto-detects gzip magic bytes 0x1f 0x8b, with streaming byte caps (Gzip Bomb protection)
     let text = "";
     const buffer = await fileBlob.slice(0, 2).arrayBuffer();
     const header = new Uint8Array(buffer);
     const isGzip = header[0] === 0x1f && header[1] === 0x8b;
+
+    if (fileBlob.size > (isGzip ? MAX_COMPRESSED_BACKUP_BYTES : MAX_DECOMPRESSED_BACKUP_BYTES)) {
+      return { success: false, error: "云端备份文件体积超出安全上限，已中止下载恢复" };
+    }
 
     if (isGzip) {
       if (typeof DecompressionStream === "undefined") {
@@ -253,12 +325,15 @@ export async function downloadBackupFromCloud(): Promise<CloudBackupActionResult
       }
       try {
         const stream = fileBlob.stream().pipeThrough(new DecompressionStream("gzip"));
-        text = await new Response(stream).text();
-      } catch {
+        text = await readStreamWithLimit(stream, MAX_DECOMPRESSED_BACKUP_BYTES);
+      } catch (decompErr: unknown) {
+        if (decompErr instanceof Error && decompErr.message === "CLOUD_BACKUP_TOO_LARGE") {
+          return { success: false, error: "云端备份解压后体积超过 5MB 安全上限，已中止恢复" };
+        }
         return { success: false, error: "云端备份文件解压失败或已损坏" };
       }
     } else {
-      text = await fileBlob.text();
+      text = await readStreamWithLimit(fileBlob.stream(), MAX_DECOMPRESSED_BACKUP_BYTES);
     }
 
     if (!text) {
@@ -302,19 +377,23 @@ export async function downloadBackupFromCloud(): Promise<CloudBackupActionResult
       };
     }
 
-    // Merge local unfinished exam/practice drafts so cloud restore never wipes in-progress work
+    // Re-read fresh local state right before merge so drafts edited during network download are preserved
+    const freshLocal = getLocalState();
     const mergedState: LocalLearningState = {
       ...normalizedCloudState,
       examDrafts: {
         ...(normalizedCloudState.examDrafts || {}),
-        ...(currentLocal.examDrafts || {}),
+        ...(freshLocal.examDrafts || {}),
       },
       practiceDrafts: {
         ...(normalizedCloudState.practiceDrafts || {}),
-        ...(currentLocal.practiceDrafts || {}),
+        ...(freshLocal.practiceDrafts || {}),
       },
     };
-    saveLocalState(mergedState);
+    const saved = saveLocalState(mergedState);
+    if (!saved) {
+      return { success: false, error: "浏览器本地存储空间已满，无法保存拉取的云端备份" };
+    }
 
     // 若云端元数据缺失指纹，异步回填
     if (!cloudInfo.dataHash) {

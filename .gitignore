@@ -1,5 +1,11 @@
 .env
 .env.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pyc
 .temp/
 *.log
 __pycache__/
@@ -61,5 +67,4 @@ scripts/*.txt
 scripts/*.json
 
 # Tracked core utility exceptions matching prefix rules above
-!scripts/clean_explanations.py
 !scripts/audit_design_tokens.py

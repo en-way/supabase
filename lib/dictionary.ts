@@ -25,6 +25,13 @@ const POS_SPLIT_RE =
 const POS_LOOKAHEAD_STR =
   "(?:n|v|vt|vi|a|adj|adv|prep|conj|pron|art|num|int|interj|aux|modal|pl|abbr)\\.";
 
+const DOMAIN_SEGMENT_RE = new RegExp(
+  `${NICHE_DOMAIN_TAG_RE.source}[^;；]*?(?=\\s+${POS_LOOKAHEAD_STR}|[;；]|$)`,
+  "gi"
+);
+
+const TRAILING_ORPHAN_POS_RE = new RegExp(`(?:^|\\s)${POS_LOOKAHEAD_STR}$`, "i");
+
 function cleanAndSplitSingleDefinition(rawSegment: string): FormattedDefinitionLine[] {
   const cleaned = rawSegment
     .replace(/\\r\\n|\\r|\\n/g, " ")
@@ -36,20 +43,15 @@ function cleanAndSplitSingleDefinition(rawSegment: string): FormattedDefinitionL
   if (!cleaned) return [];
 
   // Remove niche domain-tagged sub-segments up to the next POS tag, semicolon, or end
-  const domainSegmentRe = new RegExp(
-    `${NICHE_DOMAIN_TAG_RE.source}[^;；]*?(?=\\s+${POS_LOOKAHEAD_STR}|[;；]|$)`,
-    "gi"
-  );
   let filtered = cleaned
-    .replace(domainSegmentRe, "")
+    .replace(DOMAIN_SEGMENT_RE, "")
     .replace(/[;；,\s]+$/g, "")
     .replace(/\s+/g, " ")
     .trim();
 
   // Drop trailing orphaned POS marker left behind after stripping its domain segment (e.g. "art.")
-  const trailingOrphanPosRe = new RegExp(`(?:^|\\s)${POS_LOOKAHEAD_STR}$`, "i");
   filtered = filtered
-    .replace(trailingOrphanPosRe, "")
+    .replace(TRAILING_ORPHAN_POS_RE, "")
     .replace(/[;；,\s]+$/g, "")
     .trim();
 
@@ -134,7 +136,7 @@ let legacyCacheCleaned = false;
 
 const resolvedWordCache = new Map<string, DictEntry>();
 const loadedLetterPacks = new Map<string, Record<string, RawDictValue>>();
-const pendingLetterFetches: Record<string, Promise<Record<string, RawDictValue> | null> | undefined> = {};
+const pendingLetterFetches = new Map<string, Promise<Record<string, RawDictValue> | null>>();
 
 function hasCacheStorage(): boolean {
   return typeof window !== "undefined" && "caches" in window;
@@ -238,7 +240,7 @@ export function getAudioUrls(word: string) {
  */
 export async function loadLetterPack(letter: string): Promise<Record<string, RawDictValue> | null> {
   const char = letter.toLowerCase();
-  if (char < "a" || char > "z") return null;
+  if (!/^[a-z]$/.test(char)) return null;
 
   const cached = loadedLetterPacks.get(char);
   if (cached) {
@@ -247,7 +249,7 @@ export async function loadLetterPack(letter: string): Promise<Record<string, Raw
     return cached;
   }
 
-  const pending = pendingLetterFetches[char];
+  const pending = pendingLetterFetches.get(char);
   if (pending) {
     return pending;
   }
@@ -295,11 +297,11 @@ export async function loadLetterPack(letter: string): Promise<Record<string, Raw
       console.warn(`[Dict] Failed to load shard ${url}:`, err);
       return null;
     } finally {
-      delete pendingLetterFetches[char];
+      pendingLetterFetches.delete(char);
     }
   })();
 
-  pendingLetterFetches[char] = task;
+  pendingLetterFetches.set(char, task);
   return task;
 }
 

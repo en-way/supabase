@@ -5,8 +5,9 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { User as AuthUser } from "@supabase/supabase-js";
-import { AlertCircle, CheckCircle2, KeyRound, Shield } from "lucide-react";
+import { AlertCircle, CheckCircle2, KeyRound, Shield, X } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { getSafeAnnouncementHref } from "@/lib/safeUrl";
 import {
   fetchAnalyticsSnapshot,
   refreshAnalyticsSnapshot,
@@ -100,9 +101,12 @@ export default function AdminPage() {
 
   const [exams, setExams] = useState<ExamRecord[]>([]);
   const [userList, setUserList] = useState<UserProfile[]>([]);
+  const [totalUsersCount, setTotalUsersCount] = useState<number>(0);
+  const [totalStudentsCount, setTotalStudentsCount] = useState<number>(0);
   const [pendingExams, setPendingExams] = useState<ExamRecord[]>([]);
   const [editRequests, setEditRequests] = useState<ExamEditRequestRecord[]>([]);
   const [onlineCount, setOnlineCount] = useState<number>(0);
+  const [isSyncingCloudflare, setIsSyncingCloudflare] = useState<boolean>(false);
 
   const [serverSettings, setServerSettings] = useState<AdminSettingsState>(DEFAULT_SETTINGS);
   const [serverAnnouncement, setServerAnnouncement] =
@@ -141,18 +145,59 @@ export default function AdminPage() {
   const [snapshotExam, setSnapshotExam] = useState<ExamRecord | null>(null);
   const mountedRef = useRef(true);
 
-  const showNotification = useCallback((type: "success" | "error", text: string) => {
-    setNotice({ type, text });
-    if (noticeTimerRef.current) {
-      clearTimeout(noticeTimerRef.current);
-    }
-    noticeTimerRef.current = setTimeout(() => {
-      if (mountedRef.current) {
-        setNotice(null);
+  const showNotification = useCallback(
+    (
+      type: "success" | "warning" | "error",
+      text: string,
+      options?: { actionLabel?: string; onAction?: () => void; persistent?: boolean }
+    ) => {
+      if (noticeTimerRef.current) {
+        clearTimeout(noticeTimerRef.current);
+        noticeTimerRef.current = null;
       }
-      noticeTimerRef.current = null;
-    }, 3000);
-  }, []);
+      setNotice({
+        type,
+        text,
+        actionLabel: options?.actionLabel,
+        onAction: options?.onAction,
+        persistent: options?.persistent,
+      });
+      if (!options?.persistent) {
+        noticeTimerRef.current = setTimeout(() => {
+          if (mountedRef.current) {
+            setNotice(null);
+          }
+          noticeTimerRef.current = null;
+        }, type === "success" ? 3000 : 5500);
+      }
+    },
+    []
+  );
+
+  const handleManualCloudflareSync = useCallback(async () => {
+    if (isSyncingCloudflare) return;
+    setIsSyncingCloudflare(true);
+    try {
+      const { data, error } = await supabase.rpc("sync_exams_to_cloudflare");
+      if (error) throw error;
+      const msg = typeof data === "string" && data ? data : "已触发边缘同步";
+      const isSkipped = msg.includes("已跳过");
+      showNotification(
+        isSkipped ? "warning" : "success",
+        `Cloudflare 边缘同步：${msg}`,
+        isSkipped ? { persistent: false } : undefined
+      );
+    } catch (err: unknown) {
+      showNotification(
+        "error",
+        `边缘同步触发失败: ${getAdminErrorMessage(err, "未知错误")}`
+      );
+    } finally {
+      if (mountedRef.current) {
+        setIsSyncingCloudflare(false);
+      }
+    }
+  }, [isSyncingCloudflare, showNotification]);
 
   useEffect(() => {
     const handleSentinelAlert = (e: Event) => {
@@ -193,7 +238,7 @@ export default function AdminPage() {
       const { data, error } = await supabase
         .from("exam_edit_requests")
         .select(
-          "id, exam_id, submitted_by, status, proposed_payload, base_hash, change_summary, reviewed_by, review_note, reviewed_at, created_at, updated_at, exams(id, title, category_id, year), submitter:profiles!exam_edit_requests_submitted_by_fkey(username, nickname)"
+          "id, exam_id, submitted_by, status, proposed_payload, proposed_hash, base_hash, change_summary, reviewed_by, review_note, reviewed_at, created_at, updated_at, exams(id, title, category_id, year), submitter:profiles!exam_edit_requests_submitted_by_fkey(username, nickname)"
         )
         .order("created_at", { ascending: false })
         .limit(100);
@@ -220,7 +265,7 @@ export default function AdminPage() {
 
   const loadUsers = useCallback(async () => {
     const activeWindowAgo = new Date(Date.now() - 20 * 60 * 1000).toISOString();
-    const [usersRes, onlineRes] = await Promise.all([
+    const [usersRes, onlineRes, totalRes, studentsRes] = await Promise.all([
       supabase
         .from("profiles")
         .select("id, username, nickname, role, last_active_at, created_at")
@@ -230,10 +275,26 @@ export default function AdminPage() {
         .from("profiles")
         .select("id", { count: "exact", head: true })
         .gte("last_active_at", activeWindowAgo),
+      supabase
+        .from("profiles")
+        .select("id", { count: "exact", head: true }),
+      supabase
+        .from("profiles")
+        .select("id", { count: "exact", head: true })
+        .eq("role", "student"),
     ]);
     if (!mountedRef.current) return;
-    if (usersRes.data) setUserList(usersRes.data as UserProfile[]);
+    if (usersRes.data) {
+      const rows = usersRes.data as UserProfile[];
+      setUserList(rows);
+      if (typeof totalRes.count !== "number") setTotalUsersCount(rows.length);
+      if (typeof studentsRes.count !== "number") {
+        setTotalStudentsCount(rows.filter((u) => u.role === "student").length);
+      }
+    }
     if (typeof onlineRes.count === "number") setOnlineCount(onlineRes.count);
+    if (typeof totalRes.count === "number") setTotalUsersCount(totalRes.count);
+    if (typeof studentsRes.count === "number") setTotalStudentsCount(studentsRes.count);
   }, []);
 
   const loadPasswordRequests = useCallback(async () => {
@@ -298,7 +359,7 @@ export default function AdminPage() {
       } = await supabase.auth.getSession();
       const user = session?.user || null;
       if (!user) {
-        router.replace("/login");
+        router.replace("/login/");
         return;
       }
       if (!mountedRef.current) return;
@@ -510,6 +571,11 @@ export default function AdminPage() {
       showNotification("error", "公告正文不能为空！无法发布开启中的全站公告。若需清空下架，请点击【一键清空并下架】。");
       return;
     }
+    const rawLinkUrl = announcementSettings.linkUrl.trim();
+    if (rawLinkUrl && !getSafeAnnouncementHref(rawLinkUrl)) {
+      showNotification("error", "公告跳转链接格式无效，仅支持以 / 开头的站内路径或 http(s):// 外链。");
+      return;
+    }
     setIsSavingAnnouncement(true);
     try {
       const { error } = await supabase.rpc("super_admin_update_announcement", {
@@ -517,7 +583,7 @@ export default function AdminPage() {
         p_text: announcementSettings.text.trim(),
         p_type: announcementSettings.type,
         p_link_text: announcementSettings.linkText.trim(),
-        p_link_url: announcementSettings.linkUrl.trim(),
+        p_link_url: rawLinkUrl,
       });
       if (error) throw error;
       showNotification("success", "全站公告已成功保存并同步！");
@@ -569,18 +635,42 @@ export default function AdminPage() {
       {/* Notice Banner */}
       {notice && (
         <div
-          className={`p-3.5 rounded-xl border text-xs font-medium flex items-center gap-2 ${
+          className={`p-3.5 rounded-xl border text-xs font-medium flex flex-wrap items-center justify-between gap-3 ${
             notice.type === "success"
               ? "bg-success-soft border-success/30 text-success"
-              : "bg-danger-soft border-danger/30 text-danger"
+              : notice.type === "warning"
+                ? "bg-warning-soft border-warning/30 text-warning"
+                : "bg-danger-soft border-danger/30 text-danger"
           }`}
         >
-          {notice.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
-          ) : (
-            <AlertCircle className="w-4 h-4 shrink-0" />
-          )}
-          <span>{notice.text}</span>
+          <div className="flex items-center gap-2 min-w-0">
+            {notice.type === "success" ? (
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+            ) : (
+              <AlertCircle className="w-4 h-4 shrink-0" />
+            )}
+            <span className="break-words">{notice.text}</span>
+          </div>
+          <div className="flex items-center gap-2 shrink-0 ml-auto">
+            {notice.actionLabel && notice.onAction && (
+              <button
+                type="button"
+                onClick={notice.onAction}
+                disabled={isSyncingCloudflare}
+                className="px-3 py-1 rounded-lg bg-surface border border-current/25 font-bold text-xs hover:opacity-90 disabled:opacity-50 transition-opacity"
+              >
+                {isSyncingCloudflare ? "同步中..." : notice.actionLabel}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setNotice(null)}
+              aria-label="关闭通知"
+              className="p-1 rounded-md opacity-70 hover:opacity-100 transition-opacity"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       )}
 
@@ -694,7 +784,7 @@ export default function AdminPage() {
                     : "text-fg-muted hover:text-fg"
                 }`}
               >
-                学员与考务 ({userList.length})
+                学员与考务 ({totalUsersCount || userList.length})
               </button>
 
               <button
@@ -716,6 +806,8 @@ export default function AdminPage() {
         <AdminExamsTab
           exams={exams}
           isSuperAdmin={isSuperAdmin}
+          isSyncingCloudflare={isSyncingCloudflare}
+          onManualSync={isSuperAdmin ? handleManualCloudflareSync : undefined}
           onOpenEdit={(exam) => setEditingExam(exam)}
           onOpenSnapshots={isSuperAdmin ? (exam) => setSnapshotExam(exam) : undefined}
           onTogglePublish={handleTogglePublish}
@@ -738,6 +830,7 @@ export default function AdminPage() {
             loadEditRequests();
           }}
           onApprovalAction={handleApprovalAction}
+          onRetrySync={handleManualCloudflareSync}
           onNotify={showNotification}
         />
       )}
@@ -768,6 +861,8 @@ export default function AdminPage() {
       {isSuperAdmin && activeTab === "users" && (
         <AdminUsersTab
           userList={userList}
+          totalUsersCount={totalUsersCount}
+          totalStudentsCount={totalStudentsCount}
           onlineCount={onlineCount}
           maxStudentsLimit={settings.maxStudentsLimit}
           pendingPasswordCount={pendingPasswordRequests.length}
@@ -781,7 +876,7 @@ export default function AdminPage() {
 
       {isSuperAdmin && activeTab === "settings" && (
         <AdminSettingsTab
-          totalUsersCount={userList.length}
+          totalUsersCount={totalUsersCount || userList.length}
           settings={settings}
           isSettingsClean={isSettingsClean}
           isSavingSettings={isSavingSettings}
@@ -821,6 +916,7 @@ export default function AdminPage() {
             loadExams();
             loadEditRequests();
           }}
+          onRetrySync={handleManualCloudflareSync}
           onNotify={showNotification}
         />
       )}

@@ -227,10 +227,13 @@ export default function VocabularyPage() {
   };
 
   const filteredVocab = useMemo(() => {
+    const q = searchTerm.trim().toLowerCase();
     return vocabList.filter((v) => {
       const matchSearch =
-        v.word.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        v.translation.includes(searchTerm);
+        !q ||
+        v.word.toLowerCase().includes(q) ||
+        (v.phonetic || "").toLowerCase().includes(q) ||
+        v.translation.toLowerCase().includes(q);
       if (!matchSearch) return false;
       if (masteryFilter === "mastered") return !!v.mastered;
       if (masteryFilter === "unmastered") return !v.mastered;

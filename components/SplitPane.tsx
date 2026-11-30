@@ -28,6 +28,9 @@ export default function SplitPane({
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  const leftRatioRef = useRef<number>(leftRatio);
+  leftRatioRef.current = leftRatio;
+
   // Load persisted ratio from localStorage
   useEffect(() => {
     try {
@@ -35,21 +38,37 @@ export default function SplitPane({
       if (saved) {
         const parsed = parseFloat(saved);
         if (!isNaN(parsed) && parsed >= minRatio && parsed <= maxRatio) {
+          leftRatioRef.current = parsed;
           setLeftRatio(parsed);
         }
       }
     } catch {}
   }, [storageKey, minRatio, maxRatio]);
 
-  const updateRatio = useCallback(
-    (newRatio: number) => {
-      const clamped = Math.max(minRatio, Math.min(maxRatio, newRatio));
-      setLeftRatio(clamped);
+  const clampRatio = useCallback(
+    (newRatio: number) => Math.max(minRatio, Math.min(maxRatio, newRatio)),
+    [minRatio, maxRatio]
+  );
+
+  const persistRatio = useCallback(
+    (ratioVal: number) => {
       try {
-        localStorage.setItem(storageKey, clamped.toFixed(1));
+        localStorage.setItem(storageKey, ratioVal.toFixed(1));
       } catch {}
     },
-    [minRatio, maxRatio, storageKey]
+    [storageKey]
+  );
+
+  const updateRatio = useCallback(
+    (newRatio: number, persist = true) => {
+      const clamped = clampRatio(newRatio);
+      leftRatioRef.current = clamped;
+      setLeftRatio(clamped);
+      if (persist) {
+        persistRatio(clamped);
+      }
+    },
+    [clampRatio, persistRatio]
   );
 
   // Mouse Drag Handler
@@ -66,10 +85,11 @@ export default function SplitPane({
       const rect = containerRef.current.getBoundingClientRect();
       const clientX = e.clientX;
       const newRatio = ((clientX - rect.left) / rect.width) * 100;
-      updateRatio(newRatio);
+      updateRatio(newRatio, false);
     };
 
     const handleMouseUp = () => {
+      persistRatio(leftRatioRef.current);
       setIsDragging(false);
     };
 
@@ -84,7 +104,7 @@ export default function SplitPane({
       document.body.style.cursor = "";
       document.body.style.userSelect = "";
     };
-  }, [isDragging, updateRatio]);
+  }, [isDragging, updateRatio, persistRatio]);
 
   return (
     <div className={`space-y-2.5 ${className}`}>

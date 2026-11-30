@@ -1,6 +1,6 @@
 "use client";
 
-import type { RefObject } from "react";
+import React, { memo, type RefObject } from "react";
 import type { PassageRecord, QuestionRecord } from "@/types/exam";
 import type { ReaderLineHeight } from "@/hooks/useReaderPrefs";
 import PassageHighlighter from "@/components/PassageHighlighter";
@@ -45,7 +45,7 @@ function getPassageShortLabel(title: string, idx: number): string {
   return `篇章 ${idx + 1}`;
 }
 
-export function PassageReaderPane({
+export const PassageReaderPane = memo(function PassageReaderPane({
   passages,
   activePassageId,
   onSelectPassage,
@@ -277,4 +277,4 @@ export function PassageReaderPane({
       </div>
     </div>
   );
-}
+});

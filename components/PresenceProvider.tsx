@@ -40,9 +40,12 @@ export default function PresenceProvider({ children }: { children: React.ReactNo
     let isMounted = true;
     let heartbeatTimer: NodeJS.Timeout | null = null;
 
-    // 1. 监听物理键鼠操作，确认学员是否真正活跃（非挂机空耗）
+    // 1. 监听物理键鼠操作（1s 轻量节流，避免 mousemove/scroll 每帧写 Date.now()）
     const recordUserAction = () => {
-      lastUserActionRef.current = Date.now();
+      const ts = Date.now();
+      if (ts - lastUserActionRef.current > 1000) {
+        lastUserActionRef.current = ts;
+      }
     };
 
     window.addEventListener("mousemove", recordUserAction, { passive: true });
@@ -119,8 +122,10 @@ export default function PresenceProvider({ children }: { children: React.ReactNo
     };
   }, []);
 
+  const contextValue = React.useMemo(() => ({ lastTouch }), [lastTouch]);
+
   return (
-    <PresenceContext.Provider value={{ lastTouch }}>
+    <PresenceContext.Provider value={contextValue}>
       {children}
     </PresenceContext.Provider>
   );

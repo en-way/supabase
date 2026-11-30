@@ -13,6 +13,7 @@ import {
   Trash2,
 } from "lucide-react";
 import type { SentinelStats } from "@/lib/quotaSentinel";
+import { getSafeAnnouncementHref } from "@/lib/safeUrl";
 import type {
   AdminAnnouncementState,
   AdminSettingsState,
@@ -285,13 +286,18 @@ export function AdminSettingsTab({
             <label className="block text-xs font-bold text-fg-subtle mb-1.5">
               所见即所得前台实时预览
             </label>
+            {announcementSettings.linkUrl.trim() && !getSafeAnnouncementHref(announcementSettings.linkUrl) && (
+              <p className="text-[11px] text-danger font-medium mb-1.5">
+                ⚠️ 链接格式无效：仅支持以 / 开头的站内路径或 http(s):// 外链，保存将被拦截。
+              </p>
+            )}
             <div
               className={`p-3 rounded-2xl border flex items-center justify-between gap-3 text-xs ${
                 announcementSettings.type === "info"
-                  ? "bg-info-soft border-info/30 text-blue-950"
+                  ? "bg-info-soft border-info/30 text-fg"
                   : announcementSettings.type === "warning"
-                  ? "bg-warning-soft border-warning/30 text-amber-950"
-                  : "bg-danger-soft border-danger/30 text-rose-950"
+                  ? "bg-warning-soft border-warning/30 text-fg"
+                  : "bg-danger-soft border-danger/30 text-fg"
               }`}
             >
               <div className="flex items-center space-x-2 flex-1 min-w-0">
@@ -299,8 +305,9 @@ export function AdminSettingsTab({
                 <span className="font-semibold truncate">
                   {announcementSettings.text || "公告内容将在此实时预览呈现..."}
                 </span>
-                {announcementSettings.linkText && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-900 text-white shrink-0">
+                {announcementSettings.linkText &&
+                  (!announcementSettings.linkUrl.trim() || Boolean(getSafeAnnouncementHref(announcementSettings.linkUrl))) && (
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-primary-fg shrink-0">
                     {announcementSettings.linkText} →
                   </span>
                 )}
@@ -452,7 +459,7 @@ export function AdminSettingsTab({
 
           <button
             onClick={onResetSentinel}
-            className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-fg text-xs font-semibold flex items-center space-x-1.5 transition-all self-start sm:self-center"
+            className="px-3.5 py-2 rounded-xl bg-surface-2 hover:bg-border/60 border border-border text-fg text-xs font-semibold flex items-center space-x-1.5 transition-all self-start sm:self-center"
           >
             <RefreshCw className="w-3.5 h-3.5 text-fg-muted" />
             <span>重置哨兵状态</span>

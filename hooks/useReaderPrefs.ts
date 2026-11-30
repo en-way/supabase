@@ -21,6 +21,8 @@ export function useReaderPrefs() {
   const [lineHeight, setLineHeightState] = useState<ReaderLineHeight>(1.8);
   const fontSizeRef = useRef<number>(fontSize);
   fontSizeRef.current = fontSize;
+  const lineHeightRef = useRef<ReaderLineHeight>(lineHeight);
+  lineHeightRef.current = lineHeight;
 
   useEffect(() => {
     try {
@@ -39,7 +41,9 @@ export function useReaderPrefs() {
 
       const savedLh = localStorage.getItem(LINE_HEIGHT_KEY);
       if (savedLh === "1.65" || savedLh === "1.8" || savedLh === "2") {
-        setLineHeightState(Number(savedLh) as ReaderLineHeight);
+        const lh = Number(savedLh) as ReaderLineHeight;
+        lineHeightRef.current = lh;
+        setLineHeightState(lh);
       }
     } catch {}
   }, []);
@@ -62,15 +66,15 @@ export function useReaderPrefs() {
   );
 
   const cycleLineHeight = useCallback(() => {
-    setLineHeightState((prev) => {
-      const next: ReaderLineHeight =
-        prev === 1.65 ? 1.8 : prev === 1.8 ? 2.0 : 1.65;
-      try {
-        localStorage.setItem(LINE_HEIGHT_KEY, String(next));
-      } catch {}
-      triggerHaptic(8);
-      return next;
-    });
+    const prev = lineHeightRef.current;
+    const next: ReaderLineHeight =
+      prev === 1.65 ? 1.8 : prev === 1.8 ? 2.0 : 1.65;
+    lineHeightRef.current = next;
+    setLineHeightState(next);
+    try {
+      localStorage.setItem(LINE_HEIGHT_KEY, String(next));
+    } catch {}
+    triggerHaptic(8);
   }, []);
 
   return {

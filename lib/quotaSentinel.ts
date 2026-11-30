@@ -194,7 +194,7 @@ function syncCircuitFromStorage(now: number) {
 
 if (typeof window !== "undefined") {
   window.addEventListener("storage", (e: StorageEvent) => {
-    if (e.key === CIRCUIT_STORAGE_KEY) {
+    if (e.key === null || e.key === CIRCUIT_STORAGE_KEY) {
       syncCircuitFromStorage(Date.now());
       emitSentinelAlert();
     }
@@ -301,16 +301,18 @@ function sleepWithAbort(ms: number, signal?: AbortSignal): Promise<void> {
 function isExemptRequest(input: RequestInfo | URL, init?: RequestInit): boolean {
   try {
     const urlStr = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    const baseOrigin = typeof window !== "undefined" ? window.location.origin : "https://enway.local";
+    const pathname = new URL(urlStr, baseOrigin).pathname;
     const method = getRequestMethod(input, init);
     // 1. 退出登录接口
-    if (urlStr.includes("/auth/v1/logout")) {
+    if (pathname === "/auth/v1/logout") {
       return true;
     }
     // 2. 高优先级考场离线交卷云备份作用域（仅豁免备份写入/元数据更新，不放行无关并发读请求）
     if (
       highPriorityDepth > 0 &&
       (method === "POST" || method === "PUT" || method === "PATCH") &&
-      (urlStr.includes("/storage/v1/object/user-backups/") || urlStr.includes("/rest/v1/user_backups"))
+      (pathname.startsWith("/storage/v1/object/user-backups/") || pathname === "/rest/v1/user_backups")
     ) {
       return true;
     }
@@ -467,6 +469,28 @@ export async function sentinelFetch(
         const excess = windowCount - SOFT_LIMIT;
         const backoffMs = Math.min(1000, excess * 150 + Math.floor(Math.random() * 100));
         await sleepWithAbort(backoffMs, getRequestSignal(input, init));
+        syncCircuitFromStorage(Date.now());
+        if (circuitState === "OPEN") {
+          mutateStats((s) => {
+            s.blockedRequests += 1;
+          });
+          emitSentinelAlert();
+          const remainingSec = Math.max(1, Math.ceil((cooldownExpiresAt - Date.now()) / 1000));
+          return new Response(
+            JSON.stringify({
+              error: "Client Quota Sentinel Tripped",
+              message: `客户端流量防刷保护生效中：已暂停云端通信（还剩 ${remainingSec} 秒）。`,
+              sentinel_blocked: true,
+            }),
+            {
+              status: 429,
+              headers: {
+                "Content-Type": "application/json",
+                "Retry-After": String(remainingSec),
+              },
+            }
+          );
+        }
       }
     }
 
@@ -550,6 +574,9 @@ export async function sentinelFetch(
             throw err;
           }
           continue;
+        }
+        if (!isExempt) {
+          tripCircuitBreaker(false);
         }
         throw err;
       }

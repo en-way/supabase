@@ -38,9 +38,14 @@ function loadEnv() {
 }
 
 const env = loadEnv();
-const SUPABASE_URL = env.SUPABASE_URL || env.NEXT_PUBLIC_SUPABASE_URL || "https://pghybspsjtzihpzpahcf.supabase.co";
+const SUPABASE_URL = env.SUPABASE_URL || env.NEXT_PUBLIC_SUPABASE_URL;
 // 优先使用 SERVICE_ROLE_KEY 穿透 RLS 确保能够完整拉取已审核真题
 const SUPABASE_KEY = env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY || env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+if (!SUPABASE_URL) {
+  console.error("❌ 错误: 未找到 SUPABASE_URL，请在 .env 或环境变量中显式配置 SUPABASE_URL / NEXT_PUBLIC_SUPABASE_URL");
+  process.exit(1);
+}
 
 if (!SUPABASE_KEY) {
   console.error("❌ 错误: 未找到有效 Supabase 密钥，请在 .env 或环境变量中配置 SUPABASE_SERVICE_ROLE_KEY");
@@ -194,7 +199,15 @@ async function main() {
       questions,
     };
 
-    const outPath = path.join(EXAMS_DATA_DIR, `${examId}.json`);
+    const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (!UUID_RE.test(String(examId))) {
+      throw new Error(`非法 exam_id 格式，禁止写盘: ${examId}`);
+    }
+    const resolvedExamsDir = path.resolve(EXAMS_DATA_DIR);
+    const outPath = path.resolve(EXAMS_DATA_DIR, `${examId}.json`);
+    if (!outPath.startsWith(resolvedExamsDir + path.sep)) {
+      throw new Error(`路径越界拦截: ${outPath}`);
+    }
     let written = false;
     if (!isExamSemanticEqual(outPath, semanticPayload)) {
       written = writeJsonIfChanged(outPath, JSON.stringify(semanticPayload, null, 2) + "\n");

@@ -13,7 +13,12 @@ import type {
 function isQuotaExceededError(err: unknown): boolean {
   if (typeof err !== "object" || err === null) return false;
   const errObj = err as { name?: unknown; code?: unknown };
-  return errObj.name === "QuotaExceededError" || errObj.code === 22;
+  return (
+    errObj.name === "QuotaExceededError" ||
+    errObj.name === "NS_ERROR_DOM_QUOTA_REACHED" ||
+    errObj.code === 22 ||
+    errObj.code === 1014
+  );
 }
 
 /**
@@ -353,11 +358,12 @@ export function getLocalState(): LocalLearningState {
   }
 }
 
-export function saveLocalState(state: LocalLearningState) {
-  if (typeof window === "undefined") return;
+export function saveLocalState(state: LocalLearningState): boolean {
+  if (typeof window === "undefined") return false;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
+    return true;
   } catch (e: unknown) {
     console.error("Error saving local state", e);
     // If QuotaExceededError, attempt graceful degradation by pruning ephemeral drafts
@@ -371,10 +377,13 @@ export function saveLocalState(state: LocalLearningState) {
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(fallbackState));
         window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
+        return true;
       } catch (innerErr) {
         console.error("[Storage] Fatal storage quota exhausted:", innerErr);
+        window.dispatchEvent(new CustomEvent("enway_storage_quota_error"));
       }
     }
+    return false;
   }
 }
 
@@ -401,38 +410,43 @@ export function subscribeLocalState(listener: (state: LocalLearningState) => voi
 }
 
 // ------------------- Mistake Book (Index-only Lean Footprint) -------------------
-export function recordMistake(item: {
-  questionId: string;
-  examId?: string;
-  categoryId?: string;
-  wrongAnswer: string;
-}) {
-  if (!item?.questionId) return;
+export function recordMistakesBatch(
+  items: Array<{
+    questionId: string;
+    examId?: string;
+    categoryId?: string;
+    wrongAnswer: string;
+  }>
+) {
+  const validItems = items.filter((it) => Boolean(it?.questionId));
+  if (validItems.length === 0) return;
+
   const state = getLocalState();
   if (!Array.isArray(state.mistakes)) state.mistakes = [];
-  const existingIndex = state.mistakes.findIndex((m) => m && m.questionId === item.questionId);
   const now = new Date().toISOString();
 
-  if (existingIndex >= 0) {
-    state.mistakes[existingIndex].wrongCount = (state.mistakes[existingIndex].wrongCount || 1) + 1;
-    state.mistakes[existingIndex].wrongAnswer = item.wrongAnswer || "未作答";
-    state.mistakes[existingIndex].lastWrongAt = now;
-    state.mistakes[existingIndex].isMastered = false; // Reset to unmastered on new error
-    if (item.examId) state.mistakes[existingIndex].examId = item.examId;
-    if (item.categoryId) state.mistakes[existingIndex].categoryId = item.categoryId;
-  } else {
-    state.mistakes.unshift({
-      questionId: item.questionId,
-      examId: item.examId,
-      categoryId: item.categoryId,
-      wrongAnswer: item.wrongAnswer || "未作答",
-      wrongCount: 1,
-      isMastered: false,
-      lastWrongAt: now,
-    });
+  for (const item of validItems) {
+    const existingIndex = state.mistakes.findIndex((m) => m && m.questionId === item.questionId);
+    if (existingIndex >= 0) {
+      state.mistakes[existingIndex].wrongCount = (state.mistakes[existingIndex].wrongCount || 1) + 1;
+      state.mistakes[existingIndex].wrongAnswer = item.wrongAnswer || "未作答";
+      state.mistakes[existingIndex].lastWrongAt = now;
+      state.mistakes[existingIndex].isMastered = false;
+      if (item.examId) state.mistakes[existingIndex].examId = item.examId;
+      if (item.categoryId) state.mistakes[existingIndex].categoryId = item.categoryId;
+    } else {
+      state.mistakes.unshift({
+        questionId: item.questionId,
+        examId: item.examId,
+        categoryId: item.categoryId,
+        wrongAnswer: item.wrongAnswer || "未作答",
+        wrongCount: 1,
+        isMastered: false,
+        lastWrongAt: now,
+      });
+    }
   }
 
-  // Sanitize all mistakes to strictly retain lightweight index fields (save Supabase cloud quota)
   state.mistakes = state.mistakes
     .filter((m) => m && m.questionId)
     .map((m) => ({
@@ -446,6 +460,16 @@ export function recordMistake(item: {
     }));
 
   saveLocalState(state);
+}
+
+export function recordMistake(item: {
+  questionId: string;
+  examId?: string;
+  categoryId?: string;
+  wrongAnswer: string;
+}) {
+  if (!item?.questionId) return;
+  recordMistakesBatch([item]);
 }
 
 export function toggleMistakeMastered(questionId: string, isMastered?: boolean) {
@@ -549,16 +573,20 @@ export function updateFavoriteNote(questionId: string, note: string) {
   }
 }
 
+function isSafeMapKey(key: string): boolean {
+  return Boolean(key) && !FORBIDDEN_OBJECT_KEYS.has(key);
+}
+
 // ------------------- Exam Drafts (Auto-Save Resilience) -------------------
 export function saveExamDraft(examId: string, answers: Record<string, string>, remainingSeconds: number, focusedIndex?: number) {
-  if (!examId) return;
+  if (!isSafeMapKey(examId)) return;
   const state = getLocalState();
   if (!state.examDrafts || typeof state.examDrafts !== "object") {
     state.examDrafts = {};
   }
   state.examDrafts[examId] = {
     examId,
-    answers: answers || {},
+    answers: sanitizeStringMap(answers),
     remainingSeconds: typeof remainingSeconds === "number" ? remainingSeconds : 3600,
     focusedIndex: typeof focusedIndex === "number" ? focusedIndex : 0,
     lastUpdated: new Date().toISOString(),
@@ -567,15 +595,18 @@ export function saveExamDraft(examId: string, answers: Record<string, string>, r
 }
 
 export function getExamDraft(examId: string): ExamDraft | null {
-  if (!examId) return null;
+  if (!isSafeMapKey(examId)) return null;
   const state = getLocalState();
-  return state.examDrafts?.[examId] || null;
+  if (!state.examDrafts || !Object.prototype.hasOwnProperty.call(state.examDrafts, examId)) {
+    return null;
+  }
+  return state.examDrafts[examId] || null;
 }
 
 export function clearExamDraft(examId: string) {
-  if (!examId) return;
+  if (!isSafeMapKey(examId)) return;
   const state = getLocalState();
-  if (state.examDrafts && typeof state.examDrafts === "object") {
+  if (state.examDrafts && Object.prototype.hasOwnProperty.call(state.examDrafts, examId)) {
     delete state.examDrafts[examId];
     saveLocalState(state);
   }
@@ -588,14 +619,14 @@ export function savePracticeDraft(
   currentIndex: number,
   stats?: { score?: number; correctCount?: number; totalQuestions?: number; answeredCount?: number }
 ) {
-  if (!examId) return;
+  if (!isSafeMapKey(examId)) return;
   const state = getLocalState();
   if (!state.practiceDrafts || typeof state.practiceDrafts !== "object") {
     state.practiceDrafts = {};
   }
   state.practiceDrafts[examId] = {
     examId,
-    answers: answers || {},
+    answers: sanitizeStringMap(answers),
     currentIndex: typeof currentIndex === "number" ? currentIndex : 0,
     lastUpdated: new Date().toISOString(),
     ...(stats || {}),
@@ -604,15 +635,18 @@ export function savePracticeDraft(
 }
 
 export function getPracticeDraft(examId: string): PracticeDraft | null {
-  if (!examId) return null;
+  if (!isSafeMapKey(examId)) return null;
   const state = getLocalState();
-  return state.practiceDrafts?.[examId] || null;
+  if (!state.practiceDrafts || !Object.prototype.hasOwnProperty.call(state.practiceDrafts, examId)) {
+    return null;
+  }
+  return state.practiceDrafts[examId] || null;
 }
 
 export function clearPracticeDraft(examId: string) {
-  if (!examId) return;
+  if (!isSafeMapKey(examId)) return;
   const state = getLocalState();
-  if (state.practiceDrafts && typeof state.practiceDrafts === "object") {
+  if (state.practiceDrafts && Object.prototype.hasOwnProperty.call(state.practiceDrafts, examId)) {
     delete state.practiceDrafts[examId];
     saveLocalState(state);
   }
@@ -647,7 +681,7 @@ export function touchUserActivityThrottled(): Promise<void> {
 
 // ------------------- Exam Results (Latest Overwrite) -------------------
 export function saveExamResult(result: ExamResult) {
-  if (!result?.examId) return;
+  if (!result?.examId || !isSafeMapKey(result.examId)) return;
   const state = getLocalState();
   if (!state.examResults || typeof state.examResults !== "object") {
     state.examResults = {};
@@ -665,15 +699,18 @@ export function saveExamResult(result: ExamResult) {
 }
 
 export function getExamResult(examId: string): ExamResult | null {
-  if (!examId) return null;
+  if (!isSafeMapKey(examId)) return null;
   const state = getLocalState();
-  return state.examResults?.[examId] || null;
+  if (!state.examResults || !Object.prototype.hasOwnProperty.call(state.examResults, examId)) {
+    return null;
+  }
+  return state.examResults[examId] || null;
 }
 
 export function clearExamResult(examId: string) {
-  if (!examId) return;
+  if (!isSafeMapKey(examId)) return;
   const state = getLocalState();
-  if (state.examResults && state.examResults[examId]) {
+  if (state.examResults && Object.prototype.hasOwnProperty.call(state.examResults, examId)) {
     delete state.examResults[examId];
     saveLocalState(state);
   }

@@ -31,6 +31,7 @@ export {
   saveLocalState,
   subscribeLocalState,
   recordMistake,
+  recordMistakesBatch,
   toggleMistakeMastered,
   removeMistake,
   addVocab,

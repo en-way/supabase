@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Highlighter, Trash2 } from "lucide-react";
 import { cleanEnglishWord } from "@/lib/dictionary";
@@ -63,7 +63,9 @@ export function savePassageHighlights(passageId: string, items: HighlightItem[])
   } catch {}
 }
 
-export default function PassageHighlighter({
+const HIGHLIGHT_ESCAPE_RE = /[.*+?^${}()|[\]\\]/g;
+
+function PassageHighlighterInner({
   passageId,
   content,
   className = "",
@@ -309,18 +311,23 @@ export default function PassageHighlighter({
     setSelectedText("");
   };
 
-  const removeHighlight = (textToRemove: string) => {
-    const next = highlights.filter((h) => h.text !== textToRemove);
-    setHighlights(next);
-    savePassageHighlights(passageId, next);
-  };
+  const removeHighlight = useCallback(
+    (textToRemove: string) => {
+      setHighlights((prev) => {
+        const next = prev.filter((h) => h.text !== textToRemove);
+        savePassageHighlights(passageId, next);
+        return next;
+      });
+    },
+    [passageId]
+  );
 
-  const clearAllHighlights = () => {
+  const clearAllHighlights = useCallback(() => {
     setHighlights([]);
     savePassageHighlights(passageId, []);
-  };
+  }, [passageId]);
 
-  const renderContent = () => {
+  const renderedContent = useMemo(() => {
     const validHighlights = highlights.filter(
       (h) => h && typeof h.text === "string" && h.text.trim().length > 0
     );
@@ -329,13 +336,20 @@ export default function PassageHighlighter({
     }
 
     const sorted = [...validHighlights].sort((a, b) => b.text.length - a.text.length);
-    const escapeRegExp = (str: string) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const pattern = new RegExp(`(${sorted.map((h) => escapeRegExp(h.text)).join("|")})`, "gi");
+    const highlightByLowerText = new Map<string, HighlightItem>();
+    for (const h of sorted) {
+      highlightByLowerText.set(h.text.toLowerCase(), h);
+    }
+
+    const pattern = new RegExp(
+      `(${sorted.map((h) => h.text.replace(HIGHLIGHT_ESCAPE_RE, "\\$&")).join("|")})`,
+      "gi"
+    );
     const parts = content.split(pattern);
 
     return parts.map((part, idx) => {
       if (idx % 2 === 1) {
-        const match = sorted.find((h) => h.text.toLowerCase() === part.toLowerCase());
+        const match = highlightByLowerText.get(part.toLowerCase());
         if (match) {
           const isYellow = match.color === "yellow";
           return (
@@ -359,7 +373,7 @@ export default function PassageHighlighter({
       }
       return <React.Fragment key={idx}>{part}</React.Fragment>;
     });
-  };
+  }, [content, highlights, removeHighlight]);
 
   const toolbarNode =
     portalMounted && tooltipPos && selectedText
@@ -436,8 +450,11 @@ export default function PassageHighlighter({
             : ""
         }`}
       >
-        {renderContent()}
+        {renderedContent}
       </div>
     </div>
   );
 }
+
+const PassageHighlighter = React.memo(PassageHighlighterInner);
+export default PassageHighlighter;

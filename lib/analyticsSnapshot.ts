@@ -25,6 +25,10 @@ export async function fetchAnalyticsSnapshot(): Promise<{
       .download(SNAPSHOT_PATH);
 
     if (!error && fileBlob) {
+      if (fileBlob.size > 1024 * 1024) {
+        console.warn("[Analytics] Snapshot exceeds 1MB safety cap, falling back to compute");
+        return { snapshot: null, fromStorage: false };
+      }
       const text = await fileBlob.text();
       if (text) {
         const parsed = JSON.parse(text) as AnalyticsSnapshot;

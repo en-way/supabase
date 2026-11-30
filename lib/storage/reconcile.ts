@@ -45,7 +45,7 @@ export async function reconcileLearningState(
     );
 
     // 3. Batch query valid questions in chunks of 50 to prevent HTTP 414 URI Too Long
-    const validQuestionsMap: Record<string, { id: string; correct_answer: string; exam_id: string; category_id: string }> = {};
+    const validQuestionsMap = new Map<string, { id: string; correct_answer: string; exam_id: string; category_id: string }>();
     const CHUNK_SIZE = 50;
     if (allQIds.length > 0) {
       for (let i = 0; i < allQIds.length; i += CHUNK_SIZE) {
@@ -70,7 +70,7 @@ export async function reconcileLearningState(
 
         if (qRows) {
           (qRows as Array<{ id: string; correct_answer: string; exam_id: string; category_id: string }>).forEach((q) => {
-            validQuestionsMap[q.id] = q;
+            validQuestionsMap.set(q.id, q);
           });
         }
       }
@@ -78,7 +78,7 @@ export async function reconcileLearningState(
 
     // 🛡️ Gate 2: Zero-Wipe Safety Fuse. If questions were requested, but Supabase returned 0 rows,
     // this indicates an RLS failure, network disconnect, or maintenance — NOT that all questions were deleted.
-    if (allQIds.length > 0 && Object.keys(validQuestionsMap).length === 0) {
+    if (allQIds.length > 0 && validQuestionsMap.size === 0) {
       console.warn("[Reconcile] Supabase returned 0 matching questions for non-empty ID list. Safety fuse triggered: aborting reconciliation to prevent catastrophic data wipe.");
       return {
         completed: false,
@@ -90,8 +90,8 @@ export async function reconcileLearningState(
       };
     }
 
-    // 4. Batch query valid approved exams in chunks of 50
-    const validExamsMap: Record<string, boolean> = {};
+    // 4. Batch query valid approved (or pending_delete) exams in chunks of 50
+    const validExamsMap = new Map<string, boolean>();
     if (allExamIds.length > 0) {
       for (let i = 0; i < allExamIds.length; i += CHUNK_SIZE) {
         const chunk = allExamIds.slice(i, i + CHUNK_SIZE);
@@ -115,8 +115,11 @@ export async function reconcileLearningState(
 
         if (eRows) {
           (eRows as Array<{ id: string; is_published: boolean; approval_status: string }>).forEach((e) => {
-            if (e.approval_status === "approved" && e.is_published === true) {
-              validExamsMap[e.id] = true;
+            if (
+              e.is_published === true &&
+              (e.approval_status === "approved" || e.approval_status === "pending_delete")
+            ) {
+              validExamsMap.set(e.id, true);
             }
           });
         }
@@ -125,7 +128,7 @@ export async function reconcileLearningState(
 
     // 🛡️ Gate 3: Exam Zero-Wipe Safety Fuse. If exams were requested, but 0 valid approved exams returned,
     // abort to avoid wiping student drafts and exam results.
-    if (allExamIds.length > 0 && Object.keys(validExamsMap).length === 0) {
+    if (allExamIds.length > 0 && validExamsMap.size === 0) {
       console.warn("[Reconcile] Supabase returned 0 valid exams for non-empty exam list. Safety fuse triggered: aborting reconciliation.");
       return {
         completed: false,
@@ -137,20 +140,26 @@ export async function reconcileLearningState(
       };
     }
 
-    // 5. Reconcile mistakes
-    if (state.mistakes && state.mistakes.length > 0) {
-      const originalCount = state.mistakes.length;
-      // Filter out physically deleted questions
-      state.mistakes = state.mistakes.filter((m) => Boolean(validQuestionsMap[m.questionId]));
-      const pruned = originalCount - state.mistakes.length;
+    // Re-read fresh local state after network calls so concurrent edits during reconcile are preserved
+    const workingState = targetState ? state : getLocalState();
+    const checkedQIds = new Set(allQIds);
+    const checkedExamIds = new Set(allExamIds);
+
+    // 5. Reconcile mistakes (only prune IDs that were actually checked)
+    if (workingState.mistakes && workingState.mistakes.length > 0) {
+      const originalCount = workingState.mistakes.length;
+      workingState.mistakes = workingState.mistakes.filter(
+        (m) => !checkedQIds.has(m.questionId) || validQuestionsMap.has(m.questionId)
+      );
+      const pruned = originalCount - workingState.mistakes.length;
       if (pruned > 0) {
         deletedQuestionsCount += pruned;
         hasChanges = true;
       }
 
       // Check if admin corrected answers
-      state.mistakes.forEach((m) => {
-        const q = validQuestionsMap[m.questionId];
+      workingState.mistakes.forEach((m) => {
+        const q = validQuestionsMap.get(m.questionId);
         if (q) {
           if (q.category_id && m.categoryId !== q.category_id) {
             m.categoryId = q.category_id;
@@ -160,7 +169,6 @@ export async function reconcileLearningState(
             m.examId = q.exam_id;
             hasChanges = true;
           }
-          // Answer correction self-healing: if student's wrong answer now matches new correct answer
           if (m.wrongAnswer && m.wrongAnswer === q.correct_answer && !m.isMastered) {
             m.isMastered = true;
             fixedAnswersCount += 1;
@@ -171,10 +179,12 @@ export async function reconcileLearningState(
     }
 
     // 6. Reconcile favorites
-    if (state.favorites && state.favorites.length > 0) {
-      const originalFavCount = state.favorites.length;
-      state.favorites = state.favorites.filter((f) => Boolean(validQuestionsMap[f.questionId]));
-      const prunedFav = originalFavCount - state.favorites.length;
+    if (workingState.favorites && workingState.favorites.length > 0) {
+      const originalFavCount = workingState.favorites.length;
+      workingState.favorites = workingState.favorites.filter(
+        (f) => !checkedQIds.has(f.questionId) || validQuestionsMap.has(f.questionId)
+      );
+      const prunedFav = originalFavCount - workingState.favorites.length;
       if (prunedFav > 0) {
         deletedQuestionsCount += prunedFav;
         hasChanges = true;
@@ -182,10 +192,10 @@ export async function reconcileLearningState(
     }
 
     // 7. Reconcile exam drafts (remove drafts of deleted or unapproved exams)
-    if (state.examDrafts) {
-      const drafts = state.examDrafts;
+    if (workingState.examDrafts) {
+      const drafts = workingState.examDrafts;
       Object.keys(drafts).forEach((examId) => {
-        if (!validExamsMap[examId]) {
+        if (checkedExamIds.has(examId) && !validExamsMap.has(examId)) {
           delete drafts[examId];
           deletedExamsCount += 1;
           hasChanges = true;
@@ -194,10 +204,10 @@ export async function reconcileLearningState(
     }
 
     // 7b. Reconcile practice drafts (remove practice drafts of deleted or unapproved exams)
-    if (state.practiceDrafts) {
-      const pDrafts = state.practiceDrafts;
+    if (workingState.practiceDrafts) {
+      const pDrafts = workingState.practiceDrafts;
       Object.keys(pDrafts).forEach((examId) => {
-        if (!validExamsMap[examId]) {
+        if (checkedExamIds.has(examId) && !validExamsMap.has(examId)) {
           delete pDrafts[examId];
           deletedExamsCount += 1;
           hasChanges = true;
@@ -206,10 +216,10 @@ export async function reconcileLearningState(
     }
 
     // 8. Reconcile exam results
-    if (state.examResults) {
-      const results = state.examResults;
+    if (workingState.examResults) {
+      const results = workingState.examResults;
       Object.keys(results).forEach((examId) => {
-        if (!validExamsMap[examId]) {
+        if (checkedExamIds.has(examId) && !validExamsMap.has(examId)) {
           delete results[examId];
           deletedExamsCount += 1;
           hasChanges = true;
@@ -217,9 +227,9 @@ export async function reconcileLearningState(
       });
     }
 
-    // 8. Reconcile favorites (strip legacy bulky fields to free LocalStorage quota)
-    if (Array.isArray(state.favorites)) {
-      state.favorites = state.favorites.map((f: FavoriteItem) => {
+    // 8b. Reconcile favorites (strip legacy bulky fields to free LocalStorage quota)
+    if (Array.isArray(workingState.favorites)) {
+      workingState.favorites = workingState.favorites.map((f: FavoriteItem) => {
         if (f && (f.stem || f.options || f.explanation || f.correctAnswer)) {
           hasChanges = true;
           return {
@@ -235,7 +245,7 @@ export async function reconcileLearningState(
 
     // 9. If modified, persist to local storage and throttle silent cloud writeback (max once per hour)
     if (hasChanges) {
-      saveLocalState(state);
+      saveLocalState(workingState);
       try {
         const now = Date.now();
         let lastSilentTs = 0;

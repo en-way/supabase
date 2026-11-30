@@ -12,8 +12,11 @@ export function isEditableKeyboardEvent(e: KeyboardEvent): boolean {
       e.isComposing ||
       target instanceof HTMLInputElement ||
       target instanceof HTMLTextAreaElement ||
+      target instanceof HTMLSelectElement ||
       target?.isContentEditable ||
-      target?.closest?.("input, textarea, [contenteditable='true']")
+      target?.closest?.(
+        "input, textarea, select, [contenteditable='true'], [contenteditable=''], [contenteditable='plaintext-only'], [role='textbox']"
+      )
   );
 }
 
