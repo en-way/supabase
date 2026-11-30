@@ -312,9 +312,11 @@ export default function LoginPage() {
         } catch {}
 
         try {
-          const downloadRes = await downloadBackupFromCloud();
+          const downloadRes = await downloadBackupFromCloud({ mode: "merge" });
           if (downloadRes.success) {
-            console.log("云端档案同步完成");
+            console.log("云端 V2 档案同步完成");
+          } else if (downloadRes.legacyV1) {
+            console.info("检测到旧版 v1 云端存档，已跳过自动恢复，用户可在个人中心点击备份覆盖升级为 V2。");
           }
 
           const lastRecon = getLastReconcileTimestamp(signedInUserId);

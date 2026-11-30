@@ -277,7 +277,7 @@ export default function Navbar() {
     setIsLoggingOut(true);
     try {
       if (backupFirst) {
-        const uploadRes = await uploadBackupToCloud();
+        const uploadRes = await uploadBackupToCloud({ onConflict: "merge" });
         if (!uploadRes.success) {
           const confirmForce = window.confirm(
             `⚠️ 学习档案同步至云端未成功（原因: ${uploadRes.error || "网络波动/未完成"}）。\n\n如果此时退出，本终端未同步的学习记录将被清除并可能丢失。\n\n是否仍然强制退出？`

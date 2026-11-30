@@ -95,31 +95,82 @@ export interface ExamCardStats {
   practiceAccuracy: number;
 }
 
-export interface SanitizedLearningBackup {
+export interface HighlightItem {
+  id: string;
+  text: string;
+  color: "yellow" | "green";
+  createdAt: number;
+}
+
+export interface CloudBackupPracticeDraftV2 {
+  examId: string;
+  answers: Record<string, string>;
+  currentIndex: number;
+  updatedAt: string;
+  score?: number;
+  correctCount?: number;
+  totalQuestions?: number;
+  answeredCount?: number;
+}
+
+export interface CloudBackupExamDraftV2 {
+  examId: string;
+  answers: Record<string, string>;
+  remainingSeconds: number;
+  focusedIndex: number;
+  updatedAt: string;
+}
+
+export interface CloudBackupDataV2 {
+  practiceDrafts: Record<string, CloudBackupPracticeDraftV2>;
+  examDrafts: Record<string, CloudBackupExamDraftV2>;
+  examResults: Record<string, ExamResult>;
   mistakes: Array<{
     questionId: string;
-    examId?: string;
-    categoryId?: string;
+    examId: string;
+    categoryId: string;
     wrongAnswer: string;
     wrongCount: number;
     isMastered: boolean;
     lastWrongAt: string;
   }>;
-  vocabulary: VocabItem[];
+  vocabulary: Array<{
+    word: string;
+    phonetic: string;
+    translation: string;
+    context: string;
+    addedAt: string;
+    mastered: boolean;
+    reviewCount: number;
+    lastReviewedAt: string;
+  }>;
   favorites: Array<{
     questionId: string;
     examId: string;
     note: string;
     addedAt: string;
   }>;
-  examResults: Record<string, ExamResult>;
+  highlights: Record<string, HighlightItem[]>;
 }
 
+export interface CloudBackupPayloadV2 {
+  schemaVersion: 2;
+  exportedAt: string;
+  data: CloudBackupDataV2;
+}
+
+export type SanitizedLearningBackup = CloudBackupDataV2;
+
 export interface CloudBackupSummary {
+  schemaVersion?: number;
+  practiceExamsCount?: number;
+  practiceAnsweredCount?: number;
+  examDraftsCount?: number;
   mistakesCount?: number;
   vocabCount?: number;
   favoritesCount?: number;
   examsCount?: number;
+  highlightsCount?: number;
   storageType?: string;
   backedUpAt?: string;
   dataHash?: string;
@@ -127,15 +178,31 @@ export interface CloudBackupSummary {
 
 export interface CloudBackupInfo {
   exists: boolean;
+  schemaVersion?: number;
+  isLegacyV1?: boolean;
   summary?: CloudBackupSummary;
   updatedAt?: string;
   dataHash?: string;
   error?: string;
 }
 
+export interface UploadBackupOptions {
+  force?: boolean;
+  onConflict?: "prompt" | "merge" | "overwrite";
+}
+
+export interface DownloadBackupOptions {
+  mode?: "merge" | "overwrite";
+  force?: boolean;
+}
+
 export interface CloudBackupActionResult {
   success: boolean;
   isIdentical?: boolean;
+  conflict?: boolean;
+  legacyV1?: boolean;
+  merged?: boolean;
+  cloudInfo?: CloudBackupInfo;
   message?: string;
   summary?: CloudBackupSummary;
   error?: string;

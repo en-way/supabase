@@ -5,7 +5,9 @@ import { supabase } from "@/lib/supabase";
 import {
   getLocalState,
   subscribeLocalState,
-  getSanitizedLearningBackup,
+  buildCloudBackupDataV2,
+  summarizeCloudBackupDataV2,
+  computeLocalBackupHashV2,
   uploadBackupToCloud,
   downloadBackupFromCloud,
   fetchCloudBackupInfo,
@@ -14,8 +16,8 @@ import {
   setLastReconcileTimestamp,
   type LocalLearningState,
   type CloudBackupInfo,
+  type UploadBackupOptions,
 } from "@/lib/storage";
-import { computeDataHash } from "@/lib/dataHash";
 import { clearPendingSubmissionTasks } from "@/lib/submissionQueue";
 import type { User as AuthUser } from "@supabase/supabase-js";
 import type { PasswordResetRequestRecord, UserProfile } from "@/types/user";
@@ -56,11 +58,32 @@ export default function ProfilePage() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [localState, setLocalState] = useState<LocalLearningState | null>(null);
+  const [localSummary, setLocalSummary] = useState<{
+    practiceExamsCount: number;
+    practiceAnsweredCount: number;
+    examDraftsCount: number;
+    examsCount: number;
+    mistakesCount: number;
+    vocabCount: number;
+    favoritesCount: number;
+    highlightsCount: number;
+  }>({
+    practiceExamsCount: 0,
+    practiceAnsweredCount: 0,
+    examDraftsCount: 0,
+    examsCount: 0,
+    mistakesCount: 0,
+    vocabCount: 0,
+    favoritesCount: 0,
+    highlightsCount: 0,
+  });
   const [cloudInfo, setCloudInfo] = useState<CloudBackupInfo | null>(null);
   const [localHash, setLocalHash] = useState<string>("");
 
+  const isLegacyV1 = Boolean(cloudInfo?.exists && cloudInfo?.isLegacyV1);
   const isDataIdentical = Boolean(
     cloudInfo?.exists &&
+      !isLegacyV1 &&
       cloudInfo?.dataHash &&
       localHash &&
       cloudInfo.dataHash === localHash
@@ -82,7 +105,11 @@ export default function ProfilePage() {
   const [uploading, setUploading] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [reconciling, setReconciling] = useState(false);
-  const [confirmAction, setConfirmAction] = useState<null | "upload" | "download">(null);
+  const [confirmAction, setConfirmAction] = useState<
+    null | "upload" | "force_upload" | "download"
+  >(null);
+  const [restoreMode, setRestoreMode] = useState<"merge" | "overwrite">("merge");
+  const [conflictCloudInfo, setConflictCloudInfo] = useState<CloudBackupInfo | null>(null);
   const [syncStatusMsg, setSyncStatusMsg] = useState<{
     tone: "success" | "info" | "error";
     text: string;
@@ -147,9 +174,13 @@ export default function ProfilePage() {
   const refreshLocalSnapshot = useCallback(async () => {
     const seq = ++snapshotSeqRef.current;
     const lState = getLocalState();
-    if (mountedRef.current) setLocalState(lState);
-    const clean = getSanitizedLearningBackup(lState);
-    const hash = await computeDataHash(clean);
+    const backupData = buildCloudBackupDataV2(lState);
+    const summary = summarizeCloudBackupDataV2(backupData);
+    if (mountedRef.current) {
+      setLocalState(lState);
+      setLocalSummary(summary);
+    }
+    const hash = await computeLocalBackupHashV2(lState, backupData.highlights);
     if (mountedRef.current && seq === snapshotSeqRef.current) {
       setLocalHash(hash);
     }
@@ -327,119 +358,150 @@ export default function ProfilePage() {
     }
   };
 
-  const executeUploadBackup = useCallback(async () => {
-    if (uploading || downloading) return;
-    setUploading(true);
-    setNotice(null);
-    try {
-      const res = await uploadBackupToCloud();
-      if (res.success) {
-        if (res.isIdentical) {
-          showSyncFeedback(
-            "info",
-            res.message ||
-              "本地数据与云端存档完全一致，无需重复上传，已为您节省云端配额！",
-            4500
-          );
-        } else {
-          await loadProfileAndStats();
-          showSyncFeedback(
-            "success",
-            res.message || "本地数据已成功打包并备份至云端！",
-            4500
-          );
+  const executeUploadBackup = useCallback(
+    async (options?: UploadBackupOptions) => {
+      if (uploading || downloading) return;
+      setUploading(true);
+      setNotice(null);
+      try {
+        const res = await uploadBackupToCloud({
+          onConflict: "prompt",
+          ...options,
+        });
+        if (res.conflict) {
+          if (mountedRef.current) {
+            setConflictCloudInfo(res.cloudInfo || cloudInfo);
+            if (res.cloudInfo) setCloudInfo(res.cloudInfo);
+          }
+          return;
         }
-      } else {
-        showSyncFeedback("error", res.error || "上传备份失败，请稍后重试", 5500);
+        if (res.success) {
+          if (res.isIdentical && !options?.force) {
+            await loadProfileAndStats();
+            showSyncFeedback(
+              "info",
+              res.message ||
+                "本地数据与云端存档完全一致，无需重复上传，已为您节省云端配额！",
+              4500
+            );
+          } else {
+            await loadProfileAndStats();
+            showSyncFeedback(
+              "success",
+              res.message || "本地全部研习数据已成功备份至 V2 云端存档！",
+              4500
+            );
+          }
+        } else {
+          showSyncFeedback("error", res.error || "上传备份失败，请稍后重试", 5500);
+        }
+      } catch (err: unknown) {
+        showSyncFeedback(
+          "error",
+          `云端备份发生异常：${getErrorMessage(err, "请检查网络或登录后重试")}`,
+          5500
+        );
+      } finally {
+        if (mountedRef.current) setUploading(false);
       }
-    } catch (err: unknown) {
-      showSyncFeedback(
-        "error",
-        `云端备份发生异常：${getErrorMessage(err, "请检查网络或登录后重试")}`,
-        5500
-      );
-    } finally {
-      if (mountedRef.current) setUploading(false);
-    }
-  }, [downloading, loadProfileAndStats, showSyncFeedback, uploading]);
+    },
+    [cloudInfo, downloading, loadProfileAndStats, showSyncFeedback, uploading]
+  );
 
   const handleUploadBackup = () => {
     if (uploading || downloading) return;
     if (isDataIdentical) {
       showSyncFeedback(
         "info",
-        "本地研习数据与云端存档 100% 一致，无需重复上传，已为您节省云端配额！",
+        "本地研习数据与云端 V2 存档 100% 一致，无需重复上传！",
         4000
       );
       return;
     }
-    if (!cloudInfo?.exists) {
-      // First-time cloud archive: upload immediately without confirmation modal
-      void executeUploadBackup();
+    if (!cloudInfo?.exists || isLegacyV1) {
+      // First-time archive or legacy v1 upgrade: upload immediately
+      void executeUploadBackup({ onConflict: "overwrite" });
       return;
     }
     setConfirmAction("upload");
   };
 
-  const executeDownloadBackup = useCallback(async () => {
-    if (downloading || uploading) return;
-    setDownloading(true);
-    setNotice(null);
-    try {
-      const res = await downloadBackupFromCloud();
-      if (res.success) {
-        if (res.isIdentical) {
+  const executeDownloadBackup = useCallback(
+    async (mode: "merge" | "overwrite") => {
+      if (downloading || uploading) return;
+      setDownloading(true);
+      setNotice(null);
+      try {
+        const res = await downloadBackupFromCloud({ mode });
+        if (res.legacyV1) {
+          await loadProfileAndStats();
           showSyncFeedback(
             "info",
-            res.message || "本地数据与云端存档完全一致，无需重复恢复！",
-            4000
+            res.error || "旧版存档格式已停用，点击「备份到云端」即可覆盖升级为 V2 存档",
+            6000
           );
-        } else {
-          const recon = await reconcileLearningState();
-          if (recon.completed && user?.id) {
-            setLastReconcileTimestamp(user.id, Date.now());
-          }
-          if (!recon.completed) {
+          return;
+        }
+        if (res.success) {
+          if (res.isIdentical) {
             showSyncFeedback(
               "info",
-              `已从云端对象存储还原至本地（校对未完成，本地记录已保留：${recon.summaryText}）`,
-              5000
-            );
-          } else if (recon.hasChanges) {
-            showSyncFeedback(
-              "success",
-              `已从云端对象存储还原并完成校对：${recon.summaryText}`,
-              5000
+              res.message || "本地数据与云端存档完全一致，无需重复恢复！",
+              4000
             );
           } else {
-            showSyncFeedback(
-              "success",
-              "已成功从云端对象存储拉取最新快照并还原至本地！",
-              4500
-            );
+            const recon = await reconcileLearningState();
+            if (recon.completed && user?.id) {
+              setLastReconcileTimestamp(user.id, Date.now());
+            }
+            const baseMsg =
+              mode === "overwrite"
+                ? "已使用云端 V2 存档完整覆盖本机数据"
+                : "已将云端 V2 存档与本机数据智能合并";
+            if (!recon.completed) {
+              showSyncFeedback(
+                "info",
+                `${baseMsg}（题库校对未完成，已安全保留记录）`,
+                5000
+              );
+            } else if (recon.hasChanges) {
+              showSyncFeedback("success", `${baseMsg}，并${recon.summaryText}`, 5000);
+            } else {
+              showSyncFeedback("success", `${baseMsg}！`, 4500);
+            }
           }
+          await loadProfileAndStats();
+        } else {
+          showSyncFeedback("error", res.error || "下载恢复失败，请稍后重试", 5500);
         }
-        await loadProfileAndStats();
-      } else {
-        showSyncFeedback("error", res.error || "下载恢复失败，请稍后重试", 5500);
+      } catch (err: unknown) {
+        showSyncFeedback(
+          "error",
+          `从云端恢复发生异常：${getErrorMessage(err, "请检查网络或登录后重试")}`,
+          5500
+        );
+      } finally {
+        if (mountedRef.current) setDownloading(false);
       }
-    } catch (err: unknown) {
-      showSyncFeedback(
-        "error",
-        `从云端恢复发生异常：${getErrorMessage(err, "请检查网络或登录后重试")}`,
-        5500
-      );
-    } finally {
-      if (mountedRef.current) setDownloading(false);
-    }
-  }, [downloading, loadProfileAndStats, showSyncFeedback, uploading, user?.id]);
+    },
+    [downloading, loadProfileAndStats, showSyncFeedback, uploading, user?.id]
+  );
 
   const handleDownloadBackup = () => {
     if (downloading || uploading) return;
+    if (isLegacyV1) {
+      showSyncFeedback(
+        "info",
+        "旧版存档格式已停用，点击「备份到云端」即可覆盖升级为 V2 存档",
+        5000
+      );
+      return;
+    }
     if (isDataIdentical) {
       showSyncFeedback("info", "本地数据与云端存档完全一致，无需重复恢复！", 4000);
       return;
     }
+    setRestoreMode("merge");
     setConfirmAction("download");
   };
 
@@ -693,114 +755,225 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-surface-2/80 border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-bold text-fg">云端研习档案状态：</span>
-              <Badge
-                tone={
-                  isDataIdentical
-                    ? "success"
-                    : cloudInfo?.exists
+        <div className="p-4 rounded-xl bg-surface-2/80 border border-border space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs font-bold text-fg">云端存档状态（V2）：</span>
+                <Badge
+                  tone={
+                    isLegacyV1
                       ? "warning"
-                      : cloudInfo?.error
-                        ? "danger"
-                        : "neutral"
-                }
-              >
-                {isDataIdentical
-                  ? "本地与云端已 100% 同步"
-                  : cloudInfo?.exists
-                    ? "本地存在未归档变动"
-                    : cloudInfo?.error
-                      ? "云端状态获取异常"
-                      : "尚未创建云端归档"}
-              </Badge>
-            </div>
-            {cloudInfo?.exists ? (
+                      : isDataIdentical
+                        ? "success"
+                        : cloudInfo?.exists
+                          ? "warning"
+                          : cloudInfo?.error
+                            ? "danger"
+                            : "neutral"
+                  }
+                >
+                  {isLegacyV1
+                    ? "检测到旧版 v1 存档（待升级）"
+                    : isDataIdentical
+                      ? "与云端一致"
+                      : cloudInfo?.exists
+                        ? "有未同步的本地变更"
+                        : cloudInfo?.error
+                          ? "云端状态获取异常"
+                          : "尚未创建云端存档"}
+                </Badge>
+              </div>
               <p className="text-xs text-fg-muted">
-                上次归档：
-                {cloudInfo.updatedAt
-                  ? new Date(cloudInfo.updatedAt).toLocaleString()
-                  : "--"}{" "}
-                · 已归纳 {cloudInfo.summary?.mistakesCount} 道错题、
-                {cloudInfo.summary?.vocabCount} 个生词、
-                {cloudInfo.summary?.examsCount} 份模考
-                {isDataIdentical && (
-                  <span className="ml-1 text-success font-semibold">
-                    （数据指纹一致，已启用防滥用拦截）
+                {cloudInfo?.exists ? (
+                  <>
+                    上次云端同步：
+                    <span className="font-mono tabular-nums">
+                      {cloudInfo.updatedAt
+                        ? new Date(cloudInfo.updatedAt).toLocaleString()
+                        : "--"}
+                    </span>
+                    {isDataIdentical && (
+                      <span className="ml-1.5 text-success font-semibold">
+                        · 指纹一致
+                      </span>
+                    )}
+                  </>
+                ) : cloudInfo?.error ? (
+                  <span className="text-danger">
+                    获取云端存档状态失败：{cloudInfo.error}，请稍后刷新重试。
                   </span>
+                ) : (
+                  "点击「备份到云端」可将精读进度、模考草稿与成绩、错题、生词、收藏及原文高亮全量归档至个人云空间。"
                 )}
               </p>
-            ) : cloudInfo?.error ? (
-              <p className="text-xs text-danger">
-                获取云端归档状态失败：{cloudInfo.error}，请稍后刷新重试。
-              </p>
-            ) : (
-              <p className="text-xs text-fg-subtle">
-                建议阶段性点击“备份到云端”，研习进度将安全归档存入个人专属云空间。
-              </p>
-            )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <Button
+                size="sm"
+                onClick={handleUploadBackup}
+                disabled={uploading || downloading || isDataIdentical}
+                title={
+                  isDataIdentical
+                    ? "本地研习数据与云端 V2 存档 100% 一致"
+                    : isLegacyV1
+                      ? "覆盖旧版 v1 存档并升级为全量 V2 存档"
+                      : "将当前本机全部学习数据备份至云端"
+                }
+              >
+                {uploading ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <CloudUpload className="w-3.5 h-3.5" />
+                )}
+                <span>
+                  {uploading
+                    ? "备份中..."
+                    : isLegacyV1
+                      ? "覆盖升级为 V2 存档"
+                      : isDataIdentical
+                        ? "云端已是最新"
+                        : "备份到云端"}
+                </span>
+              </Button>
+
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handleDownloadBackup}
+                disabled={
+                  downloading || uploading || !cloudInfo?.exists || isLegacyV1 || isDataIdentical
+                }
+                title={
+                  isLegacyV1
+                    ? "旧版 v1 存档已停用，请先备份升级为 V2"
+                    : "从云端 V2 存档恢复（支持智能合并或完全覆盖）"
+                }
+              >
+                {downloading ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <CloudDownload className="w-3.5 h-3.5" />
+                )}
+                <span>
+                  {downloading
+                    ? "恢复中..."
+                    : isDataIdentical
+                      ? "本地已是最新"
+                      : "从云端恢复"}
+                </span>
+              </Button>
+
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handleReconcile}
+                disabled={reconciling || uploading || downloading}
+                title="比对题库删改，自动清理下架试题并自愈答案"
+              >
+                <RotateCcw
+                  className={`w-3.5 h-3.5 ${reconciling ? "animate-spin" : ""}`}
+                />
+                <span>{reconciling ? "校对中..." : "校对云端题库"}</span>
+              </Button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Button
-              size="sm"
-              onClick={handleUploadBackup}
-              disabled={uploading || downloading || isDataIdentical}
-              title={
-                isDataIdentical
-                  ? "本地研习数据与云端存档 100% 一致"
-                  : "将当前本地研习记录打包并安全备份至云端"
-              }
-            >
-              {uploading ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <CloudUpload className="w-3.5 h-3.5" />
-              )}
+          {isLegacyV1 && (
+            <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-xs text-fg flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
               <span>
-                {uploading
-                  ? "备份中..."
-                  : isDataIdentical
-                    ? "云端已是最新"
-                    : "备份到云端"}
+                旧版存档格式已停用，点击「<strong>覆盖升级为 V2 存档</strong>」即可将本机全量学习数据（含精读进度、模考草稿与原文高亮）升级为 V2 云端存档。
               </span>
-            </Button>
+            </div>
+          )}
 
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={handleDownloadBackup}
-              disabled={downloading || uploading || !cloudInfo?.exists || isDataIdentical}
-            >
-              {downloading ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          {/* Local vs Cloud V2 Summary Comparison */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+            <div className="p-3.5 rounded-xl bg-surface border border-border space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-fg">本机当前数据</span>
+                <Badge tone="neutral" className="text-[10px]">
+                  V2 全量追踪
+                </Badge>
+              </div>
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
+                <div>
+                  精读进度：<strong className="text-fg">{localSummary.practiceExamsCount}</strong> 卷 /{" "}
+                  <strong className="text-fg">{localSummary.practiceAnsweredCount}</strong> 题
+                </div>
+                <div>
+                  未交卷模考：<strong className="text-fg">{localSummary.examDraftsCount}</strong> 份
+                </div>
+                <div>
+                  已完成模考：<strong className="text-fg">{localSummary.examsCount}</strong> 份
+                </div>
+                <div>
+                  错题 / 生词：<strong className="text-fg">{localSummary.mistakesCount}</strong> /{" "}
+                  <strong className="text-fg">{localSummary.vocabCount}</strong>
+                </div>
+                <div>
+                  收藏题目：<strong className="text-fg">{localSummary.favoritesCount}</strong> 道
+                </div>
+                <div>
+                  原文高亮：<strong className="text-fg">{localSummary.highlightsCount}</strong> 条
+                </div>
+              </div>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-surface border border-border space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-fg">云端存档摘要</span>
+                <Badge tone={isLegacyV1 ? "warning" : cloudInfo?.exists ? "info" : "neutral"} className="text-[10px]">
+                  {isLegacyV1 ? "旧版 v1" : cloudInfo?.exists ? "V2" : "无存档"}
+                </Badge>
+              </div>
+              {cloudInfo?.exists && !isLegacyV1 ? (
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
+                  <div>
+                    精读进度：<strong className="text-fg">{cloudInfo.summary?.practiceExamsCount ?? 0}</strong> 卷 /{" "}
+                    <strong className="text-fg">{cloudInfo.summary?.practiceAnsweredCount ?? 0}</strong> 题
+                  </div>
+                  <div>
+                    未交卷模考：<strong className="text-fg">{cloudInfo.summary?.examDraftsCount ?? 0}</strong> 份
+                  </div>
+                  <div>
+                    已完成模考：<strong className="text-fg">{cloudInfo.summary?.examsCount ?? 0}</strong> 份
+                  </div>
+                  <div>
+                    错题 / 生词：<strong className="text-fg">{cloudInfo.summary?.mistakesCount ?? 0}</strong> /{" "}
+                    <strong className="text-fg">{cloudInfo.summary?.vocabCount ?? 0}</strong>
+                  </div>
+                  <div>
+                    收藏题目：<strong className="text-fg">{cloudInfo.summary?.favoritesCount ?? 0}</strong> 道
+                  </div>
+                  <div>
+                    原文高亮：<strong className="text-fg">{cloudInfo.summary?.highlightsCount ?? 0}</strong> 条
+                  </div>
+                </div>
               ) : (
-                <CloudDownload className="w-3.5 h-3.5" />
+                <p className="text-[11px] text-fg-subtle leading-relaxed">
+                  {isLegacyV1
+                    ? "旧版 v1 存档不包含精读进度、模考草稿与原文高亮，覆盖上传后将自动切换为 V2 摘要。"
+                    : "云端尚无 V2 存档，备份后将在此展示完整对比摘要。"}
+                </p>
               )}
-              <span>
-                {downloading
-                  ? "恢复中..."
-                  : isDataIdentical
-                    ? "本地已是最新"
-                    : "从云端恢复"}
-              </span>
-            </Button>
-
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={handleReconcile}
-              disabled={reconciling || uploading || downloading}
-              title="比对题库删改，自动清理下架试题并自愈答案"
-            >
-              <RotateCcw
-                className={`w-3.5 h-3.5 ${reconciling ? "animate-spin" : ""}`}
-              />
-              <span>{reconciling ? "校对中..." : "校对云端题库"}</span>
-            </Button>
+            </div>
           </div>
+
+          {isDataIdentical && (
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setConfirmAction("force_upload")}
+                disabled={uploading || downloading}
+                className="text-[11px] text-fg-subtle hover:text-fg underline underline-offset-2 transition-colors disabled:opacity-50"
+              >
+                仍要强制覆盖上传
+              </button>
+            </div>
+          )}
         </div>
 
         {syncStatusMsg && (
@@ -1030,23 +1203,67 @@ export default function ProfilePage() {
         )}
       </Card>
 
-      {/* Cloud Sync Confirmation Modal (replaces native window.confirm) */}
+      {/* Cloud Sync Confirmation & Restore Mode Modal */}
       <Modal
         open={confirmAction !== null}
         onClose={() => setConfirmAction(null)}
         title={
-          confirmAction === "upload" ? "确认覆盖云端归档" : "确认从云端恢复本地数据"
+          confirmAction === "force_upload"
+            ? "确认强制覆盖上传 V2 存档"
+            : confirmAction === "upload"
+              ? "确认备份到云端（V2）"
+              : "从云端 V2 存档恢复"
         }
       >
         <div className="space-y-4">
-          <div className="flex items-start gap-2.5 text-fg-muted text-xs leading-relaxed">
-            <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-            <span>
-              {confirmAction === "upload"
-                ? "备份到云端将使用当前设备的本地做题数据（错题本、生词本、收藏与模考成绩）安全覆盖云端历史快照。确定继续上传吗？"
-                : "从云端恢复将拉取您上次归档的云端快照并覆盖当前设备的本地记录（未交卷草稿会安全保留）。确定继续恢复吗？"}
-            </span>
-          </div>
+          {confirmAction === "download" ? (
+            <div className="space-y-3">
+              <p className="text-xs text-fg-muted leading-relaxed">
+                请选择将云端 V2 存档恢复到本机的方式：
+              </p>
+              <div className="space-y-2 bg-surface-2 p-3 rounded-xl border border-border text-xs text-fg">
+                <label className="flex items-start gap-2.5 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="restoreMode"
+                    checked={restoreMode === "merge"}
+                    onChange={() => setRestoreMode("merge")}
+                    className="mt-0.5"
+                  />
+                  <div>
+                    <div className="font-bold text-fg">与本机数据智能合并（推荐）</div>
+                    <div className="text-[11px] text-fg-muted mt-0.5">
+                      按每套试卷/单条记录的最新时间保留进度，精读作答、错题、生词、收藏与原文高亮自动去重合并，不丢失本机未同步改动。
+                    </div>
+                  </div>
+                </label>
+                <label className="flex items-start gap-2.5 cursor-pointer pt-1.5 border-t border-border">
+                  <input
+                    type="radio"
+                    name="restoreMode"
+                    checked={restoreMode === "overwrite"}
+                    onChange={() => setRestoreMode("overwrite")}
+                    className="mt-0.5"
+                  />
+                  <div>
+                    <div className="font-bold text-danger">完全覆盖本机数据</div>
+                    <div className="text-[11px] text-fg-muted mt-0.5">
+                      以云端 V2 存档原样替换本机全部学习记录、草稿与原文高亮，本机未上传的新改动将被覆盖。
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+          ) : (
+            <div className="flex items-start gap-2.5 text-fg-muted text-xs leading-relaxed">
+              <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+              <span>
+                {confirmAction === "force_upload"
+                  ? "当前本地与云端数据指纹已一致。继续强制覆盖上传将重新打包 Gzip V2 存档并刷新云端同步时间。确定继续吗？"
+                  : "即将把本机全部学习数据（精读进度、模考草稿与成绩、错题、生词、收藏与原文高亮）备份至云端；若检测到另一台设备更新过云端，系统会自动拦截并提示您合并。"}
+              </span>
+            </div>
+          )}
 
           <div className="flex justify-end gap-2 pt-2">
             <Button
@@ -1059,18 +1276,96 @@ export default function ProfilePage() {
             </Button>
             <Button
               type="button"
+              variant={
+                confirmAction === "download" && restoreMode === "overwrite"
+                  ? "danger"
+                  : "primary"
+              }
               size="sm"
               onClick={() => {
                 const action = confirmAction;
+                const mode = restoreMode;
                 setConfirmAction(null);
                 if (action === "upload") {
-                  void executeUploadBackup();
+                  void executeUploadBackup({ onConflict: "prompt" });
+                } else if (action === "force_upload") {
+                  void executeUploadBackup({ force: true, onConflict: "overwrite" });
                 } else if (action === "download") {
-                  void executeDownloadBackup();
+                  void executeDownloadBackup(mode);
                 }
               }}
             >
-              {confirmAction === "upload" ? "确认上传备份" : "确认拉取恢复"}
+              {confirmAction === "force_upload"
+                ? "确认强制上传"
+                : confirmAction === "upload"
+                  ? "确认上传备份"
+                  : restoreMode === "overwrite"
+                    ? "确认完全覆盖本机"
+                    : "确认智能合并恢复"}
+            </Button>
+          </div>
+        </div>
+      </Modal>
+
+      {/* Multi-Device Cloud Conflict Modal */}
+      <Modal
+        open={conflictCloudInfo !== null}
+        onClose={() => setConflictCloudInfo(null)}
+        title="检测到多设备云端存档冲突"
+      >
+        <div className="space-y-4">
+          <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-xs text-fg flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <p className="font-bold">另一台设备已更新过云端存档，已拦截盲目覆盖</p>
+              <p className="text-fg-muted">
+                云端更新时间：
+                <span className="font-mono tabular-nums">
+                  {conflictCloudInfo?.updatedAt
+                    ? new Date(conflictCloudInfo.updatedAt).toLocaleString()
+                    : "--"}
+                </span>
+                {conflictCloudInfo?.summary && (
+                  <>
+                    {" "}· 精读 {conflictCloudInfo.summary.practiceExamsCount ?? 0} 卷（
+                    {conflictCloudInfo.summary.practiceAnsweredCount ?? 0} 题）、模考{" "}
+                    {conflictCloudInfo.summary.examsCount ?? 0} 份、错题{" "}
+                    {conflictCloudInfo.summary.mistakesCount ?? 0} 道
+                  </>
+                )}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row justify-end gap-2 pt-1">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => setConflictCloudInfo(null)}
+            >
+              取消
+            </Button>
+            <Button
+              type="button"
+              variant="danger"
+              size="sm"
+              onClick={() => {
+                setConflictCloudInfo(null);
+                void executeUploadBackup({ onConflict: "overwrite" });
+              }}
+            >
+              强制用本机覆盖云端
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => {
+                setConflictCloudInfo(null);
+                void executeUploadBackup({ onConflict: "merge" });
+              }}
+            >
+              先与云端智能合并再上传（推荐）
             </Button>
           </div>
         </div>

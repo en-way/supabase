@@ -2,19 +2,34 @@ import { supabase } from "../supabase";
 import { computeDataHash } from "../dataHash";
 import type {
   CloudBackupActionResult,
+  CloudBackupDataV2,
+  CloudBackupExamDraftV2,
   CloudBackupInfo,
+  CloudBackupPayloadV2,
+  CloudBackupPracticeDraftV2,
   CloudBackupSummary,
+  DownloadBackupOptions,
+  ExamDraft,
+  HighlightItem,
   LocalLearningState,
+  PracticeDraft,
   SanitizedLearningBackup,
+  UploadBackupOptions,
 } from "@/types/storage";
 import {
+  getAllPassageHighlights,
   getLastLocalUserId,
+  getLastSyncedCloudHash,
   getLocalState,
+  normalizeHighlightsMap,
   normalizeLearningState,
+  replaceAllPassageHighlights,
   saveLocalState,
   setLastLocalUserId,
+  setLastSyncedCloudHash,
   touchUserActivityThrottled,
 } from "./local";
+import { mergeLearningBackupDataV2 } from "./reconcile";
 
 function getErrorMessage(err: unknown, fallback: string): string {
   if (err instanceof Error && err.message) return err.message;
@@ -25,13 +40,22 @@ function getErrorMessage(err: unknown, fallback: string): string {
   return fallback;
 }
 
-// ------------------- Cloud Backup & Restore via Supabase 1GB Storage -------------------
+// ------------------- Cloud Backup V2 via Supabase 1GB Storage -------------------
 
+export const CLOUD_BACKUP_SCHEMA_VERSION = 2 as const;
 const MAX_COMPRESSED_BACKUP_BYTES = 2 * 1024 * 1024;
 const MAX_DECOMPRESSED_BACKUP_BYTES = 5 * 1024 * 1024;
+const LEGACY_V1_MESSAGE =
+  "旧版存档格式已停用，点击「备份到云端」即可直接覆盖升级为 V2 存档";
+
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
 let activeUploadPromise: Promise<CloudBackupActionResult> | null = null;
 let activeDownloadPromise: Promise<CloudBackupActionResult> | null = null;
+
+function isPlainRecord(val: unknown): val is Record<string, unknown> {
+  return Boolean(val) && typeof val === "object" && !Array.isArray(val);
+}
 
 async function readStreamWithLimit(
   stream: ReadableStream<Uint8Array>,
@@ -66,60 +90,399 @@ async function readStreamWithLimit(
 }
 
 /**
- * 提取去除了瞬态草稿（examDrafts / practiceDrafts）的纯净研习数据，
- * 保证数据指纹在跨设备比对时的纯粹性与稳定性。
+ * 构建确定性、全量化的 V2 研习数据包（纳入精读进度、模考草稿、模考成绩、错题、生词、收藏与原文高亮）。
+ * 同步保留 getSanitizedLearningBackup 导出名以兼容历史调用点。
  */
-export function getSanitizedLearningBackup(state: LocalLearningState): SanitizedLearningBackup {
-  const sanitizedMistakes = (state.mistakes || []).map((m) => ({
-    questionId: m.questionId,
-    examId: m.examId || "",
-    categoryId: m.categoryId || "",
-    wrongAnswer: m.wrongAnswer || "未作答",
-    wrongCount: m.wrongCount || 1,
-    isMastered: !!m.isMastered,
-    lastWrongAt: m.lastWrongAt || "",
-  }));
+export function buildCloudBackupDataV2(
+  state?: LocalLearningState,
+  highlights?: Record<string, HighlightItem[]>
+): CloudBackupDataV2 {
+  const targetState = state ?? getLocalState();
+  const targetHighlights = normalizeHighlightsMap(highlights ?? getAllPassageHighlights());
 
-  const sanitizedVocabulary = (state.vocabulary || []).map((v) => ({
-    word: (v?.word || "").trim().toLowerCase(),
-    phonetic: v?.phonetic || "",
-    translation: v?.translation || "",
-    context: v?.context || "",
-    addedAt: v?.addedAt || "",
-    mastered: !!v?.mastered,
-    reviewCount: v?.reviewCount || 0,
-    lastReviewedAt: v?.lastReviewedAt || "",
-  }));
+  const practiceDrafts: Record<string, CloudBackupPracticeDraftV2> = {};
+  for (const [examId, draft] of Object.entries(targetState.practiceDrafts || {})) {
+    if (!examId || FORBIDDEN_KEYS.has(examId) || !draft) continue;
+    const answers: Record<string, string> = {};
+    for (const [qId, ans] of Object.entries(draft.answers || {})) {
+      if (!qId || FORBIDDEN_KEYS.has(qId) || typeof ans !== "string") continue;
+      answers[qId] = ans;
+    }
+    const clean: CloudBackupPracticeDraftV2 = {
+      examId: draft.examId || examId,
+      answers,
+      currentIndex:
+        typeof draft.currentIndex === "number" && Number.isFinite(draft.currentIndex)
+          ? Math.max(0, Math.floor(draft.currentIndex))
+          : 0,
+      updatedAt: draft.lastUpdated || "",
+    };
+    if (typeof draft.score === "number" && Number.isFinite(draft.score)) {
+      clean.score = draft.score;
+    }
+    if (typeof draft.correctCount === "number" && Number.isFinite(draft.correctCount)) {
+      clean.correctCount = Math.max(0, Math.floor(draft.correctCount));
+    }
+    if (typeof draft.totalQuestions === "number" && Number.isFinite(draft.totalQuestions)) {
+      clean.totalQuestions = Math.max(0, Math.floor(draft.totalQuestions));
+    }
+    if (typeof draft.answeredCount === "number" && Number.isFinite(draft.answeredCount)) {
+      clean.answeredCount = Math.max(0, Math.floor(draft.answeredCount));
+    }
+    practiceDrafts[examId] = clean;
+  }
 
-  const sanitizedFavorites = (state.favorites || []).map((f) => ({
-    questionId: f.questionId,
-    examId: f.examId || "",
-    note: f.note || "",
-    addedAt: f.addedAt || "",
-  }));
+  const examDrafts: Record<string, CloudBackupExamDraftV2> = {};
+  for (const [examId, draft] of Object.entries(targetState.examDrafts || {})) {
+    if (!examId || FORBIDDEN_KEYS.has(examId) || !draft) continue;
+    const answers: Record<string, string> = {};
+    for (const [qId, ans] of Object.entries(draft.answers || {})) {
+      if (!qId || FORBIDDEN_KEYS.has(qId) || typeof ans !== "string") continue;
+      answers[qId] = ans;
+    }
+    examDrafts[examId] = {
+      examId: draft.examId || examId,
+      answers,
+      remainingSeconds:
+        typeof draft.remainingSeconds === "number" && Number.isFinite(draft.remainingSeconds)
+          ? Math.max(0, Math.floor(draft.remainingSeconds))
+          : 4500,
+      focusedIndex:
+        typeof draft.focusedIndex === "number" && Number.isFinite(draft.focusedIndex)
+          ? Math.max(0, Math.floor(draft.focusedIndex))
+          : 0,
+      updatedAt: draft.lastUpdated || "",
+    };
+  }
+
+  const mistakes = (targetState.mistakes || [])
+    .filter((m) => Boolean(m?.questionId))
+    .map((m) => ({
+      questionId: m.questionId,
+      examId: m.examId || "",
+      categoryId: m.categoryId || "",
+      wrongAnswer: m.wrongAnswer || "未作答",
+      wrongCount: m.wrongCount || 1,
+      isMastered: !!m.isMastered,
+      lastWrongAt: m.lastWrongAt || "",
+    }))
+    .sort((a, b) => a.questionId.localeCompare(b.questionId));
+
+  const vocabulary = (targetState.vocabulary || [])
+    .filter((v) => Boolean(v?.word && v.word.trim()))
+    .map((v) => ({
+      word: v.word.trim().toLowerCase(),
+      phonetic: v.phonetic || "",
+      translation: v.translation || "",
+      context: v.context || "",
+      addedAt: v.addedAt || "",
+      mastered: !!v.mastered,
+      reviewCount: v.reviewCount || 0,
+      lastReviewedAt: v.lastReviewedAt || "",
+    }))
+    .sort((a, b) => a.word.localeCompare(b.word));
+
+  const favorites = (targetState.favorites || [])
+    .filter((f) => Boolean(f?.questionId))
+    .map((f) => ({
+      questionId: f.questionId,
+      examId: f.examId || "",
+      note: f.note || "",
+      addedAt: f.addedAt || "",
+    }))
+    .sort((a, b) => a.questionId.localeCompare(b.questionId));
 
   return {
-    mistakes: sanitizedMistakes,
-    vocabulary: sanitizedVocabulary,
-    favorites: sanitizedFavorites,
-    examResults: state.examResults || {},
+    practiceDrafts,
+    examDrafts,
+    examResults: targetState.examResults || {},
+    mistakes,
+    vocabulary,
+    favorites,
+    highlights: targetHighlights,
   };
 }
 
-export async function uploadBackupToCloud(): Promise<CloudBackupActionResult> {
+export function getSanitizedLearningBackup(
+  state: LocalLearningState
+): SanitizedLearningBackup {
+  return buildCloudBackupDataV2(state);
+}
+
+export function summarizeCloudBackupDataV2(data: CloudBackupDataV2): {
+  practiceExamsCount: number;
+  practiceAnsweredCount: number;
+  examDraftsCount: number;
+  examsCount: number;
+  mistakesCount: number;
+  vocabCount: number;
+  favoritesCount: number;
+  highlightsCount: number;
+} {
+  let practiceExamsCount = 0;
+  let practiceAnsweredCount = 0;
+  for (const draft of Object.values(data.practiceDrafts || {})) {
+    const count = Object.keys(draft.answers || {}).length;
+    if (count > 0) {
+      practiceExamsCount += 1;
+      practiceAnsweredCount += count;
+    }
+  }
+  let highlightsCount = 0;
+  for (const items of Object.values(data.highlights || {})) {
+    highlightsCount += items.length;
+  }
+  return {
+    practiceExamsCount,
+    practiceAnsweredCount,
+    examDraftsCount: Object.keys(data.examDrafts || {}).length,
+    examsCount: Object.keys(data.examResults || {}).length,
+    mistakesCount: data.mistakes.length,
+    vocabCount: data.vocabulary.length,
+    favoritesCount: data.favorites.length,
+    highlightsCount,
+  };
+}
+
+export async function computeLocalBackupHashV2(
+  state?: LocalLearningState,
+  highlights?: Record<string, HighlightItem[]>
+): Promise<string> {
+  const data = buildCloudBackupDataV2(state, highlights);
+  return computeDataHash(data);
+}
+
+function normalizeCloudBackupDataV2(rawData: unknown): CloudBackupDataV2 {
+  if (!isPlainRecord(rawData)) {
+    return buildCloudBackupDataV2(
+      {
+        mistakes: [],
+        vocabulary: [],
+        favorites: [],
+        examResults: {},
+        examDrafts: {},
+        practiceDrafts: {},
+      },
+      {}
+    );
+  }
+
+  // Map V2 updatedAt -> lastUpdated for normalizeLearningState reuse
+  const rawPracticeDrafts: Record<string, unknown> = {};
+  if (isPlainRecord(rawData.practiceDrafts)) {
+    for (const [k, v] of Object.entries(rawData.practiceDrafts)) {
+      if (!k || FORBIDDEN_KEYS.has(k) || !isPlainRecord(v)) continue;
+      rawPracticeDrafts[k] = {
+        ...v,
+        lastUpdated:
+          typeof v.updatedAt === "string"
+            ? v.updatedAt
+            : typeof v.lastUpdated === "string"
+              ? v.lastUpdated
+              : "",
+      };
+    }
+  }
+
+  const rawExamDrafts: Record<string, unknown> = {};
+  if (isPlainRecord(rawData.examDrafts)) {
+    for (const [k, v] of Object.entries(rawData.examDrafts)) {
+      if (!k || FORBIDDEN_KEYS.has(k) || !isPlainRecord(v)) continue;
+      rawExamDrafts[k] = {
+        ...v,
+        lastUpdated:
+          typeof v.updatedAt === "string"
+            ? v.updatedAt
+            : typeof v.lastUpdated === "string"
+              ? v.lastUpdated
+              : "",
+      };
+    }
+  }
+
+  const normalizedState = normalizeLearningState({
+    ...rawData,
+    practiceDrafts: rawPracticeDrafts,
+    examDrafts: rawExamDrafts,
+  });
+  const normalizedHighlights = normalizeHighlightsMap(rawData.highlights);
+  return buildCloudBackupDataV2(normalizedState, normalizedHighlights);
+}
+
+function applyCloudBackupDataV2ToLocal(data: CloudBackupDataV2): boolean {
+  const examDrafts: Record<string, ExamDraft> = {};
+  for (const [examId, d] of Object.entries(data.examDrafts || {})) {
+    if (!examId || FORBIDDEN_KEYS.has(examId)) continue;
+    examDrafts[examId] = {
+      examId: d.examId || examId,
+      answers: d.answers || {},
+      remainingSeconds: d.remainingSeconds,
+      focusedIndex: d.focusedIndex,
+      lastUpdated: d.updatedAt || "",
+    };
+  }
+
+  const practiceDrafts: Record<string, PracticeDraft> = {};
+  for (const [examId, d] of Object.entries(data.practiceDrafts || {})) {
+    if (!examId || FORBIDDEN_KEYS.has(examId)) continue;
+    practiceDrafts[examId] = {
+      examId: d.examId || examId,
+      answers: d.answers || {},
+      currentIndex: d.currentIndex,
+      lastUpdated: d.updatedAt || "",
+      ...(typeof d.score === "number" ? { score: d.score } : {}),
+      ...(typeof d.correctCount === "number" ? { correctCount: d.correctCount } : {}),
+      ...(typeof d.totalQuestions === "number" ? { totalQuestions: d.totalQuestions } : {}),
+      ...(typeof d.answeredCount === "number" ? { answeredCount: d.answeredCount } : {}),
+    };
+  }
+
+  const nextState: LocalLearningState = {
+    mistakes: data.mistakes.map((m) => ({
+      questionId: m.questionId,
+      examId: m.examId || undefined,
+      categoryId: m.categoryId || undefined,
+      wrongAnswer: m.wrongAnswer || "未作答",
+      wrongCount: m.wrongCount || 1,
+      isMastered: !!m.isMastered,
+      lastWrongAt: m.lastWrongAt || "",
+    })),
+    vocabulary: data.vocabulary.map((v) => ({
+      word: v.word,
+      phonetic: v.phonetic || undefined,
+      translation: v.translation || "",
+      context: v.context || undefined,
+      addedAt: v.addedAt || "",
+      mastered: !!v.mastered,
+      reviewCount: v.reviewCount || 0,
+      lastReviewedAt: v.lastReviewedAt || undefined,
+    })),
+    favorites: data.favorites.map((f) => ({
+      questionId: f.questionId,
+      examId: f.examId || "",
+      note: f.note || "",
+      addedAt: f.addedAt || "",
+    })),
+    examResults: data.examResults || {},
+    examDrafts,
+    practiceDrafts,
+  };
+
+  // Write highlights without duplicate event, then saveLocalState emits a single unified update event
+  replaceAllPassageHighlights(data.highlights || {}, false);
+  return saveLocalState(nextState);
+}
+
+async function downloadAndParseCloudPayloadV2(userId: string): Promise<
+  | { ok: true; data: CloudBackupDataV2; dataHash: string }
+  | { ok: false; legacyV1?: boolean; error: string }
+> {
+  const filePath = `${userId}/backup.json`;
+  const { data: fileBlob, error: storageErr } = await supabase.storage
+    .from("user-backups")
+    .download(filePath);
+
+  if (storageErr || !fileBlob) {
+    const errObj =
+      typeof storageErr === "object" && storageErr !== null
+        ? (storageErr as { statusCode?: unknown; status?: unknown; message?: string })
+        : null;
+    const statusCode = errObj?.statusCode ?? errObj?.status;
+    const errMsg = errObj?.message || "";
+    const isNotFound =
+      !storageErr ||
+      String(statusCode) === "404" ||
+      /not found|object not found/i.test(errMsg);
+    return {
+      ok: false,
+      error: isNotFound ? "云端对象存储中暂无备份文件" : `下载云端备份失败: ${errMsg}`,
+    };
+  }
+
+  let text = "";
+  const buffer = await fileBlob.slice(0, 2).arrayBuffer();
+  const header = new Uint8Array(buffer);
+  const isGzip = header[0] === 0x1f && header[1] === 0x8b;
+
+  if (fileBlob.size > (isGzip ? MAX_COMPRESSED_BACKUP_BYTES : MAX_DECOMPRESSED_BACKUP_BYTES)) {
+    return { ok: false, error: "云端备份文件体积超出安全上限，已中止下载恢复" };
+  }
+
+  if (isGzip) {
+    if (typeof DecompressionStream === "undefined") {
+      return { ok: false, error: "当前浏览器不支持 Gzip 解压，请升级浏览器后重试" };
+    }
+    try {
+      const stream = fileBlob.stream().pipeThrough(new DecompressionStream("gzip"));
+      text = await readStreamWithLimit(stream, MAX_DECOMPRESSED_BACKUP_BYTES);
+    } catch (decompErr: unknown) {
+      if (decompErr instanceof Error && decompErr.message === "CLOUD_BACKUP_TOO_LARGE") {
+        return { ok: false, error: "云端备份解压后体积超过 5MB 安全上限，已中止恢复" };
+      }
+      return { ok: false, error: "云端备份文件解压失败或已损坏" };
+    }
+  } else {
+    try {
+      text = await readStreamWithLimit(fileBlob.stream(), MAX_DECOMPRESSED_BACKUP_BYTES);
+    } catch (readErr: unknown) {
+      if (readErr instanceof Error && readErr.message === "CLOUD_BACKUP_TOO_LARGE") {
+        return { ok: false, error: "云端备份体积超过 5MB 安全上限，已中止恢复" };
+      }
+      return { ok: false, error: "云端备份文件读取失败或已损坏" };
+    }
+  }
+
+  if (!text) {
+    return { ok: false, error: "云端存档内容为空" };
+  }
+
+  let parsedRaw: unknown;
+  try {
+    parsedRaw = JSON.parse(text);
+  } catch {
+    return { ok: false, error: "云端存档 JSON 解析失败或已损坏" };
+  }
+
+  if (!isPlainRecord(parsedRaw)) {
+    return { ok: false, error: "云端存档格式异常" };
+  }
+
+  if (parsedRaw.schemaVersion !== CLOUD_BACKUP_SCHEMA_VERSION || !isPlainRecord(parsedRaw.data)) {
+    return {
+      ok: false,
+      legacyV1: true,
+      error: LEGACY_V1_MESSAGE,
+    };
+  }
+
+  const normalizedData = normalizeCloudBackupDataV2(parsedRaw.data);
+  const dataHash = await computeDataHash(normalizedData);
+  return { ok: true, data: normalizedData, dataHash };
+}
+
+export async function uploadBackupToCloud(
+  options?: UploadBackupOptions
+): Promise<CloudBackupActionResult> {
   if (activeUploadPromise) {
     return activeUploadPromise;
   }
-  activeUploadPromise = executeUploadBackupToCloud().finally(() => {
+  activeUploadPromise = executeUploadBackupToCloud(options).finally(() => {
     activeUploadPromise = null;
   });
   return activeUploadPromise;
 }
 
-async function executeUploadBackupToCloud(): Promise<CloudBackupActionResult> {
+async function executeUploadBackupToCloud(
+  options?: UploadBackupOptions
+): Promise<CloudBackupActionResult> {
+  const force = Boolean(options?.force);
+  const onConflict = options?.onConflict ?? "merge";
+
   try {
-    // Use getSession() (reads local JWT) instead of getUser() (triggers a network request)
-    const { data: { session }, error: sessionErr } = await supabase.auth.getSession();
+    const {
+      data: { session },
+      error: sessionErr,
+    } = await supabase.auth.getSession();
     if (sessionErr || !session?.user) {
       return { success: false, error: "未登录，无法备份到云端" };
     }
@@ -132,33 +495,94 @@ async function executeUploadBackupToCloud(): Promise<CloudBackupActionResult> {
       setLastLocalUserId(user.id);
     }
 
-    const state = getLocalState();
-    const cleanBackupState = getSanitizedLearningBackup(state);
+    let backupData = buildCloudBackupDataV2();
+    let localDataHash = await computeDataHash(backupData);
+    let didMerge = false;
 
-    // 🔒 计算当前本地纯净研习数据的 SHA-256 指纹
-    const localDataHash = await computeDataHash(cleanBackupState);
-
-    // 🛡️ 防滥用校验：拉取当前云端轻量摘要指纹比对
     const cloudInfo = await fetchCloudBackupInfo();
     if (cloudInfo.error) {
-      console.warn("[Storage Backup] Pre-check cloud backup info failed, proceeding with upload:", cloudInfo.error);
+      console.warn(
+        "[Storage Backup] Pre-check cloud backup info failed, proceeding with upload:",
+        cloudInfo.error
+      );
     }
-    if (cloudInfo.exists && cloudInfo.dataHash && cloudInfo.dataHash === localDataHash) {
-      console.log("[Storage Backup] 🛡️ 本地数据与云端存档哈希完全一致，硬阻断上传以节省配额。");
+
+    if (
+      !force &&
+      cloudInfo.exists &&
+      !cloudInfo.isLegacyV1 &&
+      cloudInfo.dataHash &&
+      cloudInfo.dataHash === localDataHash
+    ) {
+      setLastSyncedCloudHash(user.id, localDataHash);
       return {
         success: true,
         isIdentical: true,
-        message: "本地数据与云端存档完全一致，无需重复上传，已为您节省云端存储与调用配额！",
+        message: "本地数据与云端存档完全一致，无需重复上传，已为您节省云端配额！",
       };
     }
 
-    const jsonString = JSON.stringify(cleanBackupState);
+    // Multi-device conflict detection: another device updated cloud since our last sync
+    const lastSyncedHash = getLastSyncedCloudHash(user.id);
+    const hasRemoteDivergence = Boolean(
+      cloudInfo.exists &&
+        !cloudInfo.isLegacyV1 &&
+        cloudInfo.dataHash &&
+        cloudInfo.dataHash !== localDataHash &&
+        cloudInfo.dataHash !== lastSyncedHash
+    );
+
+    if (hasRemoteDivergence && onConflict === "prompt") {
+      return {
+        success: false,
+        conflict: true,
+        cloudInfo,
+        message: "检测到云端存在另一台设备的更新，请选择「先与云端智能合并再上传」或「强制用本机覆盖云端」。",
+      };
+    }
+
+    if (hasRemoteDivergence && onConflict === "merge") {
+      const downloaded = await downloadAndParseCloudPayloadV2(user.id);
+      if (downloaded.ok) {
+        const freshLocalData = buildCloudBackupDataV2();
+        const mergedData = mergeLearningBackupDataV2(freshLocalData, downloaded.data);
+        const saved = applyCloudBackupDataV2ToLocal(mergedData);
+        if (!saved) {
+          return { success: false, error: "浏览器本地存储空间已满，无法完成合并后再上传" };
+        }
+        backupData = mergedData;
+        localDataHash = await computeDataHash(mergedData);
+        didMerge = true;
+
+        if (!force && localDataHash === downloaded.dataHash) {
+          setLastSyncedCloudHash(user.id, downloaded.dataHash);
+          return {
+            success: true,
+            isIdentical: true,
+            merged: true,
+            message: "已与云端智能合并，当前数据与云端一致，无需重复上传！",
+          };
+        }
+      } else if (!downloaded.legacyV1) {
+        return {
+          success: false,
+          error: `合并前拉取云端存档失败，已中止覆盖以防丢数 (${downloaded.error})`,
+        };
+      }
+    }
+
+    const payloadV2: CloudBackupPayloadV2 = {
+      schemaVersion: CLOUD_BACKUP_SCHEMA_VERSION,
+      exportedAt: new Date().toISOString(),
+      data: backupData,
+    };
+
+    const jsonString = JSON.stringify(payloadV2);
     const plainBlob = new Blob([jsonString], { type: "application/json" });
     if (plainBlob.size > MAX_DECOMPRESSED_BACKUP_BYTES) {
       return { success: false, error: "本地存档体积超出 5MB 安全上限，无法上传" };
     }
 
-    // 🗜️ Free Quota Optimization: Native Gzip compression before uploading to Storage Bucket
     let blob: Blob;
     let usedGzip = false;
     if (typeof CompressionStream !== "undefined") {
@@ -184,7 +608,6 @@ async function executeUploadBackupToCloud(): Promise<CloudBackupActionResult> {
 
     const filePath = `${user.id}/backup.json`;
 
-    // 1. Upload file into private Storage Bucket: 'user-backups' (1GB free space)
     const { error: storageErr } = await supabase.storage
       .from("user-backups")
       .upload(filePath, blob, {
@@ -194,14 +617,13 @@ async function executeUploadBackupToCloud(): Promise<CloudBackupActionResult> {
 
     if (storageErr) throw storageErr;
 
-    // 2. Update metadata summary in public.user_backups table (含 SHA-256 防重哈希)
+    const counts = summarizeCloudBackupDataV2(backupData);
+    const nowIso = new Date().toISOString();
     const summary: CloudBackupSummary = {
-      mistakesCount: state.mistakes.length,
-      vocabCount: state.vocabulary.length,
-      favoritesCount: state.favorites.length,
-      examsCount: Object.keys(state.examResults).length,
+      schemaVersion: CLOUD_BACKUP_SCHEMA_VERSION,
+      ...counts,
       storageType: usedGzip ? "supabase_storage_bucket_gzip" : "supabase_storage_bucket_json",
-      backedUpAt: new Date().toISOString(),
+      backedUpAt: nowIso,
       dataHash: localDataHash,
     };
 
@@ -209,12 +631,11 @@ async function executeUploadBackupToCloud(): Promise<CloudBackupActionResult> {
       user_id: user.id,
       summary,
       file_path: filePath,
-      updated_at: new Date().toISOString(),
+      updated_at: nowIso,
     };
 
     let { error: dbErr } = await supabase.from("user_backups").upsert(upsertPayload);
 
-    // Storage 对象已落盘，若元数据表因瞬时网络抖动写入失败，执行 1 次轻量自动重试以降低两步漂移概率
     if (dbErr) {
       await new Promise((resolve) => setTimeout(resolve, 800));
       const retryRes = await supabase.from("user_backups").upsert(upsertPayload);
@@ -228,32 +649,52 @@ async function executeUploadBackupToCloud(): Promise<CloudBackupActionResult> {
       };
     }
 
-    // Touch active timestamp on cloud backup asynchronously (throttled across tabs/actions)
+    setLastSyncedCloudHash(user.id, localDataHash);
     void touchUserActivityThrottled();
 
-    return { success: true };
+    return {
+      success: true,
+      merged: didMerge,
+      summary,
+      message: didMerge
+        ? "已与云端智能合并并成功备份 V2 存档！"
+        : cloudInfo.isLegacyV1
+          ? "已成功覆盖升级为 V2 云端存档！"
+          : "本地全部研习数据已成功备份至 V2 云端存档！",
+    };
   } catch (err: unknown) {
     return { success: false, error: getErrorMessage(err, "上传云端对象存储失败") };
   }
 }
 
-export async function downloadBackupFromCloud(): Promise<CloudBackupActionResult> {
+export async function downloadBackupFromCloud(
+  options?: DownloadBackupOptions
+): Promise<CloudBackupActionResult> {
   if (activeDownloadPromise) {
     return activeDownloadPromise;
   }
-  activeDownloadPromise = executeDownloadBackupFromCloud().finally(() => {
+  activeDownloadPromise = executeDownloadBackupFromCloud(options).finally(() => {
     activeDownloadPromise = null;
   });
   return activeDownloadPromise;
 }
 
-async function executeDownloadBackupFromCloud(): Promise<CloudBackupActionResult> {
+async function executeDownloadBackupFromCloud(
+  options?: DownloadBackupOptions
+): Promise<CloudBackupActionResult> {
+  const mode = options?.mode ?? "merge";
+  const force = Boolean(options?.force);
+
   try {
-    // Use getSession() (reads local JWT cache) first to avoid unnecessary network latency/errors
-    const { data: { session } } = await supabase.auth.getSession();
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
     let user = session?.user;
     if (!user) {
-      const { data: { user: fetchedUser }, error: userErr } = await supabase.auth.getUser();
+      const {
+        data: { user: fetchedUser },
+        error: userErr,
+      } = await supabase.auth.getUser();
       if (userErr || !fetchedUser) {
         return { success: false, error: "未登录，无法拉取云端数据" };
       }
@@ -263,7 +704,6 @@ async function executeDownloadBackupFromCloud(): Promise<CloudBackupActionResult
       setLastLocalUserId(user.id);
     }
 
-    // 🛡️ 下载防滥用预检：先对比元数据哈希与本地哈希
     const cloudInfo = await fetchCloudBackupInfo();
     if (cloudInfo.error) {
       return { success: false, error: `查询云端备份状态失败: ${cloudInfo.error}` };
@@ -271,112 +711,37 @@ async function executeDownloadBackupFromCloud(): Promise<CloudBackupActionResult
     if (!cloudInfo.exists) {
       return { success: false, error: "云端对象存储中暂无备份文件" };
     }
+    if (cloudInfo.isLegacyV1) {
+      return {
+        success: false,
+        legacyV1: true,
+        error: LEGACY_V1_MESSAGE,
+      };
+    }
 
-    const currentLocal = getLocalState();
-    const currentLocalClean = getSanitizedLearningBackup(currentLocal);
-    const currentLocalHash = await computeDataHash(currentLocalClean);
+    const currentLocalData = buildCloudBackupDataV2();
+    const currentLocalHash = await computeDataHash(currentLocalData);
 
-    if (cloudInfo.dataHash && cloudInfo.dataHash === currentLocalHash) {
-      console.log("[Storage Download] 🛡️ 云端存档指纹与本地完全一致，硬阻断下载以节省出网流量与配额。");
+    if (!force && cloudInfo.dataHash && cloudInfo.dataHash === currentLocalHash) {
+      setLastSyncedCloudHash(user.id, cloudInfo.dataHash);
       return {
         success: true,
         isIdentical: true,
-        message: "本地数据与云端存档完全一致，无需重复拉取覆盖！",
+        message: "本地数据与云端存档完全一致，无需重复拉取恢复！",
       };
     }
 
-    const filePath = `${user.id}/backup.json`;
-
-    // 1. Download file from private Storage Bucket
-    const { data: fileBlob, error: storageErr } = await supabase.storage
-      .from("user-backups")
-      .download(filePath);
-
-    if (storageErr || !fileBlob) {
-      const errObj =
-        typeof storageErr === "object" && storageErr !== null
-          ? (storageErr as { statusCode?: unknown; status?: unknown; message?: string })
-          : null;
-      const statusCode = errObj?.statusCode ?? errObj?.status;
-      const errMsg = errObj?.message || "";
-      const isNotFound =
-        !storageErr ||
-        String(statusCode) === "404" ||
-        /not found|object not found/i.test(errMsg);
+    const parsed = await downloadAndParseCloudPayloadV2(user.id);
+    if (!parsed.ok) {
       return {
         success: false,
-        error: isNotFound ? "云端对象存储中暂无备份文件" : `下载云端备份失败: ${errMsg}`,
+        legacyV1: parsed.legacyV1,
+        error: parsed.error,
       };
     }
 
-    // 🗜️ Smart decompression: auto-detects gzip magic bytes 0x1f 0x8b, with streaming byte caps (Gzip Bomb protection)
-    let text = "";
-    const buffer = await fileBlob.slice(0, 2).arrayBuffer();
-    const header = new Uint8Array(buffer);
-    const isGzip = header[0] === 0x1f && header[1] === 0x8b;
-
-    if (fileBlob.size > (isGzip ? MAX_COMPRESSED_BACKUP_BYTES : MAX_DECOMPRESSED_BACKUP_BYTES)) {
-      return { success: false, error: "云端备份文件体积超出安全上限，已中止下载恢复" };
-    }
-
-    if (isGzip) {
-      if (typeof DecompressionStream === "undefined") {
-        return { success: false, error: "当前浏览器不支持 Gzip 解压，请升级浏览器后重试" };
-      }
-      try {
-        const stream = fileBlob.stream().pipeThrough(new DecompressionStream("gzip"));
-        text = await readStreamWithLimit(stream, MAX_DECOMPRESSED_BACKUP_BYTES);
-      } catch (decompErr: unknown) {
-        if (decompErr instanceof Error && decompErr.message === "CLOUD_BACKUP_TOO_LARGE") {
-          return { success: false, error: "云端备份解压后体积超过 5MB 安全上限，已中止恢复" };
-        }
-        return { success: false, error: "云端备份文件解压失败或已损坏" };
-      }
-    } else {
-      try {
-        text = await readStreamWithLimit(fileBlob.stream(), MAX_DECOMPRESSED_BACKUP_BYTES);
-      } catch (readErr: unknown) {
-        if (readErr instanceof Error && readErr.message === "CLOUD_BACKUP_TOO_LARGE") {
-          return { success: false, error: "云端备份体积超过 5MB 安全上限，已中止恢复" };
-        }
-        return { success: false, error: "云端备份文件读取失败或已损坏" };
-      }
-    }
-
-    if (!text) {
-      return { success: false, error: "云端存档内容为空" };
-    }
-
-    let parsedRaw: unknown;
-    try {
-      parsedRaw = JSON.parse(text);
-    } catch {
-      return { success: false, error: "云端存档 JSON 解析失败或已损坏" };
-    }
-
-    if (!parsedRaw || typeof parsedRaw !== "object" || Array.isArray(parsedRaw)) {
-      return { success: false, error: "云端存档格式异常" };
-    }
-
-    const normalizedCloudState = normalizeLearningState(parsedRaw);
-    const downloadedClean = getSanitizedLearningBackup(normalizedCloudState);
-    const downloadedHash = await computeDataHash(downloadedClean);
-
-    // 🛡️ 若下载解压后的内容其实与本地相同（如旧版无 dataHash 的备份）：
-    if (downloadedHash === currentLocalHash) {
-      // 顺便回填云端元数据的 dataHash，让后续检查可以免下载直判
-      if (!cloudInfo.dataHash) {
-        supabase
-          .from("user_backups")
-          .update({
-            summary: {
-              ...(cloudInfo.summary || {}),
-              dataHash: downloadedHash,
-            },
-          })
-          .eq("user_id", user.id)
-          .then(() => {}, () => {});
-      }
+    if (!force && parsed.dataHash === currentLocalHash) {
+      setLastSyncedCloudHash(user.id, parsed.dataHash);
       return {
         success: true,
         isIdentical: true,
@@ -384,39 +749,26 @@ async function executeDownloadBackupFromCloud(): Promise<CloudBackupActionResult
       };
     }
 
-    // Re-read fresh local state right before merge so drafts edited during network download are preserved
-    const freshLocal = getLocalState();
-    const mergedState: LocalLearningState = {
-      ...normalizedCloudState,
-      examDrafts: {
-        ...(normalizedCloudState.examDrafts || {}),
-        ...(freshLocal.examDrafts || {}),
-      },
-      practiceDrafts: {
-        ...(normalizedCloudState.practiceDrafts || {}),
-        ...(freshLocal.practiceDrafts || {}),
-      },
-    };
-    const saved = saveLocalState(mergedState);
+    const targetData =
+      mode === "overwrite"
+        ? parsed.data
+        : mergeLearningBackupDataV2(buildCloudBackupDataV2(), parsed.data);
+
+    const saved = applyCloudBackupDataV2ToLocal(targetData);
     if (!saved) {
       return { success: false, error: "浏览器本地存储空间已满，无法保存拉取的云端备份" };
     }
 
-    // 若云端元数据缺失指纹，异步回填
-    if (!cloudInfo.dataHash) {
-      supabase
-        .from("user_backups")
-        .update({
-          summary: {
-            ...(cloudInfo.summary || {}),
-            dataHash: downloadedHash,
-          },
-        })
-        .eq("user_id", user.id)
-        .then(() => {}, () => {});
-    }
+    setLastSyncedCloudHash(user.id, parsed.dataHash);
 
-    return { success: true };
+    return {
+      success: true,
+      merged: mode === "merge",
+      message:
+        mode === "overwrite"
+          ? "已使用云端 V2 存档完整覆盖本机学习数据！"
+          : "已将云端 V2 存档与本机数据智能合并！",
+    };
   } catch (err: unknown) {
     return { success: false, error: getErrorMessage(err, "从云端存储下载恢复失败") };
   }
@@ -424,10 +776,15 @@ async function executeDownloadBackupFromCloud(): Promise<CloudBackupActionResult
 
 export async function fetchCloudBackupInfo(): Promise<CloudBackupInfo> {
   try {
-    const { data: { session } } = await supabase.auth.getSession();
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
     let user = session?.user;
     if (!user) {
-      const { data: { user: fetchedUser }, error: userErr } = await supabase.auth.getUser();
+      const {
+        data: { user: fetchedUser },
+        error: userErr,
+      } = await supabase.auth.getUser();
       if (userErr) {
         return { exists: false, error: userErr.message };
       }
@@ -447,8 +804,12 @@ export async function fetchCloudBackupInfo(): Promise<CloudBackupInfo> {
 
     if (data) {
       const summary = data.summary as CloudBackupSummary | undefined;
+      const schemaVersion =
+        typeof summary?.schemaVersion === "number" ? summary.schemaVersion : undefined;
       return {
         exists: true,
+        schemaVersion,
+        isLegacyV1: schemaVersion !== CLOUD_BACKUP_SCHEMA_VERSION,
         summary,
         updatedAt: data.updated_at,
         dataHash: summary?.dataHash,

@@ -7,6 +7,7 @@ import type {
   ExamDraft,
   PracticeDraft,
   ExamResult,
+  HighlightItem,
   LocalLearningState,
 } from "@/types/storage";
 
@@ -65,6 +66,8 @@ export function normalizeOptions(raw: unknown): QuestionOption[] {
 const STORAGE_KEY = "enway_local_learning_data";
 const LAST_USER_ID_KEY = "enway_last_user_id";
 const LEGACY_LAST_RECONCILE_KEY = "enway_last_reconcile_ts";
+const LAST_SYNCED_CLOUD_HASH_PREFIX = "enway_last_synced_cloud_hash_";
+const HIGHLIGHTS_STORAGE_PREFIX = "enway_highlights_";
 const LOGIN_SYNCING_TS_KEY = "enway_login_syncing_ts";
 const LOGIN_SYNC_TIMEOUT_MS = 30_000;
 
@@ -305,6 +308,174 @@ export function clearLastReconcileTimestamp(userId?: string | null): void {
   } catch {}
 }
 
+export function getLastSyncedCloudHash(userId?: string | null): string | null {
+  if (typeof window === "undefined") return null;
+  const uid = userId || getLastLocalUserId();
+  if (!uid) return null;
+  try {
+    return localStorage.getItem(`${LAST_SYNCED_CLOUD_HASH_PREFIX}${uid}`) || null;
+  } catch {
+    return null;
+  }
+}
+
+export function setLastSyncedCloudHash(userId: string | null | undefined, hash: string | null): void {
+  if (typeof window === "undefined") return;
+  const uid = userId || getLastLocalUserId();
+  if (!uid) return;
+  try {
+    const key = `${LAST_SYNCED_CLOUD_HASH_PREFIX}${uid}`;
+    if (hash) {
+      localStorage.setItem(key, hash);
+    } else {
+      localStorage.removeItem(key);
+    }
+  } catch {}
+}
+
+export function clearLastSyncedCloudHash(userId?: string | null): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (userId) {
+      localStorage.removeItem(`${LAST_SYNCED_CLOUD_HASH_PREFIX}${userId}`);
+      return;
+    }
+    Object.keys(localStorage).forEach((k) => {
+      if (k.startsWith(LAST_SYNCED_CLOUD_HASH_PREFIX)) {
+        localStorage.removeItem(k);
+      }
+    });
+  } catch {}
+}
+
+function sanitizeHighlightItems(raw: unknown): HighlightItem[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Map<string, HighlightItem>();
+  for (const item of raw) {
+    if (!isPlainRecord(item)) continue;
+    const text = typeof item.text === "string" ? item.text.trim() : "";
+    if (!text) continue;
+    const color = item.color === "green" ? "green" : item.color === "yellow" ? "yellow" : null;
+    if (!color) continue;
+    const createdAt =
+      typeof item.createdAt === "number" && Number.isFinite(item.createdAt)
+        ? Math.floor(item.createdAt)
+        : 0;
+    const id =
+      typeof item.id === "string" && item.id.trim()
+        ? item.id.trim()
+        : `${createdAt || Date.now()}_${text.slice(0, 12)}`;
+    const lowerKey = text.toLowerCase();
+    const prev = seen.get(lowerKey);
+    if (!prev || createdAt >= prev.createdAt) {
+      seen.set(lowerKey, { id, text, color, createdAt });
+    }
+  }
+  return Array.from(seen.values()).sort((a, b) =>
+    a.text.toLowerCase().localeCompare(b.text.toLowerCase())
+  );
+}
+
+export function normalizeHighlightsMap(raw: unknown): Record<string, HighlightItem[]> {
+  const out: Record<string, HighlightItem[]> = {};
+  if (!isPlainRecord(raw)) return out;
+  for (const [passageId, items] of Object.entries(raw)) {
+    if (!passageId || FORBIDDEN_OBJECT_KEYS.has(passageId)) continue;
+    const sanitized = sanitizeHighlightItems(items);
+    if (sanitized.length > 0) {
+      out[passageId] = sanitized;
+    }
+  }
+  return out;
+}
+
+export function getPassageHighlights(passageId: string): HighlightItem[] {
+  if (typeof window === "undefined" || !passageId || FORBIDDEN_OBJECT_KEYS.has(passageId)) {
+    return [];
+  }
+  try {
+    const raw = localStorage.getItem(`${HIGHLIGHTS_STORAGE_PREFIX}${passageId}`);
+    if (!raw) return [];
+    return sanitizeHighlightItems(JSON.parse(raw));
+  } catch {
+    return [];
+  }
+}
+
+export function savePassageHighlights(passageId: string, items: HighlightItem[]): void {
+  if (typeof window === "undefined" || !passageId || FORBIDDEN_OBJECT_KEYS.has(passageId)) {
+    return;
+  }
+  try {
+    const sanitized = sanitizeHighlightItems(items);
+    const key = `${HIGHLIGHTS_STORAGE_PREFIX}${passageId}`;
+    if (sanitized.length === 0) {
+      localStorage.removeItem(key);
+    } else {
+      localStorage.setItem(key, JSON.stringify(sanitized));
+    }
+    window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
+  } catch {}
+}
+
+export function getAllPassageHighlights(): Record<string, HighlightItem[]> {
+  const out: Record<string, HighlightItem[]> = {};
+  if (typeof window === "undefined") return out;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key || !key.startsWith(HIGHLIGHTS_STORAGE_PREFIX)) continue;
+      const passageId = key.slice(HIGHLIGHTS_STORAGE_PREFIX.length);
+      if (!passageId || FORBIDDEN_OBJECT_KEYS.has(passageId)) continue;
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+      try {
+        const sanitized = sanitizeHighlightItems(JSON.parse(raw));
+        if (sanitized.length > 0) {
+          out[passageId] = sanitized;
+        }
+      } catch {}
+    }
+  } catch {}
+  return out;
+}
+
+export function clearAllPassageHighlights(emitEvent = false): void {
+  if (typeof window === "undefined") return;
+  try {
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith(HIGHLIGHTS_STORAGE_PREFIX)) {
+        keysToRemove.push(key);
+      }
+    }
+    keysToRemove.forEach((k) => localStorage.removeItem(k));
+    if (emitEvent) {
+      window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
+    }
+  } catch {}
+}
+
+export function replaceAllPassageHighlights(
+  highlightsMap: Record<string, HighlightItem[]>,
+  emitEvent = true
+): void {
+  if (typeof window === "undefined") return;
+  const normalized = normalizeHighlightsMap(highlightsMap);
+  try {
+    clearAllPassageHighlights(false);
+    for (const [passageId, items] of Object.entries(normalized)) {
+      if (items.length > 0) {
+        localStorage.setItem(`${HIGHLIGHTS_STORAGE_PREFIX}${passageId}`, JSON.stringify(items));
+      }
+    }
+    if (emitEvent) {
+      window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
+    }
+  } catch {}
+}
+
 export function setLoginSyncInProgress(active: boolean): void {
   if (typeof window === "undefined") return;
   try {
@@ -397,7 +568,11 @@ export function subscribeLocalState(listener: (state: LocalLearningState) => voi
   };
 
   const handleStorageUpdate = (e: StorageEvent) => {
-    if (e.key === null || e.key === STORAGE_KEY) {
+    if (
+      e.key === null ||
+      e.key === STORAGE_KEY ||
+      e.key.startsWith(HIGHLIGHTS_STORAGE_PREFIX)
+    ) {
       listener(getLocalState());
     }
   };
@@ -722,6 +897,8 @@ export function clearExamResult(examId: string) {
 export function clearLocalData(scope: "all" | "mistakes" | "vocab" | "drafts") {
   const state = getLocalState();
   if (scope === "all") {
+    clearAllPassageHighlights(false);
+    clearLastSyncedCloudHash();
     saveLocalState({ mistakes: [], vocabulary: [], favorites: [], examResults: {}, examDrafts: {}, practiceDrafts: {} });
   } else if (scope === "mistakes") {
     state.mistakes = [];

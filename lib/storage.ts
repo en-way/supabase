@@ -8,11 +8,18 @@ export type {
   ExamDraft,
   PracticeDraft,
   ExamResult,
+  HighlightItem,
   LocalLearningState,
   ExamCardStats,
+  CloudBackupPracticeDraftV2,
+  CloudBackupExamDraftV2,
+  CloudBackupDataV2,
+  CloudBackupPayloadV2,
   SanitizedLearningBackup,
   CloudBackupSummary,
   CloudBackupInfo,
+  UploadBackupOptions,
+  DownloadBackupOptions,
   CloudBackupActionResult,
   ReconcileResult,
 } from "@/types/storage";
@@ -20,11 +27,20 @@ export type {
 export {
   normalizeOptions,
   normalizeLearningState,
+  normalizeHighlightsMap,
   getLastLocalUserId,
   setLastLocalUserId,
   getLastReconcileTimestamp,
   setLastReconcileTimestamp,
   clearLastReconcileTimestamp,
+  getLastSyncedCloudHash,
+  setLastSyncedCloudHash,
+  clearLastSyncedCloudHash,
+  getPassageHighlights,
+  savePassageHighlights,
+  getAllPassageHighlights,
+  replaceAllPassageHighlights,
+  clearAllPassageHighlights,
   setLoginSyncInProgress,
   isLoginSyncInProgress,
   getLocalState,
@@ -56,10 +72,14 @@ export {
 export { getExamCardStats } from "./storage/stats";
 
 export {
+  CLOUD_BACKUP_SCHEMA_VERSION,
+  buildCloudBackupDataV2,
+  summarizeCloudBackupDataV2,
+  computeLocalBackupHashV2,
   getSanitizedLearningBackup,
   uploadBackupToCloud,
   downloadBackupFromCloud,
   fetchCloudBackupInfo,
 } from "./storage/cloud";
 
-export { reconcileLearningState } from "./storage/reconcile";
+export { reconcileLearningState, mergeLearningBackupDataV2 } from "./storage/reconcile";

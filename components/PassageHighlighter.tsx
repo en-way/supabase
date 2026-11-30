@@ -4,13 +4,11 @@ import React, { useState, useEffect, useRef, useMemo, useCallback } from "react"
 import { createPortal } from "react-dom";
 import { Highlighter, Trash2 } from "lucide-react";
 import { cleanEnglishWord } from "@/lib/dictionary";
+import type { HighlightItem } from "@/types/storage";
+import { getPassageHighlights, savePassageHighlights } from "@/lib/storage/local";
 
-export interface HighlightItem {
-  id: string;
-  text: string;
-  color: "yellow" | "green";
-  createdAt: number;
-}
+export type { HighlightItem };
+export { getPassageHighlights, savePassageHighlights };
 
 interface PassageHighlighterProps {
   passageId: string;
@@ -34,33 +32,6 @@ function isRangeInContainer(range: Range, container: HTMLDivElement | null): boo
     container.contains(range.startContainer) &&
     range.endContainer === container.parentElement
   );
-}
-
-export function getPassageHighlights(passageId: string): HighlightItem[] {
-  if (typeof window === "undefined" || !passageId) return [];
-  try {
-    const raw = localStorage.getItem(`enway_highlights_${passageId}`);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (item): item is HighlightItem =>
-        Boolean(item) &&
-        typeof item === "object" &&
-        typeof (item as HighlightItem).text === "string" &&
-        (item as HighlightItem).text.trim().length > 0 &&
-        ((item as HighlightItem).color === "yellow" || (item as HighlightItem).color === "green")
-    );
-  } catch {
-    return [];
-  }
-}
-
-export function savePassageHighlights(passageId: string, items: HighlightItem[]) {
-  if (typeof window === "undefined" || !passageId) return;
-  try {
-    localStorage.setItem(`enway_highlights_${passageId}`, JSON.stringify(items));
-  } catch {}
 }
 
 const HIGHLIGHT_ESCAPE_RE = /[.*+?^${}()|[\]\\]/g;
@@ -108,8 +79,15 @@ function PassageHighlighterInner({
         setHighlights(getPassageHighlights(passageId));
       }
     };
+    const handleLocalSync = () => {
+      setHighlights(getPassageHighlights(passageId));
+    };
     window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
+    window.addEventListener("enway_local_state_updated", handleLocalSync);
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener("enway_local_state_updated", handleLocalSync);
+    };
   }, [passageId]);
 
   useEffect(() => {

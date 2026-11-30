@@ -1,7 +1,277 @@
 import { supabase } from "../supabase";
-import type { FavoriteItem, LocalLearningState, ReconcileResult } from "@/types/storage";
+import type {
+  CloudBackupDataV2,
+  CloudBackupExamDraftV2,
+  CloudBackupPracticeDraftV2,
+  ExamResult,
+  FavoriteItem,
+  HighlightItem,
+  LocalLearningState,
+  ReconcileResult,
+} from "@/types/storage";
 import { getLocalState, saveLocalState } from "./local";
 import { uploadBackupToCloud } from "./cloud";
+
+const FORBIDDEN_MERGE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+function parseIsoMs(iso?: string): number {
+  if (!iso) return 0;
+  const ts = Date.parse(iso);
+  return Number.isFinite(ts) ? ts : 0;
+}
+
+/**
+ * V2 纯客户端多端存档智能合并引擎
+ * 按单条记录 / 单套试卷的 updatedAt 保留最新进度，合集类按主键去重合并。
+ */
+export function mergeLearningBackupDataV2(
+  local: CloudBackupDataV2,
+  cloud: CloudBackupDataV2
+): CloudBackupDataV2 {
+  // 1. examResults: per examId, keep newer submittedAt (tie-break higher score)
+  const mergedExamResults: Record<string, ExamResult> = {};
+  const allResultIds = new Set([
+    ...Object.keys(cloud.examResults || {}),
+    ...Object.keys(local.examResults || {}),
+  ]);
+  for (const examId of allResultIds) {
+    if (!examId || FORBIDDEN_MERGE_KEYS.has(examId)) continue;
+    const lRes = local.examResults?.[examId];
+    const cRes = cloud.examResults?.[examId];
+    if (lRes && !cRes) {
+      mergedExamResults[examId] = lRes;
+    } else if (cRes && !lRes) {
+      mergedExamResults[examId] = cRes;
+    } else if (lRes && cRes) {
+      const lTs = parseIsoMs(lRes.submittedAt);
+      const cTs = parseIsoMs(cRes.submittedAt);
+      if (lTs > cTs || (lTs === cTs && lRes.score >= cRes.score)) {
+        mergedExamResults[examId] = lRes;
+      } else {
+        mergedExamResults[examId] = cRes;
+      }
+    }
+  }
+
+  // 2. examDrafts: per examId, keep newer updatedAt (drop stale drafts superseded by examResults)
+  const mergedExamDrafts: Record<string, CloudBackupExamDraftV2> = {};
+  const allExamDraftIds = new Set([
+    ...Object.keys(cloud.examDrafts || {}),
+    ...Object.keys(local.examDrafts || {}),
+  ]);
+  for (const examId of allExamDraftIds) {
+    if (!examId || FORBIDDEN_MERGE_KEYS.has(examId)) continue;
+    const lDraft = local.examDrafts?.[examId];
+    const cDraft = cloud.examDrafts?.[examId];
+    let winner: CloudBackupExamDraftV2 | undefined;
+    if (lDraft && !cDraft) {
+      winner = lDraft;
+    } else if (cDraft && !lDraft) {
+      winner = cDraft;
+    } else if (lDraft && cDraft) {
+      const lTs = parseIsoMs(lDraft.updatedAt);
+      const cTs = parseIsoMs(cDraft.updatedAt);
+      if (
+        lTs > cTs ||
+        (lTs === cTs && Object.keys(lDraft.answers || {}).length >= Object.keys(cDraft.answers || {}).length)
+      ) {
+        winner = lDraft;
+      } else {
+        winner = cDraft;
+      }
+    }
+    if (!winner) continue;
+    const submittedResult = mergedExamResults[examId];
+    if (submittedResult && parseIsoMs(submittedResult.submittedAt) > parseIsoMs(winner.updatedAt)) {
+      continue;
+    }
+    mergedExamDrafts[examId] = winner;
+  }
+
+  // 3. practiceDrafts: per examId, union answers (newer updatedAt wins overlapping questionId)
+  const mergedPracticeDrafts: Record<string, CloudBackupPracticeDraftV2> = {};
+  const allPracticeIds = new Set([
+    ...Object.keys(cloud.practiceDrafts || {}),
+    ...Object.keys(local.practiceDrafts || {}),
+  ]);
+  for (const examId of allPracticeIds) {
+    if (!examId || FORBIDDEN_MERGE_KEYS.has(examId)) continue;
+    const lDraft = local.practiceDrafts?.[examId];
+    const cDraft = cloud.practiceDrafts?.[examId];
+    if (lDraft && !cDraft) {
+      mergedPracticeDrafts[examId] = lDraft;
+    } else if (cDraft && !lDraft) {
+      mergedPracticeDrafts[examId] = cDraft;
+    } else if (lDraft && cDraft) {
+      const lTs = parseIsoMs(lDraft.updatedAt);
+      const cTs = parseIsoMs(cDraft.updatedAt);
+      const newer = lTs >= cTs ? lDraft : cDraft;
+      const older = lTs >= cTs ? cDraft : lDraft;
+      const mergedAnswers: Record<string, string> = {
+        ...(older.answers || {}),
+        ...(newer.answers || {}),
+      };
+      const answeredCount = Object.keys(mergedAnswers).length;
+      const newerAnsCount = Object.keys(newer.answers || {}).length;
+      const expanded = answeredCount > newerAnsCount;
+      const merged: CloudBackupPracticeDraftV2 = {
+        examId,
+        answers: mergedAnswers,
+        currentIndex: newer.currentIndex,
+        updatedAt: newer.updatedAt || older.updatedAt,
+        answeredCount,
+      };
+      const totalQuestions = newer.totalQuestions ?? older.totalQuestions;
+      if (typeof totalQuestions === "number") merged.totalQuestions = totalQuestions;
+      const score = expanded
+        ? Math.max(lDraft.score ?? 0, cDraft.score ?? 0)
+        : (newer.score ?? older.score);
+      if (typeof score === "number") merged.score = score;
+      const correctCount = expanded
+        ? Math.max(lDraft.correctCount ?? 0, cDraft.correctCount ?? 0)
+        : (newer.correctCount ?? older.correctCount);
+      if (typeof correctCount === "number") merged.correctCount = correctCount;
+      mergedPracticeDrafts[examId] = merged;
+    }
+  }
+
+  // 4. mistakes: deduplicate by questionId, keep max wrongCount and newer lastWrongAt
+  const mistakeMap = new Map<string, CloudBackupDataV2["mistakes"][number]>();
+  for (const m of [...(cloud.mistakes || []), ...(local.mistakes || [])]) {
+    if (!m?.questionId) continue;
+    const prev = mistakeMap.get(m.questionId);
+    if (!prev) {
+      mistakeMap.set(m.questionId, { ...m });
+      continue;
+    }
+    const prevTs = parseIsoMs(prev.lastWrongAt);
+    const curTs = parseIsoMs(m.lastWrongAt);
+    const newer = curTs > prevTs ? m : prev;
+    const older = curTs > prevTs ? prev : m;
+    mistakeMap.set(m.questionId, {
+      questionId: m.questionId,
+      examId: newer.examId || older.examId || "",
+      categoryId: newer.categoryId || older.categoryId || "",
+      wrongAnswer: newer.wrongAnswer || older.wrongAnswer || "未作答",
+      wrongCount: Math.max(prev.wrongCount || 1, m.wrongCount || 1),
+      isMastered: curTs === prevTs ? Boolean(prev.isMastered || m.isMastered) : Boolean(newer.isMastered),
+      lastWrongAt: newer.lastWrongAt || older.lastWrongAt || "",
+    });
+  }
+  const mergedMistakes = Array.from(mistakeMap.values()).sort((a, b) =>
+    a.questionId.localeCompare(b.questionId)
+  );
+
+  // 5. vocabulary: deduplicate by lowercase word
+  const vocabMap = new Map<string, CloudBackupDataV2["vocabulary"][number]>();
+  for (const v of [...(cloud.vocabulary || []), ...(local.vocabulary || [])]) {
+    const word = (v?.word || "").trim().toLowerCase();
+    if (!word) continue;
+    const prev = vocabMap.get(word);
+    if (!prev) {
+      vocabMap.set(word, { ...v, word });
+      continue;
+    }
+    const prevReviewTs = parseIsoMs(prev.lastReviewedAt || prev.addedAt);
+    const curReviewTs = parseIsoMs(v.lastReviewedAt || v.addedAt);
+    const newer = curReviewTs >= prevReviewTs ? v : prev;
+    const older = curReviewTs >= prevReviewTs ? prev : v;
+    const prevAddedTs = parseIsoMs(prev.addedAt);
+    const curAddedTs = parseIsoMs(v.addedAt);
+    const earliestAddedAt =
+      prevAddedTs && curAddedTs
+        ? prevAddedTs <= curAddedTs
+          ? prev.addedAt
+          : v.addedAt
+        : prev.addedAt || v.addedAt || "";
+    vocabMap.set(word, {
+      word,
+      phonetic: newer.phonetic || older.phonetic || "",
+      translation:
+        (newer.translation || "").length >= (older.translation || "").length
+          ? newer.translation || ""
+          : older.translation || "",
+      context: newer.context || older.context || "",
+      addedAt: earliestAddedAt,
+      mastered:
+        curReviewTs === prevReviewTs
+          ? Boolean(prev.mastered || v.mastered)
+          : Boolean(newer.mastered),
+      reviewCount: Math.max(prev.reviewCount || 0, v.reviewCount || 0),
+      lastReviewedAt: newer.lastReviewedAt || older.lastReviewedAt || "",
+    });
+  }
+  const mergedVocabulary = Array.from(vocabMap.values()).sort((a, b) =>
+    a.word.localeCompare(b.word)
+  );
+
+  // 6. favorites: deduplicate by questionId, keep newer addedAt and non-empty note
+  const favMap = new Map<string, CloudBackupDataV2["favorites"][number]>();
+  for (const f of [...(cloud.favorites || []), ...(local.favorites || [])]) {
+    if (!f?.questionId) continue;
+    const prev = favMap.get(f.questionId);
+    if (!prev) {
+      favMap.set(f.questionId, { ...f });
+      continue;
+    }
+    const prevTs = parseIsoMs(prev.addedAt);
+    const curTs = parseIsoMs(f.addedAt);
+    const newer = curTs >= prevTs ? f : prev;
+    const older = curTs >= prevTs ? prev : f;
+    favMap.set(f.questionId, {
+      questionId: f.questionId,
+      examId: newer.examId || older.examId || "",
+      note: (newer.note || "").trim() ? newer.note : older.note || "",
+      addedAt: newer.addedAt || older.addedAt || "",
+    });
+  }
+  const mergedFavorites = Array.from(favMap.values()).sort((a, b) =>
+    a.questionId.localeCompare(b.questionId)
+  );
+
+  // 7. highlights: per passageId, deduplicate by lowercased text keeping latest createdAt
+  const mergedHighlights: Record<string, HighlightItem[]> = {};
+  const allPassageIds = new Set([
+    ...Object.keys(cloud.highlights || {}),
+    ...Object.keys(local.highlights || {}),
+  ]);
+  for (const passageId of allPassageIds) {
+    if (!passageId || FORBIDDEN_MERGE_KEYS.has(passageId)) continue;
+    const byText = new Map<string, HighlightItem>();
+    for (const h of [
+      ...(cloud.highlights?.[passageId] || []),
+      ...(local.highlights?.[passageId] || []),
+    ]) {
+      if (!h || typeof h.text !== "string" || !h.text.trim()) continue;
+      const key = h.text.trim().toLowerCase();
+      const prev = byText.get(key);
+      if (!prev || (h.createdAt || 0) >= (prev.createdAt || 0)) {
+        byText.set(key, {
+          id: h.id,
+          text: h.text.trim(),
+          color: h.color === "green" ? "green" : "yellow",
+          createdAt: h.createdAt || 0,
+        });
+      }
+    }
+    const items = Array.from(byText.values()).sort((a, b) =>
+      a.text.toLowerCase().localeCompare(b.text.toLowerCase())
+    );
+    if (items.length > 0) {
+      mergedHighlights[passageId] = items;
+    }
+  }
+
+  return {
+    practiceDrafts: mergedPracticeDrafts,
+    examDrafts: mergedExamDrafts,
+    examResults: mergedExamResults,
+    mistakes: mergedMistakes,
+    vocabulary: mergedVocabulary,
+    favorites: mergedFavorites,
+    highlights: mergedHighlights,
+  };
+}
 
 // ------------------- Reconciliation Engine (存档智能校对与更正自愈) -------------------
 
@@ -254,7 +524,7 @@ export async function reconcileLearningState(
         }
         // At most once every 60 minutes per session to strictly preserve Supabase storage and DB quotas
         if (now - lastSilentTs > 60 * 60 * 1000) {
-          const uploadRes = await uploadBackupToCloud();
+          const uploadRes = await uploadBackupToCloud({ onConflict: "merge" });
           if (uploadRes.success && typeof window !== "undefined") {
             sessionStorage.setItem("enway_last_silent_backup", String(now));
           }

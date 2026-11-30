@@ -221,7 +221,9 @@ export async function flushSubmissionQueue(): Promise<{
 
       try {
         if (task.type === "exam_result") {
-          const backupRes = await runWithHighPriority(() => uploadBackupToCloud());
+          const backupRes = await runWithHighPriority(() =>
+            uploadBackupToCloud({ onConflict: "merge" })
+          );
           if (!backupRes.success) {
             if (backupRes.error?.includes("未登录")) {
               task.nextRetryAt = Date.now() + 10 * 60 * 1000;
@@ -233,7 +235,7 @@ export async function flushSubmissionQueue(): Promise<{
           processed += 1;
           processedIds.add(task.id);
         } else if (task.type === "cloud_backup") {
-          const backupRes = await uploadBackupToCloud();
+          const backupRes = await uploadBackupToCloud({ onConflict: "merge" });
           if (!backupRes.success) {
             if (backupRes.error?.includes("未登录")) {
               task.nextRetryAt = Date.now() + 10 * 60 * 1000;
