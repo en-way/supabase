@@ -38,6 +38,7 @@ export function BottomSheet({
     handleDrawerTouchStart,
     handleDrawerTouchMove,
     handleDrawerTouchEnd,
+    handleDrawerTouchCancel,
   } = useDrawerSwipe({
     open,
     onDismissHaptic,
@@ -73,6 +74,7 @@ export function BottomSheet({
           onTouchStart={handleDrawerTouchStart}
           onTouchMove={handleDrawerTouchMove}
           onTouchEnd={(e) => handleDrawerTouchEnd(e, onClose)}
+          onTouchCancel={handleDrawerTouchCancel}
           className="shrink-0 pt-2.5 pb-3 px-4 border-b border-border bg-surface touch-none select-none cursor-grab active:cursor-grabbing"
         >
           <div className="w-10 h-1 rounded-full bg-border-strong mx-auto mb-2.5 sm:hidden" />

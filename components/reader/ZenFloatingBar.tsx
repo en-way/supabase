@@ -1,12 +1,13 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Keyboard, ListOrdered, Minimize2 } from "lucide-react";
 
 interface ZenFloatingBarProps {
   modeLabel: string;
   title?: string;
-  metaText: string;
-  mobileCompactText?: string;
+  metaText: ReactNode;
+  mobileCompactText?: ReactNode;
   onOpenAnswerSheet?: () => void;
   answerSheetLabel?: string;
   disableAnswerSheet?: boolean;

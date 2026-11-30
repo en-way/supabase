@@ -87,6 +87,7 @@ export function AdminImportTab({
     if (isImporting) return;
     setIsImporting(true);
     setImportStatus("正在解析 JSON...");
+    let createdExamId: string | null = null;
     try {
       const parsedRaw: unknown = JSON.parse(jsonText);
       if (!parsedRaw || typeof parsedRaw !== "object" || Array.isArray(parsedRaw)) {
@@ -147,12 +148,13 @@ export function AdminImportTab({
         .single();
 
       if (examErr || !examData) throw examErr || new Error("创建试卷失败");
-      const createdExamId = (examData as { id: string }).id;
+      const examId = (examData as { id: string }).id;
+      createdExamId = examId;
 
       setImportStatus("正在写入篇章与题目...");
       if (passagesInput.length > 0) {
         const passagePayloads = passagesInput.map((p: ImportPassageInput, i: number) => ({
-          exam_id: createdExamId,
+          exam_id: examId,
           category_id: categoryId,
           section_type: p.section_type || "reading",
           title: p.title || `Passage ${i + 1}`,
@@ -173,7 +175,7 @@ export function AdminImportTab({
           if (Array.isArray(p?.questions)) {
             p.questions.forEach((q: ImportQuestionInput, qIdx: number) => {
               questionRows.push({
-                exam_id: createdExamId,
+                exam_id: examId,
                 passage_id: passageData.id,
                 category_id: categoryId,
                 q_type: q.q_type || "reading_item",
@@ -198,7 +200,7 @@ export function AdminImportTab({
         const { error: pubErr } = await supabase
           .from("exams")
           .update({ is_published: true })
-          .eq("id", createdExamId);
+          .eq("id", examId);
         if (pubErr) throw pubErr;
         setImportStatus("✅ 试卷与题目导入成功！已由超级管理员直接发布。");
         onNotify("success", "试卷导入并自动发布成功！");
@@ -210,6 +212,11 @@ export function AdminImportTab({
       setJsonText("");
       onImported();
     } catch (err: unknown) {
+      if (createdExamId) {
+        try {
+          await supabase.from("exams").delete().eq("id", createdExamId);
+        } catch {}
+      }
       setImportStatus(`❌ 导入失败: ${getAdminErrorMessage(err, "未知错误")}`);
     } finally {
       setIsImporting(false);

@@ -354,7 +354,7 @@ export default function LoginPage() {
     e.preventDefault();
     setForgotNotice(null);
 
-    const uname = forgotUsername.trim();
+    const uname = forgotUsername.trim().toLowerCase();
     if (!uname) {
       setForgotNotice({ type: "error", text: "请输入用户名或学号" });
       return;
@@ -467,7 +467,7 @@ export default function LoginPage() {
                   : "text-fg-muted hover:text-fg"
             }`}
           >
-            快速注册 {isRegistrationBlocked && " (已满)"}
+            快速注册 {isRegistrationBlocked && (settings && !settings.registrationEnabled ? " (已关闭)" : " (已满)")}
           </button>
         </div>
 
@@ -495,6 +495,9 @@ export default function LoginPage() {
                 compact
                 type="text"
                 required
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="例如: student01 或 20240901"
@@ -603,6 +606,9 @@ export default function LoginPage() {
                 compact
                 type="text"
                 required
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 value={forgotUsername}
                 onChange={(e) => setForgotUsername(e.target.value)}
                 placeholder="请输入您的账号用户名"

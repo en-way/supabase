@@ -3,7 +3,11 @@
 import Link from "next/link";
 import type { ExamRecord } from "@/types/exam";
 import type { ExamResult } from "@/lib/storage";
-import { formatExamTimer } from "@/hooks/useExamSession";
+import {
+  formatExamTimer,
+  useExamRemainingSeconds,
+  type ExamTimerStore,
+} from "@/hooks/useExamSession";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Kbd } from "@/components/ui/Kbd";
@@ -29,13 +33,37 @@ interface ExamTopBarProps {
   examAccuracy: number;
   answeredCount: number;
   totalQuestions: number;
-  remainingSeconds: number;
+  timerStore: ExamTimerStore;
   isZenMode: boolean;
   onToggleZen: () => void;
   onOpenShortcuts: () => void;
   onOpenAnswerSheet: () => void;
   onRequestSubmit: () => void;
   onRetake: () => void;
+}
+
+function ExamTimerBadge({
+  timerStore,
+  isTimeUp,
+}: {
+  timerStore: ExamTimerStore;
+  isTimeUp: boolean;
+}) {
+  const remainingSeconds = useExamRemainingSeconds(timerStore);
+  return (
+    <div
+      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono tabular-nums text-xs sm:text-sm font-bold border ${
+        isTimeUp
+          ? "bg-danger-soft border-danger/40 text-danger"
+          : remainingSeconds < 300
+            ? "bg-danger-soft border-danger/30 text-danger animate-pulse"
+            : "bg-surface-2 border-border text-fg"
+      }`}
+    >
+      <Clock className="w-3.5 h-3.5" />
+      <span>{isTimeUp ? "已到时" : formatExamTimer(remainingSeconds)}</span>
+    </div>
+  );
 }
 
 export function ExamTopBar({
@@ -47,7 +75,7 @@ export function ExamTopBar({
   examAccuracy,
   answeredCount,
   totalQuestions,
-  remainingSeconds,
+  timerStore,
   isZenMode,
   onToggleZen,
   onOpenShortcuts,
@@ -185,20 +213,7 @@ export function ExamTopBar({
           </div>
         ) : !isSubmitted ? (
           <>
-            <div
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono tabular-nums text-xs sm:text-sm font-bold border ${
-                isTimeUp
-                  ? "bg-danger-soft border-danger/40 text-danger"
-                  : remainingSeconds < 300
-                    ? "bg-danger-soft border-danger/30 text-danger animate-pulse"
-                    : "bg-surface-2 border-border text-fg"
-              }`}
-            >
-              <Clock className="w-3.5 h-3.5" />
-              <span>
-                {isTimeUp ? "已到时" : formatExamTimer(remainingSeconds)}
-              </span>
-            </div>
+            <ExamTimerBadge timerStore={timerStore} isTimeUp={isTimeUp} />
 
             <Button
               size="sm"

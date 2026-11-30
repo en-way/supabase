@@ -30,6 +30,8 @@ for cat in ["ky1", "ky2"]:
                 from questions q
                 join exams e on q.exam_id = e.id
                 where e.category_id = '{cat}'
+                  and e.is_published = true
+                  and e.approval_status in ('approved', 'pending_delete')
             """
             )
             db_q.extend(chunk)

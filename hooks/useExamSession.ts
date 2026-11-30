@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   clearExamDraft,
   clearExamResult,
@@ -20,6 +20,15 @@ import { triggerHaptic } from "@/hooks/useReaderPrefs";
 
 const DEFAULT_EXAM_DURATION_MINUTES = 75;
 
+export interface ExamTimerStore {
+  subscribe: (listener: () => void) => () => void;
+  getSnapshot: () => number;
+}
+
+export function useExamRemainingSeconds(store: ExamTimerStore): number {
+  return useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
+}
+
 export function formatExamTimer(seconds: number): string {
   const safe = Math.max(0, seconds);
   const m = Math.floor(safe / 60);
@@ -31,7 +40,29 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
   const isPrintMode = modeParam === "print";
 
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [remainingSeconds, setRemainingSeconds] = useState<number>(3600);
+  const timerStateRef = useRef<{ value: number; listeners: Set<() => void> }>({
+    value: 3600,
+    listeners: new Set(),
+  });
+  const timerStoreRef = useRef<ExamTimerStore | null>(null);
+  if (!timerStoreRef.current) {
+    timerStoreRef.current = {
+      subscribe: (listener: () => void) => {
+        timerStateRef.current.listeners.add(listener);
+        return () => {
+          timerStateRef.current.listeners.delete(listener);
+        };
+      },
+      getSnapshot: () => timerStateRef.current.value,
+    };
+  }
+  const timerStore = timerStoreRef.current;
+  const setRemainingSeconds = useCallback((next: number) => {
+    const safeNext = Math.max(0, next);
+    if (timerStateRef.current.value === safeNext) return;
+    timerStateRef.current.value = safeNext;
+    timerStateRef.current.listeners.forEach((listener) => listener());
+  }, []);
   const [isTimeUp, setIsTimeUp] = useState<boolean>(false);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [reportOnlyMode, setReportOnlyMode] = useState<boolean>(false);
@@ -171,7 +202,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     exam,
     questions,
     answers,
-    remainingSeconds,
+    remainingSeconds: timerStateRef.current.value,
     focusedIndex,
     isSubmitted,
     isTimeUp,
@@ -180,7 +211,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     exam,
     questions,
     answers,
-    remainingSeconds,
+    remainingSeconds: timerStateRef.current.value,
     focusedIndex,
     isSubmitted,
     isTimeUp,
@@ -667,7 +698,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     loading,
     isPrintMode,
     answers,
-    remainingSeconds,
+    timerStore,
     isTimeUp,
     isSubmitted,
     reportOnlyMode,

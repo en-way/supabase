@@ -288,8 +288,8 @@ export default function Navbar() {
           }
         }
       }
-      cleanupLocalSessionData();
       await supabase.auth.signOut();
+      cleanupLocalSessionData();
       setShowLogoutModal(false);
       router.push("/login");
     } catch (err: unknown) {
@@ -303,7 +303,9 @@ export default function Navbar() {
         return;
       }
       cleanupLocalSessionData();
-      await supabase.auth.signOut();
+      try {
+        await supabase.auth.signOut({ scope: "local" });
+      } catch {}
       setShowLogoutModal(false);
       router.push("/login");
     } finally {

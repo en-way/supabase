@@ -50,6 +50,9 @@ function getLocalDateKey(now = new Date()): string {
 
 // 内存滑动窗口与状态机
 let requestTimestamps: number[] = [];
+let failureTimestamps: number[] = [];
+const FAILURE_WINDOW_MS = 10_000;
+const FAILURE_TRIP_THRESHOLD = 3;
 let circuitState: CircuitBreakerState = "CLOSED";
 let cooldownExpiresAt = 0;
 let cooldownTimer: ReturnType<typeof setTimeout> | null = null;
@@ -302,19 +305,31 @@ function isExemptRequest(input: RequestInfo | URL, init?: RequestInit): boolean 
   try {
     const urlStr = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     const baseOrigin = typeof window !== "undefined" ? window.location.origin : "https://enway.local";
-    const pathname = new URL(urlStr, baseOrigin).pathname;
+    const parsedUrl = new URL(urlStr, baseOrigin);
+    const pathname = parsedUrl.pathname;
     const method = getRequestMethod(input, init);
     // 1. 退出登录接口
     if (pathname === "/auth/v1/logout") {
       return true;
     }
-    // 2. 高优先级考场离线交卷云备份作用域（仅豁免备份写入/元数据更新，不放行无关并发读请求）
-    if (
-      highPriorityDepth > 0 &&
-      (method === "POST" || method === "PUT" || method === "PATCH") &&
-      (pathname.startsWith("/storage/v1/object/user-backups/") || pathname === "/rest/v1/user_backups")
-    ) {
-      return true;
+    // 2. 高优先级考场离线交卷云备份作用域（放行备份读写、元数据校验及过期 JWT 刷新，不放行无关并发请求）
+    if (highPriorityDepth > 0) {
+      if (
+        (method === "POST" || method === "PUT" || method === "PATCH") &&
+        (pathname.startsWith("/storage/v1/object/user-backups/") || pathname === "/rest/v1/user_backups")
+      ) {
+        return true;
+      }
+      if (method === "GET" && pathname === "/rest/v1/user_backups") {
+        return true;
+      }
+      if (
+        method === "POST" &&
+        pathname === "/auth/v1/token" &&
+        parsedUrl.searchParams.get("grant_type") === "refresh_token"
+      ) {
+        return true;
+      }
     }
     // 3. 携带了高优先级标头的关键请求（大小写不敏感）
     if (typeof Request !== "undefined" && input instanceof Request) {
@@ -543,13 +558,22 @@ export async function sentinelFetch(
             continue;
           }
 
-          // 重试耗尽（或非幂等请求不可重试）：立即触发熔断保护，避免限流风暴
-          if (!isExempt) {
-            tripCircuitBreaker(false);
+          // 重试耗尽（或非幂等请求不可重试）：仅在线且 10s 内连续失败达阈值时触发全局熔断，避免单次瞬断或登录抖动误杀全站
+          if (!isExempt && (typeof navigator === "undefined" || navigator.onLine !== false)) {
+            const failNow = Date.now();
+            failureTimestamps = failureTimestamps.filter((ts) => failNow - ts < FAILURE_WINDOW_MS);
+            failureTimestamps.push(failNow);
+            if (failureTimestamps.length >= FAILURE_TRIP_THRESHOLD) {
+              failureTimestamps = [];
+              tripCircuitBreaker(false);
+            }
           }
           return res;
         }
 
+        if (res.status < 500 && res.status !== 429) {
+          failureTimestamps = [];
+        }
         return res;
       } catch (err) {
         if (isAbortError(err, signal)) {
@@ -575,8 +599,14 @@ export async function sentinelFetch(
           }
           continue;
         }
-        if (!isExempt) {
-          tripCircuitBreaker(false);
+        if (!isExempt && (typeof navigator === "undefined" || navigator.onLine !== false)) {
+          const failNow = Date.now();
+          failureTimestamps = failureTimestamps.filter((ts) => failNow - ts < FAILURE_WINDOW_MS);
+          failureTimestamps.push(failNow);
+          if (failureTimestamps.length >= FAILURE_TRIP_THRESHOLD) {
+            failureTimestamps = [];
+            tripCircuitBreaker(false);
+          }
         }
         throw err;
       }

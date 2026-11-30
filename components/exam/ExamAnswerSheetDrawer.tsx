@@ -40,6 +40,7 @@ export function ExamAnswerSheetDrawer({
     handleDrawerTouchStart,
     handleDrawerTouchMove,
     handleDrawerTouchEnd,
+    handleDrawerTouchCancel,
   } = useDrawerSwipe({
     open,
     onDismissHaptic: () => triggerHaptic(8),
@@ -67,6 +68,7 @@ export function ExamAnswerSheetDrawer({
           onTouchStart={handleDrawerTouchStart}
           onTouchMove={handleDrawerTouchMove}
           onTouchEnd={(e) => handleDrawerTouchEnd(e, onClose)}
+          onTouchCancel={handleDrawerTouchCancel}
           className="touch-none select-none cursor-grab active:cursor-grabbing pb-3 border-b border-border shrink-0"
         >
           <div className="w-12 h-1.5 bg-border rounded-full mx-auto mb-2.5 sm:hidden" />

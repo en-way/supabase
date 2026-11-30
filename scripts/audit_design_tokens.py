@@ -38,7 +38,7 @@ def main() -> int:
     print(f"Scanned {len(files)} TSX files:")
     for k, count in totals.items():
         print(f"  - {k}: {count}")
-    return 0
+    return 1 if any(count > 0 for count in totals.values()) else 0
 
 
 if __name__ == "__main__":

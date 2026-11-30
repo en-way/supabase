@@ -309,10 +309,11 @@ export function setLoginSyncInProgress(active: boolean): void {
   if (typeof window === "undefined") return;
   try {
     if (active) {
-      sessionStorage.setItem(LOGIN_SYNCING_TS_KEY, String(Date.now()));
+      localStorage.setItem(LOGIN_SYNCING_TS_KEY, String(Date.now()));
     } else {
-      sessionStorage.removeItem(LOGIN_SYNCING_TS_KEY);
+      localStorage.removeItem(LOGIN_SYNCING_TS_KEY);
     }
+    sessionStorage.removeItem(LOGIN_SYNCING_TS_KEY);
   } catch {}
   window.dispatchEvent(new CustomEvent("enway_login_sync_changed", { detail: { active } }));
 }
@@ -320,10 +321,11 @@ export function setLoginSyncInProgress(active: boolean): void {
 export function isLoginSyncInProgress(): boolean {
   if (typeof window === "undefined") return false;
   try {
-    const raw = sessionStorage.getItem(LOGIN_SYNCING_TS_KEY);
+    const raw = localStorage.getItem(LOGIN_SYNCING_TS_KEY) ?? sessionStorage.getItem(LOGIN_SYNCING_TS_KEY);
     if (!raw) return false;
     const ts = Number(raw);
     if (!Number.isFinite(ts) || Date.now() - ts >= LOGIN_SYNC_TIMEOUT_MS) {
+      localStorage.removeItem(LOGIN_SYNCING_TS_KEY);
       sessionStorage.removeItem(LOGIN_SYNCING_TS_KEY);
       return false;
     }

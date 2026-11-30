@@ -128,7 +128,7 @@ async function main() {
       passages(count)
     `)
     .eq("is_published", true)
-    .eq("approval_status", "approved")
+    .in("approval_status", ["approved", "pending_delete"])
     .order("year", { ascending: false })
     .order("category_id", { ascending: true })
     .order("id", { ascending: true });

@@ -239,12 +239,15 @@ def check_11_exam_scoring_weights_and_metadata_consistency():
     import json
     exams_dir = os.path.join(REPO_ROOT, "public", "data", "exams")
     all_files = sorted(glob.glob(os.path.join(exams_dir, "*.json")))
-    assert len(all_files) == 41, f"试卷文件数异常: {len(all_files)}"
+    assert len(all_files) > 0, "未找到任何静态真题 JSON 文件"
+    file_exam_ids = set()
 
     for f in all_files:
         with open(f, "r", encoding="utf-8") as fp:
             data = json.load(fp)
         exam = data.get("exam", {})
+        if exam.get("id"):
+            file_exam_ids.add(exam.get("id"))
         year = exam.get("year")
         total = exam.get("total_score")
         pass_s = exam.get("pass_score")
@@ -270,7 +273,9 @@ def check_11_exam_scoring_weights_and_metadata_consistency():
     index_path = os.path.join(REPO_ROOT, "public", "data", "exams.json")
     with open(index_path, "r", encoding="utf-8") as fp:
         index_data = json.load(fp)
-    assert len(index_data) == 41, f"exams.json 索引数量异常: {len(index_data)}"
+    assert len(index_data) == len(all_files), f"exams.json 索引数量与静态试卷文件数不一致: {len(index_data)} != {len(all_files)}"
+    index_exam_ids = {e.get("id") for e in index_data if e.get("id")}
+    assert index_exam_ids == file_exam_ids, "exams.json 索引 ID 集合与 public/data/exams/*.json 不一致"
     for e in index_data:
         year = e.get("year")
         expected_total = 50 if year < 2005 else 60
@@ -278,7 +283,7 @@ def check_11_exam_scoring_weights_and_metadata_consistency():
         assert e.get("total_score") == expected_total, f"exams.json {e.get('id')} total_score 异常"
         assert e.get("pass_score") == expected_pass, f"exams.json {e.get('id')} pass_score 异常"
 
-    return "已验证 41 套真题题目分值累加和、大纲满分 (50/60分) 与及格基准线 (30/36分) 100% 严密自洽"
+    return f"已验证 {len(all_files)} 套真题题目分值累加和、大纲满分 (50/60分) 与及格基准线 (30/36分) 100% 严密自洽"
 
 def check_12_mobile_viewport_gesture_and_scroll_isolation():
     """断言 12: 移动端视口动态适配、手势冲突守卫与全域滚动穿透隔离锁死 (dvh / overscroll-contain / touch-action / body scroll lock)"""

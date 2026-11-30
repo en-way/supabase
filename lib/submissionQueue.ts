@@ -211,9 +211,10 @@ export async function flushSubmissionQueue(): Promise<{
       if (
         isLoginSyncInProgress() ||
         (lastLocalUid && lastLocalUid !== sessionUserId) ||
-        (task.userId && task.userId !== sessionUserId)
+        !task.userId ||
+        task.userId !== sessionUserId
       ) {
-        // Drop mismatched account task so User A's local data never overwrites User B's cloud backup
+        // Drop mismatched or ownerless task so User A's local data never overwrites User B's cloud backup
         processedIds.add(task.id);
         continue;
       }
@@ -320,7 +321,7 @@ if (typeof window !== "undefined") {
       if (lastLocalUid && lastLocalUid !== session.user.id) return;
 
       const pending = getPendingSubmissionTasks();
-      const ownPending = pending.filter((t) => !t.userId || t.userId === session.user.id);
+      const ownPending = pending.filter((t) => Boolean(t.userId) && t.userId === session.user.id);
       if (ownPending.length > 0) {
         ownPending.forEach((t) => {
           t.nextRetryAt = Date.now();

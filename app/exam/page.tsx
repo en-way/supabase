@@ -1,11 +1,16 @@
 "use client";
 
-import { Suspense, useMemo } from "react";
+import { Suspense, useCallback, useMemo } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { normalizeOptions } from "@/lib/storage";
-import { useExamSession, formatExamTimer } from "@/hooks/useExamSession";
+import {
+  useExamSession,
+  useExamRemainingSeconds,
+  formatExamTimer,
+  type ExamTimerStore,
+} from "@/hooks/useExamSession";
 import { useReaderPrefs } from "@/hooks/useReaderPrefs";
 import SplitPane from "@/components/SplitPane";
 import { PassageReaderPane } from "@/components/reader/PassageReaderPane";
@@ -42,6 +47,11 @@ const ExamPrintBar = dynamic(() => import("@/components/exam/ExamPrintBar"), {
   ssr: false,
 });
 
+function ExamTimerText({ timerStore }: { timerStore: ExamTimerStore }) {
+  const remainingSeconds = useExamRemainingSeconds(timerStore);
+  return <>{formatExamTimer(remainingSeconds)}</>;
+}
+
 function ExamContent() {
   const searchParams = useSearchParams();
   const examId = searchParams.get("id");
@@ -58,7 +68,7 @@ function ExamContent() {
     loading,
     isPrintMode,
     answers,
-    remainingSeconds,
+    timerStore,
     isTimeUp,
     isSubmitted,
     reportOnlyMode,
@@ -100,6 +110,18 @@ function ExamContent() {
     return map;
   }, [questions]);
 
+  const unansweredQuestions = useMemo(
+    () =>
+      questions
+        .map((q, idx) => ({ id: q.id, num: idx + 1, idx }))
+        .filter((item) => !answers[item.id]),
+    [questions, answers]
+  );
+
+  const handleReturnToQuestions = useCallback(() => {
+    setMobileTab("questions");
+  }, [setMobileTab]);
+
   if (loading) {
     return (
       <div className="py-24 flex flex-col items-center justify-center gap-3 text-fg-muted">
@@ -134,10 +156,6 @@ function ExamContent() {
       ? Math.round((examCorrectCount / totalExamQuestions) * 100)
       : 0;
 
-  const unansweredQuestions = questions
-    .map((q, idx) => ({ id: q.id, num: idx + 1, idx }))
-    .filter((item) => !answers[item.id]);
-
   const leftPane = (
     <PassageReaderPane
       passages={passages}
@@ -151,7 +169,7 @@ function ExamContent() {
       isPrintMode={isPrintMode}
       isZenMode={isZenMode}
       visibleOnMobile={mobileTab === "passage" || isSubmitted || isPrintMode}
-      onReturnToQuestions={() => setMobileTab("questions")}
+      onReturnToQuestions={handleReturnToQuestions}
       returnLabel={`返回答卷 (${answeredCount}/${questions.length})`}
       fontSize={fontSize}
       lineHeight={lineHeight}
@@ -380,8 +398,16 @@ function ExamContent() {
             sticky={false}
             modeLabel="专注考场"
             title={exam.title}
-            metaText={`${formatExamTimer(remainingSeconds)} · 已答 ${answeredCount}/${questions.length} 题`}
-            mobileCompactText={`${formatExamTimer(remainingSeconds)} · ${answeredCount}/${questions.length}`}
+            metaText={
+              <>
+                <ExamTimerText timerStore={timerStore} /> · 已答 {answeredCount}/{questions.length} 题
+              </>
+            }
+            mobileCompactText={
+              <>
+                <ExamTimerText timerStore={timerStore} /> · {answeredCount}/{questions.length}
+              </>
+            }
             onOpenAnswerSheet={() => setShowMobileAnswerSheet(true)}
             answerSheetLabel={`${answeredCount}/${questions.length}`}
             disableAnswerSheet={isTimeUp}
@@ -400,7 +426,7 @@ function ExamContent() {
           examAccuracy={examAccuracy}
           answeredCount={answeredCount}
           totalQuestions={totalExamQuestions}
-          remainingSeconds={remainingSeconds}
+          timerStore={timerStore}
           isZenMode={isZenMode}
           onToggleZen={() => setIsZenMode((p) => !p)}
           onOpenShortcuts={() => setShowShortcutsModal(true)}

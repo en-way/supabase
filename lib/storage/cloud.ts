@@ -228,8 +228,8 @@ async function executeUploadBackupToCloud(): Promise<CloudBackupActionResult> {
       };
     }
 
-    // Touch active timestamp on cloud backup (throttled across tabs/actions)
-    await touchUserActivityThrottled();
+    // Touch active timestamp on cloud backup asynchronously (throttled across tabs/actions)
+    void touchUserActivityThrottled();
 
     return { success: true };
   } catch (err: unknown) {
@@ -333,7 +333,14 @@ async function executeDownloadBackupFromCloud(): Promise<CloudBackupActionResult
         return { success: false, error: "云端备份文件解压失败或已损坏" };
       }
     } else {
-      text = await readStreamWithLimit(fileBlob.stream(), MAX_DECOMPRESSED_BACKUP_BYTES);
+      try {
+        text = await readStreamWithLimit(fileBlob.stream(), MAX_DECOMPRESSED_BACKUP_BYTES);
+      } catch (readErr: unknown) {
+        if (readErr instanceof Error && readErr.message === "CLOUD_BACKUP_TOO_LARGE") {
+          return { success: false, error: "云端备份体积超过 5MB 安全上限，已中止恢复" };
+        }
+        return { success: false, error: "云端备份文件读取失败或已损坏" };
+      }
     }
 
     if (!text) {

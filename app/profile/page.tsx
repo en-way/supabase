@@ -16,6 +16,7 @@ import {
   type CloudBackupInfo,
 } from "@/lib/storage";
 import { computeDataHash } from "@/lib/dataHash";
+import { clearPendingSubmissionTasks } from "@/lib/submissionQueue";
 import type { User as AuthUser } from "@supabase/supabase-js";
 import type { PasswordResetRequestRecord, UserProfile } from "@/types/user";
 import { Badge } from "@/components/ui/Badge";
@@ -303,21 +304,27 @@ export default function ProfilePage() {
     }
   };
 
+  const savingNickRef = useRef(false);
   const handleUpdateNickname = async () => {
-    if (!profile || !nicknameInput.trim()) return;
-    const nextNick = nicknameInput.trim();
-    const { error } = await supabase
-      .from("profiles")
-      .update({ nickname: nextNick, updated_at: new Date().toISOString() })
-      .eq("id", profile.id);
-    if (error) {
-      showTimedNotice("error", `修改昵称失败: ${error.message}`, 3500);
-      return;
+    if (savingNickRef.current || !profile || !nicknameInput.trim()) return;
+    savingNickRef.current = true;
+    try {
+      const nextNick = nicknameInput.trim();
+      const { error } = await supabase
+        .from("profiles")
+        .update({ nickname: nextNick, updated_at: new Date().toISOString() })
+        .eq("id", profile.id);
+      if (error) {
+        showTimedNotice("error", `修改昵称失败: ${error.message}`, 3500);
+        return;
+      }
+      setProfile((prev) => (prev ? { ...prev, nickname: nextNick } : prev));
+      setIsEditingNick(false);
+      window.dispatchEvent(new Event("enway_profile_updated"));
+      showTimedNotice("success", "昵称修改成功", 2500);
+    } finally {
+      savingNickRef.current = false;
     }
-    setProfile((prev) => (prev ? { ...prev, nickname: nextNick } : prev));
-    setIsEditingNick(false);
-    window.dispatchEvent(new Event("enway_profile_updated"));
-    showTimedNotice("success", "昵称修改成功", 2500);
   };
 
   const executeUploadBackup = useCallback(async () => {
@@ -437,6 +444,7 @@ export default function ProfilePage() {
   };
 
   const handleReconcile = async () => {
+    if (reconciling) return;
     setReconciling(true);
     setNotice(null);
     try {
@@ -474,6 +482,7 @@ export default function ProfilePage() {
   };
 
   const handleConfirmClear = async () => {
+    clearPendingSubmissionTasks();
     clearLocalData(wipeScope);
     await refreshLocalSnapshot();
     setShowWipeModal(false);
