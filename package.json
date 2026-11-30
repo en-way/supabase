@@ -17,7 +17,7 @@
     "sync:deploy": "node scripts/sync_export_from_supabase.mjs && git add public/data && git commit -m \"chore(sync): automated exam sync from supabase\" && git push origin main"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.49.1",
+    "@supabase/supabase-js": "^2.119.2",
     "canvas-confetti": "^1.9.4",
     "lucide-react": "^1.16.0",
     "next": "^15.5.0",
