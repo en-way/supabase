@@ -135,6 +135,27 @@ export function enqueueSubmissionTask(
   filtered.push(newTask);
   savePendingSubmissionTasks(filtered);
 
+  // If local user ID wasn't cached yet, backfill task.userId asynchronously from active session
+  if (!currentUserId && typeof window !== "undefined") {
+    supabase.auth
+      .getSession()
+      .then(({ data: { session } }) => {
+        const uid = session?.user?.id;
+        if (!uid) return;
+        const latest = getPendingSubmissionTasks();
+        let patched = false;
+        const updated = latest.map((t) => {
+          if (t.id === taskId && !t.userId) {
+            patched = true;
+            return { ...t, userId: uid };
+          }
+          return t;
+        });
+        if (patched) savePendingSubmissionTasks(updated);
+      })
+      .catch(() => {});
+  }
+
   // 异步触发非阻塞队列刷新（带 0~1500ms 随机微抖动）
   const jitterMs = Math.floor(Math.random() * 1500);
   if (enqueueTimer) {

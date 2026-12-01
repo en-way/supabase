@@ -26,12 +26,21 @@ export interface PassageDiffItem {
   kind: "added" | "removed" | "modified";
   titleChanged?: { before: string; after: string };
   sectionTypeChanged?: { before: string; after: string };
+  sortOrderChanged?: { before: number; after: number };
   contentChanged: boolean;
   paragraphDiffs: ParagraphDiffChunk[];
 }
 
 export interface QuestionFieldDiff {
-  field: "q_type" | "stem" | "options" | "correct_answer" | "explanation" | "points";
+  field:
+    | "passage"
+    | "sort_order"
+    | "q_type"
+    | "stem"
+    | "options"
+    | "correct_answer"
+    | "explanation"
+    | "points";
   label: string;
   before: string;
   after: string;
@@ -90,6 +99,14 @@ function diffParagraphs(beforeContent: string, afterContent: string): ParagraphD
       chunks.push({ index: i + 1, kind: "modified", before: pA, after: pB });
     }
   }
+  if (chunks.length === 0 && (beforeContent || "") !== (afterContent || "")) {
+    chunks.push({
+      index: 1,
+      kind: "modified",
+      before: beforeContent || "",
+      after: afterContent || "",
+    });
+  }
   return chunks;
 }
 
@@ -104,7 +121,9 @@ function safeQuestions(passage?: CanonicalPassagePayload | null): CanonicalQuest
 interface FlatQuestionEntry {
   key: string;
   displayNo: number;
+  passageKey: string;
   passageTitle: string;
+  effectiveSortOrder: number;
   question: CanonicalQuestionPayload;
 }
 
@@ -113,13 +132,17 @@ function flattenQuestions(payload: CanonicalExamPayload): FlatQuestionEntry[] {
   let displayNo = 0;
   safePassages(payload).forEach((p, pIdx) => {
     const pTitle = p.title || `Passage ${pIdx + 1}`;
+    const pKey = p.id?.trim() ? `id:${p.id.trim()}` : `idx:${pIdx}`;
     safeQuestions(p).forEach((q, qIdx) => {
       displayNo += 1;
-      const key = q.id?.trim() ? `id:${q.id.trim()}` : `pos:${pIdx}:${q.sort_order ?? qIdx + 1}:${qIdx}`;
+      const effectiveSortOrder = Number(q.sort_order ?? qIdx + 1);
+      const key = q.id?.trim() ? `id:${q.id.trim()}` : `pos:${pIdx}:${effectiveSortOrder}:${qIdx}`;
       result.push({
         key,
         displayNo,
+        passageKey: pKey,
         passageTitle: pTitle,
+        effectiveSortOrder,
         question: q,
       });
     });
@@ -204,10 +227,14 @@ export function computeExamPayloadDiff(
       (curP.section_type || "") !== (tgtP.section_type || "")
         ? { before: curP.section_type || "", after: tgtP.section_type || "" }
         : undefined;
+    const curSort = Number(curP.sort_order ?? curEntry.idx + 1);
+    const tgtSort = Number(tgtP.sort_order ?? idx + 1);
+    const sortOrderChanged =
+      curSort !== tgtSort ? { before: curSort, after: tgtSort } : undefined;
     const contentChanged = (curP.content || "") !== (tgtP.content || "");
     const paragraphDiffs = contentChanged ? diffParagraphs(curP.content || "", tgtP.content || "") : [];
 
-    if (titleChanged || sectionTypeChanged || contentChanged) {
+    if (titleChanged || sectionTypeChanged || sortOrderChanged || contentChanged) {
       passageChanges.push({
         key: k,
         passageOrder: idx + 1,
@@ -215,6 +242,7 @@ export function computeExamPayloadDiff(
         kind: "modified",
         titleChanged,
         sectionTypeChanged,
+        sortOrderChanged,
         contentChanged,
         paragraphDiffs,
       });
@@ -279,6 +307,22 @@ export function computeExamPayloadDiff(
     const tQ = tgtEntry.question;
     const fields: QuestionFieldDiff[] = [];
 
+    if (curEntry.passageKey !== tgtEntry.passageKey) {
+      fields.push({
+        field: "passage",
+        label: "归属篇章",
+        before: curEntry.passageTitle,
+        after: tgtEntry.passageTitle,
+      });
+    }
+    if (curEntry.effectiveSortOrder !== tgtEntry.effectiveSortOrder) {
+      fields.push({
+        field: "sort_order",
+        label: "题号排序",
+        before: String(curEntry.effectiveSortOrder),
+        after: String(tgtEntry.effectiveSortOrder),
+      });
+    }
     if ((cQ.q_type || "") !== (tQ.q_type || "")) {
       fields.push({
         field: "q_type",

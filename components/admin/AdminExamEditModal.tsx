@@ -87,10 +87,17 @@ export function AdminExamEditModal({
     };
   }, []);
 
+  const [loadedBundleMeta, setLoadedBundleMeta] = useState<{
+    is_published: boolean;
+    approval_status: string;
+  } | null>(null);
+
   const isProposalMode = Boolean(
     exam &&
       currentRole !== "super_admin" &&
-      (exam.approval_status === "approved" || exam.is_published)
+      (loadedBundleMeta
+        ? loadedBundleMeta.approval_status === "approved" || loadedBundleMeta.is_published
+        : exam.approval_status === "approved" || exam.is_published)
   );
 
   const applyPayloadToEditors = (targetExamId: string, payload: CanonicalExamPayload) => {
@@ -135,6 +142,7 @@ export function AdminExamEditModal({
     setBaseHash("");
     setChangeSummary("");
     setExistingPendingReq(null);
+    setLoadedBundleMeta(null);
 
     async function loadDetail() {
       try {
@@ -148,6 +156,10 @@ export function AdminExamEditModal({
         if (!mountedRef.current || seq !== editLoadSeqRef.current) return;
 
         const bundle = bundleRaw as ExamEditBundle;
+        setLoadedBundleMeta({
+          is_published: Boolean(bundle.is_published),
+          approval_status: bundle.approval_status || "",
+        });
         setBaseHash(bundle.payload_hash || "");
         applyPayloadToEditors(targetExam.id, bundle.payload);
 
@@ -279,8 +291,8 @@ export function AdminExamEditModal({
               if (!correct) {
                 throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题缺少正确答案 correct_answer`);
               }
-              if (q?.options === undefined || q?.options === null) {
-                throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题缺少 options 选项`);
+              if (!Array.isArray(q?.options) || q.options.length === 0) {
+                throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题 options 必须为非空数组`);
               }
               if (!Number.isFinite(pts) || pts < 0) {
                 throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题分值 points 必须为非负数字`);
@@ -303,26 +315,36 @@ export function AdminExamEditModal({
       })
     );
 
+    const totalQuestionsCount = normalizedPassages.reduce((sum, p) => sum + p.questions.length, 0);
+    if (totalQuestionsCount < 1) {
+      throw new Error("单套试卷至少需包含 1 道有效题目");
+    }
+
+    const parsedYear = Number(parsed.year ?? exam.year);
+    if (!Number.isInteger(parsedYear) || parsedYear < 1900 || parsedYear > 2100) {
+      throw new Error("试卷年份 year 必须为 1900 至 2100 的整数");
+    }
+
     const duration = Number(parsed.duration_minutes || 75);
     const totalScore = Number(parsed.total_score || 60);
     const passScore =
       parsed.pass_score !== undefined && parsed.pass_score !== null
         ? Number(parsed.pass_score)
         : 36;
-    if (!Number.isFinite(duration) || duration <= 0) {
-      throw new Error("考试时长 duration_minutes 必须大于 0");
+    if (!Number.isFinite(duration) || duration <= 0 || duration > 600) {
+      throw new Error("考试时长 duration_minutes 必须在 1 至 600 分钟之间");
     }
-    if (!Number.isFinite(totalScore) || totalScore <= 0) {
-      throw new Error("试卷总分 total_score 必须大于 0");
+    if (!Number.isFinite(totalScore) || totalScore <= 0 || totalScore > 999.99) {
+      throw new Error("试卷总分 total_score 必须在 0 至 999.99 之间");
     }
-    if (!Number.isFinite(passScore) || passScore < 0) {
-      throw new Error("及格线 pass_score 不能为负数");
+    if (!Number.isFinite(passScore) || passScore < 0 || passScore > totalScore) {
+      throw new Error("及格线 pass_score 必须在 0 至总分之间");
     }
 
     return {
       title: cleanTitle,
       category_id: cleanCatId,
-      year: Number(parsed.year || exam.year),
+      year: parsedYear,
       exam_type: parsed.exam_type || "real",
       duration_minutes: duration,
       total_score: totalScore,
@@ -514,8 +536,10 @@ export function AdminExamEditModal({
                   type="button"
                   onClick={() => {
                     applyPayloadToEditors(exam.id, existingPendingReq.proposed_payload);
+                    // Preserve original proposal base_hash so concurrent live changes are never masked
+                    setBaseHash(existingPendingReq.base_hash || "");
                     setChangeSummary(existingPendingReq.change_summary || "");
-                    onNotify("success", "已载入您上次提交的待审提案内容");
+                    onNotify("success", "已载入您上次提交的待审提案内容（保留原基线指纹）");
                   }}
                   className="px-2.5 py-1 rounded-lg bg-surface border border-warning/40 text-warning text-[11px] font-bold hover:bg-surface-2 transition-colors shrink-0"
                 >

@@ -69,6 +69,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
   const [result, setResult] = useState<ExamResult | null>(null);
   const [activePassageId, setActivePassageId] = useState<string>("");
   const [showPrintAnswers, setShowPrintAnswers] = useState<boolean>(false);
+  const [hasActiveDraft, setHasActiveDraft] = useState<boolean>(false);
   const [focusedIndex, setFocusedIndex] = useState<number>(0);
 
   const [mobileTab, setMobileTab] = useState<"questions" | "passage">("questions");
@@ -143,6 +144,10 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       const defaultDuration = (examData?.duration_minutes || DEFAULT_EXAM_DURATION_MINUTES) * 60;
 
       if (isPrint) {
+        setHasActiveDraft(Boolean(draft && !pastResult));
+        if (draft && !pastResult) {
+          setShowPrintAnswers(false);
+        }
         setAnswers({});
         setIsSubmitted(false);
         setIsTimeUp(false);
@@ -150,10 +155,11 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
         setFocusedIndex(0);
         setRemainingSeconds(defaultDuration);
       } else if (draft && !isRetake) {
+        setHasActiveDraft(true);
         setAnswers(draft.answers || {});
         const restoredSec =
           typeof draft.remainingSeconds === "number"
-            ? draft.remainingSeconds
+            ? Math.min(defaultDuration, Math.max(0, Math.floor(draft.remainingSeconds)))
             : defaultDuration;
         setRemainingSeconds(restoredSec);
         setIsTimeUp(restoredSec <= 0);
@@ -332,6 +338,9 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       setIsTimeUp(true);
       setShowMobileAnswerSheet(false);
       setShowSubmitReviewSheet(false);
+      if (examId) {
+        saveExamDraft(examId, latestRef.current.answers, 0, latestRef.current.focusedIndex);
+      }
       if (!isSubmittingRef.current && !autoSubmitTimerRef.current) {
         const jitterMs = Math.floor(Math.random() * 12000);
         autoSubmitTimerRef.current = setTimeout(() => {
@@ -708,6 +717,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     setActivePassageId,
     showPrintAnswers,
     setShowPrintAnswers,
+    hasActiveDraft,
     focusedIndex,
     setFocusedIndex,
     mobileTab,

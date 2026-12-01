@@ -20,8 +20,9 @@ def load_env():
                         k, v = line.split('=', 1)
                         v = v.strip().strip('"').strip("'")
                         env_vars[k.strip()] = v
+    # Explicit process/CI environment variables always take precedence over local .env files
     for k, v in os.environ.items():
-        if k not in env_vars or not env_vars[k]:
+        if v:
             env_vars[k] = v
     return env_vars
 
@@ -34,12 +35,17 @@ if not PROJECT_REF:
         PROJECT_REF = m.group(1)
 ACCESS_TOKEN = ENV.get('SUPABASE_ACCESS_TOKEN', '').strip()
 
-def run_sql(query: str):
+PROJECT_REF_RE = re.compile(r'^[a-z0-9-]+$')
+
+def run_sql(query: str, retry: bool = False):
     """Execute raw SQL against Supabase project using the Management API."""
     if not PROJECT_REF or not ACCESS_TOKEN:
         raise RuntimeError("Missing SUPABASE_PROJECT_REF or SUPABASE_ACCESS_TOKEN in .env / environment.")
+    if not PROJECT_REF_RE.fullmatch(PROJECT_REF):
+        raise ValueError(f"Invalid SUPABASE_PROJECT_REF format: {PROJECT_REF}")
     url = f"https://api.supabase.com/v1/projects/{PROJECT_REF}/database/query"
-    for attempt in range(5):
+    max_attempts = 5 if retry else 1
+    for attempt in range(max_attempts):
         try:
             req = urllib.request.Request(
                 url,
@@ -56,7 +62,7 @@ def run_sql(query: str):
             error_body = e.read().decode('utf-8')
             raise RuntimeError(f"HTTP {e.code}: {error_body}")
         except Exception:
-            if attempt == 4:
+            if attempt == max_attempts - 1:
                 raise
             time.sleep(1.5)
 
@@ -82,7 +88,7 @@ def get_tables():
     GROUP BY t.table_name
     ORDER BY t.table_name;
     """
-    return run_sql(sql)
+    return run_sql(sql, retry=True)
 
 def get_policies():
     """List all Row Level Security (RLS) policies in public schema."""
@@ -100,7 +106,7 @@ def get_policies():
     WHERE schemaname = 'public'
     ORDER BY tablename, policyname;
     """
-    return run_sql(sql)
+    return run_sql(sql, retry=True)
 
 def apply_migrations():
     """Apply any pending SQL migration files from supabase/migrations/."""
@@ -133,8 +139,14 @@ def apply_migrations():
         print("No migration files found in supabase/migrations/.")
         return
 
+    real_mig_dir = os.path.realpath(mig_dir)
     mig_name_re = re.compile(r'^[0-9]{14}_[a-zA-Z0-9_]+\.sql$')
     for fpath in files:
+        if os.path.islink(fpath):
+            raise ValueError(f"Refusing to execute symlinked migration file: {fpath}")
+        real_fpath = os.path.realpath(fpath)
+        if not real_fpath.startswith(real_mig_dir + os.sep):
+            raise ValueError(f"Migration path escapes migrations directory: {fpath}")
         fname = os.path.basename(fpath)
         if not mig_name_re.match(fname):
             raise ValueError(f"Invalid migration filename format: {fname}")
@@ -144,21 +156,21 @@ def apply_migrations():
             continue
 
         print(f"Applying migration: {fname} ...")
-        with open(fpath, 'r', encoding='utf-8') as f:
+        with open(real_fpath, 'r', encoding='utf-8') as f:
             sql_content = f.read()
 
-        # Run migration SQL
-        run_sql(sql_content)
-
-        # Record migration (escape single quotes defensively)
+        # Execute migration + record version atomically in one transaction
         safe_version = version.replace("'", "''")
         safe_fname = fname.replace("'", "''")
-        record_sql = f"""
+        atomic_sql = f"""
+        BEGIN;
+        {sql_content}
         INSERT INTO supabase_migrations.schema_migrations (version, name)
         VALUES ('{safe_version}', '{safe_fname}')
         ON CONFLICT (version) DO NOTHING;
+        COMMIT;
         """
-        run_sql(record_sql)
+        run_sql(atomic_sql, retry=False)
         print(f"Migration applied successfully: {fname}")
 
 if __name__ == '__main__':

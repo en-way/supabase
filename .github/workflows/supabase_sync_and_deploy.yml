@@ -16,18 +16,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync-and-deploy:
-    name: Sync Exams from Supabase to Cloudflare Edge Mirror
+  # Job 1: 只读导出与校验（最小权限：无任何仓库写入权限）
+  export-and-verify:
+    name: Export Exams & Run Quality Gates (Read-Only)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write
+      contents: read
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          fetch-depth: 0
           persist-credentials: false
 
       - name: Setup Node.js
@@ -41,8 +41,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Node Dependencies
-        run: npm ci
+      - name: Install Node Dependencies (Scripts Disabled)
+        run: npm ci --ignore-scripts
 
       - name: Validate Required Supabase Secrets
         env:
@@ -63,6 +63,49 @@ jobs:
         run: |
           node scripts/sync_export_from_supabase.mjs
 
+      - name: Upload Verified Static Mirror Artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verified-public-data
+          path: public/data
+          retention-days: 1
+          if-no-files-found: error
+
+  # Job 2: 无 Supabase 密钥的隔离提交作业（独立写权限 + 凭据环境变量隔离）
+  commit-and-push:
+    name: Commit & Push Verified Static Mirror
+    needs: export-and-verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Replace public/data with Verified Artifact
+        run: rm -rf public/data && mkdir -p public/data
+
+      - name: Download Verified Static Mirror Artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: verified-public-data
+          path: public/data
+
+      - name: Re-Verify Security & Calibration Gates Before Commit
+        run: |
+          python scripts/verify_deep_text_calibration.py
+          python scripts/verify_system_security_and_resilience.py
+
       - name: Commit and Push Updated Static Exams to GitHub Main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -73,8 +116,12 @@ jobs:
             git add public/data
             git commit -m "chore(sync): automated exam sync from Supabase [skip ci]"
             AUTH_HEADER=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
-            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" pull --rebase --autostash origin main
-            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" push origin main
+            echo "::add-mask::${AUTH_HEADER}"
+            export GIT_CONFIG_COUNT=1
+            export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+            export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_HEADER}"
+            git pull --rebase --autostash origin main
+            git push origin main
             echo "✅ Successfully synced and pushed to main! Cloudflare Pages build triggered automatically."
           else
             echo "ℹ️ No changes detected in public/data, skipping commit."

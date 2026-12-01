@@ -91,7 +91,7 @@ interface FallbackQuestionRow {
 const unwrapRelation = <T,>(value: T | T[] | null | undefined): T | null =>
   Array.isArray(value) ? (value[0] ?? null) : (value ?? null);
 
-const questionDetailsCache: Record<string, OnlineQuestionDetail> = {};
+const questionDetailsCache = new Map<string, OnlineQuestionDetail>();
 
 export default function MistakesPage() {
   const [mistakes, setMistakes] = useState<MistakeItem[]>([]);
@@ -137,12 +137,13 @@ export default function MistakesPage() {
       const seq = ++fetchSeqRef.current;
 
       const allIds = Array.from(new Set(items.map((m) => m.questionId)));
-      let missingIds = allIds.filter((id) => !questionDetailsCache[id]);
+      let missingIds = allIds.filter((id) => !questionDetailsCache.has(id));
 
       const initialMap: Record<string, OnlineQuestionDetail> = {};
       allIds.forEach((id) => {
-        if (questionDetailsCache[id]) {
-          initialMap[id] = questionDetailsCache[id];
+        const cached = questionDetailsCache.get(id);
+        if (cached) {
+          initialMap[id] = cached;
         }
       });
       setQuestionMap(initialMap);
@@ -187,13 +188,13 @@ export default function MistakesPage() {
                   passages: passage,
                   exams: detail.exam,
                 };
-                questionDetailsCache[q.id] = detailItem;
+                questionDetailsCache.set(q.id, detailItem);
                 initialMap[q.id] = detailItem;
               }
             });
           });
 
-          missingIds = missingIds.filter((id) => !questionDetailsCache[id]);
+          missingIds = missingIds.filter((id) => !questionDetailsCache.has(id));
           setQuestionMap({ ...initialMap });
         }
 
@@ -231,7 +232,7 @@ export default function MistakesPage() {
                   passages: unwrapRelation(q.passages),
                   exams: unwrapRelation(q.exams),
                 };
-                questionDetailsCache[q.id] = detail;
+                questionDetailsCache.set(q.id, detail);
                 initialMap[q.id] = detail;
               });
             }
@@ -288,13 +289,13 @@ export default function MistakesPage() {
       const nextMistakes = state.mistakes || [];
       setMistakes(nextMistakes);
       if (
-        nextMistakes.some((m) => m && m.questionId && !questionDetailsCache[m.questionId])
+        nextMistakes.some((m) => m && m.questionId && !questionDetailsCache.has(m.questionId))
       ) {
         fetchOnlineQuestionDetails(nextMistakes);
       }
     });
     const handleVersionUpdated = () => {
-      Object.keys(questionDetailsCache).forEach((k) => delete questionDetailsCache[k]);
+      questionDetailsCache.clear();
       loadLocalMistakes();
     };
     window.addEventListener("enway_exam_version_updated", handleVersionUpdated);
@@ -314,7 +315,7 @@ export default function MistakesPage() {
     setIsReconciling(true);
     try {
       await clearStaticExamCache();
-      Object.keys(questionDetailsCache).forEach((k) => delete questionDetailsCache[k]);
+      questionDetailsCache.clear();
       const {
         data: { session },
       } = await supabase.auth.getSession();

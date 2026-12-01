@@ -418,6 +418,11 @@ export default function ProfilePage() {
       );
       return;
     }
+    if (cloudInfo?.error) {
+      // Metadata check failed earlier: run pre-check + conflict prompt instead of blind overwrite
+      void executeUploadBackup({ onConflict: "prompt" });
+      return;
+    }
     if (!cloudInfo?.exists || isLegacyV1) {
       // First-time archive or legacy v1 upgrade: upload immediately
       void executeUploadBackup({ onConflict: "overwrite" });

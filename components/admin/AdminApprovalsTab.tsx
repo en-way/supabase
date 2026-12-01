@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import {
   AlertTriangle,
@@ -92,6 +92,7 @@ export function AdminApprovalsTab({
   const [submittingReject, setSubmittingReject] = useState(false);
 
   const [withdrawingId, setWithdrawingId] = useState<string | null>(null);
+  const approveModalSeqRef = useRef(0);
 
   const loadBundleForExam = async (examId: string, force = false): Promise<ExamEditBundle | null> => {
     if (!force && bundleByExamId[examId]) {
@@ -124,6 +125,7 @@ export function AdminApprovalsTab({
   };
 
   const handleOpenApproveModal = async (req: ExamEditRequestRecord) => {
+    const seq = ++approveModalSeqRef.current;
     setApprovingReq(req);
     setApproveNote("");
     setBackupSlot("");
@@ -136,7 +138,7 @@ export function AdminApprovalsTab({
         .select("*")
         .eq("exam_id", req.exam_id)
         .order("slot_no", { ascending: true });
-      if (data) {
+      if (data && seq === approveModalSeqRef.current) {
         setApproveSnapshots(data as ExamSnapshotRecord[]);
       }
     } catch {}
@@ -613,7 +615,11 @@ export function AdminApprovalsTab({
             <Button
               size="sm"
               loading={submittingApprove}
-              disabled={approvingHasConflict && !forceOverwrite}
+              disabled={
+                loadingBundleId === approvingReq?.exam_id ||
+                !approvingReq?.proposed_hash ||
+                (approvingHasConflict && !forceOverwrite)
+              }
               onClick={handleConfirmApprove}
             >
               <Check className="w-3.5 h-3.5" />

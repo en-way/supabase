@@ -45,6 +45,7 @@ export {
   isLoginSyncInProgress,
   getLocalState,
   saveLocalState,
+  saveLocalStateWithMeta,
   subscribeLocalState,
   recordMistake,
   recordMistakesBatch,
@@ -67,6 +68,7 @@ export {
   getExamResult,
   clearExamResult,
   clearLocalData,
+  clearAllUserSessionArtifacts,
 } from "./storage/local";
 
 export { getExamCardStats } from "./storage/stats";

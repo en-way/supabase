@@ -396,8 +396,10 @@ export async function fetchExamLobbyData(): Promise<ExamLobbyData> {
  * Tier 3: Cloudflare Pages static CDN mirror (/data/exams/{id}.json) (15ms, 0 Supabase DB quota).
  * Tier 4: Falls back to Supabase PostgREST if not present in static mirror.
  */
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export async function fetchExamDetailWithFallback(examId: string): Promise<ExamDetailData | null> {
-  if (!examId) return null;
+  if (!examId || !UUID_RE.test(examId)) return null;
 
   const pending = pendingExamFetches.get(examId);
   if (pending) {

@@ -279,7 +279,7 @@ function PassageHighlighterInner({
         color,
         createdAt: Date.now(),
       },
-    ];
+    ].slice(-50);
 
     setHighlights(next);
     savePassageHighlights(passageId, next);
@@ -306,24 +306,41 @@ function PassageHighlighterInner({
   }, [passageId]);
 
   const renderedContent = useMemo(() => {
-    const validHighlights = highlights.filter(
-      (h) => h && typeof h.text === "string" && h.text.trim().length > 0
-    );
+    const validHighlights = highlights
+      .filter(
+        (h) =>
+          h &&
+          typeof h.text === "string" &&
+          h.text.trim().length >= 2 &&
+          h.text.trim().length <= 300
+      )
+      .slice(0, 50);
     if (validHighlights.length === 0) {
       return content;
     }
 
     const sorted = [...validHighlights].sort((a, b) => b.text.length - a.text.length);
     const highlightByLowerText = new Map<string, HighlightItem>();
+    const escapedTerms: string[] = [];
+    let totalPatternLen = 0;
     for (const h of sorted) {
+      const escaped = h.text.replace(HIGHLIGHT_ESCAPE_RE, "\\$&");
+      if (totalPatternLen + escaped.length + 1 > 8000) break;
+      totalPatternLen += escaped.length + 1;
+      escapedTerms.push(escaped);
       highlightByLowerText.set(h.text.toLowerCase(), h);
     }
+    if (escapedTerms.length === 0) {
+      return content;
+    }
 
-    const pattern = new RegExp(
-      `(${sorted.map((h) => h.text.replace(HIGHLIGHT_ESCAPE_RE, "\\$&")).join("|")})`,
-      "gi"
-    );
-    const parts = content.split(pattern);
+    let parts: string[];
+    try {
+      const pattern = new RegExp(`(${escapedTerms.join("|")})`, "gi");
+      parts = content.split(pattern);
+    } catch {
+      return content;
+    }
 
     return parts.map((part, idx) => {
       if (idx % 2 === 1) {

@@ -64,7 +64,7 @@ export default function VocabularyPage() {
   const [cardIndex, setCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [isShuffled, setIsShuffled] = useState(false);
-  const [shuffledOrder, setShuffledOrder] = useState<Record<string, number>>({});
+  const [shuffledOrder, setShuffledOrder] = useState<Map<string, number>>(() => new Map());
   const [hideListTranslation, setHideListTranslation] = useState(false);
   const [autoPronounce, setAutoPronounce] = useState(false);
   const [showKeyHelp, setShowKeyHelp] = useState(false);
@@ -248,9 +248,9 @@ export default function VocabularyPage() {
         const j = Math.floor(Math.random() * (i + 1));
         [words[i], words[j]] = [words[j], words[i]];
       }
-      const rankMap: Record<string, number> = {};
+      const rankMap = new Map<string, number>();
       words.forEach((w, idx) => {
-        rankMap[w] = idx;
+        rankMap.set(w, idx);
       });
       setShuffledOrder(rankMap);
       setIsShuffled(true);
@@ -271,8 +271,8 @@ export default function VocabularyPage() {
     if (isShuffled) {
       list = [...list].sort(
         (a, b) =>
-          (shuffledOrder[a.word] ?? Number.MAX_SAFE_INTEGER) -
-          (shuffledOrder[b.word] ?? Number.MAX_SAFE_INTEGER)
+          (shuffledOrder.get(a.word) ?? Number.MAX_SAFE_INTEGER) -
+          (shuffledOrder.get(b.word) ?? Number.MAX_SAFE_INTEGER)
       );
     }
     return list;
@@ -1019,6 +1019,7 @@ export default function VocabularyPage() {
               compact
               type="text"
               required
+              maxLength={64}
               value={newWord}
               onChange={(e) => setNewWord(e.target.value)}
               placeholder="例如: resilient"
@@ -1031,6 +1032,7 @@ export default function VocabularyPage() {
             <Input
               compact
               type="text"
+              maxLength={500}
               value={newTranslation}
               onChange={(e) => setNewTranslation(e.target.value)}
               placeholder="例如: adj. 有弹性的；能复原的"

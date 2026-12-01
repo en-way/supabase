@@ -182,6 +182,19 @@ export function ExamDiffViewer({
                       </div>
                     )}
 
+                    {pDiff.sortOrderChanged && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div className="p-2 rounded-lg bg-danger-soft text-danger">
+                          <span className="text-[10px] font-bold block opacity-75">原篇章顺序</span>
+                          <span>#{pDiff.sortOrderChanged.before}</span>
+                        </div>
+                        <div className="p-2 rounded-lg bg-success-soft text-success">
+                          <span className="text-[10px] font-bold block opacity-75">新篇章顺序</span>
+                          <span>#{pDiff.sortOrderChanged.after}</span>
+                        </div>
+                      </div>
+                    )}
+
                     {pDiff.paragraphDiffs.map((chunk) => (
                       <div key={chunk.index} className="space-y-1.5 border border-border rounded-lg p-2.5 bg-surface-2/50">
                         <span className="text-[11px] font-mono font-bold text-fg-muted">

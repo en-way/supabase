@@ -78,6 +78,7 @@ function ExamContent() {
     setActivePassageId,
     showPrintAnswers,
     setShowPrintAnswers,
+    hasActiveDraft,
     focusedIndex,
     setFocusedIndex,
     mobileTab,
@@ -293,6 +294,7 @@ function ExamContent() {
             {((isSubmitted && q.explanation) ||
               (isPrintMode &&
                 showPrintAnswers &&
+                !hasActiveDraft &&
                 (q.explanation || q.correct_answer))) && (
               <div
                 className={`mt-4 p-4 rounded-xl bg-surface-2/80 border border-border text-xs text-fg space-y-1 ${
@@ -443,6 +445,7 @@ function ExamContent() {
           exam={exam}
           showPrintAnswers={showPrintAnswers}
           onTogglePrintAnswers={setShowPrintAnswers}
+          hasActiveDraft={hasActiveDraft}
         />
       )}
 

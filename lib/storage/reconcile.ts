@@ -13,6 +13,15 @@ import { getLocalState, saveLocalState } from "./local";
 import { uploadBackupToCloud } from "./cloud";
 
 const FORBIDDEN_MERGE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function hasOwn<T>(obj: Record<string, T> | undefined | null, key: string): boolean {
+  return Boolean(obj) && Object.prototype.hasOwnProperty.call(obj, key);
+}
+
+function getOwn<T>(obj: Record<string, T> | undefined | null, key: string): T | undefined {
+  return hasOwn(obj, key) ? obj![key] : undefined;
+}
 
 function parseIsoMs(iso?: string): number {
   if (!iso) return 0;
@@ -36,8 +45,8 @@ export function mergeLearningBackupDataV2(
   ]);
   for (const examId of allResultIds) {
     if (!examId || FORBIDDEN_MERGE_KEYS.has(examId)) continue;
-    const lRes = local.examResults?.[examId];
-    const cRes = cloud.examResults?.[examId];
+    const lRes = getOwn(local.examResults, examId);
+    const cRes = getOwn(cloud.examResults, examId);
     if (lRes && !cRes) {
       mergedExamResults[examId] = lRes;
     } else if (cRes && !lRes) {
@@ -61,8 +70,8 @@ export function mergeLearningBackupDataV2(
   ]);
   for (const examId of allExamDraftIds) {
     if (!examId || FORBIDDEN_MERGE_KEYS.has(examId)) continue;
-    const lDraft = local.examDrafts?.[examId];
-    const cDraft = cloud.examDrafts?.[examId];
+    const lDraft = getOwn(local.examDrafts, examId);
+    const cDraft = getOwn(cloud.examDrafts, examId);
     let winner: CloudBackupExamDraftV2 | undefined;
     if (lDraft && !cDraft) {
       winner = lDraft;
@@ -81,7 +90,7 @@ export function mergeLearningBackupDataV2(
       }
     }
     if (!winner) continue;
-    const submittedResult = mergedExamResults[examId];
+    const submittedResult = getOwn(mergedExamResults, examId);
     if (submittedResult && parseIsoMs(submittedResult.submittedAt) > parseIsoMs(winner.updatedAt)) {
       continue;
     }
@@ -96,8 +105,8 @@ export function mergeLearningBackupDataV2(
   ]);
   for (const examId of allPracticeIds) {
     if (!examId || FORBIDDEN_MERGE_KEYS.has(examId)) continue;
-    const lDraft = local.practiceDrafts?.[examId];
-    const cDraft = cloud.practiceDrafts?.[examId];
+    const lDraft = getOwn(local.practiceDrafts, examId);
+    const cDraft = getOwn(cloud.practiceDrafts, examId);
     if (lDraft && !cDraft) {
       mergedPracticeDrafts[examId] = lDraft;
     } else if (cDraft && !lDraft) {
@@ -238,10 +247,9 @@ export function mergeLearningBackupDataV2(
   for (const passageId of allPassageIds) {
     if (!passageId || FORBIDDEN_MERGE_KEYS.has(passageId)) continue;
     const byText = new Map<string, HighlightItem>();
-    for (const h of [
-      ...(cloud.highlights?.[passageId] || []),
-      ...(local.highlights?.[passageId] || []),
-    ]) {
+    const cloudList = getOwn(cloud.highlights, passageId) || [];
+    const localList = getOwn(local.highlights, passageId) || [];
+    for (const h of [...cloudList, ...localList]) {
       if (!h || typeof h.text !== "string" || !h.text.trim()) continue;
       const key = h.text.trim().toLowerCase();
       const prev = byText.get(key);
@@ -299,20 +307,24 @@ export async function reconcileLearningState(
       };
     }
 
-    // 1. Collect all Question IDs
+    // 1. Collect all Question IDs (separate valid UUIDs from malformed IDs so Postgres 22P02 never trips safety fuse)
     const mistakeQIds = (state.mistakes || []).map((m) => m.questionId);
     const favQIds = (state.favorites || []).map((f) => f.questionId);
-    const allQIds = Array.from(new Set([...mistakeQIds, ...favQIds]));
+    const rawAllQIds = Array.from(new Set([...mistakeQIds, ...favQIds]));
+    const allQIds = rawAllQIds.filter((id) => UUID_RE.test(id));
+    const invalidQIds = new Set(rawAllQIds.filter((id) => !UUID_RE.test(id)));
 
-    // 2. Collect all Exam IDs
+    // 2. Collect all Exam IDs (separate valid UUIDs from malformed IDs)
     const draftExamIds = Object.keys(state.examDrafts || {});
     const practiceExamIds = Object.keys(state.practiceDrafts || {});
     const resultExamIds = Object.keys(state.examResults || {});
     const mistakeExamIds = (state.mistakes || []).map((m) => m.examId).filter(Boolean) as string[];
     const favoriteExamIds = (state.favorites || []).map((f) => f.examId).filter(Boolean) as string[];
-    const allExamIds = Array.from(
+    const rawAllExamIds = Array.from(
       new Set([...draftExamIds, ...practiceExamIds, ...resultExamIds, ...mistakeExamIds, ...favoriteExamIds])
     );
+    const allExamIds = rawAllExamIds.filter((id) => UUID_RE.test(id));
+    const invalidExamIds = new Set(rawAllExamIds.filter((id) => !UUID_RE.test(id)));
 
     // 3. Batch query valid questions in chunks of 50 to prevent HTTP 414 URI Too Long
     const validQuestionsMap = new Map<string, { id: string; correct_answer: string; exam_id: string; category_id: string }>();
@@ -412,8 +424,8 @@ export async function reconcileLearningState(
 
     // Re-read fresh local state after network calls so concurrent edits during reconcile are preserved
     const workingState = targetState ? state : getLocalState();
-    const checkedQIds = new Set(allQIds);
-    const checkedExamIds = new Set(allExamIds);
+    const checkedQIds = new Set([...allQIds, ...Array.from(invalidQIds)]);
+    const checkedExamIds = new Set([...allExamIds, ...Array.from(invalidExamIds)]);
 
     // 5. Reconcile mistakes (only prune IDs that were actually checked)
     if (workingState.mistakes && workingState.mistakes.length > 0) {

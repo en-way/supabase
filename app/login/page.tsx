@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import {
-  clearLocalData,
+  clearAllUserSessionArtifacts,
   downloadBackupFromCloud,
   reconcileLearningState,
   touchUserActivityThrottled,
@@ -217,19 +217,8 @@ export default function LoginPage() {
     };
 
     const clearCrossAccountClientCaches = () => {
-      clearLocalData("all");
+      clearAllUserSessionArtifacts();
       clearPendingSubmissionTasks();
-      try {
-        localStorage.removeItem("enway_last_presence_touch");
-      } catch {}
-      try {
-        sessionStorage.removeItem("enway_last_silent_backup");
-        Object.keys(sessionStorage).forEach((k) => {
-          if (k.startsWith("enway_cached_nav_profile_")) {
-            sessionStorage.removeItem(k);
-          }
-        });
-      } catch {}
     };
 
     try {
@@ -298,7 +287,7 @@ export default function LoginPage() {
           null;
 
         const prevUserId = getLastLocalUserId();
-        if (signedInUserId && prevUserId && prevUserId !== signedInUserId) {
+        if (signedInUserId && (!prevUserId || prevUserId !== signedInUserId)) {
           clearCrossAccountClientCaches();
         }
         if (signedInUserId) {

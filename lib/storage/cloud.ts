@@ -24,7 +24,7 @@ import {
   normalizeHighlightsMap,
   normalizeLearningState,
   replaceAllPassageHighlights,
-  saveLocalState,
+  saveLocalStateWithMeta,
   setLastLocalUserId,
   setLastSyncedCloudHash,
   touchUserActivityThrottled,
@@ -50,8 +50,36 @@ const LEGACY_V1_MESSAGE =
 
 const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
-let activeUploadPromise: Promise<CloudBackupActionResult> | null = null;
-let activeDownloadPromise: Promise<CloudBackupActionResult> | null = null;
+let syncMutexTail: Promise<void> = Promise.resolve();
+let activeSyncOpKey: string | null = null;
+let activeSyncOpPromise: Promise<CloudBackupActionResult> | null = null;
+
+function runSerializedSyncOp(
+  opKey: string,
+  executor: () => Promise<CloudBackupActionResult>
+): Promise<CloudBackupActionResult> {
+  if (activeSyncOpPromise && activeSyncOpKey === opKey) {
+    return activeSyncOpPromise;
+  }
+  const runPromise = syncMutexTail.then(async () => {
+    activeSyncOpKey = opKey;
+    try {
+      return await executor();
+    } finally {
+      if (activeSyncOpPromise === runPromise) {
+        activeSyncOpKey = null;
+        activeSyncOpPromise = null;
+      }
+    }
+  });
+  activeSyncOpKey = opKey;
+  activeSyncOpPromise = runPromise;
+  syncMutexTail = runPromise.then(
+    () => undefined,
+    () => undefined
+  );
+  return runPromise;
+}
 
 function isPlainRecord(val: unknown): val is Record<string, unknown> {
   return Boolean(val) && typeof val === "object" && !Array.isArray(val);
@@ -309,7 +337,10 @@ function normalizeCloudBackupDataV2(rawData: unknown): CloudBackupDataV2 {
   return buildCloudBackupDataV2(normalizedState, normalizedHighlights);
 }
 
-function applyCloudBackupDataV2ToLocal(data: CloudBackupDataV2): boolean {
+function applyCloudBackupDataV2ToLocal(data: CloudBackupDataV2): {
+  ok: boolean;
+  degraded: boolean;
+} {
   const examDrafts: Record<string, ExamDraft> = {};
   for (const [examId, d] of Object.entries(data.examDrafts || {})) {
     if (!examId || FORBIDDEN_KEYS.has(examId)) continue;
@@ -368,9 +399,18 @@ function applyCloudBackupDataV2ToLocal(data: CloudBackupDataV2): boolean {
     practiceDrafts,
   };
 
-  // Write highlights without duplicate event, then saveLocalState emits a single unified update event
-  replaceAllPassageHighlights(data.highlights || {}, false);
-  return saveLocalState(nextState);
+  // Snapshot existing highlights before replacing so failed saveLocalState leaves no torn state
+  const previousHighlights = getAllPassageHighlights();
+  const highlightsOk = replaceAllPassageHighlights(data.highlights || {}, false);
+  if (!highlightsOk) {
+    return { ok: false, degraded: false };
+  }
+  const stateRes = saveLocalStateWithMeta(nextState);
+  if (!stateRes.ok) {
+    replaceAllPassageHighlights(previousHighlights, false);
+    return { ok: false, degraded: false };
+  }
+  return stateRes;
 }
 
 async function downloadAndParseCloudPayloadV2(userId: string): Promise<
@@ -463,13 +503,12 @@ async function downloadAndParseCloudPayloadV2(userId: string): Promise<
 export async function uploadBackupToCloud(
   options?: UploadBackupOptions
 ): Promise<CloudBackupActionResult> {
-  if (activeUploadPromise) {
-    return activeUploadPromise;
-  }
-  activeUploadPromise = executeUploadBackupToCloud(options).finally(() => {
-    activeUploadPromise = null;
-  });
-  return activeUploadPromise;
+  const force = Boolean(options?.force);
+  const onConflict = options?.onConflict ?? "merge";
+  const opKey = `upload:${force ? "1" : "0"}:${onConflict}`;
+  return runSerializedSyncOp(opKey, () =>
+    executeUploadBackupToCloud({ force, onConflict })
+  );
 }
 
 async function executeUploadBackupToCloud(
@@ -501,8 +540,15 @@ async function executeUploadBackupToCloud(
 
     const cloudInfo = await fetchCloudBackupInfo();
     if (cloudInfo.error) {
+      // Fail-closed: never blindly overwrite another device's cloud backup when metadata pre-check failed
+      if (!(force && onConflict === "overwrite")) {
+        return {
+          success: false,
+          error: `云端存档状态预检失败，已中止上传以防误覆盖多端数据 (${cloudInfo.error})`,
+        };
+      }
       console.warn(
-        "[Storage Backup] Pre-check cloud backup info failed, proceeding with upload:",
+        "[Storage Backup] Explicit force overwrite bypassing failed pre-check:",
         cloudInfo.error
       );
     }
@@ -546,9 +592,12 @@ async function executeUploadBackupToCloud(
       if (downloaded.ok) {
         const freshLocalData = buildCloudBackupDataV2();
         const mergedData = mergeLearningBackupDataV2(freshLocalData, downloaded.data);
-        const saved = applyCloudBackupDataV2ToLocal(mergedData);
-        if (!saved) {
-          return { success: false, error: "浏览器本地存储空间已满，无法完成合并后再上传" };
+        const saveRes = applyCloudBackupDataV2ToLocal(mergedData);
+        if (!saveRes.ok || saveRes.degraded) {
+          return {
+            success: false,
+            error: "浏览器本地存储空间不足，无法完整保存合并结果，已中止上传以防覆盖云端草稿",
+          };
         }
         backupData = mergedData;
         localDataHash = await computeDataHash(mergedData);
@@ -670,13 +719,12 @@ async function executeUploadBackupToCloud(
 export async function downloadBackupFromCloud(
   options?: DownloadBackupOptions
 ): Promise<CloudBackupActionResult> {
-  if (activeDownloadPromise) {
-    return activeDownloadPromise;
-  }
-  activeDownloadPromise = executeDownloadBackupFromCloud(options).finally(() => {
-    activeDownloadPromise = null;
-  });
-  return activeDownloadPromise;
+  const mode = options?.mode ?? "merge";
+  const force = Boolean(options?.force);
+  const opKey = `download:${mode}:${force ? "1" : "0"}`;
+  return runSerializedSyncOp(opKey, () =>
+    executeDownloadBackupFromCloud({ mode, force })
+  );
 }
 
 async function executeDownloadBackupFromCloud(
@@ -700,7 +748,11 @@ async function executeDownloadBackupFromCloud(
       }
       user = fetchedUser;
     }
-    if (!getLastLocalUserId()) {
+    const lastLocalUid = getLastLocalUserId();
+    if (lastLocalUid && lastLocalUid !== user.id) {
+      return { success: false, error: "账号切换尚未完成，已拦截跨账号合并或恢复云端存档" };
+    }
+    if (!lastLocalUid) {
       setLastLocalUserId(user.id);
     }
 
@@ -754,9 +806,16 @@ async function executeDownloadBackupFromCloud(
         ? parsed.data
         : mergeLearningBackupDataV2(buildCloudBackupDataV2(), parsed.data);
 
-    const saved = applyCloudBackupDataV2ToLocal(targetData);
-    if (!saved) {
+    const saveRes = applyCloudBackupDataV2ToLocal(targetData);
+    if (!saveRes.ok) {
       return { success: false, error: "浏览器本地存储空间已满，无法保存拉取的云端备份" };
+    }
+
+    if (saveRes.degraded) {
+      return {
+        success: false,
+        error: "浏览器本地存储空间不足，部分草稿未能完整写入，已保留原云端同步基准以防误覆盖",
+      };
     }
 
     setLastSyncedCloudHash(user.id, parsed.dataHash);

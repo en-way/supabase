@@ -461,7 +461,17 @@ export default function AdminPage() {
     }
   };
 
+  const inFlightApprovalRef = useRef<Set<string>>(new Set());
+
   const handleApprovalAction = async (examId: string, actionType: ExamApprovalActionType) => {
+    if (inFlightApprovalRef.current.has(examId)) return;
+    if (actionType === "approve_delete") {
+      const ok = window.confirm(
+        "⚠️ 危险操作确认：批准彻底删除将永久抹除该试卷及其全部篇章与试题，且无法通过普通撤销恢复。确定继续吗？"
+      );
+      if (!ok) return;
+    }
+    inFlightApprovalRef.current.add(examId);
     try {
       const { error } = await supabase.rpc("super_admin_handle_approval", {
         exam_id: examId,
@@ -472,6 +482,8 @@ export default function AdminPage() {
       showNotification("success", "审批处理完成！");
     } catch (err: unknown) {
       showNotification("error", `审批失败: ${getAdminErrorMessage(err, "未知错误")}`);
+    } finally {
+      inFlightApprovalRef.current.delete(examId);
     }
   };
 

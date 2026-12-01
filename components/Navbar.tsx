@@ -7,9 +7,8 @@ import { supabase } from "@/lib/supabase";
 import type { User as AuthUser } from "@supabase/supabase-js";
 import type { UserProfile, SystemAnnouncementRow } from "@/types/user";
 import {
-  clearLocalData,
+  clearAllUserSessionArtifacts,
   uploadBackupToCloud,
-  setLastLocalUserId,
 } from "@/lib/storage";
 import { clearPendingSubmissionTasks } from "@/lib/submissionQueue";
 import { useDismiss } from "@/hooks/useDismiss";
@@ -232,6 +231,10 @@ export default function Navbar() {
       } else {
         setUser(null);
         setProfile(null);
+        if (event === "SIGNED_OUT") {
+          clearAllUserSessionArtifacts();
+          clearPendingSubmissionTasks();
+        }
       }
     });
 
@@ -254,23 +257,8 @@ export default function Navbar() {
   }, []);
 
   const cleanupLocalSessionData = () => {
-    clearLocalData("all");
+    clearAllUserSessionArtifacts();
     clearPendingSubmissionTasks();
-    setLastLocalUserId(null);
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.removeItem("enway_last_presence_touch");
-      } catch {}
-      try {
-        sessionStorage.removeItem("enway_cached_nav_announcement");
-        sessionStorage.removeItem("enway_last_silent_backup");
-        Object.keys(sessionStorage).forEach((k) => {
-          if (k.startsWith("enway_cached_nav_profile_")) {
-            sessionStorage.removeItem(k);
-          }
-        });
-      } catch {}
-    }
   };
 
   const handleConfirmLogout = async (backupFirst: boolean) => {
@@ -288,8 +276,15 @@ export default function Navbar() {
           }
         }
       }
-      await supabase.auth.signOut();
+      // Always wipe local session artifacts immediately after optional backup so closing the tab during signOut never leaves user data on shared devices
       cleanupLocalSessionData();
+      try {
+        await supabase.auth.signOut();
+      } catch {
+        try {
+          await supabase.auth.signOut({ scope: "local" });
+        } catch {}
+      }
       setShowLogoutModal(false);
       router.push("/login");
     } catch (err: unknown) {

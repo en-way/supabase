@@ -9,12 +9,14 @@ interface ExamPrintBarProps {
   exam: ExamRecord;
   showPrintAnswers: boolean;
   onTogglePrintAnswers: (checked: boolean) => void;
+  hasActiveDraft?: boolean;
 }
 
 export default function ExamPrintBar({
   exam,
   showPrintAnswers,
   onTogglePrintAnswers,
+  hasActiveDraft = false,
 }: ExamPrintBarProps) {
   return (
     <>
@@ -29,14 +31,22 @@ export default function ExamPrintBar({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <label className="inline-flex items-center gap-2 text-xs font-semibold text-fg cursor-pointer select-none">
+          <label
+            className={`inline-flex items-center gap-2 text-xs font-semibold select-none ${
+              hasActiveDraft ? "text-fg-subtle cursor-not-allowed opacity-70" : "text-fg cursor-pointer"
+            }`}
+            title={hasActiveDraft ? "当前存在未交卷模考草稿，交卷后方可打印参考答案与精析" : undefined}
+          >
             <input
               type="checkbox"
-              checked={showPrintAnswers}
-              onChange={(e) => onTogglePrintAnswers(e.target.checked)}
-              className="rounded border-border text-primary focus:ring-primary"
+              checked={hasActiveDraft ? false : showPrintAnswers}
+              disabled={hasActiveDraft}
+              onChange={(e) => {
+                if (!hasActiveDraft) onTogglePrintAnswers(e.target.checked);
+              }}
+              className="rounded border-border text-primary focus:ring-primary disabled:cursor-not-allowed"
             />
-            <span>打印附带参考答案与精析</span>
+            <span>{hasActiveDraft ? "未交卷草稿进行中（已锁定答案）" : "打印附带参考答案与精析"}</span>
           </label>
           <Button size="sm" onClick={() => window.print()}>
             <Printer className="w-3.5 h-3.5" />

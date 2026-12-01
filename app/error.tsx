@@ -81,7 +81,7 @@ export default function GlobalError({
               <span>系统已拦截该客户端异常并保护了您的作答数据。您可以尝试重新加载当前测验，或返回真题大厅。</span>
             )}
           </p>
-          {error?.message && (
+          {process.env.NODE_ENV !== "production" && error?.message && (
             <div className="mt-3 p-2.5 bg-surface-2 rounded-xl border border-border text-[11px] text-fg-muted font-mono text-left break-all max-h-24 overflow-y-auto">
               {error.message}
             </div>

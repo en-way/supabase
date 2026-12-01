@@ -138,6 +138,10 @@ const resolvedWordCache = new Map<string, DictEntry>();
 const loadedLetterPacks = new Map<string, Record<string, RawDictValue>>();
 const pendingLetterFetches = new Map<string, Promise<Record<string, RawDictValue> | null>>();
 
+export function clearResolvedWordCache(): void {
+  resolvedWordCache.clear();
+}
+
 function hasCacheStorage(): boolean {
   return typeof window !== "undefined" && "caches" in window;
 }

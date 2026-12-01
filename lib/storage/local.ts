@@ -1,4 +1,6 @@
 import { supabase } from "../supabase";
+import { clearResolvedWordCache } from "../dictionary";
+import { resetSentinelState } from "../quotaSentinel";
 import type {
   QuestionOption,
   MistakeItem,
@@ -210,7 +212,7 @@ export function normalizeLearningState(parsed: unknown): LocalLearningState {
         answers: sanitizeStringMap(val.answers),
         remainingSeconds:
           typeof val.remainingSeconds === "number" && Number.isFinite(val.remainingSeconds)
-            ? Math.max(0, val.remainingSeconds)
+            ? Math.min(MAX_EXAM_REMAINING_SECONDS, Math.max(0, Math.floor(val.remainingSeconds)))
             : 4500,
         focusedIndex:
           typeof val.focusedIndex === "number" && Number.isFinite(val.focusedIndex)
@@ -348,13 +350,22 @@ export function clearLastSyncedCloudHash(userId?: string | null): void {
   } catch {}
 }
 
+const MAX_HIGHLIGHTS_PER_PASSAGE = 50;
+const MAX_HIGHLIGHT_PASSAGES = 200;
+const MAX_HIGHLIGHT_TEXT_LEN = 300;
+const MAX_VOCAB_ITEMS = 2000;
+const MAX_VOCAB_WORD_LEN = 64;
+const MAX_VOCAB_TRANSLATION_LEN = 500;
+const MAX_NOTE_LEN = 1000;
+const MAX_EXAM_REMAINING_SECONDS = 36_000;
+
 function sanitizeHighlightItems(raw: unknown): HighlightItem[] {
   if (!Array.isArray(raw)) return [];
   const seen = new Map<string, HighlightItem>();
   for (const item of raw) {
     if (!isPlainRecord(item)) continue;
-    const text = typeof item.text === "string" ? item.text.trim() : "";
-    if (!text) continue;
+    const rawText = typeof item.text === "string" ? item.text.trim() : "";
+    if (rawText.length < 2 || rawText.length > MAX_HIGHLIGHT_TEXT_LEN) continue;
     const color = item.color === "green" ? "green" : item.color === "yellow" ? "yellow" : null;
     if (!color) continue;
     const createdAt =
@@ -363,27 +374,31 @@ function sanitizeHighlightItems(raw: unknown): HighlightItem[] {
         : 0;
     const id =
       typeof item.id === "string" && item.id.trim()
-        ? item.id.trim()
-        : `${createdAt || Date.now()}_${text.slice(0, 12)}`;
-    const lowerKey = text.toLowerCase();
+        ? item.id.trim().slice(0, 64)
+        : `${createdAt || Date.now()}_${rawText.slice(0, 12)}`;
+    const lowerKey = rawText.toLowerCase();
     const prev = seen.get(lowerKey);
     if (!prev || createdAt >= prev.createdAt) {
-      seen.set(lowerKey, { id, text, color, createdAt });
+      seen.set(lowerKey, { id, text: rawText, color, createdAt });
     }
   }
-  return Array.from(seen.values()).sort((a, b) =>
-    a.text.toLowerCase().localeCompare(b.text.toLowerCase())
-  );
+  return Array.from(seen.values())
+    .sort((a, b) => b.createdAt - a.createdAt)
+    .slice(0, MAX_HIGHLIGHTS_PER_PASSAGE)
+    .sort((a, b) => a.text.toLowerCase().localeCompare(b.text.toLowerCase()));
 }
 
 export function normalizeHighlightsMap(raw: unknown): Record<string, HighlightItem[]> {
   const out: Record<string, HighlightItem[]> = {};
   if (!isPlainRecord(raw)) return out;
+  let passageCount = 0;
   for (const [passageId, items] of Object.entries(raw)) {
     if (!passageId || FORBIDDEN_OBJECT_KEYS.has(passageId)) continue;
+    if (passageCount >= MAX_HIGHLIGHT_PASSAGES) break;
     const sanitized = sanitizeHighlightItems(items);
     if (sanitized.length > 0) {
       out[passageId] = sanitized;
+      passageCount += 1;
     }
   }
   return out;
@@ -460,9 +475,10 @@ export function clearAllPassageHighlights(emitEvent = false): void {
 export function replaceAllPassageHighlights(
   highlightsMap: Record<string, HighlightItem[]>,
   emitEvent = true
-): void {
-  if (typeof window === "undefined") return;
+): boolean {
+  if (typeof window === "undefined") return false;
   const normalized = normalizeHighlightsMap(highlightsMap);
+  const previousSnapshot = getAllPassageHighlights();
   try {
     clearAllPassageHighlights(false);
     for (const [passageId, items] of Object.entries(normalized)) {
@@ -473,7 +489,19 @@ export function replaceAllPassageHighlights(
     if (emitEvent) {
       window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
     }
-  } catch {}
+    return true;
+  } catch {
+    // Roll back to previous highlights so localStorage is never left in a torn state
+    try {
+      clearAllPassageHighlights(false);
+      for (const [passageId, items] of Object.entries(previousSnapshot)) {
+        if (items.length > 0) {
+          localStorage.setItem(`${HIGHLIGHTS_STORAGE_PREFIX}${passageId}`, JSON.stringify(items));
+        }
+      }
+    } catch {}
+    return false;
+  }
 }
 
 export function setLoginSyncInProgress(active: boolean): void {
@@ -531,12 +559,14 @@ export function getLocalState(): LocalLearningState {
   }
 }
 
-export function saveLocalState(state: LocalLearningState): boolean {
-  if (typeof window === "undefined") return false;
+export function saveLocalStateWithMeta(
+  state: LocalLearningState
+): { ok: boolean; degraded: boolean } {
+  if (typeof window === "undefined") return { ok: false, degraded: false };
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
-    return true;
+    return { ok: true, degraded: false };
   } catch (e: unknown) {
     console.error("Error saving local state", e);
     // If QuotaExceededError, attempt graceful degradation by pruning ephemeral drafts
@@ -550,14 +580,18 @@ export function saveLocalState(state: LocalLearningState): boolean {
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(fallbackState));
         window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
-        return true;
+        return { ok: true, degraded: true };
       } catch (innerErr) {
         console.error("[Storage] Fatal storage quota exhausted:", innerErr);
         window.dispatchEvent(new CustomEvent("enway_storage_quota_error"));
       }
     }
-    return false;
+    return { ok: false, degraded: false };
   }
+}
+
+export function saveLocalState(state: LocalLearningState): boolean {
+  return saveLocalStateWithMeta(state).ok;
 }
 
 export function subscribeLocalState(listener: (state: LocalLearningState) => void): () => void {
@@ -673,14 +707,15 @@ export function addVocab(word: string, translation: string, phonetic?: string, c
   if (!word) return;
   const state = getLocalState();
   if (!Array.isArray(state.vocabulary)) state.vocabulary = [];
-  const cleanWord = word.trim().toLowerCase();
+  const cleanWord = word.trim().toLowerCase().slice(0, MAX_VOCAB_WORD_LEN);
+  if (!cleanWord) return;
   const exists = state.vocabulary.some((v) => v && v.word && v.word.toLowerCase() === cleanWord);
-  if (!exists) {
+  if (!exists && state.vocabulary.length < MAX_VOCAB_ITEMS) {
     state.vocabulary.unshift({
       word: cleanWord,
-      translation,
-      phonetic,
-      context,
+      translation: (translation || "").slice(0, MAX_VOCAB_TRANSLATION_LEN),
+      phonetic: phonetic ? phonetic.slice(0, 128) : undefined,
+      context: context ? context.slice(0, 500) : undefined,
       addedAt: new Date().toISOString(),
     });
     saveLocalState(state);
@@ -745,7 +780,7 @@ export function updateFavoriteNote(questionId: string, note: string) {
   if (!Array.isArray(state.favorites)) return;
   const target = state.favorites.find((f) => f && f.questionId === questionId);
   if (target) {
-    target.note = note;
+    target.note = (note || "").slice(0, MAX_NOTE_LEN);
     saveLocalState(state);
   }
 }
@@ -893,7 +928,44 @@ export function clearExamResult(examId: string) {
   }
 }
 
-// ------------------- Clear Local Data -------------------
+// ------------------- Clear Local Data & Shared-Device Session Isolation -------------------
+export function clearAllUserSessionArtifacts(): void {
+  clearLocalData("all");
+  setLastLocalUserId(null);
+  clearResolvedWordCache();
+  resetSentinelState(true);
+  if (typeof window === "undefined") return;
+  try {
+    const localKeysToRemove: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (
+        k &&
+        (k === PRESENCE_TOUCH_KEY ||
+          k === LEGACY_LAST_RECONCILE_KEY ||
+          k.startsWith(`${LEGACY_LAST_RECONCILE_KEY}_`) ||
+          k.startsWith(LAST_SYNCED_CLOUD_HASH_PREFIX) ||
+          k === "enway_dismissed_announcement_ts")
+      ) {
+        localKeysToRemove.push(k);
+      }
+    }
+    localKeysToRemove.forEach((k) => localStorage.removeItem(k));
+  } catch {}
+  try {
+    sessionStorage.removeItem("enway_cached_nav_announcement");
+    sessionStorage.removeItem("enway_last_silent_backup");
+    Object.keys(sessionStorage).forEach((k) => {
+      if (k.startsWith("enway_cached_nav_profile_")) {
+        sessionStorage.removeItem(k);
+      }
+    });
+  } catch {}
+  try {
+    delete document.documentElement.dataset.authHint;
+  } catch {}
+}
+
 export function clearLocalData(scope: "all" | "mistakes" | "vocab" | "drafts") {
   const state = getLocalState();
   if (scope === "all") {

@@ -86,8 +86,7 @@ export function AdminImportTab({
   const handleBatchImport = async () => {
     if (isImporting) return;
     setIsImporting(true);
-    setImportStatus("正在解析 JSON...");
-    let createdExamId: string | null = null;
+    setImportStatus("正在解析并校验 JSON...");
     try {
       const parsedRaw: unknown = JSON.parse(jsonText);
       if (!parsedRaw || typeof parsedRaw !== "object" || Array.isArray(parsedRaw)) {
@@ -100,39 +99,55 @@ export function AdminImportTab({
 
       const categoryId = data.category_id.trim();
       const passagesInput = data.passages;
-      if (passagesInput.length > 50) {
-        throw new Error("单套试卷篇章数量不得超过 50 篇");
+      if (passagesInput.length < 1 || passagesInput.length > 50) {
+        throw new Error("单套试卷篇章数量必须在 1 至 50 篇之间");
       }
 
       let totalQuestionsCount = 0;
-      passagesInput.forEach((p, i) => {
+      const normalizedPassages = passagesInput.map((p, i) => {
         if (!p || typeof p !== "object") {
           throw new Error(`第 ${i + 1} 个篇章格式无效`);
         }
         if (p.section_type && !["reading", "cloze", "single"].includes(p.section_type)) {
           throw new Error(`第 ${i + 1} 个篇章的 section_type 无效: ${p.section_type}`);
         }
-        if (Array.isArray(p.questions)) {
-          totalQuestionsCount += p.questions.length;
-          if (totalQuestionsCount > 500) {
-            throw new Error("单套试卷题目总数不得超过 500 题");
-          }
-          p.questions.forEach((q, qIdx) => {
+        const qs = Array.isArray(p.questions) ? p.questions : [];
+        totalQuestionsCount += qs.length;
+        if (totalQuestionsCount > 500) {
+          throw new Error("单套试卷题目总数不得超过 500 题");
+        }
+        return {
+          section_type: p.section_type || "reading",
+          title: p.title?.trim() || `Passage ${i + 1}`,
+          content: p.content || "",
+          sort_order: i + 1,
+          questions: qs.map((q, qIdx) => {
             if (!q || typeof q !== "object" || !q.stem?.trim() || !q.correct_answer?.trim()) {
               throw new Error(`第 ${i + 1} 篇第 ${qIdx + 1} 题缺少题干或正确答案`);
             }
-          });
-        }
+            if (!Array.isArray(q.options) || q.options.length === 0) {
+              throw new Error(`第 ${i + 1} 篇第 ${qIdx + 1} 题 options 必须为非空数组`);
+            }
+            return {
+              q_type: q.q_type || "reading_item",
+              stem: q.stem.trim(),
+              options: q.options,
+              correct_answer: q.correct_answer.trim(),
+              explanation: q.explanation || "暂无详细解析",
+              points: q.points !== undefined && q.points !== null ? Number(q.points) : 2.0,
+              sort_order: qIdx + 1,
+            };
+          }),
+        };
       });
 
-      setImportStatus("正在写入试卷主表...");
-      const isSuper = currentRole === "super_admin";
-      const approvalStatus = isSuper ? "approved" : "pending_upload";
+      if (totalQuestionsCount < 1) {
+        throw new Error("整卷导入至少需包含 1 道有效试题");
+      }
 
-      // Insert as unpublished draft first so partial passage/question failures never expose an empty published exam
-      const { data: examData, error: examErr } = await supabase
-        .from("exams")
-        .insert({
+      setImportStatus("正在通过原子事务写入试卷、篇章与题目...");
+      const { data: rpcRaw, error: rpcErr } = await supabase.rpc("admin_import_exam_payload", {
+        p_payload: {
           title: data.title.trim(),
           category_id: categoryId,
           year: data.year || new Date().getFullYear(),
@@ -140,83 +155,29 @@ export function AdminImportTab({
           duration_minutes: data.duration_minutes || 75,
           total_score: data.total_score || 60,
           pass_score: data.pass_score ?? 36,
-          is_published: false,
-          approval_status: approvalStatus,
-          created_by: currentUserId,
-        })
-        .select("id")
-        .single();
+          passages: normalizedPassages,
+        },
+      });
 
-      if (examErr || !examData) throw examErr || new Error("创建试卷失败");
-      const examId = (examData as { id: string }).id;
-      createdExamId = examId;
+      if (rpcErr) throw rpcErr;
 
-      setImportStatus("正在写入篇章与题目...");
-      if (passagesInput.length > 0) {
-        const passagePayloads = passagesInput.map((p: ImportPassageInput, i: number) => ({
-          exam_id: examId,
-          category_id: categoryId,
-          section_type: p.section_type || "reading",
-          title: p.title || `Passage ${i + 1}`,
-          content: p.content || "",
-          sort_order: i + 1,
-        }));
+      const isPublished = Boolean(
+        rpcRaw && typeof rpcRaw === "object" && "is_published" in rpcRaw
+          ? (rpcRaw as { is_published?: unknown }).is_published
+          : currentRole === "super_admin"
+      );
 
-        const { data: insertedPassages, error: pErr } = await supabase
-          .from("passages")
-          .insert(passagePayloads)
-          .select("id");
-
-        if (pErr) throw pErr;
-
-        const questionRows: ImportQuestionRow[] = [];
-        (insertedPassages as Array<{ id: string }> | null)?.forEach((passageData, i) => {
-          const p = passagesInput[i];
-          if (Array.isArray(p?.questions)) {
-            p.questions.forEach((q: ImportQuestionInput, qIdx: number) => {
-              questionRows.push({
-                exam_id: examId,
-                passage_id: passageData.id,
-                category_id: categoryId,
-                q_type: q.q_type || "reading_item",
-                stem: q.stem?.trim() || "",
-                options: q.options ?? [],
-                correct_answer: q.correct_answer?.trim() || "",
-                explanation: q.explanation || "暂无详细解析",
-                points: q.points !== undefined && q.points !== null ? Number(q.points) : 2.0,
-                sort_order: qIdx + 1,
-              });
-            });
-          }
-        });
-
-        if (questionRows.length > 0) {
-          const { error: qErr } = await supabase.from("questions").insert(questionRows);
-          if (qErr) throw qErr;
-        }
-      }
-
-      if (isSuper) {
-        const { error: pubErr } = await supabase
-          .from("exams")
-          .update({ is_published: true })
-          .eq("id", examId);
-        if (pubErr) throw pubErr;
-        setImportStatus("✅ 试卷与题目导入成功！已由超级管理员直接发布。");
-        onNotify("success", "试卷导入并自动发布成功！");
+      if (isPublished) {
+        setImportStatus("✅ 试卷与题目已通过原子事务导入并直接发布！");
+        onNotify("success", "试卷原子导入并自动发布成功！");
       } else {
-        setImportStatus("⏳ 试卷与题目上传成功！已标记为待审核，待超级管理员批准后即可发布上架。");
+        setImportStatus("⏳ 试卷与题目已通过原子事务上传！已标记为待审核，待超级管理员批准后发布上架。");
         onNotify("success", "试卷上传成功，请等待超级管理员审批！");
       }
 
       setJsonText("");
       onImported();
     } catch (err: unknown) {
-      if (createdExamId) {
-        try {
-          await supabase.from("exams").delete().eq("id", createdExamId);
-        } catch {}
-      }
       setImportStatus(`❌ 导入失败: ${getAdminErrorMessage(err, "未知错误")}`);
     } finally {
       setIsImporting(false);

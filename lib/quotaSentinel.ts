@@ -175,15 +175,19 @@ function syncCircuitFromStorage(now: number) {
   if (typeof window === "undefined") return;
   try {
     const raw = localStorage.getItem(CIRCUIT_STORAGE_KEY);
-    const storedExpires = raw ? Number(raw) : 0;
-    if (Number.isFinite(storedExpires) && storedExpires > now) {
-      if (storedExpires > cooldownExpiresAt || circuitState !== "OPEN") {
-        cooldownExpiresAt = storedExpires;
+    const rawExpires = raw ? Number(raw) : 0;
+    if (Number.isFinite(rawExpires) && rawExpires > now) {
+      const clampedExpires = Math.min(rawExpires, now + COOLDOWN_MS);
+      if (clampedExpires !== rawExpires) {
+        persistCircuitExpiry(clampedExpires);
+      }
+      if (clampedExpires > cooldownExpiresAt || circuitState !== "OPEN") {
+        cooldownExpiresAt = clampedExpires;
         circuitState = "OPEN";
         halfOpenProbeInFlight = false;
-        scheduleHalfOpenTransition(storedExpires - now);
+        scheduleHalfOpenTransition(clampedExpires - now);
       }
-    } else if ((!raw || storedExpires === 0) && circuitState === "OPEN" && cooldownExpiresAt > now) {
+    } else if ((!raw || rawExpires === 0) && circuitState === "OPEN" && cooldownExpiresAt > now) {
       circuitState = "CLOSED";
       cooldownExpiresAt = 0;
       halfOpenProbeInFlight = false;
@@ -228,16 +232,22 @@ function tripCircuitBreaker(countBlocked = false) {
 }
 
 // 手动或自动重置哨兵状态
-export function resetSentinelState() {
+export function resetSentinelState(clearStats = false) {
   circuitState = "CLOSED";
   cooldownExpiresAt = 0;
   halfOpenProbeInFlight = false;
   requestTimestamps = [];
+  failureTimestamps = [];
   if (cooldownTimer) {
     clearTimeout(cooldownTimer);
     cooldownTimer = null;
   }
   persistCircuitExpiry(0);
+  if (clearStats && typeof window !== "undefined") {
+    try {
+      localStorage.removeItem(STATS_STORAGE_KEY);
+    } catch {}
+  }
   emitSentinelAlert();
 }
 
@@ -315,12 +325,15 @@ function isExemptRequest(input: RequestInfo | URL, init?: RequestInit): boolean 
     // 2. 高优先级考场离线交卷云备份作用域（放行备份读写、元数据校验及过期 JWT 刷新，不放行无关并发请求）
     if (highPriorityDepth > 0) {
       if (
-        (method === "POST" || method === "PUT" || method === "PATCH") &&
-        (pathname.startsWith("/storage/v1/object/user-backups/") || pathname === "/rest/v1/user_backups")
+        (method === "GET" || method === "POST" || method === "PUT" || method === "PATCH") &&
+        pathname.startsWith("/storage/v1/object/user-backups/")
       ) {
         return true;
       }
-      if (method === "GET" && pathname === "/rest/v1/user_backups") {
+      if (
+        (method === "GET" || method === "POST" || method === "PUT" || method === "PATCH") &&
+        pathname === "/rest/v1/user_backups"
+      ) {
         return true;
       }
       if (

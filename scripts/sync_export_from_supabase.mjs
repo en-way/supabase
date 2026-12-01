@@ -66,7 +66,24 @@ const EXAMS_DATA_DIR = path.join(DATA_DIR, "exams");
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 if (!fs.existsSync(EXAMS_DATA_DIR)) fs.mkdirSync(EXAMS_DATA_DIR, { recursive: true });
 
-function writeJsonIfChanged(filePath, nextContent) {
+const REAL_DATA_DIR = fs.realpathSync(DATA_DIR);
+const REAL_EXAMS_DATA_DIR = fs.realpathSync(EXAMS_DATA_DIR);
+
+function assertSafePath(targetPath, allowedRealBaseDir) {
+  const parentReal = fs.realpathSync(path.dirname(targetPath));
+  if (parentReal !== allowedRealBaseDir && !parentReal.startsWith(allowedRealBaseDir + path.sep)) {
+    throw new Error(`路径越界拦截: ${targetPath}`);
+  }
+  if (fs.existsSync(targetPath)) {
+    const stat = fs.lstatSync(targetPath);
+    if (stat.isSymbolicLink()) {
+      throw new Error(`安全策略拦截：禁止读写符号链接文件 ${targetPath}`);
+    }
+  }
+}
+
+function writeJsonIfChanged(filePath, nextContent, allowedBaseDir = REAL_DATA_DIR) {
+  assertSafePath(filePath, allowedBaseDir);
   if (fs.existsSync(filePath)) {
     try {
       const currentContent = fs.readFileSync(filePath, "utf-8");
@@ -80,6 +97,7 @@ function writeJsonIfChanged(filePath, nextContent) {
 }
 
 function isExamSemanticEqual(filePath, semanticPayload) {
+  assertSafePath(filePath, REAL_EXAMS_DATA_DIR);
   if (!fs.existsSync(filePath)) return false;
   try {
     const existing = JSON.parse(fs.readFileSync(filePath, "utf-8"));
@@ -100,11 +118,11 @@ async function main() {
   console.log(`🔗 目标云端: ${SUPABASE_URL}`);
   console.log("=".repeat(70));
 
-  // 1. 获取分类列表
+  // 1. 获取分类列表（显式白名单投影，绝不导出内部列）
   console.log("📥 [1/4] 正在拉取试卷分类 (Categories)...");
   const { data: categories, error: catErr } = await supabase
     .from("categories")
-    .select("*")
+    .select("id, name, description, sort_order")
     .order("sort_order", { ascending: true })
     .order("id", { ascending: true });
   if (catErr) throw new Error(`拉取分类失败: ${catErr.message}`);
@@ -114,16 +132,17 @@ async function main() {
 
   const catWritten = writeJsonIfChanged(
     path.join(DATA_DIR, "categories.json"),
-    JSON.stringify(categories, null, 2)
+    JSON.stringify(categories, null, 2),
+    REAL_DATA_DIR
   );
   console.log(`  ✓ ${catWritten ? "成功保存" : "无变化跳过"} categories.json (${categories.length} 个分类)`);
 
-  // 2. 获取已发布真题总目录
+  // 2. 获取已发布真题总目录（显式白名单投影，剔除 created_by 等内部管理列）
   console.log("📥 [2/4] 正在拉取考卷目录索引 (Exams)...");
   const { data: exams, error: examErr } = await supabase
     .from("exams")
     .select(`
-      *,
+      id, category_id, title, year, exam_type, duration_minutes, total_score, pass_score,
       questions(count),
       passages(count)
     `)
@@ -139,7 +158,7 @@ async function main() {
 
   const standardizedExams = exams.map((e) => ({
     ...e,
-    duration_minutes: 75,
+    duration_minutes: e.duration_minutes || 75,
     passages: e.year === 2001 && e.category_id === "ky1" && e.passages?.[0]
       ? [{ count: 6 }]
       : e.passages,
@@ -147,9 +166,10 @@ async function main() {
 
   const examsWritten = writeJsonIfChanged(
     path.join(DATA_DIR, "exams.json"),
-    JSON.stringify(standardizedExams, null, 2)
+    JSON.stringify(standardizedExams, null, 2),
+    REAL_DATA_DIR
   );
-  console.log(`  ✓ ${examsWritten ? "成功保存" : "无变化跳过"} exams.json (${standardizedExams.length} 套正式发布的真题，全量客观题 75 分钟限时)`);
+  console.log(`  ✓ ${examsWritten ? "成功保存" : "无变化跳过"} exams.json (${standardizedExams.length} 套正式发布的真题)`);
 
   // 3. 逐卷拉取篇章与试题并落盘
   console.log("📥 [3/4] 正在逐卷同步篇章 (Passages) 与试题解析 (Questions)...");
@@ -165,13 +185,13 @@ async function main() {
     const [pRes, qRes] = await Promise.all([
       supabase
         .from("passages")
-        .select("*")
+        .select("id, exam_id, category_id, section_type, title, content, sort_order")
         .eq("exam_id", examId)
         .order("sort_order", { ascending: true })
         .order("id", { ascending: true }),
       supabase
         .from("questions")
-        .select("*")
+        .select("id, exam_id, passage_id, category_id, q_type, stem, options, correct_answer, explanation, points, sort_order")
         .eq("exam_id", examId)
         .order("sort_order", { ascending: true })
         .order("id", { ascending: true }),
@@ -182,7 +202,7 @@ async function main() {
 
     const passages = pRes.data || [];
     const questions = (qRes.data || []).map((q) => {
-      const ans = (q.correct_answer || q.answer || "").trim();
+      const ans = (q.correct_answer || "").trim();
       return {
         ...q,
         answer: ans,
@@ -192,8 +212,14 @@ async function main() {
 
     const semanticPayload = {
       exam: {
-        ...exam,
-        duration_minutes: 75,
+        id: exam.id,
+        category_id: exam.category_id,
+        title: exam.title,
+        year: exam.year,
+        exam_type: exam.exam_type,
+        duration_minutes: exam.duration_minutes || 75,
+        total_score: exam.total_score,
+        pass_score: exam.pass_score,
       },
       passages,
       questions,
@@ -203,14 +229,15 @@ async function main() {
     if (!UUID_RE.test(String(examId))) {
       throw new Error(`非法 exam_id 格式，禁止写盘: ${examId}`);
     }
-    const resolvedExamsDir = path.resolve(EXAMS_DATA_DIR);
     const outPath = path.resolve(EXAMS_DATA_DIR, `${examId}.json`);
-    if (!outPath.startsWith(resolvedExamsDir + path.sep)) {
-      throw new Error(`路径越界拦截: ${outPath}`);
-    }
+    assertSafePath(outPath, REAL_EXAMS_DATA_DIR);
     let written = false;
     if (!isExamSemanticEqual(outPath, semanticPayload)) {
-      written = writeJsonIfChanged(outPath, JSON.stringify(semanticPayload, null, 2) + "\n");
+      written = writeJsonIfChanged(
+        outPath,
+        JSON.stringify(semanticPayload, null, 2) + "\n",
+        REAL_EXAMS_DATA_DIR
+      );
     }
     if (written) changedFilesCount += 1;
 
@@ -227,6 +254,7 @@ async function main() {
   for (const file of existingFiles) {
     if (file.endsWith(".json") && !validExamIdSet.has(file)) {
       const orphanPath = path.join(EXAMS_DATA_DIR, file);
+      assertSafePath(orphanPath, REAL_EXAMS_DATA_DIR);
       fs.unlinkSync(orphanPath);
       console.log(`  🗑️ 清除已下架试卷静态文件: ${file}`);
       cleanedCount += 1;
@@ -272,7 +300,7 @@ async function main() {
   // 5. 自动刷新静态版本哈希
   console.log("\n🔄 正在检查并更新静态版本号...");
   const versionScript = path.join(__dirname, "generate_static_version.mjs");
-  execFileSync("node", [versionScript], { stdio: "inherit" });
+  execFileSync(process.execPath, [versionScript], { stdio: "inherit" });
 
   console.log("\n" + "=".repeat(70));
   console.log("🏁 全自动同步流水线执行完毕！所有静态真题镜像已完全就绪。");
