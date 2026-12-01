@@ -6,10 +6,12 @@ import {
   clearExamResult,
   getExamDraft,
   getExamResult,
+  getLocalSyncEpoch,
   normalizeOptions,
   recordMistakesBatch,
   saveExamDraft,
   saveExamResult,
+  subscribeLocalState,
   type ExamResult,
 } from "@/lib/storage";
 import { enqueueSubmissionTask } from "@/lib/submissionQueue";
@@ -85,6 +87,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
   const isSubmittingRef = useRef(false);
   const autoSubmitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const jumpScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const syncEpochRef = useRef<number>(getLocalSyncEpoch());
 
   useEffect(() => {
     return () => {
@@ -397,10 +400,77 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     };
   }, [loading, isSubmitted, isPrintMode]);
 
-  // 2. Periodic 5s draft sync
+  // 2. Cross-tab cloud restore / local clear protection (P1-6):
+  // Reload exam draft/result immediately when syncEpoch advances so 5s autosave never clobbers restored data.
+  useEffect(() => {
+    if (!examId || loading || isPrintMode) return;
+    syncEpochRef.current = getLocalSyncEpoch();
+
+    const unsubscribe = subscribeLocalState(() => {
+      const latestEpoch = getLocalSyncEpoch();
+      if (latestEpoch <= syncEpochRef.current) return;
+      syncEpochRef.current = latestEpoch;
+
+      const { exam: curExam, questions: curQuestions } = latestRef.current;
+      const defaultDuration =
+        (curExam?.duration_minutes || DEFAULT_EXAM_DURATION_MINUTES) * 60;
+      const freshDraft = getExamDraft(examId);
+      const freshResult = getExamResult(examId);
+
+      if (freshDraft) {
+        const restoredSec =
+          typeof freshDraft.remainingSeconds === "number"
+            ? Math.min(defaultDuration, Math.max(0, Math.floor(freshDraft.remainingSeconds)))
+            : defaultDuration;
+        latestRef.current.answers = freshDraft.answers || {};
+        setHasActiveDraft(true);
+        setAnswers(freshDraft.answers || {});
+        setRemainingSeconds(restoredSec);
+        setIsTimeUp(restoredSec <= 0);
+        setIsSubmitted(false);
+        setResult(null);
+        if (
+          typeof freshDraft.focusedIndex === "number" &&
+          freshDraft.focusedIndex >= 0 &&
+          freshDraft.focusedIndex < curQuestions.length
+        ) {
+          setFocusedIndex(freshDraft.focusedIndex);
+        }
+      } else if (freshResult) {
+        const restoredAnswers: Record<string, string> = {};
+        if (freshResult.answers) {
+          Object.entries(freshResult.answers).forEach(([qId, val]) => {
+            if (val && typeof val.userAnswer === "string") {
+              restoredAnswers[qId] = val.userAnswer;
+            }
+          });
+        }
+        latestRef.current.answers = restoredAnswers;
+        setHasActiveDraft(false);
+        setAnswers(restoredAnswers);
+        setResult(freshResult);
+        setIsSubmitted(true);
+        setIsTimeUp(false);
+        setRemainingSeconds(0);
+      } else {
+        latestRef.current.answers = {};
+        setHasActiveDraft(false);
+        setAnswers({});
+        setResult(null);
+        setIsSubmitted(false);
+        setIsTimeUp(false);
+        setFocusedIndex(0);
+        setRemainingSeconds(defaultDuration);
+      }
+    });
+    return unsubscribe;
+  }, [examId, loading, isPrintMode, setRemainingSeconds]);
+
+  // 2b. Periodic 5s draft sync
   useEffect(() => {
     if (!examId || isSubmitted || loading || isPrintMode) return;
     const draftInterval = setInterval(() => {
+      if (getLocalSyncEpoch() > syncEpochRef.current) return;
       const { answers: curAns, remainingSeconds: curSec, focusedIndex: curIdx } =
         latestRef.current;
       if (examId && Object.keys(curAns).length > 0) {
@@ -414,6 +484,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
   useEffect(() => {
     if (!examId || isSubmitted || loading || isPrintMode) return;
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (getLocalSyncEpoch() > syncEpochRef.current) return;
       const { answers: curAns, remainingSeconds: curSec, focusedIndex: curIdx } =
         latestRef.current;
       if (examId && Object.keys(curAns).length > 0) {

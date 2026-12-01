@@ -11,6 +11,8 @@ import type {
   ExamResult,
   HighlightItem,
   LocalLearningState,
+  CloudBackupTombstonesV2,
+  TombstoneDomain,
 } from "@/types/storage";
 
 function isQuotaExceededError(err: unknown): boolean {
@@ -71,12 +73,113 @@ const LEGACY_LAST_RECONCILE_KEY = "enway_last_reconcile_ts";
 const LAST_SYNCED_CLOUD_HASH_PREFIX = "enway_last_synced_cloud_hash_";
 const HIGHLIGHTS_STORAGE_PREFIX = "enway_highlights_";
 const LOGIN_SYNCING_TS_KEY = "enway_login_syncing_ts";
+const SYNC_EPOCH_KEY = "enway_local_sync_epoch";
 const LOGIN_SYNC_TIMEOUT_MS = 30_000;
 
 const FORBIDDEN_OBJECT_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
+const MAX_HIGHLIGHTS_PER_PASSAGE = 50;
+const MAX_HIGHLIGHT_PASSAGES = 200;
+const MAX_HIGHLIGHT_TEXT_LEN = 300;
+const MAX_MISTAKE_ITEMS = 5000;
+const MAX_FAVORITE_ITEMS = 5000;
+const MAX_VOCAB_ITEMS = 2000;
+const MAX_VOCAB_WORD_LEN = 64;
+const MAX_VOCAB_TRANSLATION_LEN = 500;
+const MAX_NOTE_LEN = 1000;
+const MAX_EXAM_REMAINING_SECONDS = 36_000;
+export const TOMBSTONE_TTL_MS = 90 * 24 * 60 * 60 * 1000;
+const MAX_TOMBSTONES_PER_DOMAIN = 1000;
+const TOMBSTONE_DOMAINS: TombstoneDomain[] = [
+  "mistakes",
+  "vocabulary",
+  "favorites",
+  "examResults",
+  "examDrafts",
+  "practiceDrafts",
+  "highlights",
+];
+
 function isPlainRecord(val: unknown): val is Record<string, unknown> {
   return Boolean(val) && typeof val === "object" && !Array.isArray(val);
+}
+
+function parseIsoMsSafe(iso?: string): number {
+  if (!iso) return 0;
+  const ts = Date.parse(iso);
+  return Number.isFinite(ts) ? ts : 0;
+}
+
+export function makeHighlightTombstoneKey(passageId: string, text: string): string {
+  return `${passageId}::${text.trim().toLowerCase()}`;
+}
+
+export function normalizeTombstones(
+  raw: unknown,
+  nowMs = Date.now()
+): CloudBackupTombstonesV2 {
+  const out: CloudBackupTombstonesV2 = {};
+  if (!isPlainRecord(raw)) return out;
+  const cutoff = nowMs - TOMBSTONE_TTL_MS;
+
+  for (const domain of TOMBSTONE_DOMAINS) {
+    const rawDomain = raw[domain];
+    if (!isPlainRecord(rawDomain)) continue;
+    const entries: Array<[string, string, number]> = [];
+    for (const [k, v] of Object.entries(rawDomain)) {
+      if (!k || FORBIDDEN_OBJECT_KEYS.has(k) || typeof v !== "string") continue;
+      const ts = parseIsoMsSafe(v);
+      if (ts <= 0 || ts < cutoff) continue;
+      entries.push([k.slice(0, 400), v, ts]);
+    }
+    if (entries.length === 0) continue;
+    entries.sort((a, b) => b[2] - a[2]);
+    const capped = entries.slice(0, MAX_TOMBSTONES_PER_DOMAIN).sort((a, b) => a[0].localeCompare(b[0]));
+    const domainMap: Record<string, string> = {};
+    for (const [k, iso] of capped) {
+      domainMap[k] = iso;
+    }
+    out[domain] = domainMap;
+  }
+  return out;
+}
+
+export function hasAnyTombstones(tombstones?: CloudBackupTombstonesV2): boolean {
+  if (!tombstones) return false;
+  return TOMBSTONE_DOMAINS.some((d) => {
+    const map = tombstones[d];
+    return Boolean(map && Object.keys(map).length > 0);
+  });
+}
+
+function setStateTombstone(
+  state: LocalLearningState,
+  domain: TombstoneDomain,
+  key: string,
+  iso = new Date().toISOString()
+): void {
+  if (!key || FORBIDDEN_OBJECT_KEYS.has(key)) return;
+  if (!state.tombstones || typeof state.tombstones !== "object") {
+    state.tombstones = {};
+  }
+  const existing = state.tombstones[domain] || {};
+  existing[key.slice(0, 400)] = iso;
+  state.tombstones[domain] = existing;
+  state.tombstones = normalizeTombstones(state.tombstones);
+}
+
+function clearStateTombstone(
+  state: LocalLearningState,
+  domain: TombstoneDomain,
+  key: string
+): void {
+  if (!key || FORBIDDEN_OBJECT_KEYS.has(key) || !state.tombstones?.[domain]) return;
+  if (Object.prototype.hasOwnProperty.call(state.tombstones[domain], key)) {
+    delete state.tombstones[domain]![key];
+    if (Object.keys(state.tombstones[domain]!).length === 0) {
+      delete state.tombstones[domain];
+    }
+  }
 }
 
 function sanitizeStringMap(raw: unknown): Record<string, string> {
@@ -85,7 +188,7 @@ function sanitizeStringMap(raw: unknown): Record<string, string> {
   for (const [k, v] of Object.entries(raw)) {
     if (FORBIDDEN_OBJECT_KEYS.has(k)) continue;
     if (typeof v === "string") {
-      out[k] = v;
+      out[k] = v.slice(0, 128);
     }
   }
   return out;
@@ -103,92 +206,156 @@ export function normalizeLearningState(parsed: unknown): LocalLearningState {
     };
   }
 
-  const mistakes: MistakeItem[] = [];
+  const mistakeById = new Map<string, MistakeItem>();
   if (Array.isArray(parsed.mistakes)) {
     for (const item of parsed.mistakes) {
       if (!isPlainRecord(item) || typeof item.questionId !== "string" || !item.questionId.trim()) {
         continue;
       }
+      const qId = item.questionId.trim().slice(0, 128);
+      if (!qId || FORBIDDEN_OBJECT_KEYS.has(qId)) continue;
       const normalized: MistakeItem = {
-        questionId: item.questionId,
-        examId: typeof item.examId === "string" ? item.examId : undefined,
-        categoryId: typeof item.categoryId === "string" ? item.categoryId : undefined,
-        wrongAnswer: typeof item.wrongAnswer === "string" && item.wrongAnswer ? item.wrongAnswer : "未作答",
+        questionId: qId,
+        examId: typeof item.examId === "string" ? item.examId.slice(0, 128) : undefined,
+        categoryId: typeof item.categoryId === "string" ? item.categoryId.slice(0, 128) : undefined,
+        wrongAnswer:
+          typeof item.wrongAnswer === "string" && item.wrongAnswer
+            ? item.wrongAnswer.slice(0, 128)
+            : "未作答",
         wrongCount:
           typeof item.wrongCount === "number" && Number.isFinite(item.wrongCount) && item.wrongCount > 0
-            ? Math.floor(item.wrongCount)
+            ? Math.min(10000, Math.floor(item.wrongCount))
             : 1,
         isMastered: Boolean(item.isMastered),
-        lastWrongAt: typeof item.lastWrongAt === "string" ? item.lastWrongAt : "",
+        lastWrongAt: typeof item.lastWrongAt === "string" ? item.lastWrongAt.slice(0, 64) : "",
       };
+      if (typeof item.updatedAt === "string" && item.updatedAt) {
+        normalized.updatedAt = item.updatedAt.slice(0, 64);
+      }
       if (typeof item.stem === "string") normalized.stem = item.stem;
       if (Array.isArray(item.options)) normalized.options = normalizeOptions(item.options);
       if (typeof item.correctAnswer === "string") normalized.correctAnswer = item.correctAnswer;
       if (typeof item.explanation === "string") normalized.explanation = item.explanation;
-      mistakes.push(normalized);
+
+      const prev = mistakeById.get(qId);
+      if (!prev) {
+        if (mistakeById.size < MAX_MISTAKE_ITEMS) {
+          mistakeById.set(qId, normalized);
+        }
+      } else {
+        const prevTs = parseIsoMsSafe(prev.updatedAt || prev.lastWrongAt);
+        const curTs = parseIsoMsSafe(normalized.updatedAt || normalized.lastWrongAt);
+        const winner = curTs >= prevTs ? normalized : prev;
+        mistakeById.set(qId, {
+          ...winner,
+          wrongCount: Math.max(prev.wrongCount || 1, normalized.wrongCount || 1),
+        });
+      }
     }
   }
+  const mistakes = Array.from(mistakeById.values());
 
-  const vocabulary: VocabItem[] = [];
+  const vocabByWord = new Map<string, VocabItem>();
   if (Array.isArray(parsed.vocabulary)) {
     for (const item of parsed.vocabulary) {
       if (!isPlainRecord(item) || typeof item.word !== "string" || !item.word.trim()) {
         continue;
       }
-      vocabulary.push({
-        word: item.word.trim().toLowerCase(),
-        phonetic: typeof item.phonetic === "string" ? item.phonetic : undefined,
-        translation: typeof item.translation === "string" ? item.translation : "",
-        context: typeof item.context === "string" ? item.context : undefined,
-        addedAt: typeof item.addedAt === "string" ? item.addedAt : "",
+      const cleanWord = item.word.trim().toLowerCase().slice(0, MAX_VOCAB_WORD_LEN);
+      if (!cleanWord || FORBIDDEN_OBJECT_KEYS.has(cleanWord)) continue;
+      const normalized: VocabItem = {
+        word: cleanWord,
+        phonetic: typeof item.phonetic === "string" ? item.phonetic.slice(0, 128) : undefined,
+        translation:
+          typeof item.translation === "string"
+            ? item.translation.slice(0, MAX_VOCAB_TRANSLATION_LEN)
+            : "",
+        context: typeof item.context === "string" ? item.context.slice(0, 500) : undefined,
+        addedAt: typeof item.addedAt === "string" ? item.addedAt.slice(0, 64) : "",
         mastered: Boolean(item.mastered),
         reviewCount:
           typeof item.reviewCount === "number" && Number.isFinite(item.reviewCount) && item.reviewCount >= 0
-            ? Math.floor(item.reviewCount)
+            ? Math.min(100000, Math.floor(item.reviewCount))
             : 0,
-        lastReviewedAt: typeof item.lastReviewedAt === "string" ? item.lastReviewedAt : undefined,
-      });
+        lastReviewedAt:
+          typeof item.lastReviewedAt === "string" && item.lastReviewedAt
+            ? item.lastReviewedAt.slice(0, 64)
+            : undefined,
+      };
+      const prev = vocabByWord.get(cleanWord);
+      if (!prev) {
+        if (vocabByWord.size < MAX_VOCAB_ITEMS) {
+          vocabByWord.set(cleanWord, normalized);
+        }
+      } else {
+        const prevTs = parseIsoMsSafe(prev.lastReviewedAt || prev.addedAt);
+        const curTs = parseIsoMsSafe(normalized.lastReviewedAt || normalized.addedAt);
+        const winner = curTs >= prevTs ? normalized : prev;
+        vocabByWord.set(cleanWord, {
+          ...winner,
+          reviewCount: Math.max(prev.reviewCount || 0, normalized.reviewCount || 0),
+        });
+      }
     }
   }
+  const vocabulary = Array.from(vocabByWord.values());
 
-  const favorites: FavoriteItem[] = [];
+  const favById = new Map<string, FavoriteItem>();
   if (Array.isArray(parsed.favorites)) {
     for (const item of parsed.favorites) {
       if (!isPlainRecord(item) || typeof item.questionId !== "string" || !item.questionId.trim()) {
         continue;
       }
+      const qId = item.questionId.trim().slice(0, 128);
+      if (!qId || FORBIDDEN_OBJECT_KEYS.has(qId)) continue;
       const normalized: FavoriteItem = {
-        questionId: item.questionId,
-        examId: typeof item.examId === "string" ? item.examId : "",
-        note: typeof item.note === "string" ? item.note : "",
-        addedAt: typeof item.addedAt === "string" ? item.addedAt : "",
+        questionId: qId,
+        examId: typeof item.examId === "string" ? item.examId.slice(0, 128) : "",
+        note: typeof item.note === "string" ? item.note.slice(0, MAX_NOTE_LEN) : "",
+        addedAt: typeof item.addedAt === "string" ? item.addedAt.slice(0, 64) : "",
       };
+      if (typeof item.updatedAt === "string" && item.updatedAt) {
+        normalized.updatedAt = item.updatedAt.slice(0, 64);
+      }
       if (typeof item.stem === "string") normalized.stem = item.stem;
       if (Array.isArray(item.options)) normalized.options = normalizeOptions(item.options);
       if (typeof item.correctAnswer === "string") normalized.correctAnswer = item.correctAnswer;
       if (typeof item.explanation === "string") normalized.explanation = item.explanation;
-      favorites.push(normalized);
+
+      const prev = favById.get(qId);
+      if (!prev) {
+        if (favById.size < MAX_FAVORITE_ITEMS) {
+          favById.set(qId, normalized);
+        }
+      } else {
+        const prevTs = parseIsoMsSafe(prev.updatedAt || prev.addedAt);
+        const curTs = parseIsoMsSafe(normalized.updatedAt || normalized.addedAt);
+        if (curTs >= prevTs) {
+          favById.set(qId, normalized);
+        }
+      }
     }
   }
+  const favorites = Array.from(favById.values());
 
   const examResults: Record<string, ExamResult> = {};
   if (isPlainRecord(parsed.examResults)) {
     for (const [key, val] of Object.entries(parsed.examResults)) {
       if (FORBIDDEN_OBJECT_KEYS.has(key) || !isPlainRecord(val)) continue;
-      const examId = typeof val.examId === "string" && val.examId ? val.examId : key;
+      const examId = typeof val.examId === "string" && val.examId ? val.examId.slice(0, 128) : key;
       const sanitizedAnswers: Record<string, { userAnswer: string; isCorrect: boolean }> = {};
       if (isPlainRecord(val.answers)) {
         for (const [qId, ansVal] of Object.entries(val.answers)) {
           if (FORBIDDEN_OBJECT_KEYS.has(qId) || !isPlainRecord(ansVal)) continue;
           sanitizedAnswers[qId] = {
-            userAnswer: typeof ansVal.userAnswer === "string" ? ansVal.userAnswer : "",
+            userAnswer: typeof ansVal.userAnswer === "string" ? ansVal.userAnswer.slice(0, 128) : "",
             isCorrect: Boolean(ansVal.isCorrect),
           };
         }
       }
       examResults[key] = {
         examId,
-        examTitle: typeof val.examTitle === "string" ? val.examTitle : "",
+        examTitle: typeof val.examTitle === "string" ? val.examTitle.slice(0, 300) : "",
         score: typeof val.score === "number" && Number.isFinite(val.score) ? val.score : 0,
         totalScore:
           typeof val.totalScore === "number" && Number.isFinite(val.totalScore) ? val.totalScore : 60,
@@ -197,7 +364,7 @@ export function normalizeLearningState(parsed: unknown): LocalLearningState {
           typeof val.durationSeconds === "number" && Number.isFinite(val.durationSeconds)
             ? Math.max(0, val.durationSeconds)
             : 0,
-        submittedAt: typeof val.submittedAt === "string" ? val.submittedAt : "",
+        submittedAt: typeof val.submittedAt === "string" ? val.submittedAt.slice(0, 64) : "",
         answers: sanitizedAnswers,
       };
     }
@@ -208,7 +375,7 @@ export function normalizeLearningState(parsed: unknown): LocalLearningState {
     for (const [key, val] of Object.entries(parsed.examDrafts)) {
       if (FORBIDDEN_OBJECT_KEYS.has(key) || !isPlainRecord(val)) continue;
       examDrafts[key] = {
-        examId: typeof val.examId === "string" && val.examId ? val.examId : key,
+        examId: typeof val.examId === "string" && val.examId ? val.examId.slice(0, 128) : key,
         answers: sanitizeStringMap(val.answers),
         remainingSeconds:
           typeof val.remainingSeconds === "number" && Number.isFinite(val.remainingSeconds)
@@ -218,7 +385,7 @@ export function normalizeLearningState(parsed: unknown): LocalLearningState {
           typeof val.focusedIndex === "number" && Number.isFinite(val.focusedIndex)
             ? Math.max(0, Math.floor(val.focusedIndex))
             : 0,
-        lastUpdated: typeof val.lastUpdated === "string" ? val.lastUpdated : "",
+        lastUpdated: typeof val.lastUpdated === "string" ? val.lastUpdated.slice(0, 64) : "",
       };
     }
   }
@@ -228,13 +395,13 @@ export function normalizeLearningState(parsed: unknown): LocalLearningState {
     for (const [key, val] of Object.entries(parsed.practiceDrafts)) {
       if (FORBIDDEN_OBJECT_KEYS.has(key) || !isPlainRecord(val)) continue;
       const draft: PracticeDraft = {
-        examId: typeof val.examId === "string" && val.examId ? val.examId : key,
+        examId: typeof val.examId === "string" && val.examId ? val.examId.slice(0, 128) : key,
         answers: sanitizeStringMap(val.answers),
         currentIndex:
           typeof val.currentIndex === "number" && Number.isFinite(val.currentIndex)
             ? Math.max(0, Math.floor(val.currentIndex))
             : 0,
-        lastUpdated: typeof val.lastUpdated === "string" ? val.lastUpdated : "",
+        lastUpdated: typeof val.lastUpdated === "string" ? val.lastUpdated.slice(0, 64) : "",
       };
       if (typeof val.score === "number" && Number.isFinite(val.score)) draft.score = val.score;
       if (typeof val.correctCount === "number" && Number.isFinite(val.correctCount)) {
@@ -246,9 +413,14 @@ export function normalizeLearningState(parsed: unknown): LocalLearningState {
       if (typeof val.answeredCount === "number" && Number.isFinite(val.answeredCount)) {
         draft.answeredCount = Math.max(0, Math.floor(val.answeredCount));
       }
+      if (val.statsDirty === true) {
+        draft.statsDirty = true;
+      }
       practiceDrafts[key] = draft;
     }
   }
+
+  const tombstones = normalizeTombstones(parsed.tombstones);
 
   return {
     mistakes,
@@ -257,6 +429,7 @@ export function normalizeLearningState(parsed: unknown): LocalLearningState {
     examResults,
     examDrafts,
     practiceDrafts,
+    ...(hasAnyTombstones(tombstones) ? { tombstones } : {}),
   };
 }
 
@@ -350,15 +523,6 @@ export function clearLastSyncedCloudHash(userId?: string | null): void {
   } catch {}
 }
 
-const MAX_HIGHLIGHTS_PER_PASSAGE = 50;
-const MAX_HIGHLIGHT_PASSAGES = 200;
-const MAX_HIGHLIGHT_TEXT_LEN = 300;
-const MAX_VOCAB_ITEMS = 2000;
-const MAX_VOCAB_WORD_LEN = 64;
-const MAX_VOCAB_TRANSLATION_LEN = 500;
-const MAX_NOTE_LEN = 1000;
-const MAX_EXAM_REMAINING_SECONDS = 36_000;
-
 function sanitizeHighlightItems(raw: unknown): HighlightItem[] {
   if (!Array.isArray(raw)) return [];
   const seen = new Map<string, HighlightItem>();
@@ -422,12 +586,39 @@ export function savePassageHighlights(passageId: string, items: HighlightItem[])
     return;
   }
   try {
+    const prevItems = getPassageHighlights(passageId);
     const sanitized = sanitizeHighlightItems(items);
     const key = `${HIGHLIGHTS_STORAGE_PREFIX}${passageId}`;
     if (sanitized.length === 0) {
       localStorage.removeItem(key);
     } else {
       localStorage.setItem(key, JSON.stringify(sanitized));
+    }
+
+    // Track highlight deletions / re-additions via tombstones so cloud merge respects removals
+    const nextLowerSet = new Set(sanitized.map((h) => h.text.trim().toLowerCase()));
+    const removedTexts = prevItems
+      .map((h) => h.text.trim().toLowerCase())
+      .filter((t) => !nextLowerSet.has(t));
+    if (removedTexts.length > 0 || sanitized.length > 0) {
+      const state = getLocalState();
+      const now = new Date().toISOString();
+      let tombstoneChanged = false;
+      for (const removed of removedTexts) {
+        setStateTombstone(state, "highlights", makeHighlightTombstoneKey(passageId, removed), now);
+        tombstoneChanged = true;
+      }
+      for (const kept of nextLowerSet) {
+        const tKey = makeHighlightTombstoneKey(passageId, kept);
+        if (state.tombstones?.highlights && Object.prototype.hasOwnProperty.call(state.tombstones.highlights, tKey)) {
+          clearStateTombstone(state, "highlights", tKey);
+          tombstoneChanged = true;
+        }
+      }
+      if (tombstoneChanged) {
+        saveLocalState(state);
+        return;
+      }
     }
     window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
   } catch {}
@@ -594,6 +785,48 @@ export function saveLocalState(state: LocalLearningState): boolean {
   return saveLocalStateWithMeta(state).ok;
 }
 
+export function getLocalSyncEpoch(): number {
+  if (typeof window === "undefined") return 0;
+  try {
+    const num = Number(localStorage.getItem(SYNC_EPOCH_KEY) || "0");
+    return Number.isFinite(num) && num > 0 ? num : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function bumpLocalSyncEpoch(emitEvent = true): number {
+  if (typeof window === "undefined") return 0;
+  const next = Math.max(Date.now(), getLocalSyncEpoch() + 1);
+  try {
+    localStorage.setItem(SYNC_EPOCH_KEY, String(next));
+  } catch {}
+  if (emitEvent) {
+    window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
+  }
+  return next;
+}
+
+export function readRawLocalStateString(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function restoreRawLocalStateString(raw: string | null): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (raw === null) {
+      localStorage.removeItem(STORAGE_KEY);
+    } else {
+      localStorage.setItem(STORAGE_KEY, raw);
+    }
+  } catch {}
+}
+
 export function subscribeLocalState(listener: (state: LocalLearningState) => void): () => void {
   if (typeof window === "undefined") return () => {};
 
@@ -605,6 +838,7 @@ export function subscribeLocalState(listener: (state: LocalLearningState) => voi
     if (
       e.key === null ||
       e.key === STORAGE_KEY ||
+      e.key === SYNC_EPOCH_KEY ||
       e.key.startsWith(HIGHLIGHTS_STORAGE_PREFIX)
     ) {
       listener(getLocalState());
@@ -637,11 +871,13 @@ export function recordMistakesBatch(
   const now = new Date().toISOString();
 
   for (const item of validItems) {
+    clearStateTombstone(state, "mistakes", item.questionId);
     const existingIndex = state.mistakes.findIndex((m) => m && m.questionId === item.questionId);
     if (existingIndex >= 0) {
       state.mistakes[existingIndex].wrongCount = (state.mistakes[existingIndex].wrongCount || 1) + 1;
       state.mistakes[existingIndex].wrongAnswer = item.wrongAnswer || "未作答";
       state.mistakes[existingIndex].lastWrongAt = now;
+      state.mistakes[existingIndex].updatedAt = now;
       state.mistakes[existingIndex].isMastered = false;
       if (item.examId) state.mistakes[existingIndex].examId = item.examId;
       if (item.categoryId) state.mistakes[existingIndex].categoryId = item.categoryId;
@@ -654,6 +890,7 @@ export function recordMistakesBatch(
         wrongCount: 1,
         isMastered: false,
         lastWrongAt: now,
+        updatedAt: now,
       });
     }
   }
@@ -668,6 +905,7 @@ export function recordMistakesBatch(
       wrongCount: m.wrongCount || 1,
       isMastered: !!m.isMastered,
       lastWrongAt: m.lastWrongAt || now,
+      ...(m.updatedAt ? { updatedAt: m.updatedAt } : {}),
     }));
 
   saveLocalState(state);
@@ -690,6 +928,7 @@ export function toggleMistakeMastered(questionId: string, isMastered?: boolean) 
   const target = state.mistakes.find((m) => m && m.questionId === questionId);
   if (target) {
     target.isMastered = isMastered !== undefined ? isMastered : !target.isMastered;
+    target.updatedAt = new Date().toISOString();
     saveLocalState(state);
   }
 }
@@ -699,6 +938,7 @@ export function removeMistake(questionId: string) {
   const state = getLocalState();
   if (!Array.isArray(state.mistakes)) return;
   state.mistakes = state.mistakes.filter((m) => m && m.questionId !== questionId);
+  setStateTombstone(state, "mistakes", questionId);
   saveLocalState(state);
 }
 
@@ -711,6 +951,7 @@ export function addVocab(word: string, translation: string, phonetic?: string, c
   if (!cleanWord) return;
   const exists = state.vocabulary.some((v) => v && v.word && v.word.toLowerCase() === cleanWord);
   if (!exists && state.vocabulary.length < MAX_VOCAB_ITEMS) {
+    clearStateTombstone(state, "vocabulary", cleanWord);
     state.vocabulary.unshift({
       word: cleanWord,
       translation: (translation || "").slice(0, MAX_VOCAB_TRANSLATION_LEN),
@@ -728,6 +969,7 @@ export function removeVocab(word: string) {
   if (!Array.isArray(state.vocabulary)) return;
   const cleanWord = word.trim().toLowerCase();
   state.vocabulary = state.vocabulary.filter((v) => v && v.word && v.word.toLowerCase() !== cleanWord);
+  setStateTombstone(state, "vocabulary", cleanWord);
   saveLocalState(state);
 }
 
@@ -748,8 +990,12 @@ export function toggleVocabMastery(word: string, forceMastered?: boolean) {
 export function resetAllVocabMastery() {
   const state = getLocalState();
   if (!Array.isArray(state.vocabulary)) return;
+  const now = new Date().toISOString();
   state.vocabulary.forEach((v) => {
-    if (v) v.mastered = false;
+    if (v) {
+      v.mastered = false;
+      v.lastReviewedAt = now;
+    }
   });
   saveLocalState(state);
 }
@@ -759,16 +1005,20 @@ export function toggleFavorite(item: Partial<FavoriteItem> & { questionId: strin
   if (!item?.questionId) return;
   const state = getLocalState();
   if (!Array.isArray(state.favorites)) state.favorites = [];
+  const now = new Date().toISOString();
   const index = state.favorites.findIndex((f) => f && f.questionId === item.questionId);
   if (index >= 0) {
     state.favorites.splice(index, 1);
+    setStateTombstone(state, "favorites", item.questionId, now);
   } else {
+    clearStateTombstone(state, "favorites", item.questionId);
     // Keep favorite item lightweight to avoid exceeding 5MB LocalStorage quota
     state.favorites.unshift({
       questionId: item.questionId,
       examId: item.examId || "",
-      note: item.note || "",
-      addedAt: new Date().toISOString(),
+      note: (item.note || "").slice(0, MAX_NOTE_LEN),
+      addedAt: now,
+      updatedAt: now,
     });
   }
   saveLocalState(state);
@@ -781,6 +1031,7 @@ export function updateFavoriteNote(questionId: string, note: string) {
   const target = state.favorites.find((f) => f && f.questionId === questionId);
   if (target) {
     target.note = (note || "").slice(0, MAX_NOTE_LEN);
+    target.updatedAt = new Date().toISOString();
     saveLocalState(state);
   }
 }
@@ -796,6 +1047,7 @@ export function saveExamDraft(examId: string, answers: Record<string, string>, r
   if (!state.examDrafts || typeof state.examDrafts !== "object") {
     state.examDrafts = {};
   }
+  clearStateTombstone(state, "examDrafts", examId);
   state.examDrafts[examId] = {
     examId,
     answers: sanitizeStringMap(answers),
@@ -820,6 +1072,7 @@ export function clearExamDraft(examId: string) {
   const state = getLocalState();
   if (state.examDrafts && Object.prototype.hasOwnProperty.call(state.examDrafts, examId)) {
     delete state.examDrafts[examId];
+    setStateTombstone(state, "examDrafts", examId);
     saveLocalState(state);
   }
 }
@@ -836,12 +1089,14 @@ export function savePracticeDraft(
   if (!state.practiceDrafts || typeof state.practiceDrafts !== "object") {
     state.practiceDrafts = {};
   }
+  clearStateTombstone(state, "practiceDrafts", examId);
   state.practiceDrafts[examId] = {
     examId,
     answers: sanitizeStringMap(answers),
     currentIndex: typeof currentIndex === "number" ? currentIndex : 0,
     lastUpdated: new Date().toISOString(),
     ...(stats || {}),
+    statsDirty: false,
   };
   saveLocalState(state);
 }
@@ -860,6 +1115,7 @@ export function clearPracticeDraft(examId: string) {
   const state = getLocalState();
   if (state.practiceDrafts && Object.prototype.hasOwnProperty.call(state.practiceDrafts, examId)) {
     delete state.practiceDrafts[examId];
+    setStateTombstone(state, "practiceDrafts", examId);
     saveLocalState(state);
   }
 }
@@ -901,6 +1157,7 @@ export function saveExamResult(result: ExamResult) {
   if (!state.examDrafts || typeof state.examDrafts !== "object") {
     state.examDrafts = {};
   }
+  clearStateTombstone(state, "examResults", result.examId);
   state.examResults[result.examId] = result;
   // Clear draft once submitted
   delete state.examDrafts[result.examId];
@@ -924,6 +1181,7 @@ export function clearExamResult(examId: string) {
   const state = getLocalState();
   if (state.examResults && Object.prototype.hasOwnProperty.call(state.examResults, examId)) {
     delete state.examResults[examId];
+    setStateTombstone(state, "examResults", examId);
     saveLocalState(state);
   }
 }
@@ -945,6 +1203,7 @@ export function clearAllUserSessionArtifacts(): void {
           k === LEGACY_LAST_RECONCILE_KEY ||
           k.startsWith(`${LEGACY_LAST_RECONCILE_KEY}_`) ||
           k.startsWith(LAST_SYNCED_CLOUD_HASH_PREFIX) ||
+          k === SYNC_EPOCH_KEY ||
           k === "enway_dismissed_announcement_ts")
       ) {
         localKeysToRemove.push(k);
@@ -955,6 +1214,7 @@ export function clearAllUserSessionArtifacts(): void {
   try {
     sessionStorage.removeItem("enway_cached_nav_announcement");
     sessionStorage.removeItem("enway_last_silent_backup");
+    sessionStorage.removeItem("enway_login_sync_warning");
     Object.keys(sessionStorage).forEach((k) => {
       if (k.startsWith("enway_cached_nav_profile_")) {
         sessionStorage.removeItem(k);
@@ -966,21 +1226,54 @@ export function clearAllUserSessionArtifacts(): void {
   } catch {}
 }
 
-export function clearLocalData(scope: "all" | "mistakes" | "vocab" | "drafts") {
+export function clearLocalData(
+  scope: "all" | "mistakes" | "vocab" | "examDrafts" | "practiceDrafts" | "drafts"
+) {
   const state = getLocalState();
+  const now = new Date().toISOString();
   if (scope === "all") {
     clearAllPassageHighlights(false);
     clearLastSyncedCloudHash();
     saveLocalState({ mistakes: [], vocabulary: [], favorites: [], examResults: {}, examDrafts: {}, practiceDrafts: {} });
+    bumpLocalSyncEpoch(true);
   } else if (scope === "mistakes") {
+    for (const m of state.mistakes || []) {
+      if (m?.questionId) setStateTombstone(state, "mistakes", m.questionId, now);
+    }
     state.mistakes = [];
     saveLocalState(state);
+    bumpLocalSyncEpoch(true);
   } else if (scope === "vocab") {
+    for (const v of state.vocabulary || []) {
+      if (v?.word) setStateTombstone(state, "vocabulary", v.word.trim().toLowerCase(), now);
+    }
     state.vocabulary = [];
     saveLocalState(state);
+    bumpLocalSyncEpoch(true);
+  } else if (scope === "examDrafts") {
+    for (const examId of Object.keys(state.examDrafts || {})) {
+      setStateTombstone(state, "examDrafts", examId, now);
+    }
+    state.examDrafts = {};
+    saveLocalState(state);
+    bumpLocalSyncEpoch(true);
+  } else if (scope === "practiceDrafts") {
+    for (const examId of Object.keys(state.practiceDrafts || {})) {
+      setStateTombstone(state, "practiceDrafts", examId, now);
+    }
+    state.practiceDrafts = {};
+    saveLocalState(state);
+    bumpLocalSyncEpoch(true);
   } else if (scope === "drafts") {
+    for (const examId of Object.keys(state.examDrafts || {})) {
+      setStateTombstone(state, "examDrafts", examId, now);
+    }
+    for (const examId of Object.keys(state.practiceDrafts || {})) {
+      setStateTombstone(state, "practiceDrafts", examId, now);
+    }
     state.examDrafts = {};
     state.practiceDrafts = {};
     saveLocalState(state);
+    bumpLocalSyncEpoch(true);
   }
 }

@@ -135,7 +135,17 @@ export function enqueueSubmissionTask(
   filtered.push(newTask);
   savePendingSubmissionTasks(filtered);
 
-  // If local user ID wasn't cached yet, backfill task.userId asynchronously from active session
+  const scheduleFlush = (delayMs: number) => {
+    if (enqueueTimer) {
+      clearTimeout(enqueueTimer);
+    }
+    enqueueTimer = setTimeout(() => {
+      enqueueTimer = null;
+      flushSubmissionQueue();
+    }, delayMs);
+  };
+
+  // If local user ID wasn't cached yet, backfill task.userId before flushing so flush never drops it prematurely (P2-5)
   if (!currentUserId && typeof window !== "undefined") {
     supabase.auth
       .getSession()
@@ -152,19 +162,13 @@ export function enqueueSubmissionTask(
           return t;
         });
         if (patched) savePendingSubmissionTasks(updated);
+        scheduleFlush(Math.floor(Math.random() * 800));
       })
       .catch(() => {});
+  } else {
+    // 异步触发非阻塞队列刷新（带 0~1500ms 随机微抖动）
+    scheduleFlush(Math.floor(Math.random() * 1500));
   }
-
-  // 异步触发非阻塞队列刷新（带 0~1500ms 随机微抖动）
-  const jitterMs = Math.floor(Math.random() * 1500);
-  if (enqueueTimer) {
-    clearTimeout(enqueueTimer);
-  }
-  enqueueTimer = setTimeout(() => {
-    enqueueTimer = null;
-    flushSubmissionQueue();
-  }, jitterMs);
 
   return taskId;
 }
@@ -229,13 +233,24 @@ export async function flushSubmissionQueue(): Promise<{
       }
 
       const lastLocalUid = getLastLocalUserId();
+      if (!task.userId) {
+        // Give newly created tasks up to 3s for async session backfill before discarding as ownerless (P2-5)
+        const createdMs = Date.parse(task.createdAt);
+        if (Number.isFinite(createdMs) && Date.now() - createdMs < 3000) {
+          task.nextRetryAt = Date.now() + 1200;
+          updatedById.set(task.id, task);
+          continue;
+        }
+        processedIds.add(task.id);
+        continue;
+      }
+
       if (
         isLoginSyncInProgress() ||
         (lastLocalUid && lastLocalUid !== sessionUserId) ||
-        !task.userId ||
         task.userId !== sessionUserId
       ) {
-        // Drop mismatched or ownerless task so User A's local data never overwrites User B's cloud backup
+        // Drop mismatched task so User A's local data never overwrites User B's cloud backup
         processedIds.add(task.id);
         continue;
       }
@@ -256,7 +271,9 @@ export async function flushSubmissionQueue(): Promise<{
           processed += 1;
           processedIds.add(task.id);
         } else if (task.type === "cloud_backup") {
-          const backupRes = await uploadBackupToCloud({ onConflict: "merge" });
+          const backupRes = await runWithHighPriority(() =>
+            uploadBackupToCloud({ onConflict: "merge" })
+          );
           if (!backupRes.success) {
             if (backupRes.error?.includes("未登录")) {
               task.nextRetryAt = Date.now() + 10 * 60 * 1000;

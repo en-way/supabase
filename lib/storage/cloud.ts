@@ -17,13 +17,18 @@ import type {
   UploadBackupOptions,
 } from "@/types/storage";
 import {
+  bumpLocalSyncEpoch,
   getAllPassageHighlights,
   getLastLocalUserId,
   getLastSyncedCloudHash,
   getLocalState,
+  hasAnyTombstones,
   normalizeHighlightsMap,
   normalizeLearningState,
+  normalizeTombstones,
+  readRawLocalStateString,
   replaceAllPassageHighlights,
+  restoreRawLocalStateString,
   saveLocalStateWithMeta,
   setLastLocalUserId,
   setLastSyncedCloudHash,
@@ -49,31 +54,100 @@ const LEGACY_V1_MESSAGE =
   "旧版存档格式已停用，点击「备份到云端」即可直接覆盖升级为 V2 存档";
 
 const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+const DATA_HASH_RE = /^([0-9a-f]{64}|hash-[0-9a-f]{16})$/;
+const CROSS_TAB_LOCK_KEY = "enway_cloud_sync_tab_lock";
+const CROSS_TAB_LOCK_TTL_MS = 25_000;
 
 let syncMutexTail: Promise<void> = Promise.resolve();
-let activeSyncOpKey: string | null = null;
-let activeSyncOpPromise: Promise<CloudBackupActionResult> | null = null;
+let activeDownloadKey: string | null = null;
+let activeDownloadPromise: Promise<CloudBackupActionResult> | null = null;
 
+async function withCrossTabSyncLock<T>(executor: () => Promise<T>): Promise<T> {
+  if (typeof window === "undefined") {
+    return executor();
+  }
+  const navLocks =
+    typeof navigator !== "undefined" &&
+    "locks" in navigator &&
+    typeof navigator.locks?.request === "function"
+      ? navigator.locks
+      : null;
+
+  if (navLocks) {
+    return navLocks.request("enway_cloud_backup_sync", () => executor());
+  }
+
+  // Fallback cross-tab lease lock via localStorage when navigator.locks is unavailable
+  const lockToken = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+  const deadline = Date.now() + 15_000;
+  let acquired = false;
+  while (Date.now() < deadline) {
+    try {
+      const raw = localStorage.getItem(CROSS_TAB_LOCK_KEY);
+      const parsed = raw ? (JSON.parse(raw) as { token?: string; expiresAt?: number }) : null;
+      if (!parsed || !parsed.expiresAt || parsed.expiresAt <= Date.now()) {
+        localStorage.setItem(
+          CROSS_TAB_LOCK_KEY,
+          JSON.stringify({ token: lockToken, expiresAt: Date.now() + CROSS_TAB_LOCK_TTL_MS })
+        );
+        const verify = localStorage.getItem(CROSS_TAB_LOCK_KEY);
+        if (verify && verify.includes(lockToken)) {
+          acquired = true;
+          break;
+        }
+      }
+    } catch {
+      break;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 120));
+  }
+
+  try {
+    return await executor();
+  } finally {
+    if (acquired) {
+      try {
+        const current = localStorage.getItem(CROSS_TAB_LOCK_KEY);
+        if (current && current.includes(lockToken)) {
+          localStorage.removeItem(CROSS_TAB_LOCK_KEY);
+        }
+      } catch {}
+    }
+  }
+}
+
+/**
+ * 串行化云同步操作：
+ * - 绝不把新的 upload 合并到已采集旧本地快照的在途 upload Promise（防止退出备份丢数 P1-2）
+ * - 仅允许同参 download 复用在途 Promise
+ */
 function runSerializedSyncOp(
+  kind: "upload" | "download",
   opKey: string,
   executor: () => Promise<CloudBackupActionResult>
 ): Promise<CloudBackupActionResult> {
-  if (activeSyncOpPromise && activeSyncOpKey === opKey) {
-    return activeSyncOpPromise;
+  if (kind === "download" && activeDownloadPromise && activeDownloadKey === opKey) {
+    return activeDownloadPromise;
   }
+
   const runPromise = syncMutexTail.then(async () => {
-    activeSyncOpKey = opKey;
-    try {
-      return await executor();
-    } finally {
-      if (activeSyncOpPromise === runPromise) {
-        activeSyncOpKey = null;
-        activeSyncOpPromise = null;
+    return withCrossTabSyncLock(async () => {
+      try {
+        return await executor();
+      } finally {
+        if (kind === "download" && activeDownloadPromise === runPromise) {
+          activeDownloadKey = null;
+          activeDownloadPromise = null;
+        }
       }
-    }
+    });
   });
-  activeSyncOpKey = opKey;
-  activeSyncOpPromise = runPromise;
+
+  if (kind === "download") {
+    activeDownloadKey = opKey;
+    activeDownloadPromise = runPromise;
+  }
+
   syncMutexTail = runPromise.then(
     () => undefined,
     () => undefined
@@ -83,6 +157,63 @@ function runSerializedSyncOp(
 
 function isPlainRecord(val: unknown): val is Record<string, unknown> {
   return Boolean(val) && typeof val === "object" && !Array.isArray(val);
+}
+
+function toSafeNonNegInt(val: unknown): number | undefined {
+  if (typeof val !== "number" || !Number.isFinite(val) || val < 0) return undefined;
+  return Math.min(1_000_000, Math.floor(val));
+}
+
+export function sanitizeCloudBackupSummary(raw: unknown): CloudBackupSummary | undefined {
+  if (!isPlainRecord(raw)) return undefined;
+  const out: CloudBackupSummary = {};
+  if (typeof raw.schemaVersion === "number" && Number.isFinite(raw.schemaVersion)) {
+    out.schemaVersion = Math.floor(raw.schemaVersion);
+  }
+  const fields = [
+    "practiceExamsCount",
+    "practiceAnsweredCount",
+    "examDraftsCount",
+    "mistakesCount",
+    "vocabCount",
+    "favoritesCount",
+    "examsCount",
+    "highlightsCount",
+  ] as const;
+  for (const field of fields) {
+    const n = toSafeNonNegInt(raw[field]);
+    if (n !== undefined) {
+      out[field] = n;
+    }
+  }
+  if (typeof raw.storageType === "string" && raw.storageType.length <= 64) {
+    out.storageType = raw.storageType;
+  }
+  if (typeof raw.backedUpAt === "string" && raw.backedUpAt.length <= 64) {
+    out.backedUpAt = raw.backedUpAt;
+  }
+  if (typeof raw.dataHash === "string" && DATA_HASH_RE.test(raw.dataHash.trim())) {
+    out.dataHash = raw.dataHash.trim();
+  }
+  return out;
+}
+
+async function assertSameActiveUser(expectedUserId: string): Promise<boolean> {
+  const localUid = getLastLocalUserId();
+  if (localUid && localUid !== expectedUserId) {
+    return false;
+  }
+  try {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    if (!session?.user || session.user.id !== expectedUserId) {
+      return false;
+    }
+  } catch {
+    return false;
+  }
+  return true;
 }
 
 async function readStreamWithLimit(
@@ -118,7 +249,7 @@ async function readStreamWithLimit(
 }
 
 /**
- * 构建确定性、全量化的 V2 研习数据包（纳入精读进度、模考草稿、模考成绩、错题、生词、收藏与原文高亮）。
+ * 构建确定性、全量化的 V2 研习数据包（纳入精读进度、模考草稿、模考成绩、错题、生词、收藏、原文高亮与可选删除墓碑）。
  * 同步保留 getSanitizedLearningBackup 导出名以兼容历史调用点。
  */
 export function buildCloudBackupDataV2(
@@ -145,11 +276,15 @@ export function buildCloudBackupDataV2(
           : 0,
       updatedAt: draft.lastUpdated || "",
     };
-    if (typeof draft.score === "number" && Number.isFinite(draft.score)) {
-      clean.score = draft.score;
-    }
-    if (typeof draft.correctCount === "number" && Number.isFinite(draft.correctCount)) {
-      clean.correctCount = Math.max(0, Math.floor(draft.correctCount));
+    if (draft.statsDirty === true) {
+      clean.statsDirty = true;
+    } else {
+      if (typeof draft.score === "number" && Number.isFinite(draft.score)) {
+        clean.score = draft.score;
+      }
+      if (typeof draft.correctCount === "number" && Number.isFinite(draft.correctCount)) {
+        clean.correctCount = Math.max(0, Math.floor(draft.correctCount));
+      }
     }
     if (typeof draft.totalQuestions === "number" && Number.isFinite(draft.totalQuestions)) {
       clean.totalQuestions = Math.max(0, Math.floor(draft.totalQuestions));
@@ -193,6 +328,7 @@ export function buildCloudBackupDataV2(
       wrongCount: m.wrongCount || 1,
       isMastered: !!m.isMastered,
       lastWrongAt: m.lastWrongAt || "",
+      ...(m.updatedAt ? { updatedAt: m.updatedAt } : {}),
     }))
     .sort((a, b) => a.questionId.localeCompare(b.questionId));
 
@@ -217,8 +353,11 @@ export function buildCloudBackupDataV2(
       examId: f.examId || "",
       note: f.note || "",
       addedAt: f.addedAt || "",
+      ...(f.updatedAt ? { updatedAt: f.updatedAt } : {}),
     }))
     .sort((a, b) => a.questionId.localeCompare(b.questionId));
+
+  const tombstones = normalizeTombstones(targetState.tombstones);
 
   return {
     practiceDrafts,
@@ -228,6 +367,7 @@ export function buildCloudBackupDataV2(
     vocabulary,
     favorites,
     highlights: targetHighlights,
+    ...(hasAnyTombstones(tombstones) ? { tombstones } : {}),
   };
 }
 
@@ -361,12 +501,18 @@ function applyCloudBackupDataV2ToLocal(data: CloudBackupDataV2): {
       answers: d.answers || {},
       currentIndex: d.currentIndex,
       lastUpdated: d.updatedAt || "",
-      ...(typeof d.score === "number" ? { score: d.score } : {}),
-      ...(typeof d.correctCount === "number" ? { correctCount: d.correctCount } : {}),
+      ...(d.statsDirty
+        ? { statsDirty: true }
+        : {
+            ...(typeof d.score === "number" ? { score: d.score } : {}),
+            ...(typeof d.correctCount === "number" ? { correctCount: d.correctCount } : {}),
+          }),
       ...(typeof d.totalQuestions === "number" ? { totalQuestions: d.totalQuestions } : {}),
       ...(typeof d.answeredCount === "number" ? { answeredCount: d.answeredCount } : {}),
     };
   }
+
+  const tombstones = normalizeTombstones(data.tombstones);
 
   const nextState: LocalLearningState = {
     mistakes: data.mistakes.map((m) => ({
@@ -377,6 +523,7 @@ function applyCloudBackupDataV2ToLocal(data: CloudBackupDataV2): {
       wrongCount: m.wrongCount || 1,
       isMastered: !!m.isMastered,
       lastWrongAt: m.lastWrongAt || "",
+      ...(m.updatedAt ? { updatedAt: m.updatedAt } : {}),
     })),
     vocabulary: data.vocabulary.map((v) => ({
       word: v.word,
@@ -393,34 +540,47 @@ function applyCloudBackupDataV2ToLocal(data: CloudBackupDataV2): {
       examId: f.examId || "",
       note: f.note || "",
       addedAt: f.addedAt || "",
+      ...(f.updatedAt ? { updatedAt: f.updatedAt } : {}),
     })),
     examResults: data.examResults || {},
     examDrafts,
     practiceDrafts,
+    ...(hasAnyTombstones(tombstones) ? { tombstones } : {}),
   };
 
-  // Snapshot existing highlights before replacing so failed saveLocalState leaves no torn state
+  // Snapshot BOTH previous local state string and highlights so QuotaExceeded degraded/failed write leaves zero torn state (P2-3)
+  const previousRawState = readRawLocalStateString();
   const previousHighlights = getAllPassageHighlights();
   const highlightsOk = replaceAllPassageHighlights(data.highlights || {}, false);
   if (!highlightsOk) {
     return { ok: false, degraded: false };
   }
   const stateRes = saveLocalStateWithMeta(nextState);
-  if (!stateRes.ok) {
+  if (!stateRes.ok || stateRes.degraded) {
+    restoreRawLocalStateString(previousRawState);
     replaceAllPassageHighlights(previousHighlights, false);
-    return { ok: false, degraded: false };
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
+    }
+    return { ok: false, degraded: stateRes.degraded };
   }
+  bumpLocalSyncEpoch(false);
   return stateRes;
 }
 
-async function downloadAndParseCloudPayloadV2(userId: string): Promise<
+async function fetchSingleCloudPayloadV2(
+  userId: string,
+  cacheNonce: string
+): Promise<
   | { ok: true; data: CloudBackupDataV2; dataHash: string }
-  | { ok: false; legacyV1?: boolean; error: string }
+  | { ok: false; legacyV1?: boolean; notFound?: boolean; error: string }
 > {
   const filePath = `${userId}/backup.json`;
   const { data: fileBlob, error: storageErr } = await supabase.storage
     .from("user-backups")
-    .download(filePath);
+    .download(filePath, { cacheNonce } as Parameters<
+      ReturnType<typeof supabase.storage.from>["download"]
+    >[1]);
 
   if (storageErr || !fileBlob) {
     const errObj =
@@ -435,6 +595,7 @@ async function downloadAndParseCloudPayloadV2(userId: string): Promise<
       /not found|object not found/i.test(errMsg);
     return {
       ok: false,
+      notFound: isNotFound,
       error: isNotFound ? "云端对象存储中暂无备份文件" : `下载云端备份失败: ${errMsg}`,
     };
   }
@@ -500,14 +661,89 @@ async function downloadAndParseCloudPayloadV2(userId: string): Promise<
   return { ok: true, data: normalizedData, dataHash };
 }
 
+async function downloadAndParseCloudPayloadV2(
+  userId: string,
+  expectedHash?: string
+): Promise<
+  | { ok: true; data: CloudBackupDataV2; dataHash: string }
+  | { ok: false; legacyV1?: boolean; notFound?: boolean; error: string }
+> {
+  const initialNonce = expectedHash || `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const first = await fetchSingleCloudPayloadV2(userId, initialNonce);
+  if (!first.ok || !expectedHash || first.dataHash === expectedHash) {
+    return first;
+  }
+
+  // Hash mismatch against user_backups metadata: retry once with fresh random cacheNonce
+  // to defeat any intermediate HTTP cache; if both fresh reads match, accept Storage blob as newer uncommitted drift.
+  const freshNonce = `retry_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+  const second = await fetchSingleCloudPayloadV2(userId, freshNonce);
+  if (!second.ok) {
+    return {
+      ok: false,
+      error: "云端存档校验哈希与元数据不一致且刷新重试失败，已中止覆盖以保护多端数据",
+    };
+  }
+  if (second.dataHash === expectedHash || second.dataHash === first.dataHash) {
+    return second;
+  }
+  return {
+    ok: false,
+    error: "检测到云端存档正被另一台设备并发更新，请稍后重试",
+  };
+}
+
+interface PrepareRpcResponse {
+  ok: boolean;
+  code?: "CONFLICT" | "LEASE_BUSY" | "RATE_LIMITED";
+  lease_token?: string;
+  retry_after_seconds?: number;
+  current_hash?: string | null;
+  current_version?: number;
+  updated_at?: string;
+  summary?: unknown;
+}
+
+interface CommitRpcResponse {
+  ok: boolean;
+  code?: "CONFLICT" | "LEASE_LOST" | "RATE_LIMITED";
+  retry_after_seconds?: number;
+  version?: number;
+  updated_at?: string;
+  summary?: unknown;
+  current_hash?: string | null;
+  current_version?: number;
+}
+
+function buildCloudInfoFromRpcConflict(res: {
+  current_hash?: string | null;
+  current_version?: number;
+  updated_at?: string;
+  summary?: unknown;
+}): CloudBackupInfo {
+  const summary = sanitizeCloudBackupSummary(res.summary);
+  const schemaVersion = summary?.schemaVersion;
+  return {
+    exists: true,
+    schemaVersion,
+    isLegacyV1: schemaVersion !== CLOUD_BACKUP_SCHEMA_VERSION,
+    summary,
+    updatedAt: typeof res.updated_at === "string" ? res.updated_at : undefined,
+    version: typeof res.current_version === "number" ? res.current_version : undefined,
+    dataHash:
+      (typeof res.current_hash === "string" && res.current_hash) || summary?.dataHash,
+  };
+}
+
 export async function uploadBackupToCloud(
   options?: UploadBackupOptions
 ): Promise<CloudBackupActionResult> {
   const force = Boolean(options?.force);
   const onConflict = options?.onConflict ?? "merge";
+  const expectedCloudHash = options?.expectedCloudHash;
   const opKey = `upload:${force ? "1" : "0"}:${onConflict}`;
-  return runSerializedSyncOp(opKey, () =>
-    executeUploadBackupToCloud({ force, onConflict })
+  return runSerializedSyncOp("upload", opKey, () =>
+    executeUploadBackupToCloud({ force, onConflict, expectedCloudHash })
   );
 }
 
@@ -516,6 +752,7 @@ async function executeUploadBackupToCloud(
 ): Promise<CloudBackupActionResult> {
   const force = Boolean(options?.force);
   const onConflict = options?.onConflict ?? "merge";
+  const explicitExpectedHash = options?.expectedCloudHash;
 
   try {
     const {
@@ -540,7 +777,6 @@ async function executeUploadBackupToCloud(
 
     const cloudInfo = await fetchCloudBackupInfo();
     if (cloudInfo.error) {
-      // Fail-closed: never blindly overwrite another device's cloud backup when metadata pre-check failed
       if (!(force && onConflict === "overwrite")) {
         return {
           success: false,
@@ -560,7 +796,9 @@ async function executeUploadBackupToCloud(
       cloudInfo.dataHash &&
       cloudInfo.dataHash === localDataHash
     ) {
-      setLastSyncedCloudHash(user.id, localDataHash);
+      if (await assertSameActiveUser(user.id)) {
+        setLastSyncedCloudHash(user.id, localDataHash);
+      }
       return {
         success: true,
         isIdentical: true,
@@ -587,9 +825,22 @@ async function executeUploadBackupToCloud(
       };
     }
 
-    if (hasRemoteDivergence && onConflict === "merge") {
-      const downloaded = await downloadAndParseCloudPayloadV2(user.id);
+    let expectedHashForCas: string | null =
+      explicitExpectedHash ??
+      (cloudInfo.exists && !cloudInfo.isLegacyV1 && cloudInfo.dataHash
+        ? cloudInfo.dataHash
+        : null);
+
+    // If user explicitly chose "overwrite" from conflict modal with expectedCloudHash,
+    // keep rpcForce=false so a 3rd concurrent device update is still caught by CAS.
+    const rpcForce = force || (onConflict === "overwrite" && !explicitExpectedHash);
+
+    const mergeWithRemote = async (remoteExpectedHash?: string): Promise<CloudBackupActionResult | null> => {
+      const downloaded = await downloadAndParseCloudPayloadV2(user.id, remoteExpectedHash);
       if (downloaded.ok) {
+        if (!(await assertSameActiveUser(user.id))) {
+          return { success: false, error: "同步期间检测到账号切换，已安全中止合并写入" };
+        }
         const freshLocalData = buildCloudBackupDataV2();
         const mergedData = mergeLearningBackupDataV2(freshLocalData, downloaded.data);
         const saveRes = applyCloudBackupDataV2ToLocal(mergedData);
@@ -602,9 +853,12 @@ async function executeUploadBackupToCloud(
         backupData = mergedData;
         localDataHash = await computeDataHash(mergedData);
         didMerge = true;
+        expectedHashForCas = remoteExpectedHash || downloaded.dataHash;
 
         if (!force && localDataHash === downloaded.dataHash) {
-          setLastSyncedCloudHash(user.id, downloaded.dataHash);
+          if (await assertSameActiveUser(user.id)) {
+            setLastSyncedCloudHash(user.id, downloaded.dataHash);
+          }
           return {
             success: true,
             isIdentical: true,
@@ -612,12 +866,88 @@ async function executeUploadBackupToCloud(
             message: "已与云端智能合并，当前数据与云端一致，无需重复上传！",
           };
         }
-      } else if (!downloaded.legacyV1) {
+        return null;
+      }
+      if (downloaded.legacyV1) {
+        return null;
+      }
+      return {
+        success: false,
+        error: `合并前拉取云端存档失败，已中止覆盖以防丢数 (${downloaded.error})`,
+      };
+    };
+
+    if (hasRemoteDivergence && onConflict === "merge") {
+      const earlyResult = await mergeWithRemote(cloudInfo.dataHash);
+      if (earlyResult) return earlyResult;
+    }
+
+    // Step 1: Acquire server-side CAS upload lease BEFORE touching Storage
+    let leaseToken: string | null = null;
+    for (let prepAttempt = 0; prepAttempt < 3; prepAttempt++) {
+      if (!(await assertSameActiveUser(user.id))) {
+        return { success: false, error: "上传前检测到账号状态变更，已安全中止" };
+      }
+
+      const { data: prepRaw, error: prepErr } = await supabase.rpc(
+        "prepare_user_backup_upload",
+        {
+          p_expected_hash: expectedHashForCas,
+          p_force: rpcForce,
+        }
+      );
+
+      if (prepErr) {
+        return { success: false, error: `云端上传预检失败: ${prepErr.message}` };
+      }
+
+      const prep = prepRaw as PrepareRpcResponse | null;
+      if (prep?.ok && prep.lease_token) {
+        leaseToken = prep.lease_token;
+        break;
+      }
+
+      if (prep?.code === "CONFLICT") {
+        const latestCloudInfo = buildCloudInfoFromRpcConflict(prep);
+        if (onConflict === "merge" && prepAttempt === 0) {
+          const earlyResult = await mergeWithRemote(latestCloudInfo.dataHash);
+          if (earlyResult) return earlyResult;
+          continue;
+        }
         return {
           success: false,
-          error: `合并前拉取云端存档失败，已中止覆盖以防丢数 (${downloaded.error})`,
+          conflict: true,
+          cloudInfo: latestCloudInfo,
+          message: "检测到云端刚被另一台设备更新，已拦截覆盖，请重新确认合并或覆盖。",
         };
       }
+
+      if ((prep?.code === "RATE_LIMITED" || prep?.code === "LEASE_BUSY") && prepAttempt < 2) {
+        const waitMs = Math.min(4, Math.max(1, prep.retry_after_seconds ?? 2)) * 1000;
+        await new Promise((resolve) => setTimeout(resolve, waitMs));
+        continue;
+      }
+
+      if (prep?.code === "RATE_LIMITED") {
+        return {
+          success: false,
+          error: `同步操作过于频繁，请 ${prep.retry_after_seconds ?? 3} 秒后再试`,
+        };
+      }
+
+      return {
+        success: false,
+        error: "另一台设备正在上传云端存档，请稍候几秒再试",
+      };
+    }
+
+    if (!leaseToken) {
+      return { success: false, error: "未能获取云端上传租约，请稍后重试" };
+    }
+
+    // Re-check ownership right before uploading blob to Storage
+    if (!(await assertSameActiveUser(user.id))) {
+      return { success: false, error: "账号切换中，已安全中止上传" };
     }
 
     const payloadV2: CloudBackupPayloadV2 = {
@@ -638,7 +968,7 @@ async function executeUploadBackupToCloud(
       try {
         const stream = plainBlob.stream().pipeThrough(new CompressionStream("gzip"));
         const rawBlob = await new Response(stream).blob();
-        blob = new Blob([await rawBlob.arrayBuffer()], { type: "application/json" });
+        blob = new Blob([await rawBlob.arrayBuffer()], { type: "application/gzip" });
         usedGzip = true;
       } catch (gzipErr) {
         console.warn(
@@ -656,55 +986,92 @@ async function executeUploadBackupToCloud(
     }
 
     const filePath = `${user.id}/backup.json`;
+    const uploadContentType = usedGzip ? "application/gzip" : "application/json";
 
+    // Step 2: Upload single-path backup.json with cacheControl:"0" and matching MIME type
     const { error: storageErr } = await supabase.storage
       .from("user-backups")
       .upload(filePath, blob, {
-        contentType: "application/json",
+        contentType: uploadContentType,
+        cacheControl: "0",
         upsert: true,
       });
 
     if (storageErr) throw storageErr;
 
     const counts = summarizeCloudBackupDataV2(backupData);
-    const nowIso = new Date().toISOString();
-    const summary: CloudBackupSummary = {
+    const clientSummary: CloudBackupSummary = {
       schemaVersion: CLOUD_BACKUP_SCHEMA_VERSION,
       ...counts,
       storageType: usedGzip ? "supabase_storage_bucket_gzip" : "supabase_storage_bucket_json",
-      backedUpAt: nowIso,
+      backedUpAt: new Date().toISOString(),
       dataHash: localDataHash,
     };
 
-    const upsertPayload = {
-      user_id: user.id,
-      summary,
-      file_path: filePath,
-      updated_at: nowIso,
-    };
+    // Step 3: Commit validated metadata via CAS RPC
+    let commitRes: CommitRpcResponse | null = null;
+    let commitErrMsg = "";
+    for (let commitAttempt = 0; commitAttempt < 2; commitAttempt++) {
+      const { data: rawCommit, error: dbErr } = await supabase.rpc(
+        "commit_user_backup_metadata",
+        {
+          p_lease_token: leaseToken,
+          p_summary: clientSummary,
+          p_expected_hash: expectedHashForCas,
+          p_force: rpcForce,
+        }
+      );
 
-    let { error: dbErr } = await supabase.from("user_backups").upsert(upsertPayload);
+      if (!dbErr && rawCommit) {
+        const parsedCommit = rawCommit as CommitRpcResponse;
+        if (parsedCommit.ok) {
+          commitRes = parsedCommit;
+          break;
+        }
+        if (parsedCommit.code === "RATE_LIMITED" && commitAttempt === 0) {
+          const waitMs = Math.min(4, Math.max(1, parsedCommit.retry_after_seconds ?? 2)) * 1000;
+          await new Promise((resolve) => setTimeout(resolve, waitMs));
+          continue;
+        }
+        if (parsedCommit.code === "CONFLICT") {
+          return {
+            success: false,
+            conflict: true,
+            cloudInfo: buildCloudInfoFromRpcConflict(parsedCommit),
+            message: "检测到云端在上传瞬间被另一台设备更新，请重新选择合并或覆盖。",
+          };
+        }
+        commitErrMsg =
+          parsedCommit.code === "LEASE_LOST"
+            ? "上传租约已被其他设备抢占，请稍后重试"
+            : `云端摘要提交受限 (${parsedCommit.code || "UNKNOWN"})`;
+        break;
+      }
 
-    if (dbErr) {
-      await new Promise((resolve) => setTimeout(resolve, 800));
-      const retryRes = await supabase.from("user_backups").upsert(upsertPayload);
-      dbErr = retryRes.error;
+      commitErrMsg = dbErr?.message || "云端摘要同步失败";
+      if (commitAttempt === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+      }
     }
 
-    if (dbErr) {
+    if (!commitRes?.ok) {
       return {
         success: false,
-        error: `云端备份文件已写入，但云端摘要同步失败，请稍后重试 (${dbErr.message})`,
+        error: `云端备份文件已写入，但云端摘要同步失败，请稍后重试 (${commitErrMsg})`,
       };
     }
 
-    setLastSyncedCloudHash(user.id, localDataHash);
+    if (await assertSameActiveUser(user.id)) {
+      setLastSyncedCloudHash(user.id, localDataHash);
+    }
     void touchUserActivityThrottled();
+
+    const committedSummary = sanitizeCloudBackupSummary(commitRes.summary) || clientSummary;
 
     return {
       success: true,
       merged: didMerge,
-      summary,
+      summary: committedSummary,
       message: didMerge
         ? "已与云端智能合并并成功备份 V2 存档！"
         : cloudInfo.isLegacyV1
@@ -722,7 +1089,7 @@ export async function downloadBackupFromCloud(
   const mode = options?.mode ?? "merge";
   const force = Boolean(options?.force);
   const opKey = `download:${mode}:${force ? "1" : "0"}`;
-  return runSerializedSyncOp(opKey, () =>
+  return runSerializedSyncOp("download", opKey, () =>
     executeDownloadBackupFromCloud({ mode, force })
   );
 }
@@ -775,7 +1142,9 @@ async function executeDownloadBackupFromCloud(
     const currentLocalHash = await computeDataHash(currentLocalData);
 
     if (!force && cloudInfo.dataHash && cloudInfo.dataHash === currentLocalHash) {
-      setLastSyncedCloudHash(user.id, cloudInfo.dataHash);
+      if (await assertSameActiveUser(user.id)) {
+        setLastSyncedCloudHash(user.id, cloudInfo.dataHash);
+      }
       return {
         success: true,
         isIdentical: true,
@@ -783,13 +1152,18 @@ async function executeDownloadBackupFromCloud(
       };
     }
 
-    const parsed = await downloadAndParseCloudPayloadV2(user.id);
+    const parsed = await downloadAndParseCloudPayloadV2(user.id, cloudInfo.dataHash);
     if (!parsed.ok) {
       return {
         success: false,
         legacyV1: parsed.legacyV1,
         error: parsed.error,
       };
+    }
+
+    // Mid-flight account switch guard (P0-2): abort BEFORE mutating localStorage
+    if (!(await assertSameActiveUser(user.id))) {
+      return { success: false, error: "恢复期间检测到账号已切换，已安全中止写入本地存档" };
     }
 
     if (!force && parsed.dataHash === currentLocalHash) {
@@ -808,17 +1182,17 @@ async function executeDownloadBackupFromCloud(
 
     const saveRes = applyCloudBackupDataV2ToLocal(targetData);
     if (!saveRes.ok) {
-      return { success: false, error: "浏览器本地存储空间已满，无法保存拉取的云端备份" };
-    }
-
-    if (saveRes.degraded) {
       return {
         success: false,
-        error: "浏览器本地存储空间不足，部分草稿未能完整写入，已保留原云端同步基准以防误覆盖",
+        error: saveRes.degraded
+          ? "浏览器本地存储空间不足，已自动回滚以保护原本地草稿与云端同步基准"
+          : "浏览器本地存储空间已满，无法保存拉取的云端备份",
       };
     }
 
-    setLastSyncedCloudHash(user.id, parsed.dataHash);
+    if (await assertSameActiveUser(user.id)) {
+      setLastSyncedCloudHash(user.id, parsed.dataHash);
+    }
 
     return {
       success: true,
@@ -853,7 +1227,7 @@ export async function fetchCloudBackupInfo(): Promise<CloudBackupInfo> {
 
     const { data, error } = await supabase
       .from("user_backups")
-      .select("summary, updated_at")
+      .select("summary, updated_at, version")
       .eq("user_id", user.id)
       .maybeSingle();
 
@@ -862,15 +1236,19 @@ export async function fetchCloudBackupInfo(): Promise<CloudBackupInfo> {
     }
 
     if (data) {
-      const summary = data.summary as CloudBackupSummary | undefined;
-      const schemaVersion =
-        typeof summary?.schemaVersion === "number" ? summary.schemaVersion : undefined;
+      const summary = sanitizeCloudBackupSummary(data.summary);
+      const schemaVersion = summary?.schemaVersion;
+      const version =
+        typeof (data as { version?: unknown }).version === "number"
+          ? ((data as { version?: number }).version as number)
+          : undefined;
       return {
         exists: true,
         schemaVersion,
         isLegacyV1: schemaVersion !== CLOUD_BACKUP_SCHEMA_VERSION,
         summary,
-        updatedAt: data.updated_at,
+        updatedAt: typeof data.updated_at === "string" ? data.updated_at : undefined,
+        version,
         dataHash: summary?.dataHash,
       };
     }

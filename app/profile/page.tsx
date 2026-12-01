@@ -126,13 +126,18 @@ export default function ProfilePage() {
 
   const [showWipeModal, setShowWipeModal] = useState(false);
   const [wipeScope, setWipeScope] = useState<
-    "all" | "mistakes" | "vocab" | "drafts"
+    "all" | "mistakes" | "vocab" | "examDrafts" | "practiceDrafts"
   >("all");
+  const [loginSyncWarning, setLoginSyncWarning] = useState<string | null>(null);
 
   const mountedRef = useRef(true);
   const noticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const snapshotSeqRef = useRef(0);
+  const loadSeqRef = useRef(0);
+  const opInFlightRef = useRef(false);
+  const lastFocusRefreshRef = useRef(0);
+  const isSyncBusy = uploading || downloading || reconciling;
 
   const showTimedNotice = useCallback(
     (type: "success" | "error", text: string, durationMs = 4500) => {
@@ -204,11 +209,12 @@ export default function ProfilePage() {
   }, []);
 
   const loadProfileAndStats = useCallback(async () => {
+    const seq = ++loadSeqRef.current;
     const {
       data: { session },
     } = await supabase.auth.getSession();
     const currentUser = session?.user || null;
-    if (!mountedRef.current) return;
+    if (!mountedRef.current || seq !== loadSeqRef.current) return;
     setUser(currentUser);
     if (currentUser) {
       const { data } = await supabase
@@ -216,21 +222,30 @@ export default function ProfilePage() {
         .select("id, username, nickname, role, created_at, last_active_at")
         .eq("id", currentUser.id)
         .maybeSingle();
-      if (!mountedRef.current) return;
+      if (!mountedRef.current || seq !== loadSeqRef.current) return;
       if (data) {
         setProfile(data as UserProfile);
         if (data.nickname) setNicknameInput(data.nickname);
       }
       await loadPasswordResetRequest(currentUser.id);
+    } else {
+      setProfile(null);
     }
     await refreshLocalSnapshot();
     const cInfo = await fetchCloudBackupInfo();
-    if (mountedRef.current) setCloudInfo(cInfo);
+    if (mountedRef.current && seq === loadSeqRef.current) {
+      setCloudInfo(cInfo);
+    }
   }, [loadPasswordResetRequest, refreshLocalSnapshot]);
 
   useEffect(() => {
     mountedRef.current = true;
     let cancelled = false;
+
+    try {
+      const warn = sessionStorage.getItem("enway_login_sync_warning");
+      if (warn) setLoginSyncWarning(warn);
+    } catch {}
 
     (async () => {
       try {
@@ -247,10 +262,36 @@ export default function ProfilePage() {
     const unsubscribe = subscribeLocalState(() => {
       refreshLocalSnapshot();
     });
+
+    const {
+      data: { subscription: authSub },
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (!mountedRef.current) return;
+      if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
+        void loadProfileAndStats();
+      }
+    });
+
+    const handleFocusRefresh = () => {
+      if (!mountedRef.current || opInFlightRef.current) return;
+      const now = Date.now();
+      if (now - lastFocusRefreshRef.current < 10_000) return;
+      lastFocusRefreshRef.current = now;
+      const seq = ++loadSeqRef.current;
+      void fetchCloudBackupInfo().then((cInfo) => {
+        if (mountedRef.current && seq === loadSeqRef.current) {
+          setCloudInfo(cInfo);
+        }
+      });
+    };
+    window.addEventListener("focus", handleFocusRefresh);
+
     return () => {
       cancelled = true;
       mountedRef.current = false;
       unsubscribe();
+      authSub.unsubscribe();
+      window.removeEventListener("focus", handleFocusRefresh);
       if (noticeTimerRef.current !== null) {
         clearTimeout(noticeTimerRef.current);
         noticeTimerRef.current = null;
@@ -360,7 +401,8 @@ export default function ProfilePage() {
 
   const executeUploadBackup = useCallback(
     async (options?: UploadBackupOptions) => {
-      if (uploading || downloading) return;
+      if (opInFlightRef.current || isSyncBusy) return;
+      opInFlightRef.current = true;
       setUploading(true);
       setNotice(null);
       try {
@@ -376,6 +418,10 @@ export default function ProfilePage() {
           return;
         }
         if (res.success) {
+          try {
+            sessionStorage.removeItem("enway_login_sync_warning");
+          } catch {}
+          if (mountedRef.current) setLoginSyncWarning(null);
           if (res.isIdentical && !options?.force) {
             await loadProfileAndStats();
             showSyncFeedback(
@@ -402,14 +448,15 @@ export default function ProfilePage() {
           5500
         );
       } finally {
+        opInFlightRef.current = false;
         if (mountedRef.current) setUploading(false);
       }
     },
-    [cloudInfo, downloading, loadProfileAndStats, showSyncFeedback, uploading]
+    [cloudInfo, isSyncBusy, loadProfileAndStats, showSyncFeedback]
   );
 
   const handleUploadBackup = () => {
-    if (uploading || downloading) return;
+    if (opInFlightRef.current || isSyncBusy) return;
     if (isDataIdentical) {
       showSyncFeedback(
         "info",
@@ -424,8 +471,8 @@ export default function ProfilePage() {
       return;
     }
     if (!cloudInfo?.exists || isLegacyV1) {
-      // First-time archive or legacy v1 upgrade: upload immediately
-      void executeUploadBackup({ onConflict: "overwrite" });
+      // Always use "prompt" so if another device created a V2 archive after stale page load, conflict modal intercepts overwrite (P1-1)
+      void executeUploadBackup({ onConflict: "prompt" });
       return;
     }
     setConfirmAction("upload");
@@ -433,7 +480,8 @@ export default function ProfilePage() {
 
   const executeDownloadBackup = useCallback(
     async (mode: "merge" | "overwrite") => {
-      if (downloading || uploading) return;
+      if (opInFlightRef.current || isSyncBusy) return;
+      opInFlightRef.current = true;
       setDownloading(true);
       setNotice(null);
       try {
@@ -448,6 +496,10 @@ export default function ProfilePage() {
           return;
         }
         if (res.success) {
+          try {
+            sessionStorage.removeItem("enway_login_sync_warning");
+          } catch {}
+          if (mountedRef.current) setLoginSyncWarning(null);
           if (res.isIdentical) {
             showSyncFeedback(
               "info",
@@ -486,14 +538,15 @@ export default function ProfilePage() {
           5500
         );
       } finally {
+        opInFlightRef.current = false;
         if (mountedRef.current) setDownloading(false);
       }
     },
-    [downloading, loadProfileAndStats, showSyncFeedback, uploading, user?.id]
+    [isSyncBusy, loadProfileAndStats, showSyncFeedback, user?.id]
   );
 
   const handleDownloadBackup = () => {
-    if (downloading || uploading) return;
+    if (opInFlightRef.current || isSyncBusy) return;
     if (isLegacyV1) {
       showSyncFeedback(
         "info",
@@ -511,7 +564,8 @@ export default function ProfilePage() {
   };
 
   const handleReconcile = async () => {
-    if (reconciling) return;
+    if (opInFlightRef.current || isSyncBusy) return;
+    opInFlightRef.current = true;
     setReconciling(true);
     setNotice(null);
     try {
@@ -520,8 +574,9 @@ export default function ProfilePage() {
         setLastReconcileTimestamp(user.id, Date.now());
       }
       await refreshLocalSnapshot();
+      const seq = ++loadSeqRef.current;
       const cInfo = await fetchCloudBackupInfo();
-      if (mountedRef.current) setCloudInfo(cInfo);
+      if (mountedRef.current && seq === loadSeqRef.current) setCloudInfo(cInfo);
       if (!recon.completed) {
         showSyncFeedback(
           "error",
@@ -544,16 +599,26 @@ export default function ProfilePage() {
         5000
       );
     } finally {
+      opInFlightRef.current = false;
       if (mountedRef.current) setReconciling(false);
     }
   };
 
   const handleConfirmClear = async () => {
-    clearPendingSubmissionTasks();
-    clearLocalData(wipeScope);
-    await refreshLocalSnapshot();
-    setShowWipeModal(false);
-    showSyncFeedback("success", "所选本地数据已彻底清除！", 3500);
+    if (opInFlightRef.current || isSyncBusy) return;
+    opInFlightRef.current = true;
+    try {
+      // Only clear offline exam submission queue when wiping ALL local data (P2-1)
+      if (wipeScope === "all") {
+        clearPendingSubmissionTasks();
+      }
+      clearLocalData(wipeScope);
+      await refreshLocalSnapshot();
+      setShowWipeModal(false);
+      showSyncFeedback("success", "所选本地数据已彻底清除！", 3500);
+    } finally {
+      opInFlightRef.current = false;
+    }
   };
 
   if (initialLoading) {
@@ -794,7 +859,7 @@ export default function ProfilePage() {
                   <>
                     上次云端同步：
                     <span className="font-mono tabular-nums">
-                      {cloudInfo.updatedAt
+                      {cloudInfo.updatedAt && Number.isFinite(Date.parse(cloudInfo.updatedAt))
                         ? new Date(cloudInfo.updatedAt).toLocaleString()
                         : "--"}
                     </span>
@@ -818,7 +883,7 @@ export default function ProfilePage() {
               <Button
                 size="sm"
                 onClick={handleUploadBackup}
-                disabled={uploading || downloading || isDataIdentical}
+                disabled={isSyncBusy || isDataIdentical}
                 title={
                   isDataIdentical
                     ? "本地研习数据与云端 V2 存档 100% 一致"
@@ -848,7 +913,7 @@ export default function ProfilePage() {
                 size="sm"
                 onClick={handleDownloadBackup}
                 disabled={
-                  downloading || uploading || !cloudInfo?.exists || isLegacyV1 || isDataIdentical
+                  isSyncBusy || !cloudInfo?.exists || isLegacyV1 || isDataIdentical
                 }
                 title={
                   isLegacyV1
@@ -874,7 +939,7 @@ export default function ProfilePage() {
                 variant="secondary"
                 size="sm"
                 onClick={handleReconcile}
-                disabled={reconciling || uploading || downloading}
+                disabled={isSyncBusy}
                 title="比对题库删改，自动清理下架试题并自愈答案"
               >
                 <RotateCcw
@@ -884,6 +949,28 @@ export default function ProfilePage() {
               </Button>
             </div>
           </div>
+
+          {loginSyncWarning && (
+            <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-xs text-fg flex items-start justify-between gap-2">
+              <div className="flex items-start gap-2">
+                <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
+                <span>{loginSyncWarning}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setLoginSyncWarning(null);
+                  try {
+                    sessionStorage.removeItem("enway_login_sync_warning");
+                  } catch {}
+                }}
+                aria-label="关闭同步提示"
+                className="text-fg-subtle hover:text-fg p-0.5 shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
 
           {isLegacyV1 && (
             <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-xs text-fg flex items-start gap-2">
@@ -972,7 +1059,7 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={() => setConfirmAction("force_upload")}
-                disabled={uploading || downloading}
+                disabled={isSyncBusy}
                 className="text-[11px] text-fg-subtle hover:text-fg underline underline-offset-2 transition-colors disabled:opacity-50"
               >
                 仍要强制覆盖上传
@@ -1019,6 +1106,7 @@ export default function ProfilePage() {
           <Button
             variant="danger"
             size="sm"
+            disabled={isSyncBusy}
             onClick={() => setShowWipeModal(true)}
             className="w-full sm:w-auto"
           >
@@ -1287,6 +1375,7 @@ export default function ProfilePage() {
                   : "primary"
               }
               size="sm"
+              disabled={isSyncBusy}
               onClick={() => {
                 const action = confirmAction;
                 const mode = restoreMode;
@@ -1355,9 +1444,14 @@ export default function ProfilePage() {
               type="button"
               variant="danger"
               size="sm"
+              disabled={isSyncBusy}
               onClick={() => {
+                const expectedHash = conflictCloudInfo?.dataHash;
                 setConflictCloudInfo(null);
-                void executeUploadBackup({ onConflict: "overwrite" });
+                void executeUploadBackup({
+                  onConflict: "overwrite",
+                  expectedCloudHash: expectedHash,
+                });
               }}
             >
               强制用本机覆盖云端
@@ -1365,6 +1459,7 @@ export default function ProfilePage() {
             <Button
               type="button"
               size="sm"
+              disabled={isSyncBusy}
               onClick={() => {
                 setConflictCloudInfo(null);
                 void executeUploadBackup({ onConflict: "merge" });
@@ -1423,10 +1518,19 @@ export default function ProfilePage() {
               <input
                 type="radio"
                 name="wipeScope"
-                checked={wipeScope === "drafts"}
-                onChange={() => setWipeScope("drafts")}
+                checked={wipeScope === "examDrafts"}
+                onChange={() => setWipeScope("examDrafts")}
               />
               <span>仅清空【未交卷模考草稿】</span>
+            </label>
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="radio"
+                name="wipeScope"
+                checked={wipeScope === "practiceDrafts"}
+                onChange={() => setWipeScope("practiceDrafts")}
+              />
+              <span>仅清空【精读练习进度】</span>
             </label>
           </div>
 
@@ -1439,7 +1543,13 @@ export default function ProfilePage() {
             >
               取消
             </Button>
-            <Button type="button" variant="danger" size="sm" onClick={handleConfirmClear}>
+            <Button
+              type="button"
+              variant="danger"
+              size="sm"
+              disabled={isSyncBusy}
+              onClick={handleConfirmClear}
+            >
               确认清除
             </Button>
           </div>

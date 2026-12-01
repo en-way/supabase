@@ -10,6 +10,7 @@ export interface MistakeItem {
   wrongCount: number;
   isMastered: boolean;
   lastWrongAt: string;
+  updatedAt?: string;
   // Optional legacy fields that may exist in older backups
   stem?: string;
   options?: QuestionOption[];
@@ -37,6 +38,7 @@ export interface FavoriteItem {
   explanation?: string;
   note?: string;
   addedAt: string;
+  updatedAt?: string;
 }
 
 export interface ExamDraft {
@@ -56,6 +58,7 @@ export interface PracticeDraft {
   correctCount?: number;
   totalQuestions?: number;
   answeredCount?: number;
+  statsDirty?: boolean;
 }
 
 export interface ExamResult {
@@ -69,6 +72,25 @@ export interface ExamResult {
   answers: Record<string, { userAnswer: string; isCorrect: boolean }>;
 }
 
+export type TombstoneDomain =
+  | "mistakes"
+  | "vocabulary"
+  | "favorites"
+  | "examResults"
+  | "examDrafts"
+  | "practiceDrafts"
+  | "highlights";
+
+export interface CloudBackupTombstonesV2 {
+  mistakes?: Record<string, string>;
+  vocabulary?: Record<string, string>;
+  favorites?: Record<string, string>;
+  examResults?: Record<string, string>;
+  examDrafts?: Record<string, string>;
+  practiceDrafts?: Record<string, string>;
+  highlights?: Record<string, string>;
+}
+
 export interface LocalLearningState {
   mistakes: MistakeItem[];
   vocabulary: VocabItem[];
@@ -76,6 +98,7 @@ export interface LocalLearningState {
   examResults: Record<string, ExamResult>;
   examDrafts: Record<string, ExamDraft>;
   practiceDrafts?: Record<string, PracticeDraft>;
+  tombstones?: CloudBackupTombstonesV2;
 }
 
 export interface ExamCardStats {
@@ -93,6 +116,7 @@ export interface ExamCardStats {
   practiceScore: number;
   practiceCorrectCount: number;
   practiceAccuracy: number;
+  practiceStatsDirty?: boolean;
 }
 
 export interface HighlightItem {
@@ -111,6 +135,7 @@ export interface CloudBackupPracticeDraftV2 {
   correctCount?: number;
   totalQuestions?: number;
   answeredCount?: number;
+  statsDirty?: boolean;
 }
 
 export interface CloudBackupExamDraftV2 {
@@ -133,6 +158,7 @@ export interface CloudBackupDataV2 {
     wrongCount: number;
     isMastered: boolean;
     lastWrongAt: string;
+    updatedAt?: string;
   }>;
   vocabulary: Array<{
     word: string;
@@ -149,8 +175,10 @@ export interface CloudBackupDataV2 {
     examId: string;
     note: string;
     addedAt: string;
+    updatedAt?: string;
   }>;
   highlights: Record<string, HighlightItem[]>;
+  tombstones?: CloudBackupTombstonesV2;
 }
 
 export interface CloudBackupPayloadV2 {
@@ -182,6 +210,7 @@ export interface CloudBackupInfo {
   isLegacyV1?: boolean;
   summary?: CloudBackupSummary;
   updatedAt?: string;
+  version?: number;
   dataHash?: string;
   error?: string;
 }
@@ -189,6 +218,7 @@ export interface CloudBackupInfo {
 export interface UploadBackupOptions {
   force?: boolean;
   onConflict?: "prompt" | "merge" | "overwrite";
+  expectedCloudHash?: string;
 }
 
 export interface DownloadBackupOptions {

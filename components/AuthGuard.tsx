@@ -21,10 +21,17 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
     const syncState = () => {
       setLoginSyncing(isLoginSyncInProgress());
     };
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key === "enway_login_syncing_ts") {
+        syncState();
+      }
+    };
     syncState();
     window.addEventListener("enway_login_sync_changed", syncState);
+    window.addEventListener("storage", handleStorage);
     return () => {
       window.removeEventListener("enway_login_sync_changed", syncState);
+      window.removeEventListener("storage", handleStorage);
     };
   }, []);
 
@@ -46,7 +53,7 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
           data: { session },
         } = await supabase.auth.getSession();
         if (!isMounted) return;
-        if (session?.user?.id && !getLastLocalUserId()) {
+        if (session?.user?.id && !isLoginSyncInProgress() && !getLastLocalUserId()) {
           setLastLocalUserId(session.user.id);
         }
         setIsAuthenticated(Boolean(session?.user));
@@ -61,7 +68,7 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!isMounted) return;
-      if (session?.user?.id && !getLastLocalUserId()) {
+      if (session?.user?.id && !isLoginSyncInProgress() && !getLastLocalUserId()) {
         setLastLocalUserId(session.user.id);
       }
       setIsAuthenticated(Boolean(session?.user));

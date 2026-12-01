@@ -271,8 +271,9 @@ function PassageHighlighterInner({
   const addHighlight = (color: "yellow" | "green") => {
     if (!selectedText || !passageId) return;
 
+    const current = getPassageHighlights(passageId);
     const next = [
-      ...highlights.filter((h) => h.text.toLowerCase() !== selectedText.toLowerCase()),
+      ...current.filter((h) => h.text.toLowerCase() !== selectedText.toLowerCase()),
       {
         id: Date.now().toString(),
         text: selectedText,
@@ -291,11 +292,11 @@ function PassageHighlighterInner({
 
   const removeHighlight = useCallback(
     (textToRemove: string) => {
-      setHighlights((prev) => {
-        const next = prev.filter((h) => h.text !== textToRemove);
-        savePassageHighlights(passageId, next);
-        return next;
-      });
+      if (!passageId) return;
+      const current = getPassageHighlights(passageId);
+      const next = current.filter((h) => h.text !== textToRemove);
+      setHighlights(next);
+      savePassageHighlights(passageId, next);
     },
     [passageId]
   );

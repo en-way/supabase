@@ -268,6 +268,9 @@ export default function LoginPage() {
         setLoginSyncInProgress(false);
         router.replace(targetUrl);
       } else {
+        // Capture previous local owner BEFORE signInWithPassword so no auth listener can pre-empt cross-account check (P0-1)
+        const prevUserIdBeforeAuth = getLastLocalUserId();
+
         const { data: signInData, error } = await signInWithBackoff(
           internalEmail,
           password
@@ -286,14 +289,15 @@ export default function LoginPage() {
           (await supabase.auth.getSession()).data.session?.user?.id ||
           null;
 
-        const prevUserId = getLastLocalUserId();
-        if (signedInUserId && (!prevUserId || prevUserId !== signedInUserId)) {
+        if (signedInUserId && (!prevUserIdBeforeAuth || prevUserIdBeforeAuth !== signedInUserId)) {
           clearCrossAccountClientCaches();
         }
         if (signedInUserId) {
           setLastLocalUserId(signedInUserId);
         }
 
+        // Refresh login sync lock heartbeat so slow networks never trip 30s AuthGuard timeout prematurely (P2-4)
+        setLoginSyncInProgress(true);
         setSuccessMsg("登录成功，正在从云端对象存储同步并校对存档...");
 
         try {
@@ -303,11 +307,25 @@ export default function LoginPage() {
         try {
           const downloadRes = await downloadBackupFromCloud({ mode: "merge" });
           if (downloadRes.success) {
+            try {
+              sessionStorage.removeItem("enway_login_sync_warning");
+            } catch {}
             console.log("云端 V2 档案同步完成");
           } else if (downloadRes.legacyV1) {
             console.info("检测到旧版 v1 云端存档，已跳过自动恢复，用户可在个人中心点击备份覆盖升级为 V2。");
+          } else if (
+            downloadRes.error &&
+            !downloadRes.error.includes("暂无备份文件")
+          ) {
+            try {
+              sessionStorage.setItem(
+                "enway_login_sync_warning",
+                `登录时自动同步云端存档未完成（${downloadRes.error}），请稍后在个人中心手动点击「从云端恢复」。`
+              );
+            } catch {}
           }
 
+          setLoginSyncInProgress(true);
           const lastRecon = getLastReconcileTimestamp(signedInUserId);
           if (Date.now() - lastRecon > 7 * 24 * 60 * 60 * 1000) {
             try {

@@ -5,10 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import {
   clearPracticeDraft,
   getLocalState,
+  getLocalSyncEpoch,
   getPracticeDraft,
   normalizeOptions,
   recordMistake,
   savePracticeDraft,
+  subscribeLocalState,
   toggleFavorite,
   updateFavoriteNote,
 } from "@/lib/storage";
@@ -34,6 +36,7 @@ export function usePracticeSession(examId: string | null) {
 
   const passageContainerRef = useRef<HTMLDivElement | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const syncEpochRef = useRef<number>(getLocalSyncEpoch());
 
   const { exam, passages, questions, loading } = useExamDetail(examId, {
     onBeforeLoad: () => {
@@ -58,21 +61,45 @@ export function usePracticeSession(examId: string | null) {
 
       const draft = getPracticeDraft(loadedExamId);
       if (draft) {
-        setUserAnswers(draft.answers || {});
-        if (
+        const draftAnswers = draft.answers || {};
+        setUserAnswers(draftAnswers);
+        const safeIdx =
           typeof draft.currentIndex === "number" &&
           draft.currentIndex >= 0 &&
           draft.currentIndex < loadedQuestions.length
-        ) {
-          setCurrentIndex(draft.currentIndex);
-        } else {
-          setCurrentIndex(0);
-        }
+            ? draft.currentIndex
+            : 0;
+        setCurrentIndex(safeIdx);
         const expMap: Record<string, boolean> = {};
-        Object.keys(draft.answers || {}).forEach((qId) => {
+        Object.keys(draftAnswers).forEach((qId) => {
           expMap[qId] = true;
         });
         setShowExplanation(expMap);
+
+        // If merged across devices, recompute exact practice score/correctCount from loaded questions (P1-7)
+        if (draft.statsDirty && loadedQuestions.length > 0) {
+          let aCount = 0;
+          let cCount = 0;
+          let score = 0;
+          loadedQuestions.forEach((q) => {
+            const ans = draftAnswers[q.id];
+            if (ans) {
+              aCount++;
+              if (ans === q.correct_answer) {
+                cCount++;
+                const qPts =
+                  q.points !== undefined && q.points !== null ? Number(q.points) : 2.0;
+                score += qPts;
+              }
+            }
+          });
+          savePracticeDraft(loadedExamId, draftAnswers, safeIdx, {
+            score: Math.round(score * 10) / 10,
+            correctCount: cCount,
+            totalQuestions: loadedQuestions.length,
+            answeredCount: aCount,
+          });
+        }
       } else {
         setUserAnswers({});
         setShowExplanation({});
@@ -267,6 +294,20 @@ export function usePracticeSession(examId: string | null) {
     const targetId = explicitQuestionId || q?.id;
     if (!targetId) return;
     setEditingNotes((prev) => ({ ...prev, [targetId]: noteText }));
+    // Auto-favorite when writing a non-empty note on an unfavorited question so note persists in V2 backup (P3-2)
+    if (noteText.trim() && !favoriteIds.has(targetId)) {
+      toggleFavorite({
+        questionId: targetId,
+        examId: practiceStateRef.current.exam?.id || "",
+        note: noteText,
+      });
+      setFavoriteIds((prev) => {
+        const next = new Set(prev);
+        next.add(targetId);
+        return next;
+      });
+      return;
+    }
     updateFavoriteNote(targetId, noteText);
   };
 
@@ -303,9 +344,59 @@ export function usePracticeSession(examId: string | null) {
     setCurrentIndex(0);
   };
 
+  // Reload practice draft/favorites if another tab restored cloud backup or cleared local data (P1-6)
+  useEffect(() => {
+    if (!examId || loading) return;
+    syncEpochRef.current = getLocalSyncEpoch();
+
+    const unsubscribe = subscribeLocalState(() => {
+      const latestEpoch = getLocalSyncEpoch();
+      if (latestEpoch <= syncEpochRef.current) return;
+      syncEpochRef.current = latestEpoch;
+
+      const state = getLocalState();
+      const favs = Array.isArray(state?.favorites) ? state.favorites : [];
+      setFavoriteIds(new Set(favs.map((f) => f?.questionId).filter(Boolean)));
+      const notesMap: Record<string, string> = {};
+      favs.forEach((f) => {
+        if (f && f.questionId && f.note) notesMap[f.questionId] = f.note;
+      });
+      setEditingNotes(notesMap);
+
+      const freshDraft = getPracticeDraft(examId);
+      if (freshDraft) {
+        const nextAns = freshDraft.answers || {};
+        const qs = practiceStateRef.current.questions;
+        const nextIdx =
+          typeof freshDraft.currentIndex === "number" &&
+          freshDraft.currentIndex >= 0 &&
+          freshDraft.currentIndex < qs.length
+            ? freshDraft.currentIndex
+            : 0;
+        practiceStateRef.current.userAnswers = nextAns;
+        practiceStateRef.current.currentIndex = nextIdx;
+        setUserAnswers(nextAns);
+        setCurrentIndex(nextIdx);
+        const expMap: Record<string, boolean> = {};
+        Object.keys(nextAns).forEach((qId) => {
+          expMap[qId] = true;
+        });
+        setShowExplanation(expMap);
+      } else {
+        practiceStateRef.current.userAnswers = {};
+        practiceStateRef.current.currentIndex = 0;
+        setUserAnswers({});
+        setShowExplanation({});
+        setCurrentIndex(0);
+      }
+    });
+    return unsubscribe;
+  }, [examId, loading]);
+
   useEffect(() => {
     if (!examId || loading) return;
     const handleBeforeUnload = () => {
+      if (getLocalSyncEpoch() > syncEpochRef.current) return;
       const { userAnswers: uAns, currentIndex: cIdx } = practiceStateRef.current;
       if (Object.keys(uAns).length > 0) {
         persistDraft(uAns, cIdx);

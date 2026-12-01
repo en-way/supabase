@@ -50,15 +50,23 @@ export function getExamCardStats(
   let practiceScore = 0;
   let practiceCorrectCount = 0;
   let practiceAccuracy = 0;
+  let practiceStatsDirty = false;
 
   if (practice && practice.answers && Object.keys(practice.answers).length > 0) {
     hasPracticeRecord = true;
     practiceAnsweredCount = practice.answeredCount ?? Object.keys(practice.answers).length;
     practiceTotalQuestions = practice.totalQuestions || defaultTotalQ;
     practicePercent = Math.min(100, Math.round((practiceAnsweredCount / practiceTotalQuestions) * 100));
-    practiceScore = practice.score ?? 0;
-    practiceCorrectCount = practice.correctCount ?? 0;
-    practiceAccuracy = practiceAnsweredCount > 0 ? Math.round((practiceCorrectCount / practiceAnsweredCount) * 100) : 0;
+    practiceStatsDirty = Boolean(
+      practice.statsDirty ||
+        typeof practice.correctCount !== "number" ||
+        typeof practice.score !== "number"
+    );
+    if (!practiceStatsDirty) {
+      practiceScore = practice.score ?? 0;
+      practiceCorrectCount = practice.correctCount ?? 0;
+      practiceAccuracy = practiceAnsweredCount > 0 ? Math.round((practiceCorrectCount / practiceAnsweredCount) * 100) : 0;
+    }
   }
 
   return {
@@ -75,5 +83,6 @@ export function getExamCardStats(
     practiceScore,
     practiceCorrectCount,
     practiceAccuracy,
+    practiceStatsDirty,
   };
 }

@@ -995,7 +995,12 @@ export default function VocabularyPage() {
                   </div>
 
                   <div className="mt-4 pt-2.5 border-t border-border flex items-center justify-between text-[10px] text-fg-subtle no-print font-mono tabular-nums">
-                    <span>收录于：{new Date(item.addedAt).toLocaleDateString()}</span>
+                    <span>
+                      收录于：
+                      {item.addedAt && Number.isFinite(Date.parse(item.addedAt))
+                        ? new Date(item.addedAt).toLocaleDateString()
+                        : "--"}
+                    </span>
                     {item.reviewCount ? <span>已复习 {item.reviewCount} 次</span> : null}
                   </div>
                 </Card>

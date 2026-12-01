@@ -33,16 +33,32 @@ if sys.platform == "win32":
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 def check_1_storage_rls_initplan():
-    """断言 1: storage.objects 与 user_backups 策略 100% 具备 ((select auth.uid())::text) 优化"""
-    mig_files = glob.glob(os.path.join(REPO_ROOT, "supabase", "migrations", "*.sql"))
+    """断言 1: storage.objects 与 user_backups 策略具备 InitPlan、精确路径锁定、无冗余 DELETE 及 CAS RPC 收口"""
+    mig_files = sorted(glob.glob(os.path.join(REPO_ROOT, "supabase", "migrations", "*.sql")))
     initplan_count = 0
+    has_exact_storage_path = False
+    has_storage_delete_dropped = False
+    has_backup_cas_rpc = False
+    has_user_backups_dml_revoked = False
     for f in mig_files:
         with open(f, "r", encoding="utf-8", errors="ignore") as fp:
             content = fp.read()
             if "((select auth.uid())::text)" in content or "((select auth.uid()) = user_id)" in content:
                 initplan_count += 1
+            if "name = (((select auth.uid())::text) || '/backup.json')" in content or "name = ((select auth.uid())::text || '/backup.json')" in content:
+                has_exact_storage_path = True
+            if 'DROP POLICY IF EXISTS "Users can delete own backups from storage" ON storage.objects' in content:
+                has_storage_delete_dropped = True
+            if "CREATE OR REPLACE FUNCTION public.commit_user_backup_metadata" in content and "CREATE OR REPLACE FUNCTION public.prepare_user_backup_upload" in content:
+                has_backup_cas_rpc = True
+            if "REVOKE INSERT, UPDATE, DELETE" in content and "ON public.user_backups FROM authenticated" in content:
+                has_user_backups_dml_revoked = True
     assert initplan_count >= 2, f"Storage 或 user_backups 缺少 InitPlan 优化策略，命中数: {initplan_count}"
-    return "已验证 storage.objects 4 项策略与 user_backups 均具备 ((select auth.uid())) InitPlan 优化"
+    assert has_exact_storage_path, "storage.objects 缺少精确路径等式 name = uid || '/backup.json' 策略"
+    assert has_storage_delete_dropped, "storage.objects 尚未移除冗余用户 DELETE 策略"
+    assert has_backup_cas_rpc, "缺少云端存档租约/CAS RPC (prepare_user_backup_upload / commit_user_backup_metadata)"
+    assert has_user_backups_dml_revoked, "public.user_backups 尚未收回 authenticated 直接 INSERT/UPDATE/DELETE 权限"
+    return "已验证 storage.objects 精确路径锁定、无冗余 DELETE、user_backups 纯 RPC 写入与 InitPlan 优化"
 
 def check_2_profiles_anti_escalation():
     """断言 2: profiles 表防提权触发器与超级管理员鉴权拦截"""

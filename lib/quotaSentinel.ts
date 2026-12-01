@@ -338,6 +338,13 @@ function isExemptRequest(input: RequestInfo | URL, init?: RequestInit): boolean 
       }
       if (
         method === "POST" &&
+        (pathname === "/rest/v1/rpc/prepare_user_backup_upload" ||
+          pathname === "/rest/v1/rpc/commit_user_backup_metadata")
+      ) {
+        return true;
+      }
+      if (
+        method === "POST" &&
         pathname === "/auth/v1/token" &&
         parsedUrl.searchParams.get("grant_type") === "refresh_token"
       ) {
@@ -526,6 +533,18 @@ export async function sentinelFetch(
     const method = getRequestMethod(input, init);
     const canAutoRetry = isIdempotentMethod(method);
     const signal = getRequestSignal(input, init);
+    // 针对云端存档下载强制 bypass 浏览器 HTTP 缓存，避免合并读到陈旧 backup.json (P1-3)
+    let effectiveInit = init;
+    if (method === "GET") {
+      try {
+        const urlStr = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+        const baseOrigin = typeof window !== "undefined" ? window.location.origin : "https://enway.local";
+        const parsedPath = new URL(urlStr, baseOrigin).pathname;
+        if (parsedPath.startsWith("/storage/v1/object/user-backups/")) {
+          effectiveInit = { ...(init || {}), cache: "no-store" };
+        }
+      } catch {}
+    }
     const MAX_EXTERNAL_RETRIES = 2;
     let attempt = 0;
 
@@ -534,7 +553,7 @@ export async function sentinelFetch(
         throw createAbortError();
       }
       try {
-        const res = await fetch(input, init);
+        const res = await fetch(input, effectiveInit);
         mutateStats((s) => {
           s.totalRequests += 1;
         });

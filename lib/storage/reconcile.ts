@@ -3,17 +3,37 @@ import type {
   CloudBackupDataV2,
   CloudBackupExamDraftV2,
   CloudBackupPracticeDraftV2,
+  CloudBackupTombstonesV2,
   ExamResult,
   FavoriteItem,
   HighlightItem,
   LocalLearningState,
   ReconcileResult,
+  TombstoneDomain,
 } from "@/types/storage";
-import { getLocalState, saveLocalState } from "./local";
+import {
+  bumpLocalSyncEpoch,
+  getLastLocalUserId,
+  getLocalState,
+  hasAnyTombstones,
+  isLoginSyncInProgress,
+  makeHighlightTombstoneKey,
+  normalizeTombstones,
+  saveLocalState,
+} from "./local";
 import { uploadBackupToCloud } from "./cloud";
 
 const FORBIDDEN_MERGE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ALL_TOMBSTONE_DOMAINS: TombstoneDomain[] = [
+  "mistakes",
+  "vocabulary",
+  "favorites",
+  "examResults",
+  "examDrafts",
+  "practiceDrafts",
+  "highlights",
+];
 
 function hasOwn<T>(obj: Record<string, T> | undefined | null, key: string): boolean {
   return Boolean(obj) && Object.prototype.hasOwnProperty.call(obj, key);
@@ -29,15 +49,60 @@ function parseIsoMs(iso?: string): number {
   return Number.isFinite(ts) ? ts : 0;
 }
 
+function mergeTombstones(
+  local?: CloudBackupTombstonesV2,
+  cloud?: CloudBackupTombstonesV2
+): CloudBackupTombstonesV2 {
+  const combined: CloudBackupTombstonesV2 = {};
+  for (const domain of ALL_TOMBSTONE_DOMAINS) {
+    const lMap = local?.[domain];
+    const cMap = cloud?.[domain];
+    if (!lMap && !cMap) continue;
+    const mergedMap: Record<string, string> = {};
+    const keys = new Set([...Object.keys(cMap || {}), ...Object.keys(lMap || {})]);
+    for (const k of keys) {
+      if (!k || FORBIDDEN_MERGE_KEYS.has(k)) continue;
+      const lIso = getOwn(lMap, k);
+      const cIso = getOwn(cMap, k);
+      const lTs = parseIsoMs(lIso);
+      const cTs = parseIsoMs(cIso);
+      if (lTs >= cTs && lIso) {
+        mergedMap[k] = lIso;
+      } else if (cIso) {
+        mergedMap[k] = cIso;
+      }
+    }
+    if (Object.keys(mergedMap).length > 0) {
+      combined[domain] = mergedMap;
+    }
+  }
+  return normalizeTombstones(combined);
+}
+
 /**
  * V2 纯客户端多端存档智能合并引擎
- * 按单条记录 / 单套试卷的 updatedAt 保留最新进度，合集类按主键去重合并。
+ * 按单条记录 / 单套试卷的 updatedAt 与墓碑时间保留最新进度，合集类按主键去重合并。
  */
 export function mergeLearningBackupDataV2(
   local: CloudBackupDataV2,
   cloud: CloudBackupDataV2
 ): CloudBackupDataV2 {
-  // 1. examResults: per examId, keep newer submittedAt (tie-break higher score)
+  const mergedTombstones = mergeTombstones(local.tombstones, cloud.tombstones);
+
+  const getTombstoneMs = (domain: TombstoneDomain, key: string): number =>
+    parseIsoMs(getOwn(mergedTombstones[domain], key));
+
+  const dropSupersededTombstone = (domain: TombstoneDomain, key: string): void => {
+    const map = mergedTombstones[domain];
+    if (map && hasOwn(map, key)) {
+      delete map[key];
+      if (Object.keys(map).length === 0) {
+        delete mergedTombstones[domain];
+      }
+    }
+  };
+
+  // 1. examResults: per examId, keep newer submittedAt (tie-break higher score), respecting tombstones
   const mergedExamResults: Record<string, ExamResult> = {};
   const allResultIds = new Set([
     ...Object.keys(cloud.examResults || {}),
@@ -47,22 +112,29 @@ export function mergeLearningBackupDataV2(
     if (!examId || FORBIDDEN_MERGE_KEYS.has(examId)) continue;
     const lRes = getOwn(local.examResults, examId);
     const cRes = getOwn(cloud.examResults, examId);
+    let winner: ExamResult | undefined;
     if (lRes && !cRes) {
-      mergedExamResults[examId] = lRes;
+      winner = lRes;
     } else if (cRes && !lRes) {
-      mergedExamResults[examId] = cRes;
+      winner = cRes;
     } else if (lRes && cRes) {
       const lTs = parseIsoMs(lRes.submittedAt);
       const cTs = parseIsoMs(cRes.submittedAt);
-      if (lTs > cTs || (lTs === cTs && lRes.score >= cRes.score)) {
-        mergedExamResults[examId] = lRes;
-      } else {
-        mergedExamResults[examId] = cRes;
-      }
+      winner = lTs > cTs || (lTs === cTs && lRes.score >= cRes.score) ? lRes : cRes;
     }
+    if (!winner) continue;
+    const tombMs = getTombstoneMs("examResults", examId);
+    const winTs = parseIsoMs(winner.submittedAt);
+    if (tombMs > 0 && tombMs >= winTs) {
+      continue;
+    }
+    if (tombMs > 0 && winTs > tombMs) {
+      dropSupersededTombstone("examResults", examId);
+    }
+    mergedExamResults[examId] = winner;
   }
 
-  // 2. examDrafts: per examId, keep newer updatedAt (drop stale drafts superseded by examResults)
+  // 2. examDrafts: per examId, keep newer updatedAt (drop stale drafts superseded by examResults or tombstones)
   const mergedExamDrafts: Record<string, CloudBackupExamDraftV2> = {};
   const allExamDraftIds = new Set([
     ...Object.keys(cloud.examDrafts || {}),
@@ -70,8 +142,11 @@ export function mergeLearningBackupDataV2(
   ]);
   for (const examId of allExamDraftIds) {
     if (!examId || FORBIDDEN_MERGE_KEYS.has(examId)) continue;
-    const lDraft = getOwn(local.examDrafts, examId);
-    const cDraft = getOwn(cloud.examDrafts, examId);
+    const tombMs = getTombstoneMs("examDrafts", examId);
+    const rawL = getOwn(local.examDrafts, examId);
+    const rawC = getOwn(cloud.examDrafts, examId);
+    const lDraft = rawL && (tombMs === 0 || parseIsoMs(rawL.updatedAt) > tombMs) ? rawL : undefined;
+    const cDraft = rawC && (tombMs === 0 || parseIsoMs(rawC.updatedAt) > tombMs) ? rawC : undefined;
     let winner: CloudBackupExamDraftV2 | undefined;
     if (lDraft && !cDraft) {
       winner = lDraft;
@@ -94,10 +169,13 @@ export function mergeLearningBackupDataV2(
     if (submittedResult && parseIsoMs(submittedResult.submittedAt) > parseIsoMs(winner.updatedAt)) {
       continue;
     }
+    if (tombMs > 0 && parseIsoMs(winner.updatedAt) > tombMs) {
+      dropSupersededTombstone("examDrafts", examId);
+    }
     mergedExamDrafts[examId] = winner;
   }
 
-  // 3. practiceDrafts: per examId, union answers (newer updatedAt wins overlapping questionId)
+  // 3. practiceDrafts: per examId, respect tombstones and union surviving answers
   const mergedPracticeDrafts: Record<string, CloudBackupPracticeDraftV2> = {};
   const allPracticeIds = new Set([
     ...Object.keys(cloud.practiceDrafts || {}),
@@ -105,13 +183,20 @@ export function mergeLearningBackupDataV2(
   ]);
   for (const examId of allPracticeIds) {
     if (!examId || FORBIDDEN_MERGE_KEYS.has(examId)) continue;
-    const lDraft = getOwn(local.practiceDrafts, examId);
-    const cDraft = getOwn(cloud.practiceDrafts, examId);
+    const tombMs = getTombstoneMs("practiceDrafts", examId);
+    const rawL = getOwn(local.practiceDrafts, examId);
+    const rawC = getOwn(cloud.practiceDrafts, examId);
+    const lDraft = rawL && (tombMs === 0 || parseIsoMs(rawL.updatedAt) > tombMs) ? rawL : undefined;
+    const cDraft = rawC && (tombMs === 0 || parseIsoMs(rawC.updatedAt) > tombMs) ? rawC : undefined;
+
     if (lDraft && !cDraft) {
+      if (tombMs > 0) dropSupersededTombstone("practiceDrafts", examId);
       mergedPracticeDrafts[examId] = lDraft;
     } else if (cDraft && !lDraft) {
+      if (tombMs > 0) dropSupersededTombstone("practiceDrafts", examId);
       mergedPracticeDrafts[examId] = cDraft;
     } else if (lDraft && cDraft) {
+      if (tombMs > 0) dropSupersededTombstone("practiceDrafts", examId);
       const lTs = parseIsoMs(lDraft.updatedAt);
       const cTs = parseIsoMs(cDraft.updatedAt);
       const newer = lTs >= cTs ? lDraft : cDraft;
@@ -132,50 +217,77 @@ export function mergeLearningBackupDataV2(
       };
       const totalQuestions = newer.totalQuestions ?? older.totalQuestions;
       if (typeof totalQuestions === "number") merged.totalQuestions = totalQuestions;
-      const score = expanded
-        ? Math.max(lDraft.score ?? 0, cDraft.score ?? 0)
-        : (newer.score ?? older.score);
-      if (typeof score === "number") merged.score = score;
-      const correctCount = expanded
-        ? Math.max(lDraft.correctCount ?? 0, cDraft.correctCount ?? 0)
-        : (newer.correctCount ?? older.correctCount);
-      if (typeof correctCount === "number") merged.correctCount = correctCount;
+
+      if (expanded) {
+        // Disjoint answers combined across devices: mark stats dirty so exam/practice load recomputes accurately
+        merged.statsDirty = true;
+      } else {
+        if (typeof newer.score === "number") merged.score = newer.score;
+        else if (typeof older.score === "number") merged.score = older.score;
+        if (typeof newer.correctCount === "number") merged.correctCount = newer.correctCount;
+        else if (typeof older.correctCount === "number") merged.correctCount = older.correctCount;
+        if (newer.statsDirty) merged.statsDirty = true;
+      }
       mergedPracticeDrafts[examId] = merged;
     }
   }
 
-  // 4. mistakes: deduplicate by questionId, keep max wrongCount and newer lastWrongAt
+  // 4. mistakes: deduplicate by questionId, use updatedAt || lastWrongAt for mastery state, respect tombstones
   const mistakeMap = new Map<string, CloudBackupDataV2["mistakes"][number]>();
   for (const m of [...(cloud.mistakes || []), ...(local.mistakes || [])]) {
     if (!m?.questionId) continue;
+    const curEffTs = Math.max(parseIsoMs(m.updatedAt), parseIsoMs(m.lastWrongAt));
+    const tombMs = getTombstoneMs("mistakes", m.questionId);
+    if (tombMs > 0 && tombMs >= curEffTs) continue;
+    if (tombMs > 0 && curEffTs > tombMs) {
+      dropSupersededTombstone("mistakes", m.questionId);
+    }
+
     const prev = mistakeMap.get(m.questionId);
     if (!prev) {
       mistakeMap.set(m.questionId, { ...m });
       continue;
     }
-    const prevTs = parseIsoMs(prev.lastWrongAt);
-    const curTs = parseIsoMs(m.lastWrongAt);
-    const newer = curTs > prevTs ? m : prev;
-    const older = curTs > prevTs ? prev : m;
+    const prevEffTs = Math.max(parseIsoMs(prev.updatedAt), parseIsoMs(prev.lastWrongAt));
+    const prevWrongTs = parseIsoMs(prev.lastWrongAt);
+    const curWrongTs = parseIsoMs(m.lastWrongAt);
+    const newer = curEffTs > prevEffTs ? m : prev;
+    const older = curEffTs > prevEffTs ? prev : m;
+    const latestWrong = curWrongTs >= prevWrongTs ? m : prev;
+    const latestUpdatedAt =
+      curEffTs > prevEffTs
+        ? m.updatedAt || m.lastWrongAt || prev.updatedAt
+        : prev.updatedAt || prev.lastWrongAt || m.updatedAt;
     mistakeMap.set(m.questionId, {
       questionId: m.questionId,
       examId: newer.examId || older.examId || "",
       categoryId: newer.categoryId || older.categoryId || "",
-      wrongAnswer: newer.wrongAnswer || older.wrongAnswer || "未作答",
+      wrongAnswer: latestWrong.wrongAnswer || older.wrongAnswer || "未作答",
       wrongCount: Math.max(prev.wrongCount || 1, m.wrongCount || 1),
-      isMastered: curTs === prevTs ? Boolean(prev.isMastered || m.isMastered) : Boolean(newer.isMastered),
-      lastWrongAt: newer.lastWrongAt || older.lastWrongAt || "",
+      isMastered:
+        curEffTs === prevEffTs
+          ? Boolean(prev.isMastered || m.isMastered)
+          : Boolean(newer.isMastered),
+      lastWrongAt: latestWrong.lastWrongAt || older.lastWrongAt || "",
+      ...(latestUpdatedAt ? { updatedAt: latestUpdatedAt } : {}),
     });
   }
   const mergedMistakes = Array.from(mistakeMap.values()).sort((a, b) =>
     a.questionId.localeCompare(b.questionId)
   );
 
-  // 5. vocabulary: deduplicate by lowercase word
+  // 5. vocabulary: deduplicate by lowercase word, respect tombstones & mastery resets
   const vocabMap = new Map<string, CloudBackupDataV2["vocabulary"][number]>();
   for (const v of [...(cloud.vocabulary || []), ...(local.vocabulary || [])]) {
     const word = (v?.word || "").trim().toLowerCase();
     if (!word) continue;
+    const curEffTs = Math.max(parseIsoMs(v.lastReviewedAt), parseIsoMs(v.addedAt));
+    const tombMs = getTombstoneMs("vocabulary", word);
+    if (tombMs > 0 && tombMs >= curEffTs) continue;
+    if (tombMs > 0 && curEffTs > tombMs) {
+      dropSupersededTombstone("vocabulary", word);
+    }
+
     const prev = vocabMap.get(word);
     if (!prev) {
       vocabMap.set(word, { ...v, word });
@@ -183,8 +295,8 @@ export function mergeLearningBackupDataV2(
     }
     const prevReviewTs = parseIsoMs(prev.lastReviewedAt || prev.addedAt);
     const curReviewTs = parseIsoMs(v.lastReviewedAt || v.addedAt);
-    const newer = curReviewTs >= prevReviewTs ? v : prev;
-    const older = curReviewTs >= prevReviewTs ? prev : v;
+    const newer = curReviewTs > prevReviewTs ? v : prev;
+    const older = curReviewTs > prevReviewTs ? prev : v;
     const prevAddedTs = parseIsoMs(prev.addedAt);
     const curAddedTs = parseIsoMs(v.addedAt);
     const earliestAddedAt =
@@ -214,31 +326,45 @@ export function mergeLearningBackupDataV2(
     a.word.localeCompare(b.word)
   );
 
-  // 6. favorites: deduplicate by questionId, keep newer addedAt and non-empty note
+  // 6. favorites: deduplicate by questionId, keep newer updatedAt || addedAt (allows explicit note clear), respect tombstones
   const favMap = new Map<string, CloudBackupDataV2["favorites"][number]>();
   for (const f of [...(cloud.favorites || []), ...(local.favorites || [])]) {
     if (!f?.questionId) continue;
+    const curEffTs = Math.max(parseIsoMs(f.updatedAt), parseIsoMs(f.addedAt));
+    const tombMs = getTombstoneMs("favorites", f.questionId);
+    if (tombMs > 0 && tombMs >= curEffTs) continue;
+    if (tombMs > 0 && curEffTs > tombMs) {
+      dropSupersededTombstone("favorites", f.questionId);
+    }
+
     const prev = favMap.get(f.questionId);
     if (!prev) {
       favMap.set(f.questionId, { ...f });
       continue;
     }
-    const prevTs = parseIsoMs(prev.addedAt);
-    const curTs = parseIsoMs(f.addedAt);
-    const newer = curTs >= prevTs ? f : prev;
-    const older = curTs >= prevTs ? prev : f;
+    const prevEffTs = Math.max(parseIsoMs(prev.updatedAt), parseIsoMs(prev.addedAt));
+    const strictlyNewer = curEffTs !== prevEffTs;
+    const newer = curEffTs >= prevEffTs ? f : prev;
+    const older = curEffTs >= prevEffTs ? prev : f;
+    const resolvedNote = strictlyNewer
+      ? newer.note || ""
+      : (newer.note || "").trim()
+        ? newer.note
+        : older.note || "";
+    const resolvedUpdatedAt = newer.updatedAt || older.updatedAt;
     favMap.set(f.questionId, {
       questionId: f.questionId,
       examId: newer.examId || older.examId || "",
-      note: (newer.note || "").trim() ? newer.note : older.note || "",
+      note: resolvedNote,
       addedAt: newer.addedAt || older.addedAt || "",
+      ...(resolvedUpdatedAt ? { updatedAt: resolvedUpdatedAt } : {}),
     });
   }
   const mergedFavorites = Array.from(favMap.values()).sort((a, b) =>
     a.questionId.localeCompare(b.questionId)
   );
 
-  // 7. highlights: per passageId, deduplicate by lowercased text keeping latest createdAt
+  // 7. highlights: per passageId, deduplicate by lowercased text keeping latest createdAt, respect tombstones
   const mergedHighlights: Record<string, HighlightItem[]> = {};
   const allPassageIds = new Set([
     ...Object.keys(cloud.highlights || {}),
@@ -252,13 +378,21 @@ export function mergeLearningBackupDataV2(
     for (const h of [...cloudList, ...localList]) {
       if (!h || typeof h.text !== "string" || !h.text.trim()) continue;
       const key = h.text.trim().toLowerCase();
+      const tKey = makeHighlightTombstoneKey(passageId, key);
+      const tombMs = getTombstoneMs("highlights", tKey);
+      const createdAt = h.createdAt || 0;
+      if (tombMs > 0 && tombMs >= createdAt) continue;
+      if (tombMs > 0 && createdAt > tombMs) {
+        dropSupersededTombstone("highlights", tKey);
+      }
+
       const prev = byText.get(key);
-      if (!prev || (h.createdAt || 0) >= (prev.createdAt || 0)) {
+      if (!prev || createdAt >= (prev.createdAt || 0)) {
         byText.set(key, {
           id: h.id,
           text: h.text.trim(),
           color: h.color === "green" ? "green" : "yellow",
-          createdAt: h.createdAt || 0,
+          createdAt,
         });
       }
     }
@@ -270,6 +404,8 @@ export function mergeLearningBackupDataV2(
     }
   }
 
+  const finalTombstones = normalizeTombstones(mergedTombstones);
+
   return {
     practiceDrafts: mergedPracticeDrafts,
     examDrafts: mergedExamDrafts,
@@ -278,6 +414,7 @@ export function mergeLearningBackupDataV2(
     vocabulary: mergedVocabulary,
     favorites: mergedFavorites,
     highlights: mergedHighlights,
+    ...(hasAnyTombstones(finalTombstones) ? { tombstones: finalTombstones } : {}),
   };
 }
 
@@ -304,6 +441,18 @@ export async function reconcileLearningState(
         fixedAnswersCount: 0,
         deletedExamsCount: 0,
         summaryText: "未登录状态，已安全保留本地学习记录",
+      };
+    }
+    const expectedUserId = session.user.id;
+    const initialLocalUid = getLastLocalUserId();
+    if (initialLocalUid && initialLocalUid !== expectedUserId) {
+      return {
+        completed: false,
+        hasChanges: false,
+        deletedQuestionsCount: 0,
+        fixedAnswersCount: 0,
+        deletedExamsCount: 0,
+        summaryText: "账号切换中，已安全跳过校对",
       };
     }
 
@@ -422,6 +571,24 @@ export async function reconcileLearningState(
       };
     }
 
+    // Re-verify active session ownership after network awaits to prevent cross-account localStorage clobber (P0-2)
+    const { data: { session: postSession } } = await supabase.auth.getSession();
+    const postLocalUid = getLastLocalUserId();
+    if (
+      !postSession?.user ||
+      postSession.user.id !== expectedUserId ||
+      (postLocalUid && postLocalUid !== expectedUserId)
+    ) {
+      return {
+        completed: false,
+        hasChanges: false,
+        deletedQuestionsCount: 0,
+        fixedAnswersCount: 0,
+        deletedExamsCount: 0,
+        summaryText: "校对期间检测到账号状态变更，已安全中止落盘",
+      };
+    }
+
     // Re-read fresh local state after network calls so concurrent edits during reconcile are preserved
     const workingState = targetState ? state : getLocalState();
     const checkedQIds = new Set([...allQIds, ...Array.from(invalidQIds)]);
@@ -528,21 +695,24 @@ export async function reconcileLearningState(
     // 9. If modified, persist to local storage and throttle silent cloud writeback (max once per hour)
     if (hasChanges) {
       saveLocalState(workingState);
-      try {
-        const now = Date.now();
-        let lastSilentTs = 0;
-        if (typeof window !== "undefined") {
-          lastSilentTs = Number(sessionStorage.getItem("enway_last_silent_backup") || "0");
-        }
-        // At most once every 60 minutes per session to strictly preserve Supabase storage and DB quotas
-        if (now - lastSilentTs > 60 * 60 * 1000) {
-          const uploadRes = await uploadBackupToCloud({ onConflict: "merge" });
-          if (uploadRes.success && typeof window !== "undefined") {
-            sessionStorage.setItem("enway_last_silent_backup", String(now));
+      bumpLocalSyncEpoch(false);
+      if (!isLoginSyncInProgress()) {
+        try {
+          const now = Date.now();
+          let lastSilentTs = 0;
+          if (typeof window !== "undefined") {
+            lastSilentTs = Number(sessionStorage.getItem("enway_last_silent_backup") || "0");
           }
+          // At most once every 60 minutes per session to strictly preserve Supabase storage and DB quotas
+          if (now - lastSilentTs > 60 * 60 * 1000) {
+            const uploadRes = await uploadBackupToCloud({ onConflict: "merge" });
+            if (uploadRes.success && typeof window !== "undefined") {
+              sessionStorage.setItem("enway_last_silent_backup", String(now));
+            }
+          }
+        } catch (err) {
+          console.warn("Silent cloud writeback failed during reconcile:", err);
         }
-      } catch (err) {
-        console.warn("Silent cloud writeback failed during reconcile:", err);
       }
     }
   } catch (err) {

@@ -10,6 +10,7 @@ import {
   clearAllUserSessionArtifacts,
   uploadBackupToCloud,
 } from "@/lib/storage";
+import { runWithHighPriority } from "@/lib/quotaSentinel";
 import { clearPendingSubmissionTasks } from "@/lib/submissionQueue";
 import { useDismiss } from "@/hooks/useDismiss";
 import { Modal } from "@/components/ui/Modal";
@@ -45,6 +46,7 @@ export default function Navbar() {
 
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const isLoggingOutRef = useRef(false);
   const [showMobileUserMenu, setShowMobileUserMenu] = useState(false);
 
   const [activeAnnouncement, setActiveAnnouncement] = useState<SystemAnnouncementRow | null>(null);
@@ -231,9 +233,16 @@ export default function Navbar() {
       } else {
         setUser(null);
         setProfile(null);
-        if (event === "SIGNED_OUT") {
-          clearAllUserSessionArtifacts();
-          clearPendingSubmissionTasks();
+        // On passive SIGNED_OUT (e.g. token expiry / password reset approval), preserve local study state & offline submission queue
+        // so the same user re-logging in recovers seamlessly; explicit logout and cross-account login perform full wipe (P1-5).
+        if (event === "SIGNED_OUT" && typeof window !== "undefined") {
+          try {
+            Object.keys(sessionStorage).forEach((k) => {
+              if (k.startsWith("enway_cached_nav_profile_")) {
+                sessionStorage.removeItem(k);
+              }
+            });
+          } catch {}
         }
       }
     });
@@ -262,16 +271,20 @@ export default function Navbar() {
   };
 
   const handleConfirmLogout = async (backupFirst: boolean) => {
+    if (isLoggingOutRef.current) return;
+    isLoggingOutRef.current = true;
     setIsLoggingOut(true);
     try {
       if (backupFirst) {
-        const uploadRes = await uploadBackupToCloud({ onConflict: "merge" });
+        // Exempt pre-logout backup from Quota Sentinel circuit breaker so unsynced study progress is never stranded (P2-5)
+        const uploadRes = await runWithHighPriority(() =>
+          uploadBackupToCloud({ onConflict: "merge" })
+        );
         if (!uploadRes.success) {
           const confirmForce = window.confirm(
             `⚠️ 学习档案同步至云端未成功（原因: ${uploadRes.error || "网络波动/未完成"}）。\n\n如果此时退出，本终端未同步的学习记录将被清除并可能丢失。\n\n是否仍然强制退出？`
           );
           if (!confirmForce) {
-            setIsLoggingOut(false);
             return;
           }
         }
@@ -294,7 +307,6 @@ export default function Navbar() {
         `⚠️ 登出过程遇到异常（${errMessage}）。是否强制清除本地数据并退出？`
       );
       if (!confirmForce) {
-        setIsLoggingOut(false);
         return;
       }
       cleanupLocalSessionData();
@@ -304,6 +316,7 @@ export default function Navbar() {
       setShowLogoutModal(false);
       router.push("/login");
     } finally {
+      isLoggingOutRef.current = false;
       setIsLoggingOut(false);
     }
   };
