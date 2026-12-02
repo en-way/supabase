@@ -1,6 +1,6 @@
 "use client";
 
-import React, { memo } from "react";
+import React, { memo, useCallback } from "react";
 import type { QuestionRecord } from "@/types/exam";
 import type { normalizeOptions } from "@/lib/storage";
 import { QuestionOptionList } from "@/components/reader/QuestionOptionList";
@@ -46,13 +46,31 @@ export const ExamQuestionCard = memo(function ExamQuestionCard({
   const isQAnswered = Boolean(userAns);
   const isQCorrect = userAns === q.correct_answer;
 
+  const handleCardClick = useCallback(() => {
+    onFocus(idx);
+  }, [onFocus, idx]);
+
+  const handleOptionSelect = useCallback(
+    (key: string) => {
+      onSelectAnswer(q.id, key, idx);
+    },
+    [onSelectAnswer, q.id, idx]
+  );
+
+  const handleRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      setCardRef(q.id, el);
+    },
+    [setCardRef, q.id]
+  );
+
   return (
     <div
-      ref={(el) => setCardRef(q.id, el)}
+      ref={handleRef}
       className={isPrintMode ? "scroll-mt-36" : "scroll-mt-36 cv-auto"}
     >
       <Card
-        onClick={() => onFocus(idx)}
+        onClick={handleCardClick}
         className={`p-5 sm:p-6 transition-[border-color,background-color,box-shadow] duration-150 print-card cursor-pointer ${
           isSubmitted
             ? isQCorrect
@@ -127,7 +145,7 @@ export const ExamQuestionCard = memo(function ExamQuestionCard({
           correctAnswer={q.correct_answer}
           showResult={isSubmitted}
           disabled={isSubmitted || isTimeUp || isPrintMode}
-          onSelect={(key) => onSelectAnswer(q.id, key, idx)}
+          onSelect={handleOptionSelect}
         />
 
         {((isSubmitted && q.explanation) ||

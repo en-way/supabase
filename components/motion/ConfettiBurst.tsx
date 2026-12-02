@@ -20,6 +20,7 @@ export function ConfettiBurst({
     firedRef.current = key;
 
     let cancelled = false;
+    let secondWaveTimer: ReturnType<typeof setTimeout> | null = null;
     import("canvas-confetti")
       .then((mod) => {
         if (cancelled) return;
@@ -32,7 +33,8 @@ export function ConfettiBurst({
           colors,
           disableForReducedMotion: true,
         });
-        setTimeout(() => {
+        secondWaveTimer = setTimeout(() => {
+          secondWaveTimer = null;
           if (cancelled) return;
           confetti({
             particleCount: 55,
@@ -47,6 +49,10 @@ export function ConfettiBurst({
 
     return () => {
       cancelled = true;
+      if (secondWaveTimer !== null) {
+        clearTimeout(secondWaveTimer);
+        secondWaveTimer = null;
+      }
     };
   }, [active, celebrationKey]);
 

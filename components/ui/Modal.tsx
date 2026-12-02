@@ -27,13 +27,16 @@ export function Modal({
   children,
   footer,
 }: ModalProps) {
-  const { mounted, exiting } = useMountTransition(open, 190);
-  useBodyScrollLock(open);
+  const { mounted, exiting } = useMountTransition(open, 200);
+  useBodyScrollLock(mounted);
 
   useEffect(() => {
     if (!open || disableClose) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        onClose();
+      }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
@@ -43,12 +46,14 @@ export function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-modal flex items-center justify-center p-4"
+      className={`fixed inset-0 z-modal flex items-center justify-center p-4 ${
+        exiting ? "pointer-events-none" : ""
+      }`}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className={`fixed inset-0 z-backdrop bg-overlay backdrop-blur-sm transition-opacity duration-200 ${
+        className={`fixed inset-0 z-backdrop bg-overlay transition-opacity duration-200 ${
           exiting ? "opacity-0" : "opacity-100 animate-fade-only"
         }`}
         onClick={() => {

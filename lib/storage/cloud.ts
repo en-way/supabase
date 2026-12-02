@@ -18,6 +18,7 @@ import type {
 } from "@/types/storage";
 import {
   bumpLocalSyncEpoch,
+  flushPendingDrafts,
   getAllPassageHighlights,
   getLastLocalUserId,
   getLastSyncedCloudHash,
@@ -256,6 +257,7 @@ export function buildCloudBackupDataV2(
   state?: LocalLearningState,
   highlights?: Record<string, HighlightItem[]>
 ): CloudBackupDataV2 {
+  if (!state) flushPendingDrafts();
   const targetState = state ?? getLocalState();
   const targetHighlights = normalizeHighlightsMap(highlights ?? getAllPassageHighlights());
 

@@ -1,13 +1,30 @@
 "use client";
 
 import React from "react";
+import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
 import { getActiveMotionLevel } from "@/lib/motionPref";
+
+type ViewTransitionLike = {
+  ready?: Promise<void>;
+  finished?: Promise<void>;
+  skipTransition?: () => void;
+};
+
+let activeViewTransition: ViewTransitionLike | null = null;
 
 export function runViewTransition(
   applyDom: () => void,
   originEvent?: React.MouseEvent<HTMLElement>
 ): void {
+  const commit = () => {
+    try {
+      flushSync(applyDom);
+    } catch {
+      applyDom();
+    }
+  };
+
   if (
     typeof document === "undefined" ||
     getActiveMotionLevel() === "off" ||
@@ -17,18 +34,53 @@ export function runViewTransition(
     return;
   }
 
-  const x = originEvent?.clientX ?? window.innerWidth - 40;
-  const y = originEvent?.clientY ?? 32;
-  document.documentElement.style.setProperty("--theme-x", `${x}px`);
-  document.documentElement.style.setProperty("--theme-y", `${y}px`);
+  // Cancel any in-flight transition cleanly before starting a new one (prevents rapid-click AbortError)
+  if (activeViewTransition) {
+    try {
+      activeViewTransition.skipTransition?.();
+    } catch {}
+    activeViewTransition = null;
+  }
+
+  // Derive ripple center: keyboard Enter/Space produces clientX=0, clientY=0 -> fall back to button center
+  let x = window.innerWidth - 40;
+  let y = 32;
+  if (originEvent) {
+    if (originEvent.clientX !== 0 || originEvent.clientY !== 0) {
+      x = originEvent.clientX;
+      y = originEvent.clientY;
+    } else if (originEvent.currentTarget) {
+      const rect = originEvent.currentTarget.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+  }
+
+  const root = document.documentElement;
+  root.style.setProperty("--theme-x", `${Math.round(x)}px`);
+  root.style.setProperty("--theme-y", `${Math.round(y)}px`);
+  // Disable body/header CSS color transitions during snapshot capture so ::view-transition-new(root) captures final colors at t=0
+  root.classList.add("theme-switching");
 
   try {
-    (
+    const vt = (
       document as Document & {
-        startViewTransition: (cb: () => void) => { finished: Promise<void> };
+        startViewTransition: (cb: () => void) => ViewTransitionLike;
       }
-    ).startViewTransition(applyDom);
+    ).startViewTransition(commit);
+
+    activeViewTransition = vt;
+    vt.ready?.catch(() => {});
+    vt.finished
+      ?.catch(() => {})
+      .finally(() => {
+        if (activeViewTransition === vt) {
+          activeViewTransition = null;
+        }
+        root.classList.remove("theme-switching");
+      });
   } catch {
+    root.classList.remove("theme-switching");
     applyDom();
   }
 }

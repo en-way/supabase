@@ -45,7 +45,7 @@ export function MotionToggle({
             role="radio"
             aria-checked={active}
             onClick={() => applyMotionLevel(opt.value, true)}
-            className={`inline-flex items-center gap-1 rounded-sm font-semibold transition-all duration-200 ease-spring ${
+            className={`inline-flex items-center gap-1 rounded-sm font-semibold transition-[background-color,color,box-shadow] duration-200 ease-spring ${
               compact ? "px-2 py-1 text-[11px]" : "px-2.5 py-1.5 text-xs"
             } ${
               active

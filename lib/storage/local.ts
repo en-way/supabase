@@ -617,9 +617,15 @@ export function savePassageHighlights(passageId: string, items: HighlightItem[])
       }
       if (tombstoneChanged) {
         saveLocalState(state);
+        window.dispatchEvent(
+          new CustomEvent("enway_highlights_updated", { detail: { passageId } })
+        );
         return;
       }
     }
+    window.dispatchEvent(
+      new CustomEvent("enway_highlights_updated", { detail: { passageId } })
+    );
     window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
   } catch {}
 }
@@ -658,6 +664,7 @@ export function clearAllPassageHighlights(emitEvent = false): void {
     }
     keysToRemove.forEach((k) => localStorage.removeItem(k));
     if (emitEvent) {
+      window.dispatchEvent(new CustomEvent("enway_highlights_updated"));
       window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
     }
   } catch {}
@@ -678,6 +685,7 @@ export function replaceAllPassageHighlights(
       }
     }
     if (emitEvent) {
+      window.dispatchEvent(new CustomEvent("enway_highlights_updated"));
       window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
     }
     return true;
@@ -725,6 +733,78 @@ export function isLoginSyncInProgress(): boolean {
   }
 }
 
+// ------------------- In-Memory Write-Through Cache & Debounced Draft Flush -------------------
+let cachedRawStateString: string | null | undefined = undefined;
+let cachedParsedState: LocalLearningState | null = null;
+let pendingDraftState: LocalLearningState | null = null;
+let pendingDraftTimer: ReturnType<typeof setTimeout> | null = null;
+let lifecycleFlushBound = false;
+
+const DRAFT_DEBOUNCE_MS = 300;
+
+function invalidateLocalStateCache(): void {
+  cachedRawStateString = undefined;
+  cachedParsedState = null;
+}
+
+function cancelPendingDraftFlush(): void {
+  if (pendingDraftTimer !== null) {
+    clearTimeout(pendingDraftTimer);
+    pendingDraftTimer = null;
+  }
+  pendingDraftState = null;
+}
+
+function bindLifecycleDraftFlush(): void {
+  if (lifecycleFlushBound || typeof window === "undefined") return;
+  lifecycleFlushBound = true;
+  const flushNow = () => {
+    flushPendingDrafts();
+  };
+  window.addEventListener("pagehide", flushNow);
+  window.addEventListener("beforeunload", flushNow);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      flushNow();
+    }
+  });
+  window.addEventListener("storage", (e: StorageEvent) => {
+    if (e.key === null || e.key === STORAGE_KEY || e.key === SYNC_EPOCH_KEY) {
+      cancelPendingDraftFlush();
+      invalidateLocalStateCache();
+    }
+  });
+}
+
+export function flushPendingDrafts(): void {
+  if (pendingDraftTimer !== null) {
+    clearTimeout(pendingDraftTimer);
+    pendingDraftTimer = null;
+  }
+  if (!pendingDraftState) return;
+  const stateToPersist = pendingDraftState;
+  pendingDraftState = null;
+  saveLocalStateWithMeta(stateToPersist);
+}
+
+function scheduleDebouncedDraftSave(state: LocalLearningState): void {
+  if (typeof window === "undefined") return;
+  bindLifecycleDraftFlush();
+  cachedParsedState = state;
+  pendingDraftState = state;
+  if (pendingDraftTimer !== null) {
+    clearTimeout(pendingDraftTimer);
+  }
+  pendingDraftTimer = setTimeout(() => {
+    pendingDraftTimer = null;
+    const toWrite = pendingDraftState;
+    pendingDraftState = null;
+    if (toWrite) {
+      saveLocalStateWithMeta(toWrite);
+    }
+  }, DRAFT_DEBOUNCE_MS);
+}
+
 export function getLocalState(): LocalLearningState {
   const defaultState: LocalLearningState = {
     mistakes: [],
@@ -737,15 +817,28 @@ export function getLocalState(): LocalLearningState {
   if (typeof window === "undefined") {
     return defaultState;
   }
+  bindLifecycleDraftFlush();
+  if (pendingDraftState !== null) {
+    return pendingDraftState;
+  }
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
+      cachedRawStateString = null;
+      cachedParsedState = null;
       return defaultState;
     }
+    if (raw === cachedRawStateString && cachedParsedState !== null) {
+      return cachedParsedState;
+    }
     const parsed = JSON.parse(raw);
-    return normalizeLearningState(parsed);
+    const normalized = normalizeLearningState(parsed);
+    cachedRawStateString = raw;
+    cachedParsedState = normalized;
+    return normalized;
   } catch (e) {
     console.error("Error reading local state", e);
+    invalidateLocalStateCache();
     return defaultState;
   }
 }
@@ -754,8 +847,14 @@ export function saveLocalStateWithMeta(
   state: LocalLearningState
 ): { ok: boolean; degraded: boolean } {
   if (typeof window === "undefined") return { ok: false, degraded: false };
+  bindLifecycleDraftFlush();
+  // Any immediate write supersedes any older pending debounced draft
+  cancelPendingDraftFlush();
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const serialized = JSON.stringify(state);
+    localStorage.setItem(STORAGE_KEY, serialized);
+    cachedRawStateString = serialized;
+    cachedParsedState = state;
     window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
     return { ok: true, degraded: false };
   } catch (e: unknown) {
@@ -769,11 +868,15 @@ export function saveLocalStateWithMeta(
           examDrafts: {},
           practiceDrafts: {},
         };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(fallbackState));
+        const fallbackSerialized = JSON.stringify(fallbackState);
+        localStorage.setItem(STORAGE_KEY, fallbackSerialized);
+        cachedRawStateString = fallbackSerialized;
+        cachedParsedState = fallbackState;
         window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
         return { ok: true, degraded: true };
       } catch (innerErr) {
         console.error("[Storage] Fatal storage quota exhausted:", innerErr);
+        invalidateLocalStateCache();
         window.dispatchEvent(new CustomEvent("enway_storage_quota_error"));
       }
     }
@@ -809,6 +912,7 @@ export function bumpLocalSyncEpoch(emitEvent = true): number {
 
 export function readRawLocalStateString(): string | null {
   if (typeof window === "undefined") return null;
+  flushPendingDrafts();
   try {
     return localStorage.getItem(STORAGE_KEY);
   } catch {
@@ -818,6 +922,8 @@ export function readRawLocalStateString(): string | null {
 
 export function restoreRawLocalStateString(raw: string | null): void {
   if (typeof window === "undefined") return;
+  cancelPendingDraftFlush();
+  invalidateLocalStateCache();
   try {
     if (raw === null) {
       localStorage.removeItem(STORAGE_KEY);
@@ -841,6 +947,7 @@ export function subscribeLocalState(listener: (state: LocalLearningState) => voi
       e.key === SYNC_EPOCH_KEY ||
       e.key.startsWith(HIGHLIGHTS_STORAGE_PREFIX)
     ) {
+      invalidateLocalStateCache();
       listener(getLocalState());
     }
   };
@@ -1041,8 +1148,12 @@ function isSafeMapKey(key: string): boolean {
 }
 
 // ------------------- Exam Drafts (Auto-Save Resilience) -------------------
-export function saveExamDraft(examId: string, answers: Record<string, string>, remainingSeconds: number, focusedIndex?: number) {
-  if (!isSafeMapKey(examId)) return;
+function buildUpdatedExamDraftState(
+  examId: string,
+  answers: Record<string, string>,
+  remainingSeconds: number,
+  focusedIndex?: number
+): LocalLearningState {
   const state = getLocalState();
   if (!state.examDrafts || typeof state.examDrafts !== "object") {
     state.examDrafts = {};
@@ -1055,7 +1166,29 @@ export function saveExamDraft(examId: string, answers: Record<string, string>, r
     focusedIndex: typeof focusedIndex === "number" ? focusedIndex : 0,
     lastUpdated: new Date().toISOString(),
   };
-  saveLocalState(state);
+  return state;
+}
+
+export function saveExamDraft(
+  examId: string,
+  answers: Record<string, string>,
+  remainingSeconds: number,
+  focusedIndex?: number
+) {
+  if (!isSafeMapKey(examId)) return;
+  saveLocalState(buildUpdatedExamDraftState(examId, answers, remainingSeconds, focusedIndex));
+}
+
+export function saveExamDraftDebounced(
+  examId: string,
+  answers: Record<string, string>,
+  remainingSeconds: number,
+  focusedIndex?: number
+) {
+  if (!isSafeMapKey(examId)) return;
+  scheduleDebouncedDraftSave(
+    buildUpdatedExamDraftState(examId, answers, remainingSeconds, focusedIndex)
+  );
 }
 
 export function getExamDraft(examId: string): ExamDraft | null {
@@ -1078,13 +1211,12 @@ export function clearExamDraft(examId: string) {
 }
 
 // ------------------- Practice Drafts (Smart Practice Resume) -------------------
-export function savePracticeDraft(
+function buildUpdatedPracticeDraftState(
   examId: string,
   answers: Record<string, string>,
   currentIndex: number,
   stats?: { score?: number; correctCount?: number; totalQuestions?: number; answeredCount?: number }
-) {
-  if (!isSafeMapKey(examId)) return;
+): LocalLearningState {
   const state = getLocalState();
   if (!state.practiceDrafts || typeof state.practiceDrafts !== "object") {
     state.practiceDrafts = {};
@@ -1098,7 +1230,27 @@ export function savePracticeDraft(
     ...(stats || {}),
     statsDirty: false,
   };
-  saveLocalState(state);
+  return state;
+}
+
+export function savePracticeDraft(
+  examId: string,
+  answers: Record<string, string>,
+  currentIndex: number,
+  stats?: { score?: number; correctCount?: number; totalQuestions?: number; answeredCount?: number }
+) {
+  if (!isSafeMapKey(examId)) return;
+  saveLocalState(buildUpdatedPracticeDraftState(examId, answers, currentIndex, stats));
+}
+
+export function savePracticeDraftDebounced(
+  examId: string,
+  answers: Record<string, string>,
+  currentIndex: number,
+  stats?: { score?: number; correctCount?: number; totalQuestions?: number; answeredCount?: number }
+) {
+  if (!isSafeMapKey(examId)) return;
+  scheduleDebouncedDraftSave(buildUpdatedPracticeDraftState(examId, answers, currentIndex, stats));
 }
 
 export function getPracticeDraft(examId: string): PracticeDraft | null {
@@ -1188,7 +1340,9 @@ export function clearExamResult(examId: string) {
 
 // ------------------- Clear Local Data & Shared-Device Session Isolation -------------------
 export function clearAllUserSessionArtifacts(): void {
+  cancelPendingDraftFlush();
   clearLocalData("all");
+  invalidateLocalStateCache();
   setLastLocalUserId(null);
   clearResolvedWordCache();
   resetSentinelState(true);
@@ -1229,12 +1383,16 @@ export function clearAllUserSessionArtifacts(): void {
 export function clearLocalData(
   scope: "all" | "mistakes" | "vocab" | "examDrafts" | "practiceDrafts" | "drafts"
 ) {
+  flushPendingDrafts();
   const state = getLocalState();
   const now = new Date().toISOString();
   if (scope === "all") {
     clearAllPassageHighlights(false);
     clearLastSyncedCloudHash();
     saveLocalState({ mistakes: [], vocabulary: [], favorites: [], examResults: {}, examDrafts: {}, practiceDrafts: {} });
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("enway_highlights_updated"));
+    }
     bumpLocalSyncEpoch(true);
   } else if (scope === "mistakes") {
     for (const m of state.mistakes || []) {

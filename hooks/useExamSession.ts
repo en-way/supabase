@@ -4,20 +4,21 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import {
   clearExamDraft,
   clearExamResult,
+  flushPendingDrafts,
   getExamDraft,
   getExamResult,
   getLocalSyncEpoch,
   normalizeOptions,
   recordMistakesBatch,
   saveExamDraft,
+  saveExamDraftDebounced,
   saveExamResult,
-  subscribeLocalState,
   type ExamResult,
 } from "@/lib/storage";
 import { enqueueSubmissionTask } from "@/lib/submissionQueue";
 import { useExamDetail } from "@/hooks/useExamDetail";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
-import { useKeyboardGuard } from "@/hooks/useKeyboardGuard";
+import { useKeyboardGuard, hasActiveModalOrPopover } from "@/hooks/useKeyboardGuard";
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
 
 const DEFAULT_EXAM_DURATION_MINUTES = 75;
@@ -406,7 +407,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     if (!examId || loading || isPrintMode) return;
     syncEpochRef.current = getLocalSyncEpoch();
 
-    const unsubscribe = subscribeLocalState(() => {
+    const handleSyncCheck = () => {
       const latestEpoch = getLocalSyncEpoch();
       if (latestEpoch <= syncEpochRef.current) return;
       syncEpochRef.current = latestEpoch;
@@ -462,8 +463,20 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
         setFocusedIndex(0);
         setRemainingSeconds(defaultDuration);
       }
-    });
-    return unsubscribe;
+    };
+
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key === "enway_local_sync_epoch" || e.key === "enway_learning_state_v1") {
+        handleSyncCheck();
+      }
+    };
+    window.addEventListener("enway_local_state_updated", handleSyncCheck);
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      window.removeEventListener("enway_local_state_updated", handleSyncCheck);
+      window.removeEventListener("storage", handleStorage);
+      flushPendingDrafts();
+    };
   }, [examId, loading, isPrintMode, setRemainingSeconds]);
 
   // 2b. Periodic 5s draft sync
@@ -508,7 +521,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     return () => clearTimeout(timer);
   }, [isPrintMode, loading, exam]);
 
-  const scrollToQuestion = (qId?: string) => {
+  const scrollToQuestion = useCallback((qId?: string) => {
     if (!qId) return;
     const el = questionRefs.current[qId];
     if (!el) return;
@@ -526,28 +539,31 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     }
 
     el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  }, []);
 
-  const handleSelectAnswer = (qId: string, optionKey: string) => {
-    if (latestRef.current.isSubmitted || isPrintMode || latestRef.current.isTimeUp) {
-      return;
-    }
-    triggerHaptic(10);
-    const {
-      answers: curAnswers,
-      remainingSeconds: curSec,
-      focusedIndex: curIdx,
-    } = latestRef.current;
-    const next = {
-      ...curAnswers,
-      [qId]: optionKey,
-    };
-    latestRef.current.answers = next;
-    setAnswers(next);
-    if (examId) {
-      saveExamDraft(examId, next, curSec, curIdx);
-    }
-  };
+  const handleSelectAnswer = useCallback(
+    (qId: string, optionKey: string) => {
+      if (latestRef.current.isSubmitted || isPrintMode || latestRef.current.isTimeUp) {
+        return;
+      }
+      triggerHaptic(10);
+      const {
+        answers: curAnswers,
+        remainingSeconds: curSec,
+        focusedIndex: curIdx,
+      } = latestRef.current;
+      const next = {
+        ...curAnswers,
+        [qId]: optionKey,
+      };
+      latestRef.current.answers = next;
+      setAnswers(next);
+      if (examId) {
+        saveExamDraftDebounced(examId, next, curSec, curIdx);
+      }
+    },
+    [examId, isPrintMode]
+  );
 
   // 4. Keyboard shortcuts (guarded against inputs, IME, and Time-Up lock)
   const keydownRef = useRef({
@@ -586,6 +602,11 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     } = keydownRef.current;
     if (!qs || qs.length === 0) return;
 
+    // Block all exam shortcuts when an external modal/popover (e.g., Navbar Logout Modal or DictionaryPopover) is open
+    if (!isOverlayOpen && hasActiveModalOrPopover()) {
+      return;
+    }
+
     const key = e.key.toUpperCase();
     const currentQ = qs[fIdx];
     const validKeys = currentQ
@@ -593,28 +614,28 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       : ["A", "B", "C", "D"];
 
     if (e.key === "Escape") {
-      setShowShortcutsModal(false);
-      setShowMobileAnswerSheet(false);
-      setShowSubmitReviewSheet(false);
-      setIsZenMode(false);
+      // Layered Escape: close top-most overlay first; only exit Zen mode when no overlays are open
+      if (showShortcutsModal) {
+        setShowShortcutsModal(false);
+      } else if (showSubmitReviewSheet) {
+        setShowSubmitReviewSheet(false);
+      } else if (answerSheetOpen) {
+        setShowMobileAnswerSheet(false);
+      } else if (isZenMode) {
+        setIsZenMode(false);
+      }
       return;
     }
 
     if (e.key === "?" || key === "H") {
-      if (inPrintMode) return;
+      if (inPrintMode || (isOverlayOpen && !showShortcutsModal)) return;
       e.preventDefault();
       setShowShortcutsModal((prev) => !prev);
       return;
     }
 
-    if (key === "Z" && !isOverlayOpen && !inPrintMode) {
-      e.preventDefault();
-      setIsZenMode((prev) => !prev);
-      return;
-    }
-
     if (key === "M" || e.key === "Tab") {
-      if (inPrintMode) return;
+      if (inPrintMode || (isOverlayOpen && !answerSheetOpen)) return;
       e.preventDefault();
       if (!latestRef.current.isTimeUp && (answerSheetOpen || !hasBlockingOverlay)) {
         setShowMobileAnswerSheet((prev) => !prev);
@@ -623,6 +644,12 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     }
 
     if (isOverlayOpen) return;
+
+    if (key === "Z" && !inPrintMode) {
+      e.preventDefault();
+      setIsZenMode((prev) => !prev);
+      return;
+    }
 
     const isNextKey =
       e.key === "ArrowRight" || e.code === "ArrowRight" || e.key === "Right" || key === "K";
@@ -662,7 +689,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       e.preventDefault();
       passageContainerRef.current?.scrollBy({ top: 140, behavior: "smooth" });
     }
-  }, !loading);
+  }, !loading, { allowWhenModalOpen: true });
 
   const activePassageIdRef = useRef(activePassageId);
   activePassageIdRef.current = activePassageId;
@@ -685,8 +712,13 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     if (isCloze && focusedIndex < 20) {
       const timer = setTimeout(() => {
         const blankEl = document.getElementById(`cloze-blank-${focusedIndex + 1}`);
-        if (blankEl) {
-          blankEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        const container = passageContainerRef.current;
+        if (blankEl && container && container.scrollHeight > container.clientHeight) {
+          const cRect = container.getBoundingClientRect();
+          const bRect = blankEl.getBoundingClientRect();
+          const targetTop =
+            container.scrollTop + (bRect.top - cRect.top) - container.clientHeight / 2 + bRect.height / 2;
+          container.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
         }
       }, 50);
       return () => clearTimeout(timer);
@@ -695,16 +727,18 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
 
   useBodyScrollLock(showMobileAnswerSheet || showSubmitReviewSheet || showShortcutsModal);
 
-  const handleBlankClick = (blankNum: number) => {
-    const qIdx = blankNum - 1;
-    if (qIdx >= 0 && qIdx < questions.length) {
-      setFocusedIndex(qIdx);
-      scrollToQuestion(questions[qIdx]?.id);
-      if (mobileTab === "passage") {
-        setMobileTab("questions");
+  const handleBlankClick = useCallback(
+    (blankNum: number) => {
+      const qIdx = blankNum - 1;
+      const qs = latestRef.current.questions;
+      if (qIdx >= 0 && qIdx < qs.length) {
+        setFocusedIndex(qIdx);
+        scrollToQuestion(qs[qIdx]?.id);
+        setMobileTab((prev) => (prev === "passage" ? "questions" : prev));
       }
-    }
-  };
+    },
+    [scrollToQuestion]
+  );
 
   const requestSubmit = () => {
     if (isSubmittingRef.current || isSubmitted) return;
@@ -751,25 +785,28 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     }
   };
 
-  const jumpToQuestionIndex = (idx: number, closeDrawer = false) => {
-    const targetQ = questions[idx];
-    if (!targetQ) return;
-    setReportOnlyMode(false);
-    setFocusedIndex(idx);
-    if (closeDrawer) {
-      setMobileTab("questions");
-      setShowMobileAnswerSheet(false);
-      if (jumpScrollTimerRef.current) {
-        clearTimeout(jumpScrollTimerRef.current);
-      }
-      jumpScrollTimerRef.current = setTimeout(() => {
-        jumpScrollTimerRef.current = null;
+  const jumpToQuestionIndex = useCallback(
+    (idx: number, closeDrawer = false) => {
+      const targetQ = latestRef.current.questions[idx];
+      if (!targetQ) return;
+      setReportOnlyMode(false);
+      setFocusedIndex(idx);
+      if (closeDrawer) {
+        setMobileTab("questions");
+        setShowMobileAnswerSheet(false);
+        if (jumpScrollTimerRef.current) {
+          clearTimeout(jumpScrollTimerRef.current);
+        }
+        jumpScrollTimerRef.current = setTimeout(() => {
+          jumpScrollTimerRef.current = null;
+          scrollToQuestion(targetQ.id);
+        }, 50);
+      } else {
         scrollToQuestion(targetQ.id);
-      }, 50);
-    } else {
-      scrollToQuestion(targetQ.id);
-    }
-  };
+      }
+    },
+    [scrollToQuestion]
+  );
 
   return {
     exam,

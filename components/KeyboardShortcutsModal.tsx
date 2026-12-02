@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { createPortal } from "react-dom";
+import { useMountTransition } from "@/components/motion/useMountTransition";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { Keyboard, X } from "lucide-react";
 
 interface KeyboardShortcutsModalProps {
@@ -12,11 +15,15 @@ export default function KeyboardShortcutsModal({
   isOpen,
   onClose,
 }: KeyboardShortcutsModalProps) {
+  const { mounted, exiting } = useMountTransition(isOpen, 200);
+  useBodyScrollLock(mounted);
+
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.stopPropagation();
         onClose();
       }
     };
@@ -25,7 +32,7 @@ export default function KeyboardShortcutsModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!mounted || typeof document === "undefined") return null;
 
   const shortcutGroups = [
     {
@@ -54,19 +61,31 @@ export default function KeyboardShortcutsModal({
       title: "全局辅助",
       items: [
         { keys: ["?", "H"], desc: "打开本快捷键速查卡" },
-        { keys: ["Esc"], desc: "关闭任何浮层、抽屉或退出专注模式" },
+        { keys: ["Esc"], desc: "逐层关闭当前浮层、抽屉或退出专注模式" },
       ],
     },
   ];
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-modal bg-overlay/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150 overflow-y-auto overscroll-contain"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+      role="dialog"
+      aria-modal="true"
+      aria-label="PC 端键盘快捷键速查"
+      className={`fixed inset-0 z-modal flex items-center justify-center p-4 overflow-y-auto overscroll-contain ${
+        exiting ? "pointer-events-none" : ""
+      }`}
     >
-      <div className="bg-surface rounded-3xl border border-border p-6 shadow-pop w-full max-w-lg max-h-[85dvh] flex flex-col animate-in zoom-in-95 duration-150">
+      <div
+        className={`fixed inset-0 bg-overlay transition-opacity duration-200 ${
+          exiting ? "opacity-0" : "opacity-100 animate-fade-only"
+        }`}
+        onClick={onClose}
+      />
+      <div
+        className={`relative z-modal bg-surface rounded-3xl border border-border p-6 shadow-pop w-full max-w-lg max-h-[85dvh] flex flex-col overflow-hidden ${
+          exiting ? "animate-modal-out" : "animate-modal-in"
+        }`}
+      >
         <div className="flex items-center justify-between pb-4 border-b border-border">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-primary-soft text-primary border border-primary/25">
@@ -80,7 +99,9 @@ export default function KeyboardShortcutsModal({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="关闭快捷键速查"
             className="p-1.5 rounded-full bg-surface-2 text-fg-muted hover:text-fg transition-colors"
           >
             <X className="w-4 h-4" />
@@ -118,15 +139,17 @@ export default function KeyboardShortcutsModal({
         </div>
 
         <div className="pt-3 border-t border-border flex items-center justify-between text-xs text-fg-subtle">
-          <span>提示：输入框聚焦时快捷键自动暂停</span>
+          <span>提示：输入框聚焦或弹窗打开时快捷键自动暂停</span>
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-primary text-primary-fg font-bold shadow-1 hover:opacity-95 transition-opacity"
+            className="px-4 py-1.5 rounded-xl bg-brand text-primary-fg font-bold shadow-brand hover:opacity-95 transition-opacity"
           >
             我知道了 (Esc)
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

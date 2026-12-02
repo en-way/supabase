@@ -21,14 +21,34 @@ export function isEditableKeyboardEvent(e: KeyboardEvent): boolean {
 }
 
 /**
- * Attaches a global keydown listener guarded against inputs, textareas, IME composition, and editable elements.
+ * Detects whether any portaled modal dialog or floating dictionary popover is currently active in the DOM.
+ */
+export function hasActiveModalOrPopover(): boolean {
+  if (typeof document === "undefined") return false;
+  return Boolean(
+    document.querySelector(
+      '[role="dialog"][aria-modal="true"], .dictionary-popover-container'
+    )
+  );
+}
+
+export interface UseKeyboardGuardOptions {
+  /** Allow handler to receive events even while a dialog/popover is mounted (handler must manage overlay state itself). */
+  allowWhenModalOpen?: boolean;
+}
+
+/**
+ * Attaches a global keydown listener guarded against inputs, textareas, IME composition,
+ * editable elements, and (by default) active modal dialogs / dictionary popovers.
  */
 export function useKeyboardGuard(
   handler: (e: KeyboardEvent) => void,
-  enabled = true
+  enabled = true,
+  options: UseKeyboardGuardOptions = {}
 ): void {
   const handlerRef = useRef(handler);
   handlerRef.current = handler;
+  const allowWhenModalOpen = Boolean(options.allowWhenModalOpen);
 
   useEffect(() => {
     if (!enabled) return;
@@ -37,10 +57,13 @@ export function useKeyboardGuard(
       if (isEditableKeyboardEvent(e)) {
         return;
       }
+      if (!allowWhenModalOpen && hasActiveModalOrPopover()) {
+        return;
+      }
       handlerRef.current(e);
     };
 
     window.addEventListener("keydown", listener);
     return () => window.removeEventListener("keydown", listener);
-  }, [enabled]);
+  }, [enabled, allowWhenModalOpen]);
 }

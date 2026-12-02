@@ -3,11 +3,17 @@
 import { useEffect, useState } from "react";
 import { getActiveMotionLevel } from "@/lib/motionPref";
 
-export function useMountTransition(open: boolean, unmountDelayMs = 200): {
+export function useMountTransition(
+  open: boolean,
+  unmountDelayMs = 200,
+  skipExit = false
+): {
   mounted: boolean;
   exiting: boolean;
 } {
   const [mounted, setMounted] = useState(open);
+
+  const instantClose = !open && (skipExit || getActiveMotionLevel() === "off");
 
   useEffect(() => {
     if (open) {
@@ -15,7 +21,7 @@ export function useMountTransition(open: boolean, unmountDelayMs = 200): {
       return;
     }
     if (!mounted) return;
-    if (getActiveMotionLevel() === "off") {
+    if (instantClose) {
       setMounted(false);
       return;
     }
@@ -23,7 +29,11 @@ export function useMountTransition(open: boolean, unmountDelayMs = 200): {
       setMounted(false);
     }, unmountDelayMs);
     return () => clearTimeout(timer);
-  }, [open, mounted, unmountDelayMs]);
+  }, [open, mounted, unmountDelayMs, instantClose]);
+
+  if (instantClose) {
+    return { mounted: false, exiting: false };
+  }
 
   return {
     mounted: open || mounted,

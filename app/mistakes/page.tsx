@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { getActiveMotionLevel } from "@/lib/motionPref";
 import {
@@ -374,15 +375,16 @@ export default function MistakesPage() {
   const handleToggle = (qId: string) => {
     runWithRowExit(qId, () => {
       toggleMistakeMastered(qId);
-      if (sideBySideItem && sideBySideItem.mistake.questionId === qId) {
-        setSideBySideItem({
-          ...sideBySideItem,
+      setSideBySideItem((prev) => {
+        if (!prev || prev.mistake.questionId !== qId) return prev;
+        return {
+          ...prev,
           mistake: {
-            ...sideBySideItem.mistake,
-            isMastered: !sideBySideItem.mistake.isMastered,
+            ...prev.mistake,
+            isMastered: !prev.mistake.isMastered,
           },
-        });
-      }
+        };
+      });
     });
   };
 
@@ -390,9 +392,9 @@ export default function MistakesPage() {
     if (window.confirm("确定将这道错题从错题本中移除吗？")) {
       runWithRowExit(qId, () => {
         removeMistake(qId);
-        if (sideBySideItem && sideBySideItem.mistake.questionId === qId) {
-          setSideBySideItem(null);
-        }
+        setSideBySideItem((prev) =>
+          prev && prev.mistake.questionId === qId ? null : prev
+        );
       });
     }
   };
@@ -412,12 +414,13 @@ export default function MistakesPage() {
     setCongratsId(null);
     runWithRowExit(qId, () => {
       toggleMistakeMastered(qId, true);
-      if (sideBySideItem && sideBySideItem.mistake.questionId === qId) {
-        setSideBySideItem({
-          ...sideBySideItem,
-          mistake: { ...sideBySideItem.mistake, isMastered: true },
-        });
-      }
+      setSideBySideItem((prev) => {
+        if (!prev || prev.mistake.questionId !== qId) return prev;
+        return {
+          ...prev,
+          mistake: { ...prev.mistake, isMastered: true },
+        };
+      });
     });
   };
 
@@ -852,10 +855,18 @@ export default function MistakesPage() {
         </div>
       )}
 
-      {/* Side-by-Side Dual-Pane Review Studio Modal */}
-      {sideBySideItem && (
+      {/* Side-by-Side Dual-Pane Review Studio Modal (Portaled to body) */}
+      {sideBySideItem && typeof document !== "undefined" &&
+        createPortal(
+          (() => {
+            const liveIdx = filteredMistakes.findIndex(
+              (m) => m.questionId === sideBySideItem.mistake.questionId
+            );
+            const displayIndex = liveIdx >= 0 ? liveIdx : Math.min(sideBySideItem.index, Math.max(0, filteredMistakes.length - 1));
+            const totalCount = Math.max(1, filteredMistakes.length);
+            return (
         <div
-          className="fixed inset-0 z-modal bg-overlay/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-modal bg-overlay flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-150"
           role="dialog"
           aria-modal="true"
           aria-label="边看边写错题精研工作台"
@@ -870,7 +881,9 @@ export default function MistakesPage() {
                   <h2 className="text-sm font-bold text-fg flex items-center gap-2">
                     <span>边看边写 · 错题精研工作台</span>
                     <Badge tone="primary" className="font-mono">
-                      第 {sideBySideItem.index + 1} / {filteredMistakes.length} 题
+                      {liveIdx >= 0
+                        ? `第 ${displayIndex + 1} / ${totalCount} 题`
+                        : "已移出当前筛选"}
                     </Badge>
                   </h2>
                   <p className="text-xs text-fg-muted truncate max-w-md">
@@ -908,7 +921,7 @@ export default function MistakesPage() {
                   <button
                     type="button"
                     onClick={() => handleNavigateSideBySide("prev")}
-                    disabled={sideBySideItem.index <= 0}
+                    disabled={filteredMistakes.length <= 1}
                     className="px-2 py-1 text-fg-muted hover:text-fg disabled:opacity-40 rounded-lg hover:bg-surface-2 transition-colors text-xs flex items-center gap-1"
                     title="上一题 (←)"
                   >
@@ -918,7 +931,7 @@ export default function MistakesPage() {
                   <button
                     type="button"
                     onClick={() => handleNavigateSideBySide("next")}
-                    disabled={sideBySideItem.index >= filteredMistakes.length - 1}
+                    disabled={filteredMistakes.length <= 1}
                     className="px-2 py-1 text-fg-muted hover:text-fg disabled:opacity-40 rounded-lg hover:bg-surface-2 transition-colors text-xs flex items-center gap-1"
                     title="下一题 (→)"
                   >
@@ -1149,7 +1162,10 @@ export default function MistakesPage() {
             </div>
           </div>
         </div>
-      )}
+            );
+          })(),
+          document.body
+        )}
     </div>
   );
 }

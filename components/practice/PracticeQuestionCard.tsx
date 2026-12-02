@@ -1,5 +1,6 @@
 "use client";
 
+import { memo, useEffect, useMemo, useState } from "react";
 import type { QuestionRecord } from "@/types/exam";
 import { normalizeOptions } from "@/lib/storage";
 import { QuestionOptionList } from "@/components/reader/QuestionOptionList";
@@ -28,7 +29,7 @@ interface PracticeQuestionCardProps {
   onSaveNote: (noteText: string) => void;
 }
 
-export function PracticeQuestionCard({
+export const PracticeQuestionCard = memo(function PracticeQuestionCard({
   question,
   index,
   hasPassage,
@@ -42,7 +43,12 @@ export function PracticeQuestionCard({
 }: PracticeQuestionCardProps) {
   const isAnswered = Boolean(selectedAnswer);
   const isCorrect = selectedAnswer === question.correct_answer;
-  const opts = normalizeOptions(question.options);
+  const opts = useMemo(() => normalizeOptions(question.options), [question.options]);
+
+  const [draftNote, setDraftNote] = useState(noteValue);
+  useEffect(() => {
+    setDraftNote(noteValue);
+  }, [question.id, noteValue]);
 
   const qTypeLabel =
     question.q_type === "reading_item"
@@ -50,6 +56,12 @@ export function PracticeQuestionCard({
       : question.q_type === "cloze_item"
         ? "完形小题"
         : "客观题";
+
+  const commitNoteIfChanged = () => {
+    if (draftNote !== noteValue) {
+      onSaveNote(draftNote);
+    }
+  };
 
   return (
     <Card className="p-5 sm:p-7 space-y-5">
@@ -149,14 +161,15 @@ export function PracticeQuestionCard({
               <span>个人做题笔记心得：</span>
             </div>
             <input
-              key={question.id}
               type="text"
-              defaultValue={noteValue}
-              onBlur={(e) => onSaveNote(e.target.value)}
+              value={draftNote}
+              onChange={(e) => setDraftNote(e.target.value)}
+              onBlur={commitNoteIfChanged}
               onKeyDown={(e) => {
                 if (e.key === "Escape" || e.key === "Enter") {
                   e.preventDefault();
                   e.stopPropagation();
+                  commitNoteIfChanged();
                   e.currentTarget.blur();
                 }
               }}
@@ -168,4 +181,4 @@ export function PracticeQuestionCard({
       )}
     </Card>
   );
-}
+});

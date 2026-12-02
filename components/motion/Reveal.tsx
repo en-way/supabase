@@ -17,46 +17,59 @@ export function Reveal({
   ...props
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [phase, setPhase] = useState<"hidden" | "entering" | "settled">("hidden");
 
   useEffect(() => {
     if (getActiveMotionLevel() === "off" || typeof IntersectionObserver === "undefined") {
-      setVisible(true);
+      setPhase("settled");
       return;
     }
     const node = ref.current;
     if (!node) {
-      setVisible(true);
+      setPhase("settled");
       return;
     }
+
+    let settleTimer: ReturnType<typeof setTimeout> | null = null;
+    const revealNow = () => {
+      setPhase("entering");
+      settleTimer = setTimeout(() => {
+        settleTimer = null;
+        setPhase("settled");
+      }, Math.max(0, delayMs) + 460);
+    };
+
     const obs = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setVisible(true);
+          revealNow();
           obs.disconnect();
         }
       },
-      { rootMargin: "0px 0px -30px 0px", threshold: 0.05 }
+      { rootMargin: "0px 0px -8px 0px", threshold: 0 }
     );
     obs.observe(node);
-    return () => obs.disconnect();
-  }, []);
+
+    return () => {
+      obs.disconnect();
+      if (settleTimer !== null) clearTimeout(settleTimer);
+    };
+  }, [delayMs]);
+
+  const motionStyle: React.CSSProperties =
+    phase === "settled"
+      ? {}
+      : {
+          transitionProperty: "opacity, transform",
+          transitionDuration: "420ms",
+          transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+          transitionDelay: `${delayMs}ms`,
+          opacity: phase === "entering" ? 1 : 0,
+          transform: phase === "entering" ? "translate3d(0, 0, 0)" : `translate3d(0, ${y}px, 0)`,
+        };
 
   return (
-    <div
-      ref={ref}
-      style={{
-        transitionProperty: "opacity, transform",
-        transitionDuration: "440ms",
-        transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
-        transitionDelay: `${delayMs}ms`,
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translate3d(0, 0, 0)" : `translate3d(0, ${y}px, 0)`,
-        ...style,
-      }}
-      className={className}
-      {...props}
-    >
+    <div ref={ref} style={{ ...motionStyle, ...style }} className={className} {...props}>
       {children}
     </div>
   );

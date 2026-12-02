@@ -14,6 +14,28 @@ export interface UseQuestionSwipeOptions {
   velocityThreshold?: number;
 }
 
+function isEditableOrScrollableHorizontal(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (
+    target.closest("input, textarea, select, [contenteditable='true'], [data-no-swipe='true']")
+  ) {
+    return true;
+  }
+  let node: HTMLElement | null = target;
+  let depth = 0;
+  while (node && depth < 6) {
+    if (node.scrollWidth - node.clientWidth > 8) {
+      const ovX = window.getComputedStyle(node).overflowX;
+      if (ovX === "auto" || ovX === "scroll") {
+        return true;
+      }
+    }
+    node = node.parentElement;
+    depth++;
+  }
+  return false;
+}
+
 /**
  * Zero-rerender 1:1 follow-finger horizontal swipe hook for mobile question switching.
  * Drives GPU transform/opacity via direct DOM ref + requestAnimationFrame (0 React setState per move).
@@ -31,7 +53,10 @@ export function useQuestionSwipe({
   const startRef = useRef<{
     x: number;
     y: number;
-    t: number;
+    lastX: number;
+    lastT: number;
+    prevX: number;
+    prevT: number;
     axis: "none" | "x" | "y";
     lastDx: number;
   } | null>(null);
@@ -57,34 +82,39 @@ export function useQuestionSwipe({
     };
   }, []);
 
-  const handleSwipeTouchStart = useCallback(
-    (e: React.TouchEvent) => {
-      if (stateRef.current.disabled || e.touches.length !== 1) {
-        startRef.current = null;
-        return;
-      }
-      const touch = e.touches[0];
-      if (
-        typeof window !== "undefined" &&
-        (touch.clientX < 25 || touch.clientX > window.innerWidth - 25)
-      ) {
-        startRef.current = null;
-        return;
-      }
-      if (settleTimerRef.current !== null) {
-        clearTimeout(settleTimerRef.current);
-        settleTimerRef.current = null;
-      }
-      startRef.current = {
-        x: touch.clientX,
-        y: touch.clientY,
-        t: performance.now(),
-        axis: "none",
-        lastDx: 0,
-      };
-    },
-    []
-  );
+  const handleSwipeTouchStart = useCallback((e: React.TouchEvent) => {
+    if (stateRef.current.disabled || e.touches.length !== 1) {
+      startRef.current = null;
+      return;
+    }
+    if (isEditableOrScrollableHorizontal(e.target)) {
+      startRef.current = null;
+      return;
+    }
+    const touch = e.touches[0];
+    if (
+      typeof window !== "undefined" &&
+      (touch.clientX < 25 || touch.clientX > window.innerWidth - 25)
+    ) {
+      startRef.current = null;
+      return;
+    }
+    if (settleTimerRef.current !== null) {
+      clearTimeout(settleTimerRef.current);
+      settleTimerRef.current = null;
+    }
+    const now = performance.now();
+    startRef.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+      lastX: touch.clientX,
+      lastT: now,
+      prevX: touch.clientX,
+      prevT: now,
+      axis: "none",
+      lastDx: 0,
+    };
+  }, []);
 
   const handleSwipeTouchMove = useCallback((e: React.TouchEvent) => {
     const st = startRef.current;
@@ -95,6 +125,14 @@ export function useQuestionSwipe({
     }
 
     const touch = e.touches[0];
+    const now = performance.now();
+    if (now - st.lastT >= 12) {
+      st.prevX = st.lastX;
+      st.prevT = st.lastT;
+    }
+    st.lastX = touch.clientX;
+    st.lastT = now;
+
     const dx = touch.clientX - st.x;
     const dy = touch.clientY - st.y;
 
@@ -127,10 +165,10 @@ export function useQuestionSwipe({
       el.style.willChange = "transform, opacity";
       el.style.transition = "none";
       el.style.transform = `translate3d(${visualDx.toFixed(1)}px, 0, 0)`;
-      if (!atEdge) {
-        const opacity = Math.max(0.76, 1 - Math.abs(visualDx) / 520);
-        el.style.opacity = opacity.toFixed(3);
-      }
+      // Always update opacity (reset to 1 at edge so reversing into edge never leaves opacity dimmed)
+      el.style.opacity = atEdge
+        ? "1"
+        : Math.max(0.76, 1 - Math.abs(visualDx) / 520).toFixed(3);
     });
   }, []);
 
@@ -161,26 +199,29 @@ export function useQuestionSwipe({
         rafRef.current = null;
       }
       if (!st || st.axis !== "x") {
-        clearInlineTransform();
         return;
       }
 
       const touch = e.changedTouches[0];
       const dx = touch ? touch.clientX - st.x : st.lastDx;
-      const elapsed = Math.max(16, performance.now() - st.t);
-      const velocity = Math.abs(dx) / elapsed;
+      const now = performance.now();
+      const recentFresh = now - st.lastT <= 100;
+      const dt = Math.max(16, st.lastT - st.prevT);
+      const recentVelocity = recentFresh ? Math.abs(st.lastX - st.prevX) / dt : 0;
       const committed =
-        Math.abs(dx) >= thresholdPx || (Math.abs(dx) >= 28 && velocity >= velocityThreshold);
+        Math.abs(dx) >= thresholdPx ||
+        (Math.abs(dx) >= 28 && recentVelocity >= velocityThreshold);
 
       const { canGoNext: hasNext, canGoPrev: hasPrev, onNext: goNext, onPrev: goPrev } =
         stateRef.current;
 
       if (committed && dx < 0 && hasNext) {
-        clearInlineTransform();
+        // Clear inline styles after React commits the new keyed card to avoid 1-frame snap-back flash
         goNext();
+        requestAnimationFrame(clearInlineTransform);
       } else if (committed && dx > 0 && hasPrev) {
-        clearInlineTransform();
         goPrev();
+        requestAnimationFrame(clearInlineTransform);
       } else {
         snapBack();
       }
@@ -189,12 +230,15 @@ export function useQuestionSwipe({
   );
 
   const handleSwipeTouchCancel = useCallback(() => {
+    const hadAxisX = startRef.current?.axis === "x";
     startRef.current = null;
     if (rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
-    snapBack();
+    if (hadAxisX) {
+      snapBack();
+    }
   }, [snapBack]);
 
   return {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { memo, type RefObject } from "react";
+import React, { memo, useMemo, type RefObject } from "react";
 import type { PassageRecord, QuestionRecord } from "@/types/exam";
 import type { ReaderLineHeight } from "@/hooks/useReaderPrefs";
 import PassageHighlighter from "@/components/PassageHighlighter";
@@ -65,13 +65,36 @@ export const PassageReaderPane = memo(function PassageReaderPane({
   onCycleLineHeight,
   containerRef,
 }: PassageReaderPaneProps) {
-  if (passages.length === 0) return null;
+  const displayPassages = useMemo(() => {
+    if (isPrintMode) return passages;
+    const matched = passages.filter((p) => p.id === activePassageId);
+    return matched.length > 0 ? matched : passages.slice(0, 1);
+  }, [isPrintMode, passages, activePassageId]);
 
-  const displayPassages = isPrintMode
-    ? passages
-    : passages.filter((p) => p.id === activePassageId).length > 0
-      ? passages.filter((p) => p.id === activePassageId)
-      : passages.slice(0, 1);
+  const parsedPassages = useMemo(
+    () =>
+      displayPassages.map((p) => {
+        const isCloze =
+          p.title.includes("Use of English") ||
+          p.title.includes("完型") ||
+          p.content.includes("[1]");
+        const paras = p.content
+          .split(/\n\s*\n/)
+          .filter((x: string) => x.trim().length > 0);
+        const clozeParas = isCloze
+          ? paras.map((paraText) =>
+              paraText.split(/(\[\s*\d+\s*\])/g).map((token) => {
+                const match = token.match(/\[\s*(\d+)\s*\]/);
+                return match ? { blankNum: Number.parseInt(match[1], 10), text: token } : { blankNum: null, text: token };
+              })
+            )
+          : null;
+        return { p, isCloze, clozeParas };
+      }),
+    [displayPassages]
+  );
+
+  if (passages.length === 0) return null;
 
   const showTabs = Boolean(onSelectPassage) && passages.length > 1;
 
@@ -84,7 +107,7 @@ export const PassageReaderPane = memo(function PassageReaderPane({
           ? "h-auto overflow-visible"
           : isZenMode
             ? "overflow-visible lg:overflow-hidden lg:sticky lg:top-16 h-auto lg:h-[calc(100dvh-5.5rem)] min-h-[320px]"
-            : "overflow-visible lg:overflow-hidden lg:sticky lg:top-36 h-auto lg:h-[78vh] min-h-[320px]"
+            : "overflow-visible lg:overflow-hidden lg:sticky lg:top-40 h-auto lg:h-[76vh] min-h-[320px]"
       } print-page transition-colors duration-200`}
     >
       {/* Passage Header: Tabs + Typography Controls */}
@@ -170,15 +193,7 @@ export const PassageReaderPane = memo(function PassageReaderPane({
             : "overflow-visible lg:overflow-y-auto lg:overscroll-contain"
         } select-text text-fg`}
       >
-        {displayPassages.map((p) => {
-          const isCloze =
-            p.title.includes("Use of English") ||
-            p.title.includes("完型") ||
-            p.content.includes("[1]");
-          const paras = p.content
-            .split(/\n\s*\n/)
-            .filter((x: string) => x.trim().length > 0);
-
+        {parsedPassages.map(({ p, isCloze, clozeParas }) => {
           return (
             <div key={p.id} className="space-y-4">
               <div className="flex items-center justify-between pb-2.5 border-b border-border/80">
@@ -194,61 +209,57 @@ export const PassageReaderPane = memo(function PassageReaderPane({
                 style={{ fontSize: `${fontSize}px`, lineHeight: String(lineHeight) }}
                 className="reading-prose text-left select-text text-fg"
               >
-                {isCloze && onBlankClick ? (
+                {isCloze && onBlankClick && clozeParas ? (
                   <div className="space-y-4">
-                    {paras.map((paraText: string, pIdx: number) => {
-                      const tokens = paraText.split(/(\[\s*\d+\s*\])/g);
-                      return (
-                        <p key={pIdx}>
-                          {tokens.map((token: string, tIdx: number) => {
-                            const match = token.match(/\[\s*(\d+)\s*\]/);
-                            if (match) {
-                              const blankNum = Number.parseInt(match[1], 10);
-                              const qIdx = blankNum - 1;
-                              const targetQ = questions[qIdx];
-                              const qId = targetQ?.id;
-                              const userAns = qId ? answers[qId] : undefined;
-                              const isFocused = focusedIndex === qIdx;
-                              const isCorrect =
-                                isSubmitted &&
-                                userAns &&
-                                userAns === targetQ?.correct_answer;
-                              const isWrong =
-                                isSubmitted &&
-                                userAns &&
-                                userAns !== targetQ?.correct_answer;
+                    {clozeParas.map((tokens, pIdx) => (
+                      <p key={pIdx}>
+                        {tokens.map((token, tIdx) => {
+                          if (token.blankNum !== null) {
+                            const blankNum = token.blankNum;
+                            const qIdx = blankNum - 1;
+                            const targetQ = questions[qIdx];
+                            const qId = targetQ?.id;
+                            const userAns = qId ? answers[qId] : undefined;
+                            const isFocused = focusedIndex === qIdx;
+                            const isCorrect =
+                              isSubmitted &&
+                              userAns &&
+                              userAns === targetQ?.correct_answer;
+                            const isWrong =
+                              isSubmitted &&
+                              userAns &&
+                              userAns !== targetQ?.correct_answer;
 
-                              return (
-                                <button
-                                  type="button"
-                                  key={`b-${tIdx}`}
-                                  id={`cloze-blank-${blankNum}`}
-                                  onClick={() => onBlankClick(blankNum)}
-                                  title={`点击定位作答第 ${blankNum} 题`}
-                                  className={`inline-flex items-center justify-center font-mono font-bold mx-1 px-2 py-0.5 rounded-lg text-xs transition-all duration-150 cursor-pointer select-none active:scale-95 ${
-                                    isSubmitted
-                                      ? isCorrect
-                                        ? "bg-success-soft text-success border border-success/50"
-                                        : isWrong
-                                          ? "bg-danger-soft text-danger border border-danger/50"
-                                          : "bg-surface-2 text-fg-subtle border border-border"
-                                      : isFocused
-                                        ? "bg-primary text-primary-fg ring-2 ring-primary/40 shadow-1"
-                                        : userAns
-                                          ? "bg-primary-soft text-primary border border-primary/30"
-                                          : "bg-surface-2 text-fg-muted border border-border hover:border-primary/50"
-                                  }`}
-                                >
-                                  [{blankNum}
-                                  {userAns ? `: ${userAns}` : ""}]
-                                </button>
-                              );
-                            }
-                            return <span key={`t-${tIdx}`}>{token}</span>;
-                          })}
-                        </p>
-                      );
-                    })}
+                            return (
+                              <button
+                                type="button"
+                                key={`b-${tIdx}`}
+                                id={`cloze-blank-${blankNum}`}
+                                onClick={() => onBlankClick(blankNum)}
+                                title={`点击定位作答第 ${blankNum} 题`}
+                                className={`inline-flex items-center justify-center font-mono font-bold mx-1 px-2 py-0.5 rounded-lg text-xs transition-[transform,background-color,border-color,color,box-shadow] duration-150 cursor-pointer select-none active:scale-95 ${
+                                  isSubmitted
+                                    ? isCorrect
+                                      ? "bg-success-soft text-success border border-success/50"
+                                      : isWrong
+                                        ? "bg-danger-soft text-danger border border-danger/50"
+                                        : "bg-surface-2 text-fg-subtle border border-border"
+                                    : isFocused
+                                      ? "bg-primary text-primary-fg ring-2 ring-primary/40 shadow-1"
+                                      : userAns
+                                        ? "bg-primary-soft text-primary border border-primary/30"
+                                        : "bg-surface-2 text-fg-muted border border-border hover:border-primary/50"
+                                }`}
+                              >
+                                [{blankNum}
+                                {userAns ? `: ${userAns}` : ""}]
+                              </button>
+                            );
+                          }
+                          return <span key={`t-${tIdx}`}>{token.text}</span>;
+                        })}
+                      </p>
+                    ))}
                   </div>
                 ) : (
                   <PassageHighlighter

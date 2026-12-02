@@ -45,7 +45,14 @@ export function Button({
   const handlePointerDown = useCallback(
     (e: React.PointerEvent<HTMLButtonElement>) => {
       onPointerDown?.(e);
-      if (disabled || loading || getActiveMotionLevel() === "off") return;
+      if (
+        disabled ||
+        loading ||
+        e.button !== 0 ||
+        getActiveMotionLevel() !== "full"
+      ) {
+        return;
+      }
       const btn = e.currentTarget;
       const rect = btn.getBoundingClientRect();
       const sizePx = Math.max(rect.width, rect.height);
@@ -58,11 +65,16 @@ export function Button({
       span.style.height = `${sizePx}px`;
       btn.appendChild(span);
 
+      let timerId: ReturnType<typeof setTimeout> | null = null;
       const cleanup = () => {
+        if (timerId !== null) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
         if (span.parentNode) span.parentNode.removeChild(span);
       };
       span.addEventListener("animationend", cleanup, { once: true });
-      setTimeout(cleanup, 560);
+      timerId = setTimeout(cleanup, 560);
     },
     [disabled, loading, onPointerDown]
   );

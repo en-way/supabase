@@ -11,7 +11,18 @@ export default function MobileTabBar() {
   const [unmasteredCount, setUnmasteredCount] = useState<number>(0);
   const [vocabCount, setVocabCount] = useState<number>(0);
 
+  const isLoginPage =
+    pathname === "/login" || pathname === "/login/" || Boolean(pathname?.startsWith("/login"));
+  const isExamPage =
+    pathname === "/exam" || pathname === "/exam/" || Boolean(pathname?.startsWith("/exam"));
+  const isPracticePage =
+    pathname === "/practice" ||
+    pathname === "/practice/" ||
+    Boolean(pathname?.startsWith("/practice"));
+  const isHidden = isLoginPage || isExamPage || isPracticePage;
+
   useEffect(() => {
+    if (isHidden) return;
     const applyCounts = (state: LocalLearningState) => {
       try {
         const unmastered = (state.mistakes || []).filter((m) => !m.isMastered).length;
@@ -22,16 +33,9 @@ export default function MobileTabBar() {
 
     applyCounts(getLocalState());
     return subscribeLocalState(applyCounts);
-  }, [pathname]);
+  }, [isHidden]);
 
-  const isLoginPage =
-    pathname === "/login" || pathname === "/login/" || pathname?.startsWith("/login");
-  const isExamPage =
-    pathname === "/exam" || pathname === "/exam/" || pathname?.startsWith("/exam");
-  const isPracticePage =
-    pathname === "/practice" || pathname === "/practice/" || pathname?.startsWith("/practice");
-
-  if (isLoginPage || isExamPage || isPracticePage) {
+  if (isHidden) {
     return null;
   }
 
@@ -48,7 +52,7 @@ export default function MobileTabBar() {
       name: "错题集",
       href: "/mistakes",
       icon: AlertCircle,
-      isActive: pathname.startsWith("/mistakes"),
+      isActive: Boolean(pathname?.startsWith("/mistakes")),
       badge: unmasteredCount > 0 ? (unmasteredCount > 99 ? "99+" : unmasteredCount) : null,
       badgeClass: "bg-danger text-primary-fg",
     },
@@ -56,7 +60,7 @@ export default function MobileTabBar() {
       name: "生词库",
       href: "/vocabulary",
       icon: Bookmark,
-      isActive: pathname.startsWith("/vocabulary"),
+      isActive: Boolean(pathname?.startsWith("/vocabulary")),
       badge: vocabCount > 0 ? (vocabCount > 99 ? "99+" : vocabCount) : null,
       badgeClass: "bg-primary text-primary-fg",
     },
@@ -64,7 +68,7 @@ export default function MobileTabBar() {
       name: "我的",
       href: "/profile",
       icon: User,
-      isActive: pathname.startsWith("/profile") || pathname.startsWith("/admin"),
+      isActive: Boolean(pathname?.startsWith("/profile") || pathname?.startsWith("/admin")),
       badge: null as string | number | null,
       badgeClass: "",
     },

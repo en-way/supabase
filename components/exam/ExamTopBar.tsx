@@ -52,11 +52,11 @@ function ExamTimerBadge({
   const remainingSeconds = useExamRemainingSeconds(timerStore);
   return (
     <div
-      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono tabular-nums text-xs sm:text-sm font-bold border transition-colors duration-200 ${
+      className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono tabular-nums text-xs sm:text-sm font-bold border transition-colors duration-200 ${
         isTimeUp
           ? "bg-danger-soft border-danger/50 text-danger"
           : remainingSeconds <= 300
-            ? "bg-danger-soft border-danger/50 text-danger animate-pulse-ring"
+            ? "bg-danger-soft border-danger/50 text-danger pulse-ring-gpu"
             : remainingSeconds <= 600
               ? "bg-warning-soft border-warning/45 text-warning"
               : "bg-surface-2 border-border text-fg"
@@ -89,15 +89,15 @@ export function ExamTopBar({
     totalQuestions > 0 ? Math.min(100, Math.round((answeredCount / totalQuestions) * 100)) : 0;
 
   return (
-    <div className="relative overflow-hidden lg:sticky lg:top-16 lg:z-sticky bg-surface/95 backdrop-blur-xl border border-border p-3.5 sm:px-6 rounded-2xl shadow-card flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 no-print transition-colors duration-200">
+    <div className="relative overflow-hidden lg:sticky lg:top-16 lg:z-sticky bg-surface/95 backdrop-blur-sm sm:backdrop-blur-md border border-border p-3.5 sm:px-6 rounded-2xl shadow-card flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 no-print transition-colors duration-200">
       {!isPrintMode && (
         <div
           aria-hidden="true"
           className="absolute bottom-0 left-0 right-0 h-[3px] bg-surface-3/70"
         >
           <div
-            className="h-full bg-brand transition-all duration-300 ease-spring"
-            style={{ width: `${examProgressPct}%` }}
+            className="h-full w-full origin-left bg-brand transition-transform duration-300 ease-spring will-change-transform"
+            style={{ transform: `scaleX(${examProgressPct / 100})` }}
           />
         </div>
       )}

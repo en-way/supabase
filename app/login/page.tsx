@@ -68,7 +68,7 @@ export default function LoginPage() {
   }, []);
 
   const handleToggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const next = !isDark;
+    const next = !document.documentElement.classList.contains("dark");
     toggleThemeWithTransition(
       next,
       (dark) => {
@@ -476,7 +476,7 @@ export default function LoginPage() {
         <div className="relative bg-brand text-primary-fg p-7 sm:p-9 flex flex-col justify-between overflow-hidden">
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-brand-wide opacity-90 bg-[length:200%_200%] animate-gradient-pan decor-loop"
+            className="absolute inset-0 bg-brand-wide opacity-92"
           />
           <div className="relative z-10 space-y-6">
             <div className="inline-flex items-center gap-2.5">

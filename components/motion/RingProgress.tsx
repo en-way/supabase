@@ -35,7 +35,8 @@ export function RingProgress({
   className = "",
   children,
 }: RingProgressProps) {
-  const gradId = useId();
+  const rawId = useId();
+  const gradId = `enway-ring-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const safeMax = max > 0 ? max : 100;
   const pct = Math.max(0, Math.min(100, (value / safeMax) * 100));
   const [renderedPct, setRenderedPct] = useState<number>(0);
@@ -45,10 +46,16 @@ export function RingProgress({
       setRenderedPct(pct);
       return;
     }
-    const raf = window.requestAnimationFrame(() => {
-      setRenderedPct(pct);
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        setRenderedPct(pct);
+      });
     });
-    return () => window.cancelAnimationFrame(raf);
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
   }, [pct]);
 
   const radius = (size - strokeWidth) / 2;

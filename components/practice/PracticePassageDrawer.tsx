@@ -1,13 +1,14 @@
 "use client";
 
 import type React from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { PassageRecord } from "@/types/exam";
 import type { ReaderLineHeight } from "@/hooks/useReaderPrefs";
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
 import { useResizableSheet } from "@/hooks/useResizableSheet";
 import { useMountTransition } from "@/components/motion/useMountTransition";
+import PassageHighlighter from "@/components/PassageHighlighter";
 import { Button } from "@/components/ui/Button";
 import { BookOpen, Maximize2, Minimize2, ZoomIn, ZoomOut } from "lucide-react";
 
@@ -30,7 +31,6 @@ export function PracticePassageDrawer({
   lineHeight,
   onUpdateFontSize,
 }: PracticePassageDrawerProps) {
-  const { mounted, exiting } = useMountTransition(open && Boolean(passage), 230);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const scrollPosRef = useRef<Record<string, number>>({});
@@ -40,9 +40,11 @@ export function PracticePassageDrawer({
 
   const {
     panelRef,
+    footerRef,
     backdropRef,
     heightVh,
     isExpanded,
+    skipExit,
     toggleExpand,
     handlePointerDown,
     handlePointerMove,
@@ -61,6 +63,12 @@ export function PracticePassageDrawer({
     onHaptic: () => triggerHaptic(8),
   });
 
+  const { mounted, exiting } = useMountTransition(
+    open && Boolean(passage),
+    220,
+    skipExit
+  );
+
   useEffect(() => {
     if (open && activePassage?.id) {
       const timer = setTimeout(() => {
@@ -74,22 +82,6 @@ export function PracticePassageDrawer({
     }
   }, [open, activePassage?.id]);
 
-  const paras = useMemo(() => {
-    if (!activePassage?.content) return [];
-    return activePassage.content
-      .split(/\n\s*\n/)
-      .filter((x: string) => x.trim().length > 0);
-  }, [activePassage?.content]);
-
-  const isCloze = useMemo(() => {
-    if (!activePassage) return false;
-    return Boolean(
-      activePassage.title?.includes("Use of English") ||
-        activePassage.title?.includes("完型") ||
-        activePassage.content.includes("[1]")
-    );
-  }, [activePassage]);
-
   if (!mounted || !activePassage || typeof document === "undefined") return null;
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
@@ -101,14 +93,16 @@ export function PracticePassageDrawer({
 
   return createPortal(
     <div
-      className="lg:hidden fixed inset-0 z-modal flex flex-col justify-end"
+      className={`lg:hidden fixed inset-0 z-modal flex flex-col justify-end ${
+        exiting ? "pointer-events-none" : ""
+      }`}
       role="dialog"
       aria-modal="true"
       aria-label="速查阅读材料"
     >
       <div
         ref={backdropRef}
-        className={`fixed inset-0 bg-overlay backdrop-blur-sm transition-opacity duration-200 ${
+        className={`fixed inset-0 bg-overlay transition-opacity duration-200 ${
           exiting ? "opacity-0" : "opacity-100 animate-fade-only"
         }`}
         onClick={onClose}
@@ -134,7 +128,7 @@ export function PracticePassageDrawer({
           <div className="flex flex-col items-center mb-2">
             <div className="w-12 h-1.5 bg-border-strong/75 rounded-full" />
             <span className="text-[10px] text-fg-subtle mt-1">
-              上下拖动调高 · 双击切换半屏/全屏
+              上下拖动调高 · 双击切换半屏/全屏 · 双击查词/划选高亮
             </span>
           </div>
           <div className="flex items-center justify-between pb-2 border-b border-border gap-2">
@@ -181,7 +175,7 @@ export function PracticePassageDrawer({
           </div>
         </div>
 
-        {/* Scrollable Passage Content (pull-down at scrollTop=0 also drags drawer) */}
+        {/* Scrollable Passage Content with PassageHighlighter (supports highlights & dictionary lookup) */}
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
@@ -190,22 +184,13 @@ export function PracticePassageDrawer({
           onTouchEnd={handleScrollTouchEnd}
           onTouchCancel={handleScrollTouchEnd}
           style={{ fontSize: `${fontSize}px`, lineHeight: String(lineHeight) }}
-          className="flex-1 overflow-y-auto overscroll-contain px-5 py-3 reading-prose text-fg"
+          className="flex-1 overflow-y-auto overscroll-contain px-5 py-3 reading-prose text-fg select-text"
         >
-          {paras.length <= 1 ? (
-            <div className="whitespace-pre-line">{activePassage.content}</div>
-          ) : (
-            paras.map((paraText: string, pIdx: number) => (
-              <div key={pIdx} className="mb-4 text-left">
-                {!isCloze && (
-                  <span className="inline-flex items-center justify-center select-none text-[10px] font-mono font-bold text-fg-subtle bg-surface-2 border border-border rounded px-1.5 py-0.5 mr-2 align-middle">
-                    P{pIdx + 1}
-                  </span>
-                )}
-                <span className="align-middle">{paraText.trim()}</span>
-              </div>
-            ))
-          )}
+          <PassageHighlighter
+            passageId={activePassage.id}
+            content={activePassage.content}
+            className="text-left"
+          />
         </div>
 
         {showBackToTop && (
@@ -220,7 +205,10 @@ export function PracticePassageDrawer({
           </button>
         )}
 
-        <div className="px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-border flex justify-center shrink-0 bg-surface">
+        <div
+          ref={footerRef}
+          className="px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-border flex justify-center shrink-0 bg-surface"
+        >
           <Button size="sm" className="w-full max-w-[240px]" onClick={onClose}>
             返回作答（第 {currentIndex + 1} 题）
           </Button>

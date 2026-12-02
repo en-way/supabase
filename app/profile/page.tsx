@@ -385,7 +385,7 @@ export default function ProfilePage() {
     if (savingNickRef.current || !profile || !nicknameInput.trim()) return;
     savingNickRef.current = true;
     try {
-      const nextNick = nicknameInput.trim();
+      const nextNick = nicknameInput.trim().slice(0, 32);
       const { error } = await supabase
         .from("profiles")
         .update({ nickname: nextNick, updated_at: new Date().toISOString() })
@@ -740,6 +740,7 @@ export default function ProfilePage() {
                     <Input
                       compact
                       type="text"
+                      maxLength={32}
                       value={nicknameInput}
                       onChange={(e) => setNicknameInput(e.target.value)}
                       className="h-8 text-xs font-bold w-36 bg-surface text-fg"

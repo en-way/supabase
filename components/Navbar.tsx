@@ -72,7 +72,7 @@ export default function Navbar() {
   }, []);
 
   const toggleTheme = (e?: React.MouseEvent<HTMLElement>) => {
-    const nextIsDark = !isDark;
+    const nextIsDark = !document.documentElement.classList.contains("dark");
     toggleThemeWithTransition(
       nextIsDark,
       (dark) => {
@@ -383,13 +383,17 @@ export default function Navbar() {
   return (
     <>
       <AnnouncementBanner externalData={activeAnnouncement} />
-      <header className="sticky top-0 z-nav w-full border-b border-border bg-surface/92 sm:bg-surface/85 backdrop-blur-sm sm:backdrop-blur-lg transition-colors duration-200">
+      <header className="sticky top-0 z-nav w-full border-b border-border transition-colors duration-200">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-surface/92 sm:bg-surface/85 backdrop-blur-sm sm:backdrop-blur-lg pointer-events-none"
+        />
         <div aria-hidden="true" className="absolute bottom-0 inset-x-0 h-[2px] bg-brand-wide opacity-55 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
           {/* Brand Logo + Desktop Nav */}
           <div className="flex items-center gap-7">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-lg bg-brand text-primary-fg flex items-center justify-center font-bold shadow-brand group-hover:scale-105 group-hover:shadow-brand-lg transition-all duration-200 ease-spring">
+              <div className="w-9 h-9 rounded-lg bg-brand text-primary-fg flex items-center justify-center font-bold shadow-brand group-hover:scale-105 group-hover:shadow-brand-lg transition-[transform,box-shadow] duration-200 ease-spring">
                 <BookOpen className="w-4 h-4" />
               </div>
               <div className="flex flex-col">
@@ -409,8 +413,11 @@ export default function Navbar() {
               {navPill && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-1 bottom-1 rounded-md bg-brand shadow-brand pointer-events-none transition-all duration-300 ease-spring"
-                  style={{ left: navPill.left, width: navPill.width }}
+                  className="absolute top-1 bottom-1 left-0 rounded-md bg-brand shadow-brand pointer-events-none transition-[transform,width] duration-300 ease-spring will-change-transform"
+                  style={{
+                    width: navPill.width,
+                    transform: `translate3d(${navPill.left}px, 0, 0)`,
+                  }}
                 />
               )}
               <Link

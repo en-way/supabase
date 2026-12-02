@@ -32,10 +32,10 @@ export function ExamSubmitReviewSheet({
   onJumpToQuestion,
   onConfirmSubmit,
 }: ExamSubmitReviewSheetProps) {
-  const { mounted, exiting } = useMountTransition(open, 210);
   const {
     panelRef,
     backdropRef,
+    skipExit,
     handleDrawerTouchStart,
     handleDrawerTouchMove,
     handleDrawerTouchEnd,
@@ -44,6 +44,7 @@ export function ExamSubmitReviewSheet({
     open,
     onDismissHaptic: () => triggerHaptic(8),
   });
+  const { mounted, exiting } = useMountTransition(open, 210, skipExit);
 
   if (!mounted || typeof document === "undefined") return null;
 
@@ -51,14 +52,16 @@ export function ExamSubmitReviewSheet({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-modal flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className={`fixed inset-0 z-modal flex items-end sm:items-center justify-center p-0 sm:p-4 ${
+        exiting ? "pointer-events-none" : ""
+      }`}
       role="dialog"
       aria-modal="true"
       aria-label="考卷作答核验与交卷"
     >
       <div
         ref={backdropRef}
-        className={`fixed inset-0 bg-overlay backdrop-blur-sm transition-opacity duration-200 ${
+        className={`fixed inset-0 bg-overlay transition-opacity duration-200 ${
           exiting ? "opacity-0" : "opacity-100 animate-fade-only"
         }`}
         onClick={onClose}
@@ -74,7 +77,7 @@ export function ExamSubmitReviewSheet({
           onTouchMove={handleDrawerTouchMove}
           onTouchEnd={(e) => handleDrawerTouchEnd(e, onClose)}
           onTouchCancel={handleDrawerTouchCancel}
-          className="touch-none select-none cursor-grab active:cursor-grabbing pb-3.5 border-b border-border shrink-0"
+          className="touch-none select-none cursor-grab active:cursor-grabbing sm:cursor-default pb-3.5 border-b border-border shrink-0"
         >
           <div className="w-12 h-1.5 bg-border rounded-full mx-auto mb-2.5 sm:hidden" />
           <div className="flex items-center justify-between">

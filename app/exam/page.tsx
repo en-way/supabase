@@ -142,6 +142,16 @@ function ExamContent() {
     [questionRefs]
   );
 
+  const handleInlineSheetJump = useCallback(
+    (idx: number) => jumpToQuestionIndex(idx, false),
+    [jumpToQuestionIndex]
+  );
+
+  const handleDrawerSheetJump = useCallback(
+    (idx: number) => jumpToQuestionIndex(idx, true),
+    [jumpToQuestionIndex]
+  );
+
   if (loading) {
     return (
       <div className="py-24 flex flex-col items-center justify-center gap-3 text-fg-muted">
@@ -261,7 +271,7 @@ function ExamContent() {
           answers={answers}
           activeIndex={focusedIndex}
           showCorrectness={isSubmitted}
-          onJump={(idx) => jumpToQuestionIndex(idx, false)}
+          onJump={handleInlineSheetJump}
           buttonSize="compact"
         />
       </Card>
@@ -479,7 +489,7 @@ function ExamContent() {
         isSubmitted={isSubmitted}
         isTimeUp={isTimeUp}
         answeredCount={answeredCount}
-        onJump={(idx) => jumpToQuestionIndex(idx, true)}
+        onJump={handleDrawerSheetJump}
         onScrollToFirstUnanswered={scrollToFirstUnanswered}
         onSubmitNow={() => {
           setShowMobileAnswerSheet(false);

@@ -32,12 +32,10 @@ export function BottomSheet({
   lockScroll = true,
   onDismissHaptic,
 }: BottomSheetProps) {
-  const { mounted, exiting } = useMountTransition(open, 210);
-  useBodyScrollLock(open && lockScroll);
-
   const {
     panelRef,
     backdropRef,
+    skipExit,
     handleDrawerTouchStart,
     handleDrawerTouchMove,
     handleDrawerTouchEnd,
@@ -47,10 +45,16 @@ export function BottomSheet({
     onDismissHaptic,
   });
 
+  const { mounted, exiting } = useMountTransition(open, 210, skipExit);
+  useBodyScrollLock(mounted && lockScroll);
+
   useEffect(() => {
     if (!open) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        onClose();
+      }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
@@ -60,13 +64,15 @@ export function BottomSheet({
 
   return createPortal(
     <div
-      className={`fixed inset-0 ${zIndexClass} flex items-end sm:items-center justify-center sm:p-4`}
+      className={`fixed inset-0 ${zIndexClass} flex items-end sm:items-center justify-center sm:p-4 ${
+        exiting ? "pointer-events-none" : ""
+      }`}
       role="dialog"
       aria-modal="true"
     >
       <div
         ref={backdropRef}
-        className={`fixed inset-0 bg-overlay backdrop-blur-sm transition-opacity duration-200 ${
+        className={`fixed inset-0 bg-overlay transition-opacity duration-200 ${
           exiting ? "opacity-0" : "opacity-100 animate-fade-only"
         }`}
         onClick={onClose}
@@ -83,7 +89,7 @@ export function BottomSheet({
           onTouchMove={handleDrawerTouchMove}
           onTouchEnd={(e) => handleDrawerTouchEnd(e, onClose)}
           onTouchCancel={handleDrawerTouchCancel}
-          className="shrink-0 pt-2.5 pb-3 px-4 border-b border-border bg-surface touch-none select-none cursor-grab active:cursor-grabbing"
+          className="shrink-0 pt-2.5 pb-3 px-4 border-b border-border bg-surface touch-none select-none cursor-grab active:cursor-grabbing sm:cursor-default"
         >
           <div className="w-10 h-1 rounded-full bg-border-strong mx-auto mb-2.5 sm:hidden" />
           <div className="flex items-center justify-between gap-3">

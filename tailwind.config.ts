@@ -44,8 +44,10 @@ const enwayAnimatePlugin = plugin(({ addUtilities, addBase }) => {
     ".fade-out": { "--enway-exit-opacity": "0" },
     ".zoom-in-95": { "--enway-enter-scale": "0.95" },
     ".zoom-out-95": { "--enway-exit-scale": "0.95" },
+    ".slide-in-from-top": { "--enway-enter-translate-y": "-0.5rem" },
     ".slide-in-from-top-2": { "--enway-enter-translate-y": "-0.5rem" },
     ".slide-in-from-top-3": { "--enway-enter-translate-y": "-0.75rem" },
+    ".slide-in-from-top-4": { "--enway-enter-translate-y": "-1rem" },
     ".slide-in-from-bottom-2": { "--enway-enter-translate-y": "0.5rem" },
     ".slide-in-from-bottom-3": { "--enway-enter-translate-y": "0.75rem" },
     ".slide-in-from-bottom-4": { "--enway-enter-translate-y": "1rem" },
@@ -237,11 +239,6 @@ const config: Config = {
           "70%": { transform: "translateX(-3px)" },
           "88%": { transform: "translateX(2px)" },
         },
-        "pulse-ring": {
-          "0%": { boxShadow: "0 0 0 0 rgb(var(--danger) / 0.45)" },
-          "70%": { boxShadow: "0 0 0 9px rgb(var(--danger) / 0)" },
-          "100%": { boxShadow: "0 0 0 0 rgb(var(--danger) / 0)" },
-        },
         "float-slow": {
           "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
           "50%": { transform: "translate3d(14px, -18px, 0) scale(1.06)" },
@@ -249,10 +246,6 @@ const config: Config = {
         "float-slow-alt": {
           "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
           "50%": { transform: "translate3d(-16px, 14px, 0) scale(0.95)" },
-        },
-        "gradient-pan": {
-          "0%, 100%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
         },
         "progress-grow": {
           "0%": { transform: "scaleX(0)" },
@@ -279,10 +272,8 @@ const config: Config = {
         pop: "pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards",
         "nudge-correct": "nudge-correct 380ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards",
         shake: "shake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) backwards",
-        "pulse-ring": "pulse-ring 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite",
         "float-slow": "float-slow 12s ease-in-out infinite",
         "float-slow-alt": "float-slow-alt 15s ease-in-out infinite",
-        "gradient-pan": "gradient-pan 8s ease infinite",
         "progress-grow": "progress-grow 650ms cubic-bezier(0.16, 1, 0.3, 1) backwards",
         "badge-bounce": "badge-bounce 560ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards",
       },

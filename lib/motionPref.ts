@@ -42,25 +42,30 @@ export function getActiveMotionLevel(): MotionLevel {
   return resolveMotionLevel();
 }
 
+export function isValidMotionLevel(value: string | null | undefined): value is MotionLevel {
+  return value === "full" || value === "lite" || value === "off";
+}
+
 export function applyMotionLevel(level: MotionLevel, persist = true): void {
+  const safeLevel: MotionLevel = isValidMotionLevel(level) ? level : "full";
   if (typeof document !== "undefined") {
-    document.documentElement.dataset.motion = level;
+    document.documentElement.dataset.motion = safeLevel;
   }
   if (persist && typeof window !== "undefined") {
     try {
-      localStorage.setItem(MOTION_STORAGE_KEY, level);
+      localStorage.setItem(MOTION_STORAGE_KEY, safeLevel);
     } catch {}
   }
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent(MOTION_EVENT_NAME, { detail: { level } }));
+    window.dispatchEvent(new CustomEvent(MOTION_EVENT_NAME, { detail: { level: safeLevel } }));
   }
 }
 
 export function subscribeMotionLevel(listener: (level: MotionLevel) => void): () => void {
   if (typeof window === "undefined") return () => {};
   const handleCustom = (e: Event) => {
-    const detailLevel = (e as CustomEvent<{ level?: MotionLevel }>).detail?.level;
-    listener(detailLevel ?? getActiveMotionLevel());
+    const detailLevel = (e as CustomEvent<{ level?: string }>).detail?.level;
+    listener(isValidMotionLevel(detailLevel) ? detailLevel : getActiveMotionLevel());
   };
   const handleStorage = (e: StorageEvent) => {
     if (e.key === null || e.key === MOTION_STORAGE_KEY) {

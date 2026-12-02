@@ -78,7 +78,7 @@
   /* Layout & Typography Tokens */
   --nav-h: 4rem;
   --bottom-nav-h: 3.75rem;
-  --safe-bottom: env(safe-area-inset-bottom);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   --font-reading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", "Source Serif Pro", "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -630,41 +630,68 @@ textarea {
   animation: enway-shimmer 2.4s ease-in-out infinite;
 }
 
-/* Mistake / Vocab row exit animation */
-.row-exiting {
-  animation: enway-row-out 300ms var(--ease-spring) forwards;
+/* Pure-GPU countdown pulse ring (pseudo-element scale + opacity, zero box-shadow repaint) */
+.pulse-ring-gpu::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid rgb(var(--danger) / 0.55);
   pointer-events: none;
+  animation: enway-pulse-ring-gpu 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes enway-pulse-ring-gpu {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    transform: scale(1.16, 1.32);
+    opacity: 0;
+  }
+}
+[data-motion="lite"] .pulse-ring-gpu::after,
+[data-motion="off"] .pulse-ring-gpu::after {
+  animation: none !important;
+  opacity: 0;
+}
+
+/* Mistake / Vocab row exit animation (pure GPU transform + opacity, zero max-height layout thrash) */
+.row-exiting {
+  animation: enway-row-out 230ms var(--ease-spring) forwards;
+  pointer-events: none;
+  will-change: transform, opacity;
 }
 
 @keyframes enway-row-out {
   0% {
     opacity: 1;
-    transform: translateX(0) scale(1);
-    max-height: 500px;
-  }
-  55% {
-    opacity: 0;
-    transform: translateX(28px) scale(0.96);
-    max-height: 500px;
+    transform: translate3d(0, 0, 0) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translateX(36px) scale(0.95);
-    max-height: 0;
-    margin-top: 0;
-    margin-bottom: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    border-width: 0;
-    overflow: hidden;
+    transform: translate3d(28px, 0, 0) scale(0.96);
   }
 }
 
+/* Suppress CSS color transitions during View Transition snapshot capture */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
 /* View Transition API circular theme reveal */
+::view-transition {
+  pointer-events: none;
+}
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+  pointer-events: none;
 }
 ::view-transition-new(root) {
   animation: enway-theme-reveal 480ms var(--ease-spring) both;
@@ -707,6 +734,7 @@ textarea {
   animation-iteration-count: 1 !important;
   animation-delay: 0ms !important;
   transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
   scroll-behavior: auto !important;
 }
 [data-motion="off"] .stagger-item {
@@ -726,7 +754,10 @@ textarea {
   :root:not([data-motion="full"]):not([data-motion="lite"]) *::before,
   :root:not([data-motion="full"]):not([data-motion="lite"]) *::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 

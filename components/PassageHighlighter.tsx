@@ -79,14 +79,17 @@ function PassageHighlighterInner({
         setHighlights(getPassageHighlights(passageId));
       }
     };
-    const handleLocalSync = () => {
-      setHighlights(getPassageHighlights(passageId));
+    const handleHighlightsUpdated = (e: Event) => {
+      const targetId = (e as CustomEvent<{ passageId?: string }>).detail?.passageId;
+      if (!targetId || targetId === passageId) {
+        setHighlights(getPassageHighlights(passageId));
+      }
     };
     window.addEventListener("storage", handleStorage);
-    window.addEventListener("enway_local_state_updated", handleLocalSync);
+    window.addEventListener("enway_highlights_updated", handleHighlightsUpdated);
     return () => {
       window.removeEventListener("storage", handleStorage);
-      window.removeEventListener("enway_local_state_updated", handleLocalSync);
+      window.removeEventListener("enway_highlights_updated", handleHighlightsUpdated);
     };
   }, [passageId]);
 
@@ -197,16 +200,16 @@ function PassageHighlighterInner({
       isPointerDownRef.current = false;
       if (isInsideProtectedUI(e.target)) return;
       cancelPendingTimers();
-      // Run immediately, on next animation frame, and after a short settle fallback
-      updateSelectionTooltip();
+      const selection = window.getSelection();
+      // Fast-path normal clicks with no selection: avoid redundant rAF + setTimeout work
+      if (!selection || selection.isCollapsed) {
+        if (hasTooltipRef.current) clearTooltip();
+        return;
+      }
       rafRef.current = window.requestAnimationFrame(() => {
         rafRef.current = null;
         updateSelectionTooltip();
       });
-      timerRef.current = setTimeout(() => {
-        timerRef.current = null;
-        updateSelectionTooltip();
-      }, 24);
     };
 
     const handleTouchEnd = (e: TouchEvent) => {

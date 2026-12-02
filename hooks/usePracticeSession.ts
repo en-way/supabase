@@ -4,19 +4,20 @@ import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import {
   clearPracticeDraft,
+  flushPendingDrafts,
   getLocalState,
   getLocalSyncEpoch,
   getPracticeDraft,
   normalizeOptions,
   recordMistake,
   savePracticeDraft,
-  subscribeLocalState,
+  savePracticeDraftDebounced,
   toggleFavorite,
   updateFavoriteNote,
 } from "@/lib/storage";
 import { useExamDetail } from "@/hooks/useExamDetail";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
-import { useKeyboardGuard } from "@/hooks/useKeyboardGuard";
+import { useKeyboardGuard, hasActiveModalOrPopover } from "@/hooks/useKeyboardGuard";
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
 
 export function usePracticeSession(examId: string | null) {
@@ -144,7 +145,11 @@ export function usePracticeSession(examId: string | null) {
     };
   }, [isZenMode]);
 
-  const persistDraft = (answers: Record<string, string>, targetIdx: number) => {
+  const persistDraft = (
+    answers: Record<string, string>,
+    targetIdx: number,
+    immediate = false
+  ) => {
     const { examId: curExamId, questions: qs } = practiceStateRef.current;
     if (!curExamId) return;
     let aCount = 0;
@@ -163,7 +168,8 @@ export function usePracticeSession(examId: string | null) {
       }
     });
     score = Math.round(score * 10) / 10;
-    savePracticeDraft(curExamId, answers, targetIdx, {
+    const saver = immediate ? savePracticeDraft : savePracticeDraftDebounced;
+    saver(curExamId, answers, targetIdx, {
       score,
       correctCount: cCount,
       totalQuestions: qs.length,
@@ -357,7 +363,7 @@ export function usePracticeSession(examId: string | null) {
     if (!examId || loading) return;
     syncEpochRef.current = getLocalSyncEpoch();
 
-    const unsubscribe = subscribeLocalState(() => {
+    const handleSyncCheck = () => {
       const latestEpoch = getLocalSyncEpoch();
       if (latestEpoch <= syncEpochRef.current) return;
       syncEpochRef.current = latestEpoch;
@@ -397,8 +403,20 @@ export function usePracticeSession(examId: string | null) {
         setShowExplanation({});
         setCurrentIndex(0);
       }
-    });
-    return unsubscribe;
+    };
+
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key === "enway_local_sync_epoch" || e.key === "enway_learning_state_v1") {
+        handleSyncCheck();
+      }
+    };
+    window.addEventListener("enway_local_state_updated", handleSyncCheck);
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      window.removeEventListener("enway_local_state_updated", handleSyncCheck);
+      window.removeEventListener("storage", handleStorage);
+      flushPendingDrafts();
+    };
   }, [examId, loading]);
 
   useEffect(() => {
@@ -407,80 +425,100 @@ export function usePracticeSession(examId: string | null) {
       if (getLocalSyncEpoch() > syncEpochRef.current) return;
       const { userAnswers: uAns, currentIndex: cIdx } = practiceStateRef.current;
       if (Object.keys(uAns).length > 0) {
-        persistDraft(uAns, cIdx);
+        persistDraft(uAns, cIdx, true);
+      } else {
+        flushPendingDrafts();
       }
     };
     window.addEventListener("beforeunload", handleBeforeUnload);
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [examId, loading, questions]);
 
-  useKeyboardGuard((e: KeyboardEvent) => {
-    const {
-      currentIndex: cIdx,
-      questions: qs,
-      isOverlayOpen,
-    } = practiceStateRef.current;
-    const targetQ = qs[cIdx];
-    const validKeys = targetQ
-      ? normalizeOptions(targetQ.options).map((o) => o.key.toUpperCase())
-      : ["A", "B", "C", "D"];
-    const key = e.key.toUpperCase();
+  useKeyboardGuard(
+    (e: KeyboardEvent) => {
+      const {
+        currentIndex: cIdx,
+        questions: qs,
+        isOverlayOpen,
+      } = practiceStateRef.current;
 
-    if (e.key === "Escape") {
-      setShowShortcutsModal(false);
-      setShowAnswerSheet(false);
-      setShowPassageSheet(false);
-      setIsZenMode(false);
-      return;
-    }
+      // Block all session shortcuts when an external modal/popover (e.g., Navbar Logout Modal or DictionaryPopover) is open
+      if (!isOverlayOpen && hasActiveModalOrPopover()) {
+        return;
+      }
 
-    if (e.key === "?" || key === "H") {
-      e.preventDefault();
-      setShowShortcutsModal((prev) => !prev);
-      return;
-    }
+      const targetQ = qs[cIdx];
+      const validKeys = targetQ
+        ? normalizeOptions(targetQ.options).map((o) => o.key.toUpperCase())
+        : ["A", "B", "C", "D"];
+      const key = e.key.toUpperCase();
 
-    if (key === "Z" && !isOverlayOpen) {
-      e.preventDefault();
-      setIsZenMode((prev) => !prev);
-      return;
-    }
+      if (e.key === "Escape") {
+        // Layered Escape: pop top-most overlay first; only exit Zen mode when no overlays are open
+        if (showShortcutsModal) {
+          setShowShortcutsModal(false);
+        } else if (showPassageSheet) {
+          setShowPassageSheet(false);
+        } else if (showAnswerSheet) {
+          setShowAnswerSheet(false);
+        } else if (isZenMode) {
+          setIsZenMode(false);
+        }
+        return;
+      }
 
-    if (key === "M" || e.key === "Tab") {
-      e.preventDefault();
-      setShowAnswerSheet((prev) => !prev);
-      return;
-    }
+      if (e.key === "?" || key === "H") {
+        if (isOverlayOpen && !showShortcutsModal) return;
+        e.preventDefault();
+        setShowShortcutsModal((prev) => !prev);
+        return;
+      }
 
-    if (isOverlayOpen) return;
+      if (key === "M" || e.key === "Tab") {
+        if (isOverlayOpen && !showAnswerSheet) return;
+        e.preventDefault();
+        setShowAnswerSheet((prev) => !prev);
+        return;
+      }
 
-    const isPrevKey =
-      e.key === "ArrowLeft" || e.code === "ArrowLeft" || e.key === "Left" || key === "J";
-    const isNextKey =
-      e.key === "ArrowRight" || e.code === "ArrowRight" || e.key === "Right" || key === "K";
-    const isScrollUpKey = e.key === "ArrowUp" || e.code === "ArrowUp";
-    const isScrollDownKey = e.key === "ArrowDown" || e.code === "ArrowDown";
+      if (isOverlayOpen) return;
 
-    if (validKeys.includes(key)) {
-      e.preventDefault();
-      handleSelectOption(key, cIdx);
-    } else if (key === "F") {
-      e.preventDefault();
-      handleToggleFav();
-    } else if (isPrevKey) {
-      e.preventDefault();
-      navigateTo(cIdx - 1);
-    } else if (isNextKey) {
-      e.preventDefault();
-      navigateTo(cIdx + 1);
-    } else if (isScrollUpKey) {
-      e.preventDefault();
-      passageContainerRef.current?.scrollBy({ top: -140, behavior: "smooth" });
-    } else if (isScrollDownKey) {
-      e.preventDefault();
-      passageContainerRef.current?.scrollBy({ top: 140, behavior: "smooth" });
-    }
-  }, !loading && questions.length > 0);
+      if (key === "Z") {
+        e.preventDefault();
+        setIsZenMode((prev) => !prev);
+        return;
+      }
+
+      const isPrevKey =
+        e.key === "ArrowLeft" || e.code === "ArrowLeft" || e.key === "Left" || key === "J";
+      const isNextKey =
+        e.key === "ArrowRight" || e.code === "ArrowRight" || e.key === "Right" || key === "K";
+      const isScrollUpKey = e.key === "ArrowUp" || e.code === "ArrowUp";
+      const isScrollDownKey = e.key === "ArrowDown" || e.code === "ArrowDown";
+
+      if (validKeys.includes(key)) {
+        e.preventDefault();
+        handleSelectOption(key, cIdx);
+      } else if (key === "F") {
+        e.preventDefault();
+        handleToggleFav();
+      } else if (isPrevKey) {
+        e.preventDefault();
+        navigateTo(cIdx - 1);
+      } else if (isNextKey) {
+        e.preventDefault();
+        navigateTo(cIdx + 1);
+      } else if (isScrollUpKey) {
+        e.preventDefault();
+        passageContainerRef.current?.scrollBy({ top: -140, behavior: "smooth" });
+      } else if (isScrollDownKey) {
+        e.preventDefault();
+        passageContainerRef.current?.scrollBy({ top: 140, behavior: "smooth" });
+      }
+    },
+    !loading && questions.length > 0,
+    { allowWhenModalOpen: true }
+  );
 
   return {
     exam,

@@ -1,6 +1,14 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
+import {
+  useState,
+  useEffect,
+  useMemo,
+  useRef,
+  useCallback,
+  useDeferredValue,
+  type CSSProperties,
+} from "react";
 import { getActiveMotionLevel } from "@/lib/motionPref";
 import {
   getLocalState,
@@ -54,6 +62,7 @@ export default function VocabularyPage() {
   const [vocabList, setVocabList] = useState<VocabItem[]>([]);
   const [viewMode, setViewMode] = useState<"list" | "flashcard">("list");
   const [searchTerm, setSearchTerm] = useState("");
+  const deferredSearchTerm = useDeferredValue(searchTerm);
   const [masteryFilter, setMasteryFilter] = useState<"all" | "unmastered" | "mastered">(
     "all"
   );
@@ -154,6 +163,15 @@ export default function VocabularyPage() {
   }, []);
 
   const [exitingWords, setExitingWords] = useState<Set<string>>(() => new Set());
+  const wordExitTimersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+
+  useEffect(() => {
+    const timers = wordExitTimersRef.current;
+    return () => {
+      timers.forEach((t) => clearTimeout(t));
+      timers.clear();
+    };
+  }, []);
 
   const runWordExit = useCallback((word: string, action: () => void) => {
     if (getActiveMotionLevel() === "off") {
@@ -165,7 +183,8 @@ export default function VocabularyPage() {
       next.add(word);
       return next;
     });
-    setTimeout(() => {
+    const timer = setTimeout(() => {
+      wordExitTimersRef.current.delete(timer);
       action();
       setExitingWords((prev) => {
         if (!prev.has(word)) return prev;
@@ -173,31 +192,26 @@ export default function VocabularyPage() {
         next.delete(word);
         return next;
       });
-    }, 260);
+    }, 240);
+    wordExitTimersRef.current.add(timer);
   }, []);
 
   const handleDelete = (word: string) => {
     if (window.confirm(`确定从生词本中移除单词 "${word}" 吗？`)) {
       runWordExit(word, () => {
         removeVocab(word);
-        loadVocab();
       });
     }
   };
 
-  const handleToggleMastery = useCallback(
-    (word: string, force?: boolean) => {
-      triggerHaptic(15);
-      toggleVocabMastery(word, force);
-      loadVocab();
-    },
-    [loadVocab]
-  );
+  const handleToggleMastery = useCallback((word: string, force?: boolean) => {
+    triggerHaptic(15);
+    toggleVocabMastery(word, force);
+  }, []);
 
   const handleResetAllMastery = () => {
     if (window.confirm("确定要将所有生词重置为「待复习」状态吗？")) {
       resetAllVocabMastery();
-      loadVocab();
     }
   };
 
@@ -225,7 +239,6 @@ export default function VocabularyPage() {
     setNewWord("");
     setNewTranslation("");
     setShowAddModal(false);
-    loadVocab();
   };
 
   const handleExportTxt = () => {
@@ -253,7 +266,7 @@ export default function VocabularyPage() {
   };
 
   const filteredVocab = useMemo(() => {
-    const q = searchTerm.trim().toLowerCase();
+    const q = deferredSearchTerm.trim().toLowerCase();
     return vocabList.filter((v) => {
       const matchSearch =
         !q ||
@@ -265,7 +278,7 @@ export default function VocabularyPage() {
       if (masteryFilter === "unmastered") return !v.mastered;
       return true;
     });
-  }, [vocabList, searchTerm, masteryFilter]);
+  }, [vocabList, deferredSearchTerm, masteryFilter]);
 
   const handleToggleShuffle = () => {
     if (!isShuffled) {

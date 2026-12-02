@@ -642,7 +642,7 @@ function ExamLobbyContent() {
           <div className="relative overflow-hidden rounded-2xl p-5 flex flex-col justify-between gap-4 bg-brand text-primary-fg shadow-brand">
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-brand-wide opacity-90 bg-[length:200%_200%] animate-gradient-pan decor-loop"
+              className="absolute inset-0 bg-brand-wide opacity-92"
             />
             {loading && !resumeTarget ? (
               <div className="relative z-10 space-y-3">

@@ -15,23 +15,40 @@ export interface UseDrawerSwipeOptions {
 
 /**
  * Zero-rerender downward swipe-to-dismiss hook for bottom sheets/drawers.
- * Drives GPU transform & backdrop opacity via direct DOM refs + requestAnimationFrame.
- * Leaves inline transform unset when idle so CSS open/close keyframe animations play cleanly.
+ * - Drives GPU transform & backdrop opacity via direct DOM refs + requestAnimationFrame.
+ * - Sets `skipExit` when dismissed via swipe so `useMountTransition` unmounts immediately
+ *   with zero double-exit pop-back flash.
+ * - Excludes interactive buttons, locks swipe axis cleanly, and leaves inline transform
+ *   unset when idle so CSS open/close keyframes play cleanly.
  */
 export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
   const {
     open = true,
     thresholdY = 92,
     velocityThreshold = 0.45,
-    ratio = 1.6,
+    ratio = 1.5,
     dismissDelayMs = 200,
     onDismissHaptic,
   } = options;
 
   const panelRef = useRef<HTMLDivElement | null>(null);
   const backdropRef = useRef<HTMLDivElement | null>(null);
+  const dismissedBySwipeRef = useRef(false);
 
-  const touchStartRef = useRef<{ x: number; y: number; t: number; dragging: boolean } | null>(null);
+  // Reset swipe-dismiss flag immediately when re-opening
+  if (open && dismissedBySwipeRef.current) {
+    dismissedBySwipeRef.current = false;
+  }
+
+  const touchStartRef = useRef<{
+    x: number;
+    y: number;
+    lastY: number;
+    lastT: number;
+    prevY: number;
+    prevT: number;
+    axis: "none" | "y" | "x";
+  } | null>(null);
   const isDismissingRef = useRef(false);
   const rafRef = useRef<number | null>(null);
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -71,7 +88,10 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
       clearTimers();
       touchStartRef.current = null;
       isDismissingRef.current = false;
-      clearInlineStyles();
+      // Only clear inline styles when NOT dismissed by swipe (swipe-dismiss unmounts immediately)
+      if (!dismissedBySwipeRef.current) {
+        clearInlineStyles();
+      }
     }
   }, [open, clearTimers, clearInlineStyles]);
 
@@ -79,16 +99,23 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
 
   const handleDrawerTouchStart = useCallback((e: React.TouchEvent) => {
     if (isDismissingRef.current || e.touches.length !== 1) return;
+    if ((e.target as HTMLElement | null)?.closest("button, a, input, select, textarea")) {
+      return;
+    }
     if (resetTimerRef.current !== null) {
       clearTimeout(resetTimerRef.current);
       resetTimerRef.current = null;
     }
     const touch = e.touches[0];
+    const now = performance.now();
     touchStartRef.current = {
       x: touch.clientX,
       y: touch.clientY,
-      t: performance.now(),
-      dragging: false,
+      lastY: touch.clientY,
+      lastT: now,
+      prevY: touch.clientY,
+      prevT: now,
+      axis: "none",
     };
   }, []);
 
@@ -96,37 +123,43 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
     const st = touchStartRef.current;
     if (!st || isDismissingRef.current || e.touches.length !== 1) return;
     const touch = e.touches[0];
+    const now = performance.now();
+    if (now - st.lastT >= 12) {
+      st.prevY = st.lastY;
+      st.prevT = st.lastT;
+    }
+    st.lastY = touch.clientY;
+    st.lastT = now;
+
     const deltaX = touch.clientX - st.x;
     const deltaY = touch.clientY - st.y;
 
-    if (deltaY > 4 && deltaY >= Math.abs(deltaX)) {
-      st.dragging = true;
-      const offset = Math.round(deltaY);
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-      rafRef.current = requestAnimationFrame(() => {
-        rafRef.current = null;
-        if (panelRef.current) {
-          panelRef.current.style.willChange = "transform";
-          panelRef.current.style.transition = "none";
-          panelRef.current.style.transform = `translate3d(0, ${offset}px, 0)`;
-        }
-        if (backdropRef.current) {
-          backdropRef.current.style.transition = "none";
-          backdropRef.current.style.opacity = String(Math.max(0.18, 1 - offset / 340));
-        }
-      });
-    } else if (st.dragging && deltaY <= 0) {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-      rafRef.current = requestAnimationFrame(() => {
-        rafRef.current = null;
-        if (panelRef.current) {
-          panelRef.current.style.transform = "translate3d(0, 0, 0)";
-        }
-        if (backdropRef.current) {
-          backdropRef.current.style.opacity = "1";
-        }
-      });
+    if (st.axis === "none") {
+      if (Math.abs(deltaX) < 6 && Math.abs(deltaY) < 6) return;
+      if (deltaY > 0 && deltaY >= Math.abs(deltaX)) {
+        st.axis = "y";
+      } else {
+        st.axis = "x";
+        return;
+      }
     }
+
+    if (st.axis !== "y") return;
+
+    const offset = Math.max(0, Math.round(deltaY));
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      if (panelRef.current) {
+        panelRef.current.style.willChange = "transform";
+        panelRef.current.style.transition = "none";
+        panelRef.current.style.transform = `translate3d(0, ${offset}px, 0)`;
+      }
+      if (backdropRef.current) {
+        backdropRef.current.style.transition = "none";
+        backdropRef.current.style.opacity = String(Math.max(0.15, 1 - offset / 340));
+      }
+    });
   }, []);
 
   const snapBack = useCallback(() => {
@@ -157,7 +190,7 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
         cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
       }
-      if (!st || isDismissingRef.current || !st.dragging) return;
+      if (!st || isDismissingRef.current || st.axis !== "y") return;
 
       const touch = e.changedTouches[0];
       if (!touch) {
@@ -166,8 +199,10 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
       }
       const deltaX = touch.clientX - st.x;
       const deltaY = touch.clientY - st.y;
-      const elapsed = Math.max(16, performance.now() - st.t);
-      const velocityY = deltaY / elapsed;
+      const now = performance.now();
+      const fresh = now - st.lastT <= 100;
+      const dt = Math.max(16, st.lastT - st.prevT);
+      const velocityY = fresh ? (st.lastY - st.prevY) / dt : 0;
 
       const shouldDismiss =
         (deltaY >= thresholdY && deltaY > Math.abs(deltaX) * ratio) ||
@@ -178,6 +213,7 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
         isDismissingRef.current = true;
         if (getActiveMotionLevel() === "off") {
           isDismissingRef.current = false;
+          dismissedBySwipeRef.current = true;
           clearInlineStyles();
           onClose();
           return;
@@ -194,6 +230,7 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
         dismissTimerRef.current = setTimeout(() => {
           dismissTimerRef.current = null;
           isDismissingRef.current = false;
+          dismissedBySwipeRef.current = true;
           onClose();
         }, dismissDelayMs);
       } else {
@@ -204,12 +241,13 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
   );
 
   const handleDrawerTouchCancel = useCallback(() => {
+    const wasDragging = touchStartRef.current?.axis === "y";
     touchStartRef.current = null;
     if (rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
-    if (!isDismissingRef.current) {
+    if (wasDragging && !isDismissingRef.current) {
       snapBack();
     }
   }, [snapBack]);
@@ -217,6 +255,7 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
   return {
     panelRef,
     backdropRef,
+    skipExit: dismissedBySwipeRef.current,
     handleDrawerTouchStart,
     handleDrawerTouchMove,
     handleDrawerTouchEnd,

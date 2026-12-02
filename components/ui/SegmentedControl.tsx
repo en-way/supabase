@@ -31,7 +31,13 @@ export function SegmentedControl<T extends string>({
       const container = containerRef.current;
       const activeEl = itemRefs.current.get(value);
       if (!container || !activeEl) return;
-      setPill({ left: activeEl.offsetLeft, width: activeEl.offsetWidth });
+      const nextLeft = activeEl.offsetLeft;
+      const nextWidth = activeEl.offsetWidth;
+      setPill((prev) =>
+        prev && prev.left === nextLeft && prev.width === nextWidth
+          ? prev
+          : { left: nextLeft, width: nextWidth }
+      );
     };
     updatePill();
     if (typeof ResizeObserver !== "undefined" && containerRef.current) {
@@ -39,7 +45,7 @@ export function SegmentedControl<T extends string>({
       ro.observe(containerRef.current);
       return () => ro.disconnect();
     }
-  }, [value, options.length]);
+  }, [value, options]);
 
   return (
     <div
@@ -50,8 +56,11 @@ export function SegmentedControl<T extends string>({
       {pill && (
         <span
           aria-hidden="true"
-          className="absolute top-1 bottom-1 rounded-sm bg-brand shadow-1 pointer-events-none transition-all duration-300 ease-spring"
-          style={{ left: pill.left, width: pill.width }}
+          className="absolute top-1 bottom-1 left-0 rounded-sm bg-brand shadow-1 pointer-events-none transition-[transform,width] duration-300 ease-spring will-change-transform"
+          style={{
+            width: pill.width,
+            transform: `translate3d(${pill.left}px, 0, 0)`,
+          }}
         />
       )}
       {options.map((opt) => {
@@ -69,11 +78,7 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(opt.value)}
             className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-sm font-semibold transition-colors duration-200 whitespace-nowrap ${
               size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-xs sm:text-sm"
-            } ${
-              active
-                ? "text-primary-fg"
-                : "text-fg-muted hover:text-fg"
-            }`}
+            } ${active ? "text-primary-fg" : "text-fg-muted hover:text-fg"}`}
           >
             {opt.label}
           </button>

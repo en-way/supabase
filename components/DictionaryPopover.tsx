@@ -39,7 +39,6 @@ function isInsideHighlighterToolbar(target: EventTarget | null): boolean {
 
 function computeDesktopPosition(rect: DOMRect): PopoverPosition {
   const popoverWidth = 340;
-  const popoverHeight = 220;
   const padding = 12;
 
   const wordCenterX = rect.left + rect.width / 2;
@@ -52,12 +51,13 @@ function computeDesktopPosition(rect: DOMRect): PopoverPosition {
   let arrowX = wordCenterX - x;
   arrowX = Math.max(18, Math.min(popoverWidth - 18, arrowX));
 
-  let isAbove = true;
-  let y = rect.top - popoverHeight - 12;
-  if (rect.top < 230) {
-    isAbove = false;
-    y = rect.bottom + 12;
-  }
+  const spaceAbove = rect.top - padding;
+  const spaceBelow = window.innerHeight - rect.bottom - padding;
+  const isAbove = spaceAbove >= 220 || spaceAbove > spaceBelow;
+  // When above, `y` stores viewport `bottom` offset so tall definitions grow upward and never cover the word
+  const y = isAbove
+    ? Math.max(padding, window.innerHeight - rect.top + 12)
+    : Math.max(padding, Math.min(window.innerHeight - 160, rect.bottom + 12));
 
   return { x, y, arrowX, isAbove };
 }
@@ -150,17 +150,18 @@ export default function DictionaryPopover() {
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.stopPropagation();
         handleClose();
       }
     };
 
     document.addEventListener("mousedown", handleOutside);
     document.addEventListener("touchstart", handleOutside, { passive: true });
-    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown, true);
     return () => {
       document.removeEventListener("mousedown", handleOutside);
       document.removeEventListener("touchstart", handleOutside);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown, true);
     };
   }, [isOpen, isMobile, handleClose]);
 
@@ -574,16 +575,23 @@ export default function DictionaryPopover() {
     );
   }
 
-  // Desktop: anchored floating Popover above drawers (z-popover)
+  // Desktop: anchored floating Popover above drawers (z-popover); outer shell holds arrow unclipped
+  const desktopMaxHeight = Math.max(
+    180,
+    Math.min(440, (typeof window !== "undefined" ? window.innerHeight : 800) - position.y - 16)
+  );
+
   return (
     <div
       ref={popoverRef}
       style={{
         position: "fixed",
         left: `${position.x}px`,
-        top: `${position.y}px`,
+        ...(position.isAbove
+          ? { bottom: `${position.y}px` }
+          : { top: `${position.y}px` }),
       }}
-      className={`dictionary-popover-container z-popover w-[340px] max-h-[82vh] overflow-y-auto bg-surface/98 backdrop-blur-md rounded-lg border border-border shadow-pop p-4 text-fg select-none text-left no-print animate-in fade-in zoom-in-95 duration-150 ${
+      className={`dictionary-popover-container z-popover w-[340px] bg-surface rounded-lg border border-border shadow-pop text-fg select-none text-left no-print animate-in fade-in zoom-in-95 duration-150 ${
         position.isAbove ? "slide-in-from-bottom-2" : "slide-in-from-top-2"
       }`}
     >
@@ -596,31 +604,36 @@ export default function DictionaryPopover() {
         }`}
       />
 
-      <div className="flex items-center justify-between gap-2 border-b border-border pb-2.5">
-        <div className="flex items-center gap-2 truncate">
-          <h4 className="text-base font-bold text-fg tracking-tight truncate">{selectedWord}</h4>
-          {dictEntry?.phonetic && (
-            <span className="text-xs text-primary-soft-fg font-mono font-medium bg-primary-soft border border-primary/20 px-1.5 py-0.5 rounded-sm">
-              {dictEntry.phonetic}
-            </span>
-          )}
+      <div
+        style={{ maxHeight: `${desktopMaxHeight}px` }}
+        className="overflow-y-auto overscroll-contain p-4 rounded-lg"
+      >
+        <div className="flex items-center justify-between gap-2 border-b border-border pb-2.5">
+          <div className="flex items-center gap-2 truncate">
+            <h4 className="text-base font-bold text-fg tracking-tight truncate">{selectedWord}</h4>
+            {dictEntry?.phonetic && (
+              <span className="text-xs text-primary-soft-fg font-mono font-medium bg-primary-soft border border-primary/20 px-1.5 py-0.5 rounded-sm">
+                {dictEntry.phonetic}
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1 shrink-0">
+            {audioButtons}
+            <button
+              type="button"
+              onClick={handleClose}
+              className="p-1 rounded-sm text-fg-subtle hover:text-fg hover:bg-surface-2 transition-colors ml-0.5"
+              title="关闭窗口 (Esc)"
+              aria-label="关闭查词浮窗"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-1 shrink-0">
-          {audioButtons}
-          <button
-            type="button"
-            onClick={handleClose}
-            className="p-1 rounded-sm text-fg-subtle hover:text-fg hover:bg-surface-2 transition-colors ml-0.5"
-            title="关闭窗口 (Esc)"
-            aria-label="关闭查词浮窗"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
+        {bodyAndFooter}
       </div>
-
-      {bodyAndFooter}
     </div>
   );
 }

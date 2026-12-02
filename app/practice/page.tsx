@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo } from "react";
+import { Suspense, useCallback, useMemo } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
@@ -112,6 +112,41 @@ function PracticeContent() {
       };
     }, [questions, userAnswers]);
 
+  const currentQ = questions[currentIndex] || questions[0] || null;
+  const currentQId = currentQ?.id || "";
+
+  const relatedPassage = useMemo(() => {
+    if (!currentQ) return null;
+    return currentQ.passage_id
+      ? passages.find((p) => p.id === currentQ.passage_id) || passages[0] || null
+      : passages[0] || null;
+  }, [currentQ, passages]);
+
+  const relatedPassageList = useMemo(
+    () => (relatedPassage ? [relatedPassage] : []),
+    [relatedPassage]
+  );
+
+  const handleReturnToQuestions = useCallback(() => {
+    setPracticeMobileTab("question");
+  }, [setPracticeMobileTab]);
+
+  const handleOpenPassageDrawer = useCallback(() => {
+    setShowPassageSheet(true);
+  }, [setShowPassageSheet]);
+
+  const handleCardSelectOption = useCallback(
+    (key: string) => handleSelectOption(key),
+    [handleSelectOption]
+  );
+
+  const handleCardSaveNote = useCallback(
+    (noteText: string) => {
+      if (currentQId) handleSaveNote(noteText, currentQId);
+    },
+    [handleSaveNote, currentQId]
+  );
+
   if (!examId) {
     return (
       <Card className="py-16 text-center space-y-4">
@@ -135,8 +170,6 @@ function PracticeContent() {
     );
   }
 
-  const currentQ = questions[currentIndex] || questions[0];
-
   if (!questions.length || !currentQ) {
     return (
       <Card className="py-16 text-center space-y-4">
@@ -151,10 +184,6 @@ function PracticeContent() {
     );
   }
 
-  const relatedPassage = currentQ.passage_id
-    ? passages.find((p) => p.id === currentQ.passage_id) || passages[0] || null
-    : passages[0] || null;
-
   const questionMotionClass =
     navTransition.dir === "next"
       ? "animate-q-slide-next"
@@ -168,14 +197,14 @@ function PracticeContent() {
 
   const leftPane = relatedPassage ? (
     <PassageReaderPane
-      passages={[relatedPassage]}
+      passages={relatedPassageList}
       activePassageId={activePassageId}
       questions={questions}
       answers={userAnswers}
       focusedIndex={currentIndex}
       isZenMode={isZenMode}
       visibleOnMobile={practiceMobileTab === "passage"}
-      onReturnToQuestions={() => setPracticeMobileTab("question")}
+      onReturnToQuestions={handleReturnToQuestions}
       returnLabel={`查看题目作答 (${currentIndex + 1}/${questions.length})`}
       fontSize={fontSize}
       lineHeight={lineHeight}
@@ -202,7 +231,14 @@ function PracticeContent() {
             : "space-y-5 overflow-x-clip"
         }
       >
-        <div ref={swipeTargetRef} className="touch-pan-y">
+        <div
+          ref={swipeTargetRef}
+          onTouchStart={handleSwipeTouchStart}
+          onTouchMove={handleSwipeTouchMove}
+          onTouchEnd={handleSwipeTouchEnd}
+          onTouchCancel={handleSwipeTouchCancel}
+          className="touch-pan-y"
+        >
           <div key={`${currentQ.id}-${navTransition.seq}`} className={questionMotionClass}>
             <PracticeQuestionCard
               question={currentQ}
@@ -211,10 +247,10 @@ function PracticeContent() {
               selectedAnswer={userAnswers[currentQ.id]}
               isFavorited={favoriteIds.has(currentQ.id)}
               noteValue={editingNotes[currentQ.id] || ""}
-              onOpenPassageDrawer={() => setShowPassageSheet(true)}
+              onOpenPassageDrawer={handleOpenPassageDrawer}
               onToggleFavorite={handleToggleFav}
-              onSelectOption={(key) => handleSelectOption(key)}
-              onSaveNote={(noteText) => handleSaveNote(noteText, currentQ.id)}
+              onSelectOption={handleCardSelectOption}
+              onSaveNote={handleCardSaveNote}
             />
           </div>
         </div>
@@ -300,10 +336,6 @@ function PracticeContent() {
 
   return (
     <div
-      onTouchStart={handleSwipeTouchStart}
-      onTouchMove={handleSwipeTouchMove}
-      onTouchEnd={handleSwipeTouchEnd}
-      onTouchCancel={handleSwipeTouchCancel}
       className={`space-y-6 animate-in fade-in duration-200 pb-6 ${
         isZenMode ? "lg:pb-2" : "lg:pb-0"
       }`}
