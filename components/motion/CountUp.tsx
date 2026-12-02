@@ -13,7 +13,7 @@ export interface CountUpProps {
 }
 
 function formatNum(val: number, decimals: number): string {
-  return decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString();
+  return decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString("en-US");
 }
 
 export function CountUp({

@@ -1,5 +1,4 @@
 import { supabase } from "../supabase";
-import { clearResolvedWordCache } from "../dictionary";
 import { resetSentinelState } from "../quotaSentinel";
 import type {
   QuestionOption,
@@ -11,9 +10,22 @@ import type {
   ExamResult,
   HighlightItem,
   LocalLearningState,
-  CloudBackupTombstonesV2,
   TombstoneDomain,
 } from "@/types/storage";
+import {
+  FORBIDDEN_OBJECT_KEYS,
+  TOMBSTONE_TTL_MS,
+  cloneLearningState,
+  getOwn,
+  hasAnyTombstones,
+  isPlainRecord,
+  makeHighlightTombstoneKey,
+  nextMonotonicIso,
+  normalizeTombstones,
+  parseIsoMs as parseIsoMsSafe,
+} from "./shared";
+
+export { TOMBSTONE_TTL_MS, makeHighlightTombstoneKey, normalizeTombstones, hasAnyTombstones };
 
 function isQuotaExceededError(err: unknown): boolean {
   if (typeof err !== "object" || err === null) return false;
@@ -76,8 +88,6 @@ const LOGIN_SYNCING_TS_KEY = "enway_login_syncing_ts";
 const SYNC_EPOCH_KEY = "enway_local_sync_epoch";
 const LOGIN_SYNC_TIMEOUT_MS = 30_000;
 
-const FORBIDDEN_OBJECT_KEYS = new Set(["__proto__", "constructor", "prototype"]);
-
 const MAX_HIGHLIGHTS_PER_PASSAGE = 50;
 const MAX_HIGHLIGHT_PASSAGES = 200;
 const MAX_HIGHLIGHT_TEXT_LEN = 300;
@@ -88,97 +98,25 @@ const MAX_VOCAB_WORD_LEN = 64;
 const MAX_VOCAB_TRANSLATION_LEN = 500;
 const MAX_NOTE_LEN = 1000;
 const MAX_EXAM_REMAINING_SECONDS = 36_000;
-export const TOMBSTONE_TTL_MS = 90 * 24 * 60 * 60 * 1000;
-const MAX_TOMBSTONES_PER_DOMAIN = 1000;
-const TOMBSTONE_DOMAINS: TombstoneDomain[] = [
-  "mistakes",
-  "vocabulary",
-  "favorites",
-  "examResults",
-  "examDrafts",
-  "practiceDrafts",
-  "highlights",
-];
-
-function isPlainRecord(val: unknown): val is Record<string, unknown> {
-  return Boolean(val) && typeof val === "object" && !Array.isArray(val);
-}
-
-function parseIsoMsSafe(iso?: string): number {
-  if (!iso) return 0;
-  const ts = Date.parse(iso);
-  return Number.isFinite(ts) ? ts : 0;
-}
-
-export function makeHighlightTombstoneKey(passageId: string, text: string): string {
-  return `${passageId}::${text.trim().toLowerCase()}`;
-}
-
-export function normalizeTombstones(
-  raw: unknown,
-  nowMs = Date.now()
-): CloudBackupTombstonesV2 {
-  const out: CloudBackupTombstonesV2 = {};
-  if (!isPlainRecord(raw)) return out;
-  const cutoff = nowMs - TOMBSTONE_TTL_MS;
-
-  for (const domain of TOMBSTONE_DOMAINS) {
-    const rawDomain = raw[domain];
-    if (!isPlainRecord(rawDomain)) continue;
-    const entries: Array<[string, string, number]> = [];
-    for (const [k, v] of Object.entries(rawDomain)) {
-      if (!k || FORBIDDEN_OBJECT_KEYS.has(k) || typeof v !== "string") continue;
-      const ts = parseIsoMsSafe(v);
-      if (ts <= 0 || ts < cutoff) continue;
-      entries.push([k.slice(0, 400), v, ts]);
-    }
-    if (entries.length === 0) continue;
-    entries.sort((a, b) => b[2] - a[2]);
-    const capped = entries.slice(0, MAX_TOMBSTONES_PER_DOMAIN).sort((a, b) => a[0].localeCompare(b[0]));
-    const domainMap: Record<string, string> = {};
-    for (const [k, iso] of capped) {
-      domainMap[k] = iso;
-    }
-    out[domain] = domainMap;
-  }
-  return out;
-}
-
-export function hasAnyTombstones(tombstones?: CloudBackupTombstonesV2): boolean {
-  if (!tombstones) return false;
-  return TOMBSTONE_DOMAINS.some((d) => {
-    const map = tombstones[d];
-    return Boolean(map && Object.keys(map).length > 0);
-  });
-}
 
 function setStateTombstone(
   state: LocalLearningState,
   domain: TombstoneDomain,
   key: string,
-  iso = new Date().toISOString()
+  iso = nextMonotonicIso(),
+  skipNormalize = false
 ): void {
   if (!key || FORBIDDEN_OBJECT_KEYS.has(key)) return;
   if (!state.tombstones || typeof state.tombstones !== "object") {
     state.tombstones = {};
   }
   const existing = state.tombstones[domain] || {};
-  existing[key.slice(0, 400)] = iso;
+  const cleanKey = key.slice(0, 400);
+  const prevIso = getOwn(existing, cleanKey);
+  existing[cleanKey] = nextMonotonicIso(prevIso, iso);
   state.tombstones[domain] = existing;
-  state.tombstones = normalizeTombstones(state.tombstones);
-}
-
-function clearStateTombstone(
-  state: LocalLearningState,
-  domain: TombstoneDomain,
-  key: string
-): void {
-  if (!key || FORBIDDEN_OBJECT_KEYS.has(key) || !state.tombstones?.[domain]) return;
-  if (Object.prototype.hasOwnProperty.call(state.tombstones[domain], key)) {
-    delete state.tombstones[domain]![key];
-    if (Object.keys(state.tombstones[domain]!).length === 0) {
-      delete state.tombstones[domain];
-    }
+  if (!skipNormalize) {
+    state.tombstones = normalizeTombstones(state.tombstones);
   }
 }
 
@@ -595,33 +533,31 @@ export function savePassageHighlights(passageId: string, items: HighlightItem[])
       localStorage.setItem(key, JSON.stringify(sanitized));
     }
 
-    // Track highlight deletions / re-additions via tombstones so cloud merge respects removals
+    // Track highlight deletions via batch tombstones (never clear prematurely on re-add; newer createdAt wins)
     const nextLowerSet = new Set(sanitized.map((h) => h.text.trim().toLowerCase()));
-    const removedTexts = prevItems
-      .map((h) => h.text.trim().toLowerCase())
-      .filter((t) => !nextLowerSet.has(t));
-    if (removedTexts.length > 0 || sanitized.length > 0) {
+    const removedItems = prevItems.filter(
+      (h) => !nextLowerSet.has(h.text.trim().toLowerCase())
+    );
+    if (removedItems.length > 0) {
       const state = getLocalState();
-      const now = new Date().toISOString();
-      let tombstoneChanged = false;
-      for (const removed of removedTexts) {
-        setStateTombstone(state, "highlights", makeHighlightTombstoneKey(passageId, removed), now);
-        tombstoneChanged = true;
-      }
-      for (const kept of nextLowerSet) {
-        const tKey = makeHighlightTombstoneKey(passageId, kept);
-        if (state.tombstones?.highlights && Object.prototype.hasOwnProperty.call(state.tombstones.highlights, tKey)) {
-          clearStateTombstone(state, "highlights", tKey);
-          tombstoneChanged = true;
-        }
-      }
-      if (tombstoneChanged) {
-        saveLocalState(state);
-        window.dispatchEvent(
-          new CustomEvent("enway_highlights_updated", { detail: { passageId } })
+      for (const removed of removedItems) {
+        const key = makeHighlightTombstoneKey(passageId, removed.text);
+        setStateTombstone(
+          state,
+          "highlights",
+          key,
+          nextMonotonicIso(removed.createdAt),
+          true
         );
-        return;
       }
+      if (state.tombstones) {
+        state.tombstones = normalizeTombstones(state.tombstones);
+      }
+      saveLocalState(state);
+      window.dispatchEvent(
+        new CustomEvent("enway_highlights_updated", { detail: { passageId } })
+      );
+      return;
     }
     window.dispatchEvent(
       new CustomEvent("enway_highlights_updated", { detail: { passageId } })
@@ -733,10 +669,11 @@ export function isLoginSyncInProgress(): boolean {
   }
 }
 
-// ------------------- In-Memory Write-Through Cache & Debounced Draft Flush -------------------
+// ------------------- In-Memory Write-Through Cache & Per-Exam Debounced Draft Flush -------------------
 let cachedRawStateString: string | null | undefined = undefined;
 let cachedParsedState: LocalLearningState | null = null;
-let pendingDraftState: LocalLearningState | null = null;
+const pendingExamDrafts = new Map<string, ExamDraft>();
+const pendingPracticeDrafts = new Map<string, PracticeDraft>();
 let pendingDraftTimer: ReturnType<typeof setTimeout> | null = null;
 let lifecycleFlushBound = false;
 
@@ -752,7 +689,55 @@ function cancelPendingDraftFlush(): void {
     clearTimeout(pendingDraftTimer);
     pendingDraftTimer = null;
   }
-  pendingDraftState = null;
+  pendingExamDrafts.clear();
+  pendingPracticeDrafts.clear();
+}
+
+function readFreshBaseStateFromDisk(): LocalLearningState {
+  const defaultState: LocalLearningState = {
+    mistakes: [],
+    vocabulary: [],
+    favorites: [],
+    examResults: {},
+    examDrafts: {},
+    practiceDrafts: {},
+  };
+  if (typeof window === "undefined") return defaultState;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      cachedRawStateString = null;
+      cachedParsedState = null;
+      return defaultState;
+    }
+    if (raw === cachedRawStateString && cachedParsedState !== null) {
+      return cloneLearningState(cachedParsedState);
+    }
+    const parsed = JSON.parse(raw);
+    const normalized = normalizeLearningState(parsed);
+    cachedRawStateString = raw;
+    cachedParsedState = normalized;
+    return cloneLearningState(normalized);
+  } catch (e) {
+    console.error("Error reading local state", e);
+    invalidateLocalStateCache();
+    return defaultState;
+  }
+}
+
+function applyPendingDraftDeltas(state: LocalLearningState): void {
+  if (pendingExamDrafts.size > 0) {
+    if (!state.examDrafts || typeof state.examDrafts !== "object") state.examDrafts = {};
+    for (const [examId, draft] of pendingExamDrafts.entries()) {
+      state.examDrafts[examId] = { ...draft, answers: { ...draft.answers } };
+    }
+  }
+  if (pendingPracticeDrafts.size > 0) {
+    if (!state.practiceDrafts || typeof state.practiceDrafts !== "object") state.practiceDrafts = {};
+    for (const [examId, draft] of pendingPracticeDrafts.entries()) {
+      state.practiceDrafts[examId] = { ...draft, answers: { ...draft.answers } };
+    }
+  }
 }
 
 function bindLifecycleDraftFlush(): void {
@@ -769,8 +754,13 @@ function bindLifecycleDraftFlush(): void {
     }
   });
   window.addEventListener("storage", (e: StorageEvent) => {
-    if (e.key === null || e.key === STORAGE_KEY || e.key === SYNC_EPOCH_KEY) {
+    if (e.key === null || e.key === SYNC_EPOCH_KEY) {
+      // Wipe, cloud restore, or logout in another tab: drop pending drafts & hot cache
       cancelPendingDraftFlush();
+      invalidateLocalStateCache();
+    } else if (e.key === STORAGE_KEY) {
+      // Routine edit in another tab (e.g. mistake/vocab/other exam): invalidate base cache ONLY,
+      // preserving our own in-flight per-exam delta so multi-tab writes merge cleanly on flush.
       invalidateLocalStateCache();
     }
   });
@@ -781,66 +771,34 @@ export function flushPendingDrafts(): void {
     clearTimeout(pendingDraftTimer);
     pendingDraftTimer = null;
   }
-  if (!pendingDraftState) return;
-  const stateToPersist = pendingDraftState;
-  pendingDraftState = null;
-  saveLocalStateWithMeta(stateToPersist);
+  if (pendingExamDrafts.size === 0 && pendingPracticeDrafts.size === 0) return;
+
+  // Read freshest disk state so we NEVER clobber another tab's mistakes/vocab/examResults
+  invalidateLocalStateCache();
+  const freshState = readFreshBaseStateFromDisk();
+  applyPendingDraftDeltas(freshState);
+  pendingExamDrafts.clear();
+  pendingPracticeDrafts.clear();
+  saveLocalStateWithMeta(freshState);
 }
 
-function scheduleDebouncedDraftSave(state: LocalLearningState): void {
+function scheduleDebouncedDraftFlush(): void {
   if (typeof window === "undefined") return;
   bindLifecycleDraftFlush();
-  cachedParsedState = state;
-  pendingDraftState = state;
   if (pendingDraftTimer !== null) {
     clearTimeout(pendingDraftTimer);
   }
   pendingDraftTimer = setTimeout(() => {
     pendingDraftTimer = null;
-    const toWrite = pendingDraftState;
-    pendingDraftState = null;
-    if (toWrite) {
-      saveLocalStateWithMeta(toWrite);
-    }
+    flushPendingDrafts();
   }, DRAFT_DEBOUNCE_MS);
 }
 
 export function getLocalState(): LocalLearningState {
-  const defaultState: LocalLearningState = {
-    mistakes: [],
-    vocabulary: [],
-    favorites: [],
-    examResults: {},
-    examDrafts: {},
-    practiceDrafts: {},
-  };
-  if (typeof window === "undefined") {
-    return defaultState;
-  }
   bindLifecycleDraftFlush();
-  if (pendingDraftState !== null) {
-    return pendingDraftState;
-  }
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      cachedRawStateString = null;
-      cachedParsedState = null;
-      return defaultState;
-    }
-    if (raw === cachedRawStateString && cachedParsedState !== null) {
-      return cachedParsedState;
-    }
-    const parsed = JSON.parse(raw);
-    const normalized = normalizeLearningState(parsed);
-    cachedRawStateString = raw;
-    cachedParsedState = normalized;
-    return normalized;
-  } catch (e) {
-    console.error("Error reading local state", e);
-    invalidateLocalStateCache();
-    return defaultState;
-  }
+  const base = readFreshBaseStateFromDisk();
+  applyPendingDraftDeltas(base);
+  return base;
 }
 
 export function saveLocalStateWithMeta(
@@ -848,13 +806,13 @@ export function saveLocalStateWithMeta(
 ): { ok: boolean; degraded: boolean } {
   if (typeof window === "undefined") return { ok: false, degraded: false };
   bindLifecycleDraftFlush();
-  // Any immediate write supersedes any older pending debounced draft
   cancelPendingDraftFlush();
   try {
-    const serialized = JSON.stringify(state);
+    const snapshot = cloneLearningState(state);
+    const serialized = JSON.stringify(snapshot);
     localStorage.setItem(STORAGE_KEY, serialized);
     cachedRawStateString = serialized;
-    cachedParsedState = state;
+    cachedParsedState = snapshot;
     window.dispatchEvent(new CustomEvent("enway_local_state_updated"));
     return { ok: true, degraded: false };
   } catch (e: unknown) {
@@ -863,11 +821,11 @@ export function saveLocalStateWithMeta(
     if (isQuotaExceededError(e)) {
       try {
         console.warn("[Storage] QuotaExceededError caught. Attempting graceful pruning of ephemeral drafts to protect core mistake/vocab data.");
-        const fallbackState = {
+        const fallbackState = cloneLearningState({
           ...state,
           examDrafts: {},
           practiceDrafts: {},
-        };
+        });
         const fallbackSerialized = JSON.stringify(fallbackState);
         localStorage.setItem(STORAGE_KEY, fallbackSerialized);
         cachedRawStateString = fallbackSerialized;
@@ -879,6 +837,8 @@ export function saveLocalStateWithMeta(
         invalidateLocalStateCache();
         window.dispatchEvent(new CustomEvent("enway_storage_quota_error"));
       }
+    } else {
+      invalidateLocalStateCache();
     }
     return { ok: false, degraded: false };
   }
@@ -975,35 +935,49 @@ export function recordMistakesBatch(
 
   const state = getLocalState();
   if (!Array.isArray(state.mistakes)) state.mistakes = [];
-  const now = new Date().toISOString();
 
+  const byId = new Map<string, MistakeItem>();
+  for (const m of state.mistakes) {
+    if (m && m.questionId) {
+      byId.set(m.questionId, m);
+    }
+  }
+
+  const newlyAdded: MistakeItem[] = [];
   for (const item of validItems) {
-    clearStateTombstone(state, "mistakes", item.questionId);
-    const existingIndex = state.mistakes.findIndex((m) => m && m.questionId === item.questionId);
-    if (existingIndex >= 0) {
-      state.mistakes[existingIndex].wrongCount = (state.mistakes[existingIndex].wrongCount || 1) + 1;
-      state.mistakes[existingIndex].wrongAnswer = item.wrongAnswer || "未作答";
-      state.mistakes[existingIndex].lastWrongAt = now;
-      state.mistakes[existingIndex].updatedAt = now;
-      state.mistakes[existingIndex].isMastered = false;
-      if (item.examId) state.mistakes[existingIndex].examId = item.examId;
-      if (item.categoryId) state.mistakes[existingIndex].categoryId = item.categoryId;
+    const tombIso = getOwn(state.tombstones?.mistakes, item.questionId);
+    const existing = byId.get(item.questionId);
+    if (existing) {
+      const ts = nextMonotonicIso(existing.updatedAt, existing.lastWrongAt, tombIso);
+      existing.wrongCount = (existing.wrongCount || 1) + 1;
+      existing.wrongAnswer = item.wrongAnswer || "未作答";
+      existing.lastWrongAt = ts;
+      existing.updatedAt = ts;
+      existing.isMastered = false;
+      if (item.examId) existing.examId = item.examId;
+      if (item.categoryId) existing.categoryId = item.categoryId;
     } else {
-      state.mistakes.unshift({
+      const ts = nextMonotonicIso(tombIso);
+      const created: MistakeItem = {
         questionId: item.questionId,
         examId: item.examId,
         categoryId: item.categoryId,
         wrongAnswer: item.wrongAnswer || "未作答",
         wrongCount: 1,
         isMastered: false,
-        lastWrongAt: now,
-        updatedAt: now,
-      });
+        lastWrongAt: ts,
+        updatedAt: ts,
+      };
+      byId.set(item.questionId, created);
+      newlyAdded.push(created);
     }
   }
 
-  state.mistakes = state.mistakes
+  const merged = newlyAdded.length > 0 ? [...newlyAdded.reverse(), ...state.mistakes] : state.mistakes;
+  const fallbackNow = nextMonotonicIso();
+  state.mistakes = merged
     .filter((m) => m && m.questionId)
+    .slice(0, MAX_MISTAKE_ITEMS)
     .map((m) => ({
       questionId: m.questionId,
       examId: m.examId,
@@ -1011,7 +985,7 @@ export function recordMistakesBatch(
       wrongAnswer: m.wrongAnswer || "未作答",
       wrongCount: m.wrongCount || 1,
       isMastered: !!m.isMastered,
-      lastWrongAt: m.lastWrongAt || now,
+      lastWrongAt: m.lastWrongAt || fallbackNow,
       ...(m.updatedAt ? { updatedAt: m.updatedAt } : {}),
     }));
 
@@ -1035,7 +1009,7 @@ export function toggleMistakeMastered(questionId: string, isMastered?: boolean) 
   const target = state.mistakes.find((m) => m && m.questionId === questionId);
   if (target) {
     target.isMastered = isMastered !== undefined ? isMastered : !target.isMastered;
-    target.updatedAt = new Date().toISOString();
+    target.updatedAt = nextMonotonicIso(target.updatedAt, target.lastWrongAt);
     saveLocalState(state);
   }
 }
@@ -1044,8 +1018,14 @@ export function removeMistake(questionId: string) {
   if (!questionId) return;
   const state = getLocalState();
   if (!Array.isArray(state.mistakes)) return;
+  const existing = state.mistakes.find((m) => m && m.questionId === questionId);
   state.mistakes = state.mistakes.filter((m) => m && m.questionId !== questionId);
-  setStateTombstone(state, "mistakes", questionId);
+  setStateTombstone(
+    state,
+    "mistakes",
+    questionId,
+    nextMonotonicIso(existing?.updatedAt, existing?.lastWrongAt)
+  );
   saveLocalState(state);
 }
 
@@ -1058,13 +1038,14 @@ export function addVocab(word: string, translation: string, phonetic?: string, c
   if (!cleanWord) return;
   const exists = state.vocabulary.some((v) => v && v.word && v.word.toLowerCase() === cleanWord);
   if (!exists && state.vocabulary.length < MAX_VOCAB_ITEMS) {
-    clearStateTombstone(state, "vocabulary", cleanWord);
+    const tombIso = getOwn(state.tombstones?.vocabulary, cleanWord);
+    const ts = nextMonotonicIso(tombIso);
     state.vocabulary.unshift({
       word: cleanWord,
       translation: (translation || "").slice(0, MAX_VOCAB_TRANSLATION_LEN),
       phonetic: phonetic ? phonetic.slice(0, 128) : undefined,
       context: context ? context.slice(0, 500) : undefined,
-      addedAt: new Date().toISOString(),
+      addedAt: ts,
     });
     saveLocalState(state);
   }
@@ -1075,8 +1056,14 @@ export function removeVocab(word: string) {
   const state = getLocalState();
   if (!Array.isArray(state.vocabulary)) return;
   const cleanWord = word.trim().toLowerCase();
+  const existing = state.vocabulary.find((v) => v && v.word && v.word.toLowerCase() === cleanWord);
   state.vocabulary = state.vocabulary.filter((v) => v && v.word && v.word.toLowerCase() !== cleanWord);
-  setStateTombstone(state, "vocabulary", cleanWord);
+  setStateTombstone(
+    state,
+    "vocabulary",
+    cleanWord,
+    nextMonotonicIso(existing?.lastReviewedAt, existing?.addedAt)
+  );
   saveLocalState(state);
 }
 
@@ -1089,7 +1076,7 @@ export function toggleVocabMastery(word: string, forceMastered?: boolean) {
   if (item) {
     item.mastered = typeof forceMastered === "boolean" ? forceMastered : !item.mastered;
     item.reviewCount = (item.reviewCount || 0) + 1;
-    item.lastReviewedAt = new Date().toISOString();
+    item.lastReviewedAt = nextMonotonicIso(item.lastReviewedAt, item.addedAt);
     saveLocalState(state);
   }
 }
@@ -1097,11 +1084,10 @@ export function toggleVocabMastery(word: string, forceMastered?: boolean) {
 export function resetAllVocabMastery() {
   const state = getLocalState();
   if (!Array.isArray(state.vocabulary)) return;
-  const now = new Date().toISOString();
   state.vocabulary.forEach((v) => {
     if (v) {
       v.mastered = false;
-      v.lastReviewedAt = now;
+      v.lastReviewedAt = nextMonotonicIso(v.lastReviewedAt, v.addedAt);
     }
   });
   saveLocalState(state);
@@ -1112,20 +1098,26 @@ export function toggleFavorite(item: Partial<FavoriteItem> & { questionId: strin
   if (!item?.questionId) return;
   const state = getLocalState();
   if (!Array.isArray(state.favorites)) state.favorites = [];
-  const now = new Date().toISOString();
   const index = state.favorites.findIndex((f) => f && f.questionId === item.questionId);
   if (index >= 0) {
+    const removed = state.favorites[index];
     state.favorites.splice(index, 1);
-    setStateTombstone(state, "favorites", item.questionId, now);
+    setStateTombstone(
+      state,
+      "favorites",
+      item.questionId,
+      nextMonotonicIso(removed?.updatedAt, removed?.addedAt)
+    );
   } else {
-    clearStateTombstone(state, "favorites", item.questionId);
+    const tombIso = getOwn(state.tombstones?.favorites, item.questionId);
+    const ts = nextMonotonicIso(tombIso);
     // Keep favorite item lightweight to avoid exceeding 5MB LocalStorage quota
     state.favorites.unshift({
       questionId: item.questionId,
       examId: item.examId || "",
       note: (item.note || "").slice(0, MAX_NOTE_LEN),
-      addedAt: now,
-      updatedAt: now,
+      addedAt: ts,
+      updatedAt: ts,
     });
   }
   saveLocalState(state);
@@ -1138,7 +1130,7 @@ export function updateFavoriteNote(questionId: string, note: string) {
   const target = state.favorites.find((f) => f && f.questionId === questionId);
   if (target) {
     target.note = (note || "").slice(0, MAX_NOTE_LEN);
-    target.updatedAt = new Date().toISOString();
+    target.updatedAt = nextMonotonicIso(target.updatedAt, target.addedAt);
     saveLocalState(state);
   }
 }
@@ -1148,25 +1140,21 @@ function isSafeMapKey(key: string): boolean {
 }
 
 // ------------------- Exam Drafts (Auto-Save Resilience) -------------------
-function buildUpdatedExamDraftState(
+function buildExamDraftEntry(
   examId: string,
   answers: Record<string, string>,
   remainingSeconds: number,
-  focusedIndex?: number
-): LocalLearningState {
-  const state = getLocalState();
-  if (!state.examDrafts || typeof state.examDrafts !== "object") {
-    state.examDrafts = {};
-  }
-  clearStateTombstone(state, "examDrafts", examId);
-  state.examDrafts[examId] = {
+  focusedIndex: number | undefined,
+  prevDraft?: ExamDraft,
+  tombIso?: string
+): ExamDraft {
+  return {
     examId,
     answers: sanitizeStringMap(answers),
     remainingSeconds: typeof remainingSeconds === "number" ? remainingSeconds : 3600,
     focusedIndex: typeof focusedIndex === "number" ? focusedIndex : 0,
-    lastUpdated: new Date().toISOString(),
+    lastUpdated: nextMonotonicIso(prevDraft?.lastUpdated, tombIso),
   };
-  return state;
 }
 
 export function saveExamDraft(
@@ -1176,7 +1164,19 @@ export function saveExamDraft(
   focusedIndex?: number
 ) {
   if (!isSafeMapKey(examId)) return;
-  saveLocalState(buildUpdatedExamDraftState(examId, answers, remainingSeconds, focusedIndex));
+  const state = getLocalState();
+  if (!state.examDrafts || typeof state.examDrafts !== "object") {
+    state.examDrafts = {};
+  }
+  state.examDrafts[examId] = buildExamDraftEntry(
+    examId,
+    answers,
+    remainingSeconds,
+    focusedIndex,
+    getOwn(state.examDrafts, examId),
+    getOwn(state.tombstones?.examDrafts, examId)
+  );
+  saveLocalState(state);
 }
 
 export function saveExamDraftDebounced(
@@ -1186,9 +1186,17 @@ export function saveExamDraftDebounced(
   focusedIndex?: number
 ) {
   if (!isSafeMapKey(examId)) return;
-  scheduleDebouncedDraftSave(
-    buildUpdatedExamDraftState(examId, answers, remainingSeconds, focusedIndex)
+  const base = getLocalState();
+  const entry = buildExamDraftEntry(
+    examId,
+    answers,
+    remainingSeconds,
+    focusedIndex,
+    pendingExamDrafts.get(examId) || getOwn(base.examDrafts, examId),
+    getOwn(base.tombstones?.examDrafts, examId)
   );
+  pendingExamDrafts.set(examId, entry);
+  scheduleDebouncedDraftFlush();
 }
 
 export function getExamDraft(examId: string): ExamDraft | null {
@@ -1202,35 +1210,33 @@ export function getExamDraft(examId: string): ExamDraft | null {
 
 export function clearExamDraft(examId: string) {
   if (!isSafeMapKey(examId)) return;
+  pendingExamDrafts.delete(examId);
   const state = getLocalState();
   if (state.examDrafts && Object.prototype.hasOwnProperty.call(state.examDrafts, examId)) {
+    const prev = state.examDrafts[examId];
     delete state.examDrafts[examId];
-    setStateTombstone(state, "examDrafts", examId);
+    setStateTombstone(state, "examDrafts", examId, nextMonotonicIso(prev?.lastUpdated));
     saveLocalState(state);
   }
 }
 
 // ------------------- Practice Drafts (Smart Practice Resume) -------------------
-function buildUpdatedPracticeDraftState(
+function buildPracticeDraftEntry(
   examId: string,
   answers: Record<string, string>,
   currentIndex: number,
-  stats?: { score?: number; correctCount?: number; totalQuestions?: number; answeredCount?: number }
-): LocalLearningState {
-  const state = getLocalState();
-  if (!state.practiceDrafts || typeof state.practiceDrafts !== "object") {
-    state.practiceDrafts = {};
-  }
-  clearStateTombstone(state, "practiceDrafts", examId);
-  state.practiceDrafts[examId] = {
+  stats: { score?: number; correctCount?: number; totalQuestions?: number; answeredCount?: number } | undefined,
+  prevDraft?: PracticeDraft,
+  tombIso?: string
+): PracticeDraft {
+  return {
     examId,
     answers: sanitizeStringMap(answers),
     currentIndex: typeof currentIndex === "number" ? currentIndex : 0,
-    lastUpdated: new Date().toISOString(),
+    lastUpdated: nextMonotonicIso(prevDraft?.lastUpdated, tombIso),
     ...(stats || {}),
     statsDirty: false,
   };
-  return state;
 }
 
 export function savePracticeDraft(
@@ -1240,7 +1246,19 @@ export function savePracticeDraft(
   stats?: { score?: number; correctCount?: number; totalQuestions?: number; answeredCount?: number }
 ) {
   if (!isSafeMapKey(examId)) return;
-  saveLocalState(buildUpdatedPracticeDraftState(examId, answers, currentIndex, stats));
+  const state = getLocalState();
+  if (!state.practiceDrafts || typeof state.practiceDrafts !== "object") {
+    state.practiceDrafts = {};
+  }
+  state.practiceDrafts[examId] = buildPracticeDraftEntry(
+    examId,
+    answers,
+    currentIndex,
+    stats,
+    getOwn(state.practiceDrafts, examId),
+    getOwn(state.tombstones?.practiceDrafts, examId)
+  );
+  saveLocalState(state);
 }
 
 export function savePracticeDraftDebounced(
@@ -1250,7 +1268,17 @@ export function savePracticeDraftDebounced(
   stats?: { score?: number; correctCount?: number; totalQuestions?: number; answeredCount?: number }
 ) {
   if (!isSafeMapKey(examId)) return;
-  scheduleDebouncedDraftSave(buildUpdatedPracticeDraftState(examId, answers, currentIndex, stats));
+  const base = getLocalState();
+  const entry = buildPracticeDraftEntry(
+    examId,
+    answers,
+    currentIndex,
+    stats,
+    pendingPracticeDrafts.get(examId) || getOwn(base.practiceDrafts, examId),
+    getOwn(base.tombstones?.practiceDrafts, examId)
+  );
+  pendingPracticeDrafts.set(examId, entry);
+  scheduleDebouncedDraftFlush();
 }
 
 export function getPracticeDraft(examId: string): PracticeDraft | null {
@@ -1264,10 +1292,12 @@ export function getPracticeDraft(examId: string): PracticeDraft | null {
 
 export function clearPracticeDraft(examId: string) {
   if (!isSafeMapKey(examId)) return;
+  pendingPracticeDrafts.delete(examId);
   const state = getLocalState();
   if (state.practiceDrafts && Object.prototype.hasOwnProperty.call(state.practiceDrafts, examId)) {
+    const prev = state.practiceDrafts[examId];
     delete state.practiceDrafts[examId];
-    setStateTombstone(state, "practiceDrafts", examId);
+    setStateTombstone(state, "practiceDrafts", examId, nextMonotonicIso(prev?.lastUpdated));
     saveLocalState(state);
   }
 }
@@ -1302,6 +1332,7 @@ export function touchUserActivityThrottled(): Promise<void> {
 // ------------------- Exam Results (Latest Overwrite) -------------------
 export function saveExamResult(result: ExamResult) {
   if (!result?.examId || !isSafeMapKey(result.examId)) return;
+  pendingExamDrafts.delete(result.examId);
   const state = getLocalState();
   if (!state.examResults || typeof state.examResults !== "object") {
     state.examResults = {};
@@ -1309,10 +1340,22 @@ export function saveExamResult(result: ExamResult) {
   if (!state.examDrafts || typeof state.examDrafts !== "object") {
     state.examDrafts = {};
   }
-  clearStateTombstone(state, "examResults", result.examId);
-  state.examResults[result.examId] = result;
-  // Clear draft once submitted
+  const prevResult = getOwn(state.examResults, result.examId);
+  const prevDraft = getOwn(state.examDrafts, result.examId);
+  const resultTombIso = getOwn(state.tombstones?.examResults, result.examId);
+  const monotonicSubmittedAt = nextMonotonicIso(
+    result.submittedAt,
+    prevResult?.submittedAt,
+    prevDraft?.lastUpdated,
+    resultTombIso
+  );
+  state.examResults[result.examId] = {
+    ...result,
+    submittedAt: monotonicSubmittedAt,
+  };
+  // Clear draft and write monotonic examDrafts tombstone so slower-clock submissions aren't masked by stale drafts
   delete state.examDrafts[result.examId];
+  setStateTombstone(state, "examDrafts", result.examId, monotonicSubmittedAt);
   saveLocalState(state);
 
   // Touch active timestamp on exam submission with 18-min cross-tab throttle
@@ -1332,8 +1375,9 @@ export function clearExamResult(examId: string) {
   if (!isSafeMapKey(examId)) return;
   const state = getLocalState();
   if (state.examResults && Object.prototype.hasOwnProperty.call(state.examResults, examId)) {
+    const prev = state.examResults[examId];
     delete state.examResults[examId];
-    setStateTombstone(state, "examResults", examId);
+    setStateTombstone(state, "examResults", examId, nextMonotonicIso(prev?.submittedAt));
     saveLocalState(state);
   }
 }
@@ -1344,9 +1388,12 @@ export function clearAllUserSessionArtifacts(): void {
   clearLocalData("all");
   invalidateLocalStateCache();
   setLastLocalUserId(null);
-  clearResolvedWordCache();
   resetSentinelState(true);
   if (typeof window === "undefined") return;
+  try {
+    // Decoupled from dictionary.ts bundle: clears in-memory resolved words if dictionary chunk is loaded
+    window.dispatchEvent(new CustomEvent("enway_clear_dict_cache"));
+  } catch {}
   try {
     const localKeysToRemove: string[] = [];
     for (let i = 0; i < localStorage.length; i++) {
@@ -1357,7 +1404,6 @@ export function clearAllUserSessionArtifacts(): void {
           k === LEGACY_LAST_RECONCILE_KEY ||
           k.startsWith(`${LEGACY_LAST_RECONCILE_KEY}_`) ||
           k.startsWith(LAST_SYNCED_CLOUD_HASH_PREFIX) ||
-          k === SYNC_EPOCH_KEY ||
           k === "enway_dismissed_announcement_ts")
       ) {
         localKeysToRemove.push(k);
@@ -1378,6 +1424,8 @@ export function clearAllUserSessionArtifacts(): void {
   try {
     delete document.documentElement.dataset.authHint;
   } catch {}
+  // Keep SYNC_EPOCH_KEY monotonic across logout so open tabs in Exam/Practice detect wipe and NEVER rewrite drafts
+  bumpLocalSyncEpoch(true);
 }
 
 export function clearLocalData(
@@ -1385,7 +1433,6 @@ export function clearLocalData(
 ) {
   flushPendingDrafts();
   const state = getLocalState();
-  const now = new Date().toISOString();
   if (scope === "all") {
     clearAllPassageHighlights(false);
     clearLastSyncedCloudHash();
@@ -1396,39 +1443,48 @@ export function clearLocalData(
     bumpLocalSyncEpoch(true);
   } else if (scope === "mistakes") {
     for (const m of state.mistakes || []) {
-      if (m?.questionId) setStateTombstone(state, "mistakes", m.questionId, now);
+      if (m?.questionId) {
+        setStateTombstone(state, "mistakes", m.questionId, nextMonotonicIso(m.updatedAt, m.lastWrongAt), true);
+      }
     }
+    if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
     state.mistakes = [];
     saveLocalState(state);
     bumpLocalSyncEpoch(true);
   } else if (scope === "vocab") {
     for (const v of state.vocabulary || []) {
-      if (v?.word) setStateTombstone(state, "vocabulary", v.word.trim().toLowerCase(), now);
+      if (v?.word) {
+        setStateTombstone(state, "vocabulary", v.word.trim().toLowerCase(), nextMonotonicIso(v.lastReviewedAt, v.addedAt), true);
+      }
     }
+    if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
     state.vocabulary = [];
     saveLocalState(state);
     bumpLocalSyncEpoch(true);
   } else if (scope === "examDrafts") {
-    for (const examId of Object.keys(state.examDrafts || {})) {
-      setStateTombstone(state, "examDrafts", examId, now);
+    for (const [examId, draft] of Object.entries(state.examDrafts || {})) {
+      setStateTombstone(state, "examDrafts", examId, nextMonotonicIso(draft?.lastUpdated), true);
     }
+    if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
     state.examDrafts = {};
     saveLocalState(state);
     bumpLocalSyncEpoch(true);
   } else if (scope === "practiceDrafts") {
-    for (const examId of Object.keys(state.practiceDrafts || {})) {
-      setStateTombstone(state, "practiceDrafts", examId, now);
+    for (const [examId, draft] of Object.entries(state.practiceDrafts || {})) {
+      setStateTombstone(state, "practiceDrafts", examId, nextMonotonicIso(draft?.lastUpdated), true);
     }
+    if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
     state.practiceDrafts = {};
     saveLocalState(state);
     bumpLocalSyncEpoch(true);
   } else if (scope === "drafts") {
-    for (const examId of Object.keys(state.examDrafts || {})) {
-      setStateTombstone(state, "examDrafts", examId, now);
+    for (const [examId, draft] of Object.entries(state.examDrafts || {})) {
+      setStateTombstone(state, "examDrafts", examId, nextMonotonicIso(draft?.lastUpdated), true);
     }
-    for (const examId of Object.keys(state.practiceDrafts || {})) {
-      setStateTombstone(state, "practiceDrafts", examId, now);
+    for (const [examId, draft] of Object.entries(state.practiceDrafts || {})) {
+      setStateTombstone(state, "practiceDrafts", examId, nextMonotonicIso(draft?.lastUpdated), true);
     }
+    if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
     state.examDrafts = {};
     state.practiceDrafts = {};
     saveLocalState(state);

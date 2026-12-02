@@ -171,14 +171,15 @@ export function AdminExamSnapshotsModal({
   };
 
   const handleDeleteSlot = async (slotNo: 1 | 2 | 3) => {
+    const targetSnap = slotMap.get(slotNo);
+    if (!targetSnap) return;
     if (!window.confirm(`确定清空槽位 ${slotNo} 的存档吗？清空后不可恢复。`)) return;
     setDeletingSlot(slotNo);
     try {
       const { error } = await supabase
         .from("exam_snapshots")
         .delete()
-        .eq("exam_id", exam.id)
-        .eq("slot_no", slotNo);
+        .eq("id", targetSnap.id);
       if (error) throw error;
       if (diffSlot === slotNo) setDiffSlot(null);
       onNotify("success", `已清空槽位 ${slotNo}`);
@@ -192,6 +193,7 @@ export function AdminExamSnapshotsModal({
 
   const handleConfirmRestore = async () => {
     if (!restoreTargetSlot || restoring) return;
+    const snapToRestore = slotMap.get(restoreTargetSlot);
     setRestoring(true);
     try {
       const backupSlotNum = restoreBackupSlot ? Number(restoreBackupSlot) : null;
@@ -201,6 +203,9 @@ export function AdminExamSnapshotsModal({
           p_exam_id: exam.id,
           p_slot_no: restoreTargetSlot,
           p_backup_slot: backupSlotNum,
+          p_expected_snapshot_hash: snapToRestore?.payload_hash || null,
+          p_expected_live_hash: bundle?.payload_hash || null,
+          p_force: false,
         }
       );
       if (error) throw error;

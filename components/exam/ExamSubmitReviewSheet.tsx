@@ -2,6 +2,8 @@
 
 import { createPortal } from "react-dom";
 import { useDrawerSwipe } from "@/hooks/useDrawerSwipe";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
 import { useMountTransition } from "@/components/motion/useMountTransition";
 import { Button } from "@/components/ui/Button";
@@ -45,6 +47,8 @@ export function ExamSubmitReviewSheet({
     onDismissHaptic: () => triggerHaptic(8),
   });
   const { mounted, exiting } = useMountTransition(open, 210, skipExit);
+  useBodyScrollLock(mounted);
+  useFocusTrap(open, panelRef);
 
   if (!mounted || typeof document === "undefined") return null;
 
@@ -58,6 +62,7 @@ export function ExamSubmitReviewSheet({
       role="dialog"
       aria-modal="true"
       aria-label="考卷作答核验与交卷"
+      data-exiting={exiting ? "true" : undefined}
     >
       <div
         ref={backdropRef}

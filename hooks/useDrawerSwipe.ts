@@ -85,9 +85,13 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
 
   useEffect(() => {
     if (!open) {
+      const wasDismissing = isDismissingRef.current;
       clearTimers();
       touchStartRef.current = null;
       isDismissingRef.current = false;
+      if (wasDismissing) {
+        dismissedBySwipeRef.current = true;
+      }
       // Only clear inline styles when NOT dismissed by swipe (swipe-dismiss unmounts immediately)
       if (!dismissedBySwipeRef.current) {
         clearInlineStyles();

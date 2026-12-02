@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export interface SegmentedOption<T extends string> {
   value: T;
@@ -24,28 +24,36 @@ export function SegmentedControl<T extends string>({
 }: SegmentedControlProps<T>) {
   const containerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const valueRef = useRef(value);
+  valueRef.current = value;
   const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
 
+  const optionsSig = options.map((o) => o.value).join("|");
+
+  const measurePill = () => {
+    const container = containerRef.current;
+    const activeEl = itemRefs.current.get(valueRef.current);
+    if (!container || !activeEl) return;
+    const nextLeft = activeEl.offsetLeft;
+    const nextWidth = activeEl.offsetWidth;
+    setPill((prev) =>
+      prev && prev.left === nextLeft && prev.width === nextWidth
+        ? prev
+        : { left: nextLeft, width: nextWidth }
+    );
+  };
+
   useLayoutEffect(() => {
-    const updatePill = () => {
-      const container = containerRef.current;
-      const activeEl = itemRefs.current.get(value);
-      if (!container || !activeEl) return;
-      const nextLeft = activeEl.offsetLeft;
-      const nextWidth = activeEl.offsetWidth;
-      setPill((prev) =>
-        prev && prev.left === nextLeft && prev.width === nextWidth
-          ? prev
-          : { left: nextLeft, width: nextWidth }
-      );
-    };
-    updatePill();
-    if (typeof ResizeObserver !== "undefined" && containerRef.current) {
-      const ro = new ResizeObserver(updatePill);
-      ro.observe(containerRef.current);
-      return () => ro.disconnect();
-    }
-  }, [value, options]);
+    measurePill();
+  }, [value, optionsSig, size]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (typeof ResizeObserver === "undefined" || !container) return;
+    const ro = new ResizeObserver(measurePill);
+    ro.observe(container);
+    return () => ro.disconnect();
+  }, []);
 
   return (
     <div

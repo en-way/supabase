@@ -54,6 +54,7 @@ export function useResizableSheet({
 
   const rafRef = useRef<number | null>(null);
   const animTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dismissTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mouseCleanupRef = useRef<(() => void) | null>(null);
   const isDismissingRef = useRef(false);
   const lastTapTimeRef = useRef(0);
@@ -85,6 +86,10 @@ export function useResizableSheet({
       clearTimeout(animTimerRef.current);
       animTimerRef.current = null;
     }
+    if (dismissTimerRef.current !== null) {
+      clearTimeout(dismissTimerRef.current);
+      dismissTimerRef.current = null;
+    }
     if (mouseCleanupRef.current) {
       mouseCleanupRef.current();
       mouseCleanupRef.current = null;
@@ -94,7 +99,10 @@ export function useResizableSheet({
   useEffect(() => clearTimers, [clearTimers]);
 
   const getPanelMetrics = useCallback(() => {
-    const vh = typeof window !== "undefined" ? window.innerHeight || 800 : 800;
+    const vh =
+      typeof window !== "undefined"
+        ? Math.round(window.visualViewport?.height || window.innerHeight || 800)
+        : 800;
     const panelH =
       panelRef.current?.offsetHeight || Math.round((panelHeightVh / 100) * vh);
     const minPx = (minVisibleVh / 100) * vh;
@@ -151,6 +159,7 @@ export function useResizableSheet({
 
   const animateToOffset = useCallback(
     (targetOffsetY: number, targetVh: number) => {
+      if (isDismissingRef.current) return;
       const { maxResizeOffsetY } = getPanelMetrics();
       const panel = panelRef.current;
       const footer = footerRef.current;
@@ -214,79 +223,93 @@ export function useResizableSheet({
     const panel = panelRef.current;
     const footer = footerRef.current;
     const backdrop = backdropRef.current;
+
+    if (!open) {
+      // Immediately clear all timers, leaked mouse listeners, and active drag state on external close
+      const wasDismissing = isDismissingRef.current;
+      clearTimers();
+      dragRef.current = null;
+      scrollPullStartRef.current = null;
+      isDismissingRef.current = false;
+      if (wasDismissing) {
+        dismissedBySwipeRef.current = true;
+      }
+      if (!panel) return;
+      if (!dismissedBySwipeRef.current) {
+        const { panelH } = getPanelMetrics();
+        if (getActiveMotionLevel() !== "off") {
+          panel.style.willChange = "transform";
+          panel.style.transition = "transform 210ms cubic-bezier(0.4, 0, 1, 1)";
+          panel.style.transform = `translate3d(0, ${panelH}px, 0)`;
+          if (backdrop) {
+            backdrop.style.transition = "opacity 190ms ease-out";
+            backdrop.style.opacity = "0";
+          }
+        }
+      }
+      return;
+    }
+
     if (!panel) return;
 
-    if (open) {
-      isDismissingRef.current = false;
-      const { panelH } = getPanelMetrics();
-      const targetOffset = vhToOffsetY(visibleVhRef.current);
-      syncScrollPadding(targetOffset);
-      setIsExpanded(visibleVhRef.current >= 72);
+    clearTimers();
+    dragRef.current = null;
+    scrollPullStartRef.current = null;
+    isDismissingRef.current = false;
+    const { panelH } = getPanelMetrics();
+    const targetOffset = vhToOffsetY(visibleVhRef.current);
+    syncScrollPadding(targetOffset);
+    setIsExpanded(visibleVhRef.current >= 72);
 
-      if (getActiveMotionLevel() === "off") {
-        currentOffsetYRef.current = targetOffset;
-        panel.style.transition = "none";
-        panel.style.transform = `translate3d(0, ${targetOffset}px, 0)`;
-        if (footer) {
-          footer.style.transition = "none";
-          footer.style.transform = `translate3d(0, ${-targetOffset}px, 0)`;
-        }
-        if (backdrop) {
-          backdrop.style.transition = "none";
-          backdrop.style.opacity = "1";
-        }
-        return;
-      }
-
-      // Position off-screen below on frame 0, flush layout once so transition never coalesces, then spring to targetOffset on frame 1
-      panel.style.willChange = "transform";
+    if (getActiveMotionLevel() === "off") {
+      currentOffsetYRef.current = targetOffset;
       panel.style.transition = "none";
-      panel.style.transform = `translate3d(0, ${panelH}px, 0)`;
+      panel.style.transform = `translate3d(0, ${targetOffset}px, 0)`;
       if (footer) {
         footer.style.transition = "none";
         footer.style.transform = `translate3d(0, ${-targetOffset}px, 0)`;
       }
       if (backdrop) {
         backdrop.style.transition = "none";
-        backdrop.style.opacity = "0";
+        backdrop.style.opacity = "1";
       }
-      void panel.offsetHeight;
-
-      const id = requestAnimationFrame(() => {
-        if (!panelRef.current) return;
-        currentOffsetYRef.current = targetOffset;
-        panelRef.current.style.transition = "transform 300ms cubic-bezier(0.16, 1, 0.3, 1)";
-        panelRef.current.style.transform = `translate3d(0, ${targetOffset}px, 0)`;
-        if (backdropRef.current) {
-          backdropRef.current.style.transition = "opacity 220ms ease-out";
-          backdropRef.current.style.opacity = "1";
-        }
-        if (animTimerRef.current !== null) clearTimeout(animTimerRef.current);
-        animTimerRef.current = setTimeout(() => {
-          animTimerRef.current = null;
-          if (panelRef.current) {
-            panelRef.current.style.transition = "";
-            panelRef.current.style.willChange = "";
-          }
-        }, 310);
-      });
-      return () => cancelAnimationFrame(id);
+      return;
     }
 
-    // Closing via button / backdrop click (when not already swiped away)
-    if (!dismissedBySwipeRef.current) {
-      const { panelH } = getPanelMetrics();
-      if (getActiveMotionLevel() !== "off") {
-        panel.style.willChange = "transform";
-        panel.style.transition = "transform 210ms cubic-bezier(0.4, 0, 1, 1)";
-        panel.style.transform = `translate3d(0, ${panelH}px, 0)`;
-        if (backdrop) {
-          backdrop.style.transition = "opacity 190ms ease-out";
-          backdrop.style.opacity = "0";
-        }
-      }
+    // Position off-screen below on frame 0, flush layout once so transition never coalesces, then spring to targetOffset on frame 1
+    panel.style.willChange = "transform";
+    panel.style.transition = "none";
+    panel.style.transform = `translate3d(0, ${panelH}px, 0)`;
+    if (footer) {
+      footer.style.transition = "none";
+      footer.style.transform = `translate3d(0, ${-targetOffset}px, 0)`;
     }
-  }, [open, getPanelMetrics, vhToOffsetY, syncScrollPadding]);
+    if (backdrop) {
+      backdrop.style.transition = "none";
+      backdrop.style.opacity = "0";
+    }
+    void panel.offsetHeight;
+
+    const id = requestAnimationFrame(() => {
+      if (!panelRef.current) return;
+      currentOffsetYRef.current = targetOffset;
+      panelRef.current.style.transition = "transform 300ms cubic-bezier(0.16, 1, 0.3, 1)";
+      panelRef.current.style.transform = `translate3d(0, ${targetOffset}px, 0)`;
+      if (backdropRef.current) {
+        backdropRef.current.style.transition = "opacity 220ms ease-out";
+        backdropRef.current.style.opacity = "1";
+      }
+      if (animTimerRef.current !== null) clearTimeout(animTimerRef.current);
+      animTimerRef.current = setTimeout(() => {
+        animTimerRef.current = null;
+        if (panelRef.current) {
+          panelRef.current.style.transition = "";
+          panelRef.current.style.willChange = "";
+        }
+      }, 310);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [open, clearTimers, getPanelMetrics, vhToOffsetY, syncScrollPadding]);
 
   const dismissSmoothly = useCallback(() => {
     if (isDismissingRef.current) return;
@@ -310,9 +333,9 @@ export function useResizableSheet({
       backdrop.style.transition = "opacity 190ms ease-out";
       backdrop.style.opacity = "0";
     }
-    if (animTimerRef.current !== null) clearTimeout(animTimerRef.current);
-    animTimerRef.current = setTimeout(() => {
-      animTimerRef.current = null;
+    if (dismissTimerRef.current !== null) clearTimeout(dismissTimerRef.current);
+    dismissTimerRef.current = setTimeout(() => {
+      dismissTimerRef.current = null;
       isDismissingRef.current = false;
       dismissedBySwipeRef.current = true;
       onCloseRef.current();
@@ -320,6 +343,7 @@ export function useResizableSheet({
   }, [getPanelMetrics]);
 
   const toggleExpand = useCallback(() => {
+    if (isDismissingRef.current) return;
     const nextVh = visibleVhRef.current >= 72 ? halfSnapVh : expandedSnapVh;
     onHapticRef.current?.();
     animateToOffset(vhToOffsetY(nextVh), nextVh);
@@ -507,7 +531,7 @@ export function useResizableSheet({
     endDrag();
   }, [endDrag]);
 
-  // Re-sync offset on viewport resize / orientation change while open
+  // Re-sync offset on viewport resize / visualViewport resize (iOS/Android URL bar collapse/expand) while open
   useEffect(() => {
     if (!open || typeof window === "undefined") return;
     const onResize = () => {
@@ -518,8 +542,29 @@ export function useResizableSheet({
       applyImmediateTransform(target, maxResizeOffsetY, false);
     };
     window.addEventListener("resize", onResize, { passive: true });
-    return () => window.removeEventListener("resize", onResize);
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      vv?.removeEventListener("resize", onResize);
+    };
   }, [open, getPanelMetrics, vhToOffsetY, syncScrollPadding, applyImmediateTransform]);
+
+  // Native non-passive touchmove interceptor on scrollBodyRef to prevent iOS rubber-band double-travel while dragging sheet
+  useEffect(() => {
+    if (!open) return;
+    const el = scrollBodyRef.current;
+    if (!el) return;
+    const onNativeTouchMove = (ev: TouchEvent) => {
+      if (dragRef.current?.active && dragRef.current.fromScrollArea && ev.cancelable) {
+        ev.preventDefault();
+      }
+    };
+    el.addEventListener("touchmove", onNativeTouchMove, { passive: false });
+    return () => {
+      el.removeEventListener("touchmove", onNativeTouchMove);
+    };
+  }, [open]);
 
   // Mouse drag handlers on handle bar (for desktop preview & automated pointer drag testing)
   const handleMouseDown = useCallback(
@@ -552,7 +597,7 @@ export function useResizableSheet({
     [startDrag, moveDrag, endDrag]
   );
 
-  // Pull-down from top of scroll container (scrollTop <= 1, guarded against text selection & horizontal gestures)
+  // Pull-down from top of scroll container (0 <= scrollTop <= 1, guarded against iOS negative rubber-band & text selection)
   const scrollPullStartRef = useRef<{ x: number; y: number } | null>(null);
   const handleScrollTouchStart = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
     if (e.touches.length !== 1) return;
@@ -560,7 +605,8 @@ export function useResizableSheet({
       scrollPullStartRef.current = null;
       return;
     }
-    if (e.currentTarget.scrollTop <= 1) {
+    const top = e.currentTarget.scrollTop;
+    if (top >= 0 && top <= 1) {
       scrollPullStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     } else {
       scrollPullStartRef.current = null;
@@ -580,13 +626,18 @@ export function useResizableSheet({
       const dy = touch.clientY - start.y;
 
       if (!dragRef.current?.active) {
-        if (dy > 10 && dy > Math.abs(dx) * 1.5 && e.currentTarget.scrollTop <= 1) {
+        const top = e.currentTarget.scrollTop;
+        if (dy > 10 && dy > Math.abs(dx) * 1.5 && top >= 0 && top <= 1) {
           startDrag(touch.clientY, true);
         } else if (dy < -6 || Math.abs(dx) > 12) {
           scrollPullStartRef.current = null;
         }
       } else {
-        if (dy < 0) return;
+        if (dy <= 0) {
+          // Smoothly return panel to startOffsetY instead of freezing mid-drag when user reverses upward
+          moveDrag(dragRef.current.startY);
+          return;
+        }
         moveDrag(touch.clientY);
       }
     },

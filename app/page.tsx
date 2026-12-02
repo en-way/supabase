@@ -1,19 +1,21 @@
 "use client";
 
-import { Suspense, useState, useEffect, useRef, useCallback, useMemo, type CSSProperties } from "react";
+import { Suspense, useState, useEffect, useRef, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   getLocalState,
-  LocalLearningState,
-  getExamCardStats,
   subscribeLocalState,
-} from "@/lib/storage";
+} from "@/lib/storage/local";
+import { getExamCardStats } from "@/lib/storage/stats";
+import type { ExamCardStats, LocalLearningState } from "@/types/storage";
 import { fetchExamLobbyData, clearStaticExamCache } from "@/lib/examLoader";
+import { formatRemainingMinutes, type ResumeTarget } from "@/lib/lobbyStats";
 import type { CategoryRecord, ExamLobbyData, ExamRecord } from "@/types/exam";
-import { Badge, type BadgeTone } from "@/components/ui/Badge";
+import { ExamCard } from "@/components/lobby/ExamCard";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card, type CardAccent } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 import { EmptyState, Skeleton } from "@/components/ui/Feedback";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { CountUp } from "@/components/motion/CountUp";
@@ -21,17 +23,14 @@ import { RingProgress } from "@/components/motion/RingProgress";
 import {
   BookOpen,
   Clock,
-  Award,
   Play,
   Flame,
-  HelpCircle,
   Printer,
   RefreshCw,
   Search,
   ChevronLeft,
   ChevronRight,
   X,
-  Target,
   LayoutGrid,
   List,
   ArrowRight,
@@ -39,198 +38,6 @@ import {
 } from "lucide-react";
 
 const PAGE_SIZE = 8;
-
-type ResumeTarget =
-  | {
-      kind: "exam-draft";
-      exam: ExamRecord;
-      answeredCount: number;
-      remainingSeconds: number;
-      lastUpdated: string;
-    }
-  | {
-      kind: "practice-draft";
-      exam: ExamRecord;
-      answeredCount: number;
-      lastUpdated: string;
-    }
-  | {
-      kind: "latest-exam";
-      exam: ExamRecord;
-    };
-
-function formatRemainingMinutes(seconds: number): string {
-  const mins = Math.max(0, Math.ceil(seconds / 60));
-  return `剩余约 ${mins} 分钟`;
-}
-
-function getExamAccent(categoryId?: string): CardAccent {
-  const id = (categoryId || "").toLowerCase();
-  if (id.includes("2") || id.includes("two") || id.includes("ii")) return "sky";
-  if (id.includes("1") || id.includes("one") || id.includes("i")) return "brand";
-  return "coral";
-}
-
-function getExamCategoryBadgeTone(categoryId?: string): BadgeTone {
-  const accent = getExamAccent(categoryId);
-  if (accent === "sky") return "sky";
-  if (accent === "brand") return "violet";
-  return "coral";
-}
-
-function ExamCard({
-  exam,
-  localState,
-  index = 0,
-}: {
-  exam: ExamRecord;
-  localState: LocalLearningState | null;
-  index?: number;
-}) {
-  const pastResult = localState?.examResults?.[exam.id];
-  const draft = localState?.examDrafts?.[exam.id];
-  const qCount = exam.questions?.[0]?.count || 0;
-  const stats = getExamCardStats(exam.id, exam.total_score, qCount, localState);
-  const accent = getExamAccent(exam.category_id);
-  const catTone = getExamCategoryBadgeTone(exam.category_id);
-  const barTone = accent === "sky" ? "sky" : accent === "coral" ? "coral" : "primary";
-
-  return (
-    <Card
-      interactive
-      accent={accent}
-      style={{ "--i": index } as CSSProperties}
-      className="stagger-item cv-auto p-5 sm:p-6 flex flex-col justify-between group"
-    >
-      <div>
-        <div className="flex items-start justify-between gap-2.5 mb-2.5">
-          <Badge tone={catTone} className="font-mono uppercase tracking-wide">
-            {exam.category_id} · {exam.year} 年
-          </Badge>
-
-          {pastResult ? (
-            <Badge tone={pastResult.isPassed ? "success" : "danger"} className="shrink-0 animate-pop">
-              <Award className="w-3 h-3" />
-              <span>
-                最近 {pastResult.score}分（{pastResult.isPassed ? "合格" : "未达标"}）
-              </span>
-            </Badge>
-          ) : draft ? (
-            <Badge tone="warning" className="shrink-0 animate-pop">
-              <Clock className="w-3 h-3" />
-              <span>模考暂存中</span>
-            </Badge>
-          ) : null}
-        </div>
-
-        <h3 className="text-base sm:text-lg font-bold text-fg leading-snug group-hover:text-primary transition-colors">
-          {exam.title}
-        </h3>
-
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-fg-subtle font-medium">
-          <span className="inline-flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5 text-primary/70" />
-            <span>限时 {exam.duration_minutes} 分钟</span>
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <HelpCircle className="w-3.5 h-3.5 text-accent-violet/80" />
-            <span>满分 {exam.total_score} 分</span>
-          </span>
-          <span className="font-mono tabular-nums">共 {qCount} 题</span>
-        </div>
-
-        {/* Learning Stats & Progress */}
-        <div className="mt-4 p-3.5 rounded-xl bg-surface-2/85 border border-border/80 space-y-2.5">
-          <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 text-fg-muted font-medium">
-              <Award className="w-3.5 h-3.5 text-accent-coral shrink-0" />
-              <span>限时模考</span>
-            </span>
-            {stats.hasExamRecord ? (
-              <div className="flex items-center gap-2 font-mono tabular-nums">
-                <span className="font-bold text-fg">
-                  {stats.examScore}{" "}
-                  <span className="text-[11px] font-normal text-fg-subtle">
-                    / {stats.examTotalScore}分
-                  </span>
-                </span>
-                <Badge tone={stats.examIsPassed ? "success" : "danger"} className="text-[10px]">
-                  正确率 {stats.examAccuracy}%
-                </Badge>
-              </div>
-            ) : (
-              <span className="text-[11px] text-fg-subtle">尚未模考</span>
-            )}
-          </div>
-
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 text-fg-muted font-medium">
-                <Target className="w-3.5 h-3.5 text-primary shrink-0" />
-                <span>精读进度</span>
-              </span>
-              {stats.hasPracticeRecord ? (
-                <div className="flex items-center gap-1.5 font-mono tabular-nums">
-                  <span className="text-[11px] text-fg-muted">
-                    {stats.practiceAnsweredCount}/{stats.practiceTotalQuestions} 题（
-                    {stats.practicePercent}%）
-                  </span>
-                  {!stats.practiceStatsDirty && (
-                    <Badge tone="primary" className="text-[10px]">
-                      正确率 {stats.practiceAccuracy}%
-                    </Badge>
-                  )}
-                </div>
-              ) : (
-                <span className="text-[11px] text-fg-subtle font-mono tabular-nums">
-                  未开始（0/{stats.practiceTotalQuestions}题）
-                </span>
-              )}
-            </div>
-            <ProgressBar value={stats.practicePercent} max={100} tone={barTone} />
-          </div>
-        </div>
-      </div>
-
-      {/* Action Footer */}
-      <div className="mt-5 pt-4 border-t border-border/80 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 flex-1 min-w-0">
-          <Link
-            href={`/practice?id=${exam.id}`}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-surface-2 hover:bg-primary-soft hover:text-primary-soft-fg hover:border-primary/30 text-fg border border-border transition-[transform,background-color,border-color,color] duration-200 ease-spring active:scale-[0.97] min-w-0"
-          >
-            <BookOpen className="w-3.5 h-3.5 text-primary shrink-0" />
-            <span className="truncate">
-              {stats.hasPracticeRecord
-                ? `继续精读 (${stats.practiceAnsweredCount}/${stats.practiceTotalQuestions})`
-                : "精读逐题练"}
-            </span>
-          </Link>
-
-          <Link
-            href={`/exam?id=${exam.id}`}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand text-primary-fg shadow-brand hover:shadow-brand-lg hover:-translate-y-0.5 btn-sheen transition-[transform,box-shadow,opacity] duration-200 ease-spring active:scale-[0.97] min-w-0"
-          >
-            <Play className="w-3 h-3 fill-current shrink-0" />
-            <span className="truncate">
-              {draft ? "继续限时模考" : stats.hasExamRecord ? "模考复盘" : "标准限时模考"}
-            </span>
-          </Link>
-        </div>
-
-        <Link
-          href={`/exam?id=${exam.id}&mode=print`}
-          title="导出或打印标准纸质练习卷"
-          aria-label={`打印或导出 ${exam.title}`}
-          className="inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-medium text-fg-muted hover:text-primary hover:bg-primary-soft/60 border border-transparent hover:border-primary/25 rounded-xl transition-[background-color,border-color,color] duration-200 shrink-0"
-        >
-          <Printer className="w-4 h-4" />
-          <span className="sm:hidden">打印</span>
-        </Link>
-      </div>
-    </Card>
-  );
-}
 
 function parseLobbySearch(params: URLSearchParams) {
   const cat = params.get("cat") || "all";
@@ -252,6 +59,16 @@ function ExamLobbyContent() {
   const [loading, setLoading] = useState(true);
   const [localState, setLocalState] = useState<LocalLearningState | null>(null);
   const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
+  const [isDesktopMd, setIsDesktopMd] = useState(true);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktopMd(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const searchDebounceRef = useRef<number | null>(null);
   const lastWrittenQsRef = useRef<string | null>(null);
@@ -460,7 +277,10 @@ function ExamLobbyContent() {
 
   const totalPages = Math.max(1, Math.ceil(filteredExams.length / PAGE_SIZE));
   const safePage = Math.max(1, Math.min(totalPages, currentPage));
-  const pagedExams = filteredExams.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const pagedExams = useMemo(
+    () => filteredExams.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE),
+    [filteredExams, safePage]
+  );
 
   const handlePageChange = (newPage: number) => {
     const nextSafe = Math.max(1, Math.min(totalPages, newPage));
@@ -523,11 +343,30 @@ function ExamLobbyContent() {
     return { kind: "latest-exam", exam: sortedLatest[0] };
   }, [exams, localState]);
 
-  const unmasteredMistakes = localState
-    ? localState.mistakes.filter((m) => !m.isMastered).length
-    : 0;
+  const unmasteredMistakes = useMemo(() => {
+    if (!localState?.mistakes) return 0;
+    let count = 0;
+    for (const m of localState.mistakes) {
+      if (!m.isMastered) count++;
+    }
+    return count;
+  }, [localState]);
   const vocabCount = localState ? localState.vocabulary.length : 0;
-  const completedExamCount = localState ? Object.keys(localState.examResults).length : 0;
+  const completedExamCount = useMemo(
+    () => (localState?.examResults ? Object.keys(localState.examResults).length : 0),
+    [localState]
+  );
+  const statsByExamId = useMemo(() => {
+    const map = new Map<string, ExamCardStats>();
+    for (const exam of pagedExams) {
+      const qCount = exam.questions?.[0]?.count || 0;
+      map.set(
+        exam.id,
+        getExamCardStats(exam.id, exam.total_score, qCount, localState)
+      );
+    }
+    return map;
+  }, [pagedExams, localState]);
   const totalPracticedQuestions = useMemo(() => {
     if (!localState?.practiceDrafts) return 0;
     return Object.values(localState.practiceDrafts).reduce(
@@ -1001,10 +840,9 @@ function ExamLobbyContent() {
             }
           />
         </Card>
-      ) : viewMode === "table" ? (
-        <>
-          {/* Desktop (md+) Compact High-Density Table View */}
-          <Card className="hidden md:block overflow-hidden">
+      ) : viewMode === "table" && isDesktopMd ? (
+          /* Desktop (md+) Compact High-Density Table View */
+          <Card className="overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-surface-2/80 border-b border-border text-[11px] font-bold text-fg-subtle uppercase tracking-wider">
@@ -1020,7 +858,9 @@ function ExamLobbyContent() {
                   {pagedExams.map((exam) => {
                     const draft = localState?.examDrafts?.[exam.id];
                     const qCount = exam.questions?.[0]?.count || 0;
-                    const stats = getExamCardStats(exam.id, exam.total_score, qCount, localState);
+                    const stats =
+                      statsByExamId.get(exam.id) ||
+                      getExamCardStats(exam.id, exam.total_score, qCount, localState);
 
                     return (
                       <tr key={exam.id} className="hover:bg-surface-2/60 transition-colors group">
@@ -1117,22 +957,31 @@ function ExamLobbyContent() {
               </table>
             </div>
           </Card>
-
-          {/* Mobile (< md) Card Fallback with Full Information Hierarchy */}
-          <div className="grid grid-cols-1 gap-4 md:hidden">
-            {pagedExams.map((exam, idx) => (
-              <ExamCard key={exam.id} exam={exam} localState={localState} index={idx} />
-            ))}
-          </div>
-        </>
       ) : (
         <div
           key={`${activeCat}-${safePage}-grid`}
           className="grid grid-cols-1 md:grid-cols-2 gap-5 animate-tab-fade-in"
         >
-          {pagedExams.map((exam, idx) => (
-            <ExamCard key={exam.id} exam={exam} localState={localState} index={idx} />
-          ))}
+          {pagedExams.map((exam, idx) => {
+            const pastResult = localState?.examResults?.[exam.id];
+            const hasDraft = Boolean(localState?.examDrafts?.[exam.id]);
+            const qCount = exam.questions?.[0]?.count || 0;
+            const stats =
+              statsByExamId.get(exam.id) ||
+              getExamCardStats(exam.id, exam.total_score, qCount, localState);
+            return (
+              <ExamCard
+                key={exam.id}
+                exam={exam}
+                stats={stats}
+                pastScore={pastResult?.score}
+                pastIsPassed={pastResult?.isPassed}
+                hasDraft={hasDraft}
+                qCount={qCount}
+                index={idx}
+              />
+            );
+          })}
         </div>
       )}
 

@@ -100,15 +100,24 @@ export function applyThemeColor(color: ThemeColorId, persist = true): void {
   }
 }
 
+export const THEME_MODE_EVENT_NAME = "enway_theme_mode_changed";
+
 export function syncThemeFromPreferences(isLoginRoute: boolean): void {
   if (typeof document === "undefined" || typeof window === "undefined") return;
   if (isLoginRoute) {
     // Login/Register page always uses clean default Emerald + system dark/light preference
     document.documentElement.dataset.themeColor = DEFAULT_THEME_COLOR;
+    let isDark = false;
     try {
-      const sysDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
-      document.documentElement.classList.toggle("dark", Boolean(sysDark));
+      isDark = Boolean(window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+      document.documentElement.classList.toggle("dark", isDark);
     } catch {}
+    window.dispatchEvent(
+      new CustomEvent(THEME_COLOR_EVENT_NAME, { detail: { color: DEFAULT_THEME_COLOR } })
+    );
+    window.dispatchEvent(
+      new CustomEvent(THEME_MODE_EVENT_NAME, { detail: { isDark } })
+    );
     return;
   }
 
@@ -119,9 +128,10 @@ export function syncThemeFromPreferences(isLoginRoute: boolean): void {
     document.documentElement.dataset.themeColor = savedColor;
   }
 
+  let isDark = false;
   try {
     const savedTheme = localStorage.getItem("enway_theme");
-    const isDark =
+    isDark =
       savedTheme === "dark"
         ? true
         : savedTheme === "light"
@@ -129,6 +139,13 @@ export function syncThemeFromPreferences(isLoginRoute: boolean): void {
           : Boolean(window.matchMedia?.("(prefers-color-scheme: dark)").matches);
     document.documentElement.classList.toggle("dark", isDark);
   } catch {}
+
+  window.dispatchEvent(
+    new CustomEvent(THEME_COLOR_EVENT_NAME, { detail: { color: savedColor } })
+  );
+  window.dispatchEvent(
+    new CustomEvent(THEME_MODE_EVENT_NAME, { detail: { isDark } })
+  );
 }
 
 export function subscribeThemeColor(listener: (color: ThemeColorId) => void): () => void {

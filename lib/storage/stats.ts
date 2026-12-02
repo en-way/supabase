@@ -1,6 +1,46 @@
 import type { ExamCardStats, LocalLearningState } from "@/types/storage";
+import { FORBIDDEN_OBJECT_KEYS } from "./shared";
 
-const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+export function computePracticeStats(
+  questions: Array<{ id: string; correct_answer: string; points?: number | null }>,
+  answers: Record<string, string>
+): {
+  answeredCount: number;
+  correctCount: number;
+  score: number;
+  currentScore: number;
+  accuracy: number;
+  progressPercent: number;
+  totalQuestions: number;
+} {
+  let answeredCount = 0;
+  let correctCount = 0;
+  let score = 0;
+  for (const q of questions) {
+    const ans = answers[q.id];
+    if (ans) {
+      answeredCount += 1;
+      if (ans === q.correct_answer) {
+        correctCount += 1;
+        score += q.points ?? 2.0;
+      }
+    }
+  }
+  const roundedScore = Math.round(score * 10) / 10;
+  const totalQuestions = questions.length;
+  const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+  const progressPercent =
+    totalQuestions > 0 ? Math.round((answeredCount / totalQuestions) * 100) : 0;
+  return {
+    answeredCount,
+    correctCount,
+    score: roundedScore,
+    currentScore: roundedScore,
+    accuracy,
+    progressPercent,
+    totalQuestions,
+  };
+}
 
 // ------------------- Exam Card Summary Statistics -------------------
 export function getExamCardStats(
@@ -9,7 +49,7 @@ export function getExamCardStats(
   examQuestionCount: number,
   localState: LocalLearningState | null
 ): ExamCardStats {
-  const safeKey = Boolean(examId) && !FORBIDDEN_KEYS.has(examId);
+  const safeKey = Boolean(examId) && !FORBIDDEN_OBJECT_KEYS.has(examId);
   const result =
     safeKey &&
     localState?.examResults &&

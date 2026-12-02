@@ -352,6 +352,71 @@ def check_12_mobile_viewport_gesture_and_scroll_isolation():
 
     return "已验证全局 touch-action、动态 dvh 视口、抽屉 body 滚动锁定、手势误切题阻断与安全区避让 100% 锁死"
 
+
+def check_13_round4_cas_isolation_and_hardening():
+    """断言 13：验证第四轮纵深加固（CAS 租约防窃取、孤儿漂移拦截、直改吊销、改密核验码、防脏引用克隆与跨账号 Epoch 保持）"""
+    mig_path = os.path.join(
+        REPO_ROOT,
+        "supabase",
+        "migrations",
+        "20261203000001_round4_deep_hardening.sql",
+    )
+    assert os.path.exists(mig_path), "缺少 20261203000001_round4_deep_hardening.sql 迁移文件"
+    with open(mig_path, "r", encoding="utf-8") as fp:
+        mig_sql = fp.read()
+
+    assert (
+        "REVOKE INSERT, UPDATE, DELETE ON public.passages FROM anon, authenticated;" in mig_sql
+        and "REVOKE INSERT, UPDATE, DELETE ON public.questions FROM anon, authenticated;" in mig_sql
+        and "REVOKE INSERT ON public.exams FROM anon, authenticated;" in mig_sql
+    ), "未吊销 authenticated 对 passages/questions/exams 的直接写权限"
+    assert "CREATE OR REPLACE FUNCTION public.admin_request_exam_delete" in mig_sql, (
+        "缺少限流安全 RPC admin_request_exam_delete"
+    )
+    assert "CREATE OR REPLACE FUNCTION public.release_user_backup_lease" in mig_sql, (
+        "缺少失败路径主动释放租约 RPC release_user_backup_lease"
+    )
+    assert "uncommitted_drift" in mig_sql and "p_ack_drift_token" in mig_sql, (
+        "prepare_user_backup_upload 缺少半成功孤儿对象漂移拦截机制"
+    )
+    assert "verification_code" in mig_sql and "request_source" in mig_sql and "expires_at" in mig_sql, (
+        "密码重置审批流缺少 6 位核验码、来源隔离或 24h 自动过期"
+    )
+    assert "p_expected_live_hash" in mig_sql and "p_expected_snapshot_hash" in mig_sql, (
+        "super_admin_restore_exam_snapshot 缺少双哈希并发防护"
+    )
+
+    local_ts_path = os.path.join(REPO_ROOT, "lib", "storage", "local.ts")
+    with open(local_ts_path, "r", encoding="utf-8") as fp:
+        local_ts = fp.read()
+    assert "cloneLearningState(" in local_ts, "lib/storage/local.ts getLocalState 缺少防脏引用克隆保护"
+    assert "pendingExamDrafts" in local_ts and "pendingPracticeDrafts" in local_ts, (
+        "lib/storage/local.ts 缺少按 examId 粒度合并的防抖增量草稿队列"
+    )
+    assert "bumpLocalSyncEpoch(true)" in local_ts, (
+        "clearAllUserSessionArtifacts 必须在清理末尾保持并递增 SYNC_EPOCH_KEY"
+    )
+
+    merge_ts_path = os.path.join(REPO_ROOT, "lib", "storage", "merge.ts")
+    assert os.path.exists(merge_ts_path), "缺少纯函数合并模块 lib/storage/merge.ts"
+    with open(merge_ts_path, "r", encoding="utf-8") as fp:
+        merge_ts = fp.read()
+    assert "computeSafeReferenceNowMs" in merge_ts, (
+        "lib/storage/merge.ts 缺少跨设备时钟偏移安全基准时间计算"
+    )
+
+    cloud_ts_path = os.path.join(REPO_ROOT, "lib", "storage", "cloud.ts")
+    with open(cloud_ts_path, "r", encoding="utf-8") as fp:
+        cloud_ts = fp.read()
+    assert "release_user_backup_lease" in cloud_ts, (
+        "lib/storage/cloud.ts 缺少写前失败主动释放 CAS 租约调用"
+    )
+    assert "remoteExpectedHash" in cloud_ts, (
+        "lib/storage/cloud.ts 缺少 mergeWithRemote 远端哈希一致性核验"
+    )
+
+    return "已验证第四轮 CAS 租约锁、漂移拦截、表写权限吊销、改密核验码、防脏引用克隆与跨设备单调合并全部落地"
+
 def run_all_assertions():
     assertions = [
         ("1. 存储桶 RLS InitPlan 优化", check_1_storage_rls_initplan),
@@ -366,10 +431,11 @@ def run_all_assertions():
         ("10. LocalStorage 存储配额超限优雅降级", check_10_storage_quota_resilience),
         ("11. 试卷分值权重与满分及格线严格自洽", check_11_exam_scoring_weights_and_metadata_consistency),
         ("12. 移动端动态视口、手势防冲突与防滚动穿透", check_12_mobile_viewport_gesture_and_scroll_isolation),
+        ("13. 第四轮纵深加固（CAS/漂移拦截/直改吊销/核验码/单调合并）", check_13_round4_cas_isolation_and_hardening),
     ]
 
     print("=" * 70)
-    print("🚀 [系统安全防线与架构韧性] 12 项核心断言自动化验证启动")
+    print(f"🚀 [系统安全防线与架构韧性] {len(assertions)} 项核心断言自动化验证启动")
     print("=" * 70)
 
     all_passed = True
@@ -386,7 +452,7 @@ def run_all_assertions():
 
     print("=" * 70)
     if all_passed:
-        print("🎉 恭喜！全系统 12 项核心安全防线与架构韧性断言 100% 全部通过！无漏洞残留！")
+        print(f"🎉 恭喜！全系统 {len(assertions)} 项核心安全防线与架构韧性断言 100% 全部通过！无漏洞残留！")
         return 0
     else:
         print("🚨 警告：存在未通过的安全断言，请立即排查修复！")

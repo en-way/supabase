@@ -78,7 +78,7 @@ export {
   clearAllUserSessionArtifacts,
 } from "./storage/local";
 
-export { getExamCardStats } from "./storage/stats";
+export { getExamCardStats, computePracticeStats } from "./storage/stats";
 
 export {
   CLOUD_BACKUP_SCHEMA_VERSION,
@@ -91,4 +91,5 @@ export {
   fetchCloudBackupInfo,
 } from "./storage/cloud";
 
-export { reconcileLearningState, mergeLearningBackupDataV2 } from "./storage/reconcile";
+export { reconcileLearningState } from "./storage/reconcile";
+export { mergeLearningBackupDataV2 } from "./storage/merge";

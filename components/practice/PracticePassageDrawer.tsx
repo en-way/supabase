@@ -7,6 +7,8 @@ import type { PassageRecord } from "@/types/exam";
 import type { ReaderLineHeight } from "@/hooks/useReaderPrefs";
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
 import { useResizableSheet } from "@/hooks/useResizableSheet";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useMountTransition } from "@/components/motion/useMountTransition";
 import PassageHighlighter from "@/components/PassageHighlighter";
 import { Button } from "@/components/ui/Button";
@@ -71,6 +73,9 @@ export function PracticePassageDrawer({
     skipExit
   );
 
+  useBodyScrollLock(mounted);
+  useFocusTrap(open && Boolean(passage), panelRef);
+
   useEffect(() => {
     if (open && activePassage?.id) {
       const timer = setTimeout(() => {
@@ -101,6 +106,7 @@ export function PracticePassageDrawer({
       role="dialog"
       aria-modal="true"
       aria-label="速查阅读材料"
+      data-exiting={exiting ? "true" : undefined}
     >
       <div
         ref={backdropRef}

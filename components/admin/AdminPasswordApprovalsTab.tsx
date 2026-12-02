@@ -74,7 +74,7 @@ export function AdminPasswordApprovalsTab({
                   className="p-5 bg-surface rounded-2xl border border-border shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1.5">
-                    <div className="flex items-center space-x-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-warning-soft text-warning border border-warning/30">
                         待审批
                       </span>
@@ -89,9 +89,25 @@ export function AdminPasswordApprovalsTab({
                       <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-2 text-fg-muted font-mono">
                         {req.role === "admin" ? "🛡️ 管理员" : "🎓 学员"}
                       </span>
+                      {req.request_source === "authenticated" ? (
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-success-soft text-success border border-success/30 font-semibold">
+                          已登录本人发起
+                        </span>
+                      ) : (
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-danger-soft text-danger border border-danger/30 font-semibold">
+                          未登录找回
+                        </span>
+                      )}
+                      {req.verification_code && (
+                        <span className="text-[11px] px-2 py-0.5 rounded bg-primary-soft text-primary-soft-fg border border-primary/30 font-mono font-extrabold tracking-widest">
+                          核验码：{req.verification_code}
+                        </span>
+                      )}
                     </div>
                     <p className="text-xs text-fg-muted">
-                      提交时间: {new Date(req.created_at).toLocaleString()} · 目标哈希: 10轮 bcrypt 安全密文 (0 明文暴露)
+                      提交时间: {new Date(req.created_at).toLocaleString()}
+                      {req.expires_at ? ` · 有效期至: ${new Date(req.expires_at).toLocaleString()}` : ""}
+                      {" · 目标哈希: 10轮 bcrypt 安全密文"}
                     </p>
                     <div className="pt-1">
                       <input
@@ -172,7 +188,13 @@ export function AdminPasswordApprovalsTab({
                               : "bg-surface-2 text-fg-muted"
                           }`}
                         >
-                          {h.status === "approved" ? "✅ 已批准" : h.status === "rejected" ? "❌ 已驳回" : "已撤回"}
+                          {h.status === "approved"
+                            ? "✅ 已批准"
+                            : h.status === "rejected"
+                              ? "❌ 已驳回"
+                              : h.status === "expired"
+                                ? "⌛ 已过期"
+                                : "已撤回"}
                         </span>
                       </td>
                       <td className="p-3.5 text-fg-muted text-[11px]">{h.review_note || "--"}</td>

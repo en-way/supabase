@@ -137,6 +137,7 @@ export default function ProfilePage() {
   const mountedRef = useRef(true);
   const noticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const snapshotDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const snapshotSeqRef = useRef(0);
   const loadSeqRef = useRef(0);
   const opInFlightRef = useRef(false);
@@ -264,7 +265,15 @@ export default function ProfilePage() {
     })();
 
     const unsubscribe = subscribeLocalState(() => {
-      refreshLocalSnapshot();
+      if (snapshotDebounceRef.current !== null) {
+        clearTimeout(snapshotDebounceRef.current);
+      }
+      snapshotDebounceRef.current = setTimeout(() => {
+        snapshotDebounceRef.current = null;
+        if (mountedRef.current) {
+          void refreshLocalSnapshot();
+        }
+      }, 150);
     });
 
     const {
@@ -303,6 +312,10 @@ export default function ProfilePage() {
       if (toastTimerRef.current !== null) {
         clearTimeout(toastTimerRef.current);
         toastTimerRef.current = null;
+      }
+      if (snapshotDebounceRef.current !== null) {
+        clearTimeout(snapshotDebounceRef.current);
+        snapshotDebounceRef.current = null;
       }
     };
   }, [loadProfileAndStats, refreshLocalSnapshot]);

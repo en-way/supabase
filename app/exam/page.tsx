@@ -1,10 +1,10 @@
 "use client";
 
-import { Suspense, useCallback, useMemo } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
-import { normalizeOptions } from "@/lib/storage";
+import { normalizeOptions } from "@/lib/storage/local";
 import {
   useExamSession,
   useExamRemainingSeconds,
@@ -18,10 +18,7 @@ import { AnswerSheetSections } from "@/components/reader/AnswerSheetSections";
 import { ZenFloatingBar } from "@/components/reader/ZenFloatingBar";
 import { ExamTopBar } from "@/components/exam/ExamTopBar";
 import { ExamQuestionCard } from "@/components/exam/ExamQuestionCard";
-import ExamResultSummary from "@/components/exam/ExamResultSummary";
 import { TimeUpLockBanner } from "@/components/exam/TimeUpLockBanner";
-import { ExamAnswerSheetDrawer } from "@/components/exam/ExamAnswerSheetDrawer";
-import { ExamSubmitReviewSheet } from "@/components/exam/ExamSubmitReviewSheet";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Spinner } from "@/components/ui/Feedback";
@@ -33,6 +30,29 @@ import {
   ListOrdered,
   Send,
 } from "lucide-react";
+
+const EMPTY_ANSWERS: Record<string, string> = {};
+
+const ExamResultSummary = dynamic(
+  () => import("@/components/exam/ExamResultSummary"),
+  { ssr: false }
+);
+
+const ExamAnswerSheetDrawer = dynamic(
+  () =>
+    import("@/components/exam/ExamAnswerSheetDrawer").then(
+      (m) => m.ExamAnswerSheetDrawer
+    ),
+  { ssr: false }
+);
+
+const ExamSubmitReviewSheet = dynamic(
+  () =>
+    import("@/components/exam/ExamSubmitReviewSheet").then(
+      (m) => m.ExamSubmitReviewSheet
+    ),
+  { ssr: false }
+);
 
 const KeyboardShortcutsModal = dynamic(
   () => import("@/components/KeyboardShortcutsModal"),
@@ -98,6 +118,31 @@ function ExamContent() {
     scrollToFirstUnanswered,
     jumpToQuestionIndex,
   } = session;
+
+  const [hasOpenedMobileSheet, setHasOpenedMobileSheet] = useState(false);
+  const [hasOpenedSubmitSheet, setHasOpenedSubmitSheet] = useState(false);
+  const [hasOpenedShortcuts, setHasOpenedShortcuts] = useState(false);
+
+  useEffect(() => {
+    if (showMobileAnswerSheet) setHasOpenedMobileSheet(true);
+  }, [showMobileAnswerSheet]);
+  useEffect(() => {
+    if (showSubmitReviewSheet) setHasOpenedSubmitSheet(true);
+  }, [showSubmitReviewSheet]);
+  useEffect(() => {
+    if (showShortcutsModal) setHasOpenedShortcuts(true);
+  }, [showShortcutsModal]);
+
+  const activePassageIsCloze = useMemo(() => {
+    if (isPrintMode) return true;
+    const active = passages.find((p) => p.id === activePassageId) || passages[0];
+    if (!active) return false;
+    return (
+      active.title.includes("Use of English") ||
+      active.title.includes("完型") ||
+      active.content.includes("[1]")
+    );
+  }, [isPrintMode, passages, activePassageId]);
 
   const optionsByQuestionId = useMemo(() => {
     const map = new Map<string, ReturnType<typeof normalizeOptions>>();
@@ -192,15 +237,19 @@ function ExamContent() {
       activePassageId={activePassageId}
       onSelectPassage={setActivePassageId}
       questions={questions}
-      answers={answers}
-      focusedIndex={focusedIndex}
+      answers={activePassageIsCloze ? answers : EMPTY_ANSWERS}
+      focusedIndex={activePassageIsCloze ? focusedIndex : -1}
       onBlankClick={handleBlankClick}
       isSubmitted={isSubmitted}
       isPrintMode={isPrintMode}
       isZenMode={isZenMode}
       visibleOnMobile={mobileTab === "passage" || isSubmitted || isPrintMode}
       onReturnToQuestions={handleReturnToQuestions}
-      returnLabel={`返回答卷 (${answeredCount}/${questions.length})`}
+      returnLabel={
+        mobileTab === "passage"
+          ? `返回答卷 (${answeredCount}/${questions.length})`
+          : "返回答卷"
+      }
       fontSize={fontSize}
       lineHeight={lineHeight}
       onUpdateFontSize={updateFontSize}
@@ -480,37 +529,41 @@ function ExamContent() {
         </>
       )}
 
-      <ExamAnswerSheetDrawer
-        open={showMobileAnswerSheet}
-        onClose={() => setShowMobileAnswerSheet(false)}
-        questions={questions}
-        answers={answers}
-        focusedIndex={focusedIndex}
-        isSubmitted={isSubmitted}
-        isTimeUp={isTimeUp}
-        answeredCount={answeredCount}
-        onJump={handleDrawerSheetJump}
-        onScrollToFirstUnanswered={scrollToFirstUnanswered}
-        onSubmitNow={() => {
-          setShowMobileAnswerSheet(false);
-          handleSubmit(false);
-        }}
-      />
+      {hasOpenedMobileSheet && (
+        <ExamAnswerSheetDrawer
+          open={showMobileAnswerSheet}
+          onClose={() => setShowMobileAnswerSheet(false)}
+          questions={questions}
+          answers={answers}
+          focusedIndex={focusedIndex}
+          isSubmitted={isSubmitted}
+          isTimeUp={isTimeUp}
+          answeredCount={answeredCount}
+          onJump={handleDrawerSheetJump}
+          onScrollToFirstUnanswered={scrollToFirstUnanswered}
+          onSubmitNow={() => {
+            setShowMobileAnswerSheet(false);
+            handleSubmit(false);
+          }}
+        />
+      )}
 
-      <ExamSubmitReviewSheet
-        open={showSubmitReviewSheet}
-        onClose={() => setShowSubmitReviewSheet(false)}
-        answeredCount={answeredCount}
-        totalQuestions={questions.length}
-        unansweredQuestions={unansweredQuestions}
-        onJumpToQuestion={(idx) => {
-          setShowSubmitReviewSheet(false);
-          jumpToQuestionIndex(idx, true);
-        }}
-        onConfirmSubmit={() => executeSubmit(false)}
-      />
+      {hasOpenedSubmitSheet && (
+        <ExamSubmitReviewSheet
+          open={showSubmitReviewSheet}
+          onClose={() => setShowSubmitReviewSheet(false)}
+          answeredCount={answeredCount}
+          totalQuestions={questions.length}
+          unansweredQuestions={unansweredQuestions}
+          onJumpToQuestion={(idx) => {
+            setShowSubmitReviewSheet(false);
+            jumpToQuestionIndex(idx, true);
+          }}
+          onConfirmSubmit={() => executeSubmit(false)}
+        />
+      )}
 
-      {showShortcutsModal && (
+      {hasOpenedShortcuts && (
         <KeyboardShortcutsModal
           isOpen={showShortcutsModal}
           onClose={() => setShowShortcutsModal(false)}

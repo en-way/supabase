@@ -28,7 +28,10 @@ export interface PasswordResetRequestRecord {
   username?: string;
   nickname?: string | null;
   role?: UserRole;
-  status: "pending" | "approved" | "rejected" | "canceled";
+  status: "pending" | "approved" | "rejected" | "canceled" | "expired";
+  request_source?: "authenticated" | "unauthenticated" | null;
+  verification_code?: string | null;
+  expires_at?: string | null;
   created_at: string;
   reviewed_at?: string | null;
   review_note?: string | null;

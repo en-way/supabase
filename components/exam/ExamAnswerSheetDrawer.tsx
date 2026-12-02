@@ -3,6 +3,8 @@
 import { createPortal } from "react-dom";
 import type { QuestionRecord } from "@/types/exam";
 import { useDrawerSwipe } from "@/hooks/useDrawerSwipe";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
 import { useMountTransition } from "@/components/motion/useMountTransition";
 import { AnswerSheetSections } from "@/components/reader/AnswerSheetSections";
@@ -49,6 +51,8 @@ export function ExamAnswerSheetDrawer({
     onDismissHaptic: () => triggerHaptic(8),
   });
   const { mounted, exiting } = useMountTransition(open, 210, skipExit);
+  useBodyScrollLock(mounted);
+  useFocusTrap(open, panelRef);
 
   if (!mounted || typeof document === "undefined") return null;
 
@@ -60,6 +64,7 @@ export function ExamAnswerSheetDrawer({
       role="dialog"
       aria-modal="true"
       aria-label="答题卡总览"
+      data-exiting={exiting ? "true" : undefined}
     >
       <div
         ref={backdropRef}

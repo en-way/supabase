@@ -5,16 +5,13 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import {
   clearAllUserSessionArtifacts,
-  downloadBackupFromCloud,
-  reconcileLearningState,
-  touchUserActivityThrottled,
   getLastLocalUserId,
   setLastLocalUserId,
   getLastReconcileTimestamp,
   setLastReconcileTimestamp,
   setLoginSyncInProgress,
-} from "@/lib/storage";
-import { clearPendingSubmissionTasks } from "@/lib/submissionQueue";
+  touchUserActivityThrottled,
+} from "@/lib/storage/local";
 import { getSafeRedirectTarget } from "@/lib/safeUrl";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -50,6 +47,7 @@ export default function LoginPage() {
   const [forgotNotice, setForgotNotice] = useState<{
     type: "success" | "error";
     text: string;
+    verificationCode?: string;
   } | null>(null);
 
   const [settings, setSettings] = useState<{
@@ -218,7 +216,12 @@ export default function LoginPage() {
 
     const clearCrossAccountClientCaches = () => {
       clearAllUserSessionArtifacts();
-      clearPendingSubmissionTasks();
+      try {
+        localStorage.removeItem("enway_offline_submission_tasks");
+      } catch {}
+      import("@/lib/submissionQueue")
+        .then((m) => m.clearPendingSubmissionTasks())
+        .catch(() => {});
     };
 
     try {
@@ -300,6 +303,8 @@ export default function LoginPage() {
         setLoginSyncInProgress(true);
         setSuccessMsg("登录成功，正在从云端对象存储同步并校对存档...");
 
+        const { downloadBackupFromCloud } = await import("@/lib/storage/cloud");
+
         try {
           await touchUserActivityThrottled();
         } catch {}
@@ -329,6 +334,9 @@ export default function LoginPage() {
           const lastRecon = getLastReconcileTimestamp(signedInUserId);
           if (Date.now() - lastRecon > 7 * 24 * 60 * 60 * 1000) {
             try {
+              const { reconcileLearningState } = await import(
+                "@/lib/storage/reconcile"
+              );
               const recon = await reconcileLearningState();
               if (recon.completed) {
                 setLastReconcileTimestamp(signedInUserId, Date.now());
@@ -389,11 +397,16 @@ export default function LoginPage() {
 
       if (error) throw error;
 
+      const vCode =
+        data && typeof data === "object" && typeof data.verification_code === "string"
+          ? data.verification_code
+          : undefined;
       setForgotNotice({
         type: "success",
         text:
           data?.message ||
-          "已成功提交重置密码申请！请联系超级管理员审批，审批通过后即可使用新密码登录。",
+          "已成功提交重置密码申请！请联系超级管理员核对核验码并审批后登录。",
+        verificationCode: vCode,
       });
       setForgotNewPassword("");
       setForgotConfirmPassword("");
@@ -682,18 +695,28 @@ export default function LoginPage() {
 
           {forgotNotice && (
             <div
-              className={`p-3 rounded-xl text-xs flex items-start gap-2 border ${
+              className={`p-3 rounded-xl text-xs flex flex-col gap-2 border ${
                 forgotNotice.type === "success"
                   ? "bg-success-soft border-success/30 text-success"
                   : "bg-danger-soft border-danger/30 text-danger"
               }`}
             >
-              {forgotNotice.type === "success" ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-              ) : (
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2">
+                {forgotNotice.type === "success" ? (
+                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                ) : (
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                )}
+                <span className="flex-1">{forgotNotice.text}</span>
+              </div>
+              {forgotNotice.verificationCode && (
+                <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-surface border border-primary/30 text-fg">
+                  <span className="text-[11px] text-fg-muted">本次 6 位审批核验码（24h 有效）</span>
+                  <span className="font-mono font-extrabold text-sm tracking-[0.2em] text-primary select-all">
+                    {forgotNotice.verificationCode}
+                  </span>
+                </div>
               )}
-              <span className="flex-1">{forgotNotice.text}</span>
             </div>
           )}
 

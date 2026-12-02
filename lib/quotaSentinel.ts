@@ -339,7 +339,8 @@ function isExemptRequest(input: RequestInfo | URL, init?: RequestInit): boolean 
       if (
         method === "POST" &&
         (pathname === "/rest/v1/rpc/prepare_user_backup_upload" ||
-          pathname === "/rest/v1/rpc/commit_user_backup_metadata")
+          pathname === "/rest/v1/rpc/commit_user_backup_metadata" ||
+          pathname === "/rest/v1/rpc/release_user_backup_lease")
       ) {
         return true;
       }

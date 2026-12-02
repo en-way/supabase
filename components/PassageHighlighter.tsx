@@ -237,15 +237,6 @@ function PassageHighlighterInner({
       }, delay);
     };
 
-    const handleScrollOrResize = () => {
-      if (!hasTooltipRef.current) return;
-      if (rafRef.current !== null) return;
-      rafRef.current = window.requestAnimationFrame(() => {
-        rafRef.current = null;
-        updateSelectionTooltip();
-      });
-    };
-
     const handleWindowBlur = () => {
       isPointerDownRef.current = false;
     };
@@ -256,8 +247,6 @@ function PassageHighlighterInner({
     window.addEventListener("blur", handleWindowBlur);
     document.addEventListener("touchend", handleTouchEnd, { passive: true });
     document.addEventListener("selectionchange", handleSelectionChange);
-    window.addEventListener("scroll", handleScrollOrResize, { capture: true, passive: true });
-    window.addEventListener("resize", handleScrollOrResize);
     return () => {
       document.removeEventListener("mousedown", handlePointerDown);
       document.removeEventListener("touchstart", handlePointerDown);
@@ -265,11 +254,47 @@ function PassageHighlighterInner({
       window.removeEventListener("blur", handleWindowBlur);
       document.removeEventListener("touchend", handleTouchEnd);
       document.removeEventListener("selectionchange", handleSelectionChange);
-      window.removeEventListener("scroll", handleScrollOrResize, true);
-      window.removeEventListener("resize", handleScrollOrResize);
       cancelPendingTimers();
     };
   }, []);
+
+  // Attach global scroll/resize listeners ONLY while highlight toolbar is open (avoids 6x idle capture listeners)
+  useEffect(() => {
+    if (!tooltipPos) return;
+    const handleScrollOrResize = () => {
+      if (rafRef.current !== null) return;
+      rafRef.current = window.requestAnimationFrame(() => {
+        rafRef.current = null;
+        const selection = window.getSelection();
+        if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
+          setTooltipPos(null);
+          return;
+        }
+        const rect = selection.getRangeAt(0).getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) {
+          setTooltipPos(null);
+          return;
+        }
+        const isMobile = window.innerWidth < 640;
+        const clampedX = Math.max(84, Math.min(window.innerWidth - 84, rect.left + rect.width / 2));
+        const below = isMobile ? rect.top < 140 : rect.top < 72;
+        const clampedY = isMobile
+          ? below
+            ? rect.bottom + 44
+            : Math.max(56, rect.top - 12)
+          : below
+            ? Math.min(window.innerHeight - 52, rect.bottom + 10)
+            : Math.max(48, rect.top - 10);
+        setTooltipPos({ x: clampedX, y: clampedY, below });
+      });
+    };
+    window.addEventListener("scroll", handleScrollOrResize, { capture: true, passive: true });
+    window.addEventListener("resize", handleScrollOrResize, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScrollOrResize, true);
+      window.removeEventListener("resize", handleScrollOrResize);
+    };
+  }, [tooltipPos]);
 
   const addHighlight = (color: "yellow" | "green") => {
     if (!selectedText || !passageId) return;
@@ -343,6 +368,11 @@ function PassageHighlighterInner({
       const pattern = new RegExp(`(${escapedTerms.join("|")})`, "gi");
       parts = content.split(pattern);
     } catch {
+      return content;
+    }
+
+    // Safety cap: prevent adversarial / malformed 50-term highlight payloads from exploding >500 <mark> nodes
+    if (parts.length > 1001) {
       return content;
     }
 

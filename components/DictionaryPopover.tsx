@@ -337,6 +337,8 @@ export default function DictionaryPopover() {
       ) {
         return;
       }
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) return;
 
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       timeoutRef.current = setTimeout(processSelection, 150);
@@ -418,7 +420,13 @@ export default function DictionaryPopover() {
     setIsAdded(true);
   };
 
-  if (!isOpen || !selectedWord) return null;
+  const lastWordRef = useRef(selectedWord);
+  if (selectedWord) lastWordRef.current = selectedWord;
+  const displayWord = selectedWord || lastWordRef.current;
+
+  // Keep mobile BottomSheet mounted while open -> false so its 210ms slide-down exit animation plays cleanly
+  if (!isMobile && (!isOpen || !selectedWord)) return null;
+  if (isMobile && !isOpen && !displayWord) return null;
 
   const audioButtons = (
     <div className="flex items-center gap-1 shrink-0">
@@ -553,13 +561,13 @@ export default function DictionaryPopover() {
   if (isMobile) {
     return (
       <BottomSheet
-        open={isOpen}
+        open={isOpen && Boolean(selectedWord)}
         onClose={handleClose}
         zIndexClass="z-popover"
         className="dictionary-popover-container no-print pb-[env(safe-area-inset-bottom)]"
         title={
           <span className="flex items-center gap-2 truncate">
-            <span className="text-base font-bold text-fg truncate">{selectedWord}</span>
+            <span className="text-base font-bold text-fg truncate">{displayWord}</span>
             {dictEntry?.phonetic && (
               <span className="text-xs text-primary-soft-fg font-mono font-medium bg-primary-soft border border-primary/20 px-1.5 py-0.5 rounded-sm">
                 {dictEntry.phonetic}

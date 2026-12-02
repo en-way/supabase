@@ -23,6 +23,7 @@ import {
   getLastLocalUserId,
   getLastSyncedCloudHash,
   getLocalState,
+  getLocalSyncEpoch,
   hasAnyTombstones,
   normalizeHighlightsMap,
   normalizeLearningState,
@@ -35,16 +36,8 @@ import {
   setLastSyncedCloudHash,
   touchUserActivityThrottled,
 } from "./local";
-import { mergeLearningBackupDataV2 } from "./reconcile";
-
-function getErrorMessage(err: unknown, fallback: string): string {
-  if (err instanceof Error && err.message) return err.message;
-  if (typeof err === "object" && err !== null && "message" in err) {
-    const msg = (err as { message?: unknown }).message;
-    if (typeof msg === "string" && msg) return msg;
-  }
-  return fallback;
-}
+import { mergeLearningBackupDataV2 } from "./merge";
+import { FORBIDDEN_OBJECT_KEYS as FORBIDDEN_KEYS, getErrorMessage, isPlainRecord } from "./shared";
 
 // ------------------- Cloud Backup V2 via Supabase 1GB Storage -------------------
 
@@ -54,16 +47,19 @@ const MAX_DECOMPRESSED_BACKUP_BYTES = 5 * 1024 * 1024;
 const LEGACY_V1_MESSAGE =
   "旧版存档格式已停用，点击「备份到云端」即可直接覆盖升级为 V2 存档";
 
-const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const DATA_HASH_RE = /^([0-9a-f]{64}|hash-[0-9a-f]{16})$/;
 const CROSS_TAB_LOCK_KEY = "enway_cloud_sync_tab_lock";
 const CROSS_TAB_LOCK_TTL_MS = 25_000;
+const CLIENT_LEASE_DEADLINE_MS = 45_000;
 
 let syncMutexTail: Promise<void> = Promise.resolve();
 let activeDownloadKey: string | null = null;
 let activeDownloadPromise: Promise<CloudBackupActionResult> | null = null;
 
-async function withCrossTabSyncLock<T>(executor: () => Promise<T>): Promise<T> {
+async function withCrossTabSyncLock<T>(
+  executor: () => Promise<T>,
+  onBusy: () => T
+): Promise<T> {
   if (typeof window === "undefined") {
     return executor();
   }
@@ -80,17 +76,28 @@ async function withCrossTabSyncLock<T>(executor: () => Promise<T>): Promise<T> {
 
   // Fallback cross-tab lease lock via localStorage when navigator.locks is unavailable
   const lockToken = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
-  const deadline = Date.now() + 15_000;
+  const deadline = Date.now() + CROSS_TAB_LOCK_TTL_MS + 2_000;
   let acquired = false;
   while (Date.now() < deadline) {
     try {
       const raw = localStorage.getItem(CROSS_TAB_LOCK_KEY);
-      const parsed = raw ? (JSON.parse(raw) as { token?: string; expiresAt?: number }) : null;
+      let parsed: { token?: string; expiresAt?: number } | null = null;
+      if (raw) {
+        try {
+          parsed = JSON.parse(raw) as { token?: string; expiresAt?: number };
+        } catch {
+          // Remove corrupted lock key instead of bypassing unlocked
+          localStorage.removeItem(CROSS_TAB_LOCK_KEY);
+          parsed = null;
+        }
+      }
       if (!parsed || !parsed.expiresAt || parsed.expiresAt <= Date.now()) {
         localStorage.setItem(
           CROSS_TAB_LOCK_KEY,
           JSON.stringify({ token: lockToken, expiresAt: Date.now() + CROSS_TAB_LOCK_TTL_MS })
         );
+        // Brief settle to detect concurrent multi-tab TOCTOU overwrite
+        await new Promise((resolve) => setTimeout(resolve, 40));
         const verify = localStorage.getItem(CROSS_TAB_LOCK_KEY);
         if (verify && verify.includes(lockToken)) {
           acquired = true;
@@ -98,29 +105,31 @@ async function withCrossTabSyncLock<T>(executor: () => Promise<T>): Promise<T> {
         }
       }
     } catch {
-      break;
+      return onBusy();
     }
     await new Promise((resolve) => setTimeout(resolve, 120));
+  }
+
+  if (!acquired) {
+    return onBusy();
   }
 
   try {
     return await executor();
   } finally {
-    if (acquired) {
-      try {
-        const current = localStorage.getItem(CROSS_TAB_LOCK_KEY);
-        if (current && current.includes(lockToken)) {
-          localStorage.removeItem(CROSS_TAB_LOCK_KEY);
-        }
-      } catch {}
-    }
+    try {
+      const current = localStorage.getItem(CROSS_TAB_LOCK_KEY);
+      if (current && current.includes(lockToken)) {
+        localStorage.removeItem(CROSS_TAB_LOCK_KEY);
+      }
+    } catch {}
   }
 }
 
 /**
  * 串行化云同步操作：
  * - 绝不把新的 upload 合并到已采集旧本地快照的在途 upload Promise（防止退出备份丢数 P1-2）
- * - 仅允许同参 download 复用在途 Promise
+ * - 仅允许同账号、同世代且同参的 download 复用在途 Promise
  */
 function runSerializedSyncOp(
   kind: "upload" | "download",
@@ -132,16 +141,22 @@ function runSerializedSyncOp(
   }
 
   const runPromise = syncMutexTail.then(async () => {
-    return withCrossTabSyncLock(async () => {
-      try {
-        return await executor();
-      } finally {
-        if (kind === "download" && activeDownloadPromise === runPromise) {
-          activeDownloadKey = null;
-          activeDownloadPromise = null;
+    return withCrossTabSyncLock(
+      async () => {
+        try {
+          return await executor();
+        } finally {
+          if (kind === "download" && activeDownloadPromise === runPromise) {
+            activeDownloadKey = null;
+            activeDownloadPromise = null;
+          }
         }
-      }
-    });
+      },
+      () => ({
+        success: false,
+        error: "另一标签页正在同步云端存档，请稍候几秒再试",
+      })
+    );
   });
 
   if (kind === "download") {
@@ -154,10 +169,6 @@ function runSerializedSyncOp(
     () => undefined
   );
   return runPromise;
-}
-
-function isPlainRecord(val: unknown): val is Record<string, unknown> {
-  return Boolean(val) && typeof val === "object" && !Array.isArray(val);
 }
 
 function toSafeNonNegInt(val: unknown): number | undefined {
@@ -699,6 +710,9 @@ interface PrepareRpcResponse {
   ok: boolean;
   code?: "CONFLICT" | "LEASE_BUSY" | "RATE_LIMITED";
   lease_token?: string;
+  drift_token?: string;
+  uncommitted_drift?: boolean;
+  expires_in_seconds?: number;
   retry_after_seconds?: number;
   current_hash?: string | null;
   current_version?: number;
@@ -857,7 +871,13 @@ async function executeUploadBackupToCloud(
         didMerge = true;
         expectedHashForCas = remoteExpectedHash || downloaded.dataHash;
 
-        if (!force && localDataHash === downloaded.dataHash) {
+        // Only short-circuit when DB metadata ALSO matches the downloaded blob;
+        // otherwise continue to commit so half-success metadata drift self-heals instead of looping forever.
+        if (
+          !force &&
+          localDataHash === downloaded.dataHash &&
+          remoteExpectedHash === downloaded.dataHash
+        ) {
           if (await assertSameActiveUser(user.id)) {
             setLastSyncedCloudHash(user.id, downloaded.dataHash);
           }
@@ -886,7 +906,11 @@ async function executeUploadBackupToCloud(
 
     // Step 1: Acquire server-side CAS upload lease BEFORE touching Storage
     let leaseToken: string | null = null;
-    for (let prepAttempt = 0; prepAttempt < 3; prepAttempt++) {
+    let leaseAcquiredAt = 0;
+    let ackDriftToken: string | null = null;
+    let conflictMergeCount = 0;
+
+    for (let prepAttempt = 0; prepAttempt < 5; prepAttempt++) {
       if (!(await assertSameActiveUser(user.id))) {
         return { success: false, error: "上传前检测到账号状态变更，已安全中止" };
       }
@@ -896,6 +920,7 @@ async function executeUploadBackupToCloud(
         {
           p_expected_hash: expectedHashForCas,
           p_force: rpcForce,
+          p_ack_drift_token: ackDriftToken,
         }
       );
 
@@ -906,12 +931,30 @@ async function executeUploadBackupToCloud(
       const prep = prepRaw as PrepareRpcResponse | null;
       if (prep?.ok && prep.lease_token) {
         leaseToken = prep.lease_token;
+        leaseAcquiredAt = Date.now();
         break;
       }
 
       if (prep?.code === "CONFLICT") {
         const latestCloudInfo = buildCloudInfoFromRpcConflict(prep);
-        if (onConflict === "merge" && prepAttempt === 0) {
+        if (prep.uncommitted_drift && prep.drift_token) {
+          if (onConflict === "merge" && conflictMergeCount < 2) {
+            conflictMergeCount += 1;
+            const earlyResult = await mergeWithRemote(latestCloudInfo.dataHash);
+            if (earlyResult) return earlyResult;
+            ackDriftToken = prep.drift_token;
+            continue;
+          }
+          return {
+            success: false,
+            conflict: true,
+            cloudInfo: latestCloudInfo,
+            message:
+              "检测到云端存在未完成的并发备份写入，请选择「先与云端智能合并再上传」以自愈合并，或「强制覆盖」。",
+          };
+        }
+        if (onConflict === "merge" && conflictMergeCount < 2) {
+          conflictMergeCount += 1;
           const earlyResult = await mergeWithRemote(latestCloudInfo.dataHash);
           if (earlyResult) return earlyResult;
           continue;
@@ -924,7 +967,7 @@ async function executeUploadBackupToCloud(
         };
       }
 
-      if ((prep?.code === "RATE_LIMITED" || prep?.code === "LEASE_BUSY") && prepAttempt < 2) {
+      if ((prep?.code === "RATE_LIMITED" || prep?.code === "LEASE_BUSY") && prepAttempt < 4) {
         const waitMs = Math.min(4, Math.max(1, prep.retry_after_seconds ?? 2)) * 1000;
         await new Promise((resolve) => setTimeout(resolve, waitMs));
         continue;
@@ -947,9 +990,22 @@ async function executeUploadBackupToCloud(
       return { success: false, error: "未能获取云端上传租约，请稍后重试" };
     }
 
-    // Re-check ownership right before uploading blob to Storage
+    const releaseLeaseBestEffort = async () => {
+      if (!leaseToken) return;
+      try {
+        await supabase.rpc("release_user_backup_lease", { p_lease_token: leaseToken });
+      } catch {}
+    };
+
+    // Re-check ownership & lease deadline right before uploading blob to Storage
     if (!(await assertSameActiveUser(user.id))) {
+      await releaseLeaseBestEffort();
       return { success: false, error: "账号切换中，已安全中止上传" };
+    }
+
+    if (Date.now() - leaseAcquiredAt >= CLIENT_LEASE_DEADLINE_MS) {
+      await releaseLeaseBestEffort();
+      return { success: false, error: "云端上传租约临近超时，请重试以确保多端一致性" };
     }
 
     const payloadV2: CloudBackupPayloadV2 = {
@@ -961,6 +1017,7 @@ async function executeUploadBackupToCloud(
     const jsonString = JSON.stringify(payloadV2);
     const plainBlob = new Blob([jsonString], { type: "application/json" });
     if (plainBlob.size > MAX_DECOMPRESSED_BACKUP_BYTES) {
+      await releaseLeaseBestEffort();
       return { success: false, error: "本地存档体积超出 5MB 安全上限，无法上传" };
     }
 
@@ -984,7 +1041,13 @@ async function executeUploadBackupToCloud(
     }
 
     if (usedGzip && blob.size > MAX_COMPRESSED_BACKUP_BYTES) {
+      await releaseLeaseBestEffort();
       return { success: false, error: "压缩后的云端备份超出 2MB 安全上限，无法上传" };
+    }
+
+    if (Date.now() - leaseAcquiredAt >= CLIENT_LEASE_DEADLINE_MS) {
+      await releaseLeaseBestEffort();
+      return { success: false, error: "压缩耗时过长，云端上传租约临近超时，请重试" };
     }
 
     const filePath = `${user.id}/backup.json`;
@@ -999,7 +1062,10 @@ async function executeUploadBackupToCloud(
         upsert: true,
       });
 
-    if (storageErr) throw storageErr;
+    if (storageErr) {
+      await releaseLeaseBestEffort();
+      throw storageErr;
+    }
 
     const counts = summarizeCloudBackupDataV2(backupData);
     const clientSummary: CloudBackupSummary = {
@@ -1090,7 +1156,9 @@ export async function downloadBackupFromCloud(
 ): Promise<CloudBackupActionResult> {
   const mode = options?.mode ?? "merge";
   const force = Boolean(options?.force);
-  const opKey = `download:${mode}:${force ? "1" : "0"}`;
+  const uid = getLastLocalUserId() || "anon";
+  const epoch = getLocalSyncEpoch();
+  const opKey = `download:${uid}:${epoch}:${mode}:${force ? "1" : "0"}`;
   return runSerializedSyncOp("download", opKey, () =>
     executeDownloadBackupFromCloud({ mode, force })
   );

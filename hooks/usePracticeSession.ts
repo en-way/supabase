@@ -1,10 +1,11 @@
 "use client";
 
 import type React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   clearPracticeDraft,
   flushPendingDrafts,
+  getLastLocalUserId,
   getLocalState,
   getLocalSyncEpoch,
   getPracticeDraft,
@@ -14,7 +15,8 @@ import {
   savePracticeDraftDebounced,
   toggleFavorite,
   updateFavoriteNote,
-} from "@/lib/storage";
+} from "@/lib/storage/local";
+import { computePracticeStats } from "@/lib/storage/stats";
 import { useExamDetail } from "@/hooks/useExamDetail";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useKeyboardGuard, hasActiveModalOrPopover } from "@/hooks/useKeyboardGuard";
@@ -145,65 +147,59 @@ export function usePracticeSession(examId: string | null) {
     };
   }, [isZenMode]);
 
-  const persistDraft = (
-    answers: Record<string, string>,
-    targetIdx: number,
-    immediate = false
-  ) => {
-    const { examId: curExamId, questions: qs } = practiceStateRef.current;
-    if (!curExamId) return;
-    let aCount = 0;
-    let cCount = 0;
-    let score = 0;
-    qs.forEach((q) => {
-      const ans = answers[q.id];
-      if (ans) {
-        aCount++;
-        if (ans === q.correct_answer) {
-          cCount++;
-          const qPts =
-            q.points !== undefined && q.points !== null ? Number(q.points) : 2.0;
-          score += qPts;
-        }
+  const persistDraft = useCallback(
+    (answers: Record<string, string>, targetIdx: number, immediate = false) => {
+      const { examId: curExamId, questions: qs } = practiceStateRef.current;
+      if (!curExamId) return;
+      const stats = computePracticeStats(qs, answers);
+      const saver = immediate ? savePracticeDraft : savePracticeDraftDebounced;
+      saver(curExamId, answers, targetIdx, {
+        score: stats.score,
+        correctCount: stats.correctCount,
+        totalQuestions: stats.totalQuestions,
+        answeredCount: stats.answeredCount,
+      });
+    },
+    []
+  );
+
+  const navigateTo = useCallback(
+    (newIdx: number) => {
+      const {
+        questions: qs,
+        currentIndex: cIdx,
+        userAnswers: uAns,
+      } = practiceStateRef.current;
+      if (qs.length === 0) return;
+      const safeIdx = Math.max(0, Math.min(qs.length - 1, newIdx));
+      if (safeIdx !== cIdx) {
+        triggerHaptic(8);
+        setNavTransition((prev) => ({
+          dir: safeIdx > cIdx ? "next" : "prev",
+          seq: prev.seq + 1,
+        }));
       }
-    });
-    score = Math.round(score * 10) / 10;
-    const saver = immediate ? savePracticeDraft : savePracticeDraftDebounced;
-    saver(curExamId, answers, targetIdx, {
-      score,
-      correctCount: cCount,
-      totalQuestions: qs.length,
-      answeredCount: aCount,
-    });
-  };
+      practiceStateRef.current.currentIndex = safeIdx;
+      setCurrentIndex(safeIdx);
+      persistDraft(uAns, safeIdx);
 
-  const navigateTo = (newIdx: number) => {
-    const {
-      questions: qs,
-      currentIndex: cIdx,
-      userAnswers: uAns,
-    } = practiceStateRef.current;
-    if (qs.length === 0) return;
-    const safeIdx = Math.max(0, Math.min(qs.length - 1, newIdx));
-    if (safeIdx !== cIdx) {
-      triggerHaptic(8);
-      setNavTransition((prev) => ({
-        dir: safeIdx > cIdx ? "next" : "prev",
-        seq: prev.seq + 1,
-      }));
-    }
-    practiceStateRef.current.currentIndex = safeIdx;
-    setCurrentIndex(safeIdx);
-    persistDraft(uAns, safeIdx);
+      if (typeof window !== "undefined") {
+        window.getSelection()?.removeAllRanges();
+      }
 
-    if (typeof window !== "undefined") {
-      window.getSelection()?.removeAllRanges();
-    }
+      if (passageContainerRef.current) {
+        passageContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    },
+    [persistDraft]
+  );
 
-    if (passageContainerRef.current) {
-      passageContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
+  const navigateBy = useCallback(
+    (delta: number) => {
+      navigateTo(practiceStateRef.current.currentIndex + delta);
+    },
+    [navigateTo]
+  );
 
   const handleTouchStart = (e: React.TouchEvent) => {
     if (e.touches.length === 1) {
@@ -231,57 +227,64 @@ export function usePracticeSession(examId: string | null) {
 
     if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.8) {
       if (deltaX < 0) {
-        if (currentIndex < questions.length - 1) navigateTo(currentIndex + 1);
+        if (practiceStateRef.current.currentIndex < practiceStateRef.current.questions.length - 1) {
+          navigateBy(1);
+        }
       } else {
-        if (currentIndex > 0) navigateTo(currentIndex - 1);
+        if (practiceStateRef.current.currentIndex > 0) {
+          navigateBy(-1);
+        }
       }
     }
   };
 
   useBodyScrollLock(showAnswerSheet || showPassageSheet || showShortcutsModal);
 
-  const handleSelectOption = (key: string, targetIndex?: number) => {
-    const {
-      currentIndex: curIdx,
-      questions: qs,
-      userAnswers: uAns,
-      examId: eId,
-      exam: curExam,
-    } = practiceStateRef.current;
-    const idx = typeof targetIndex === "number" ? targetIndex : curIdx;
-    const q = qs[idx] || qs[0];
-    if (!q || uAns[q.id]) return;
+  const handleSelectOption = useCallback(
+    (key: string, targetIndex?: number) => {
+      const {
+        currentIndex: curIdx,
+        questions: qs,
+        userAnswers: uAns,
+        examId: eId,
+        exam: curExam,
+      } = practiceStateRef.current;
+      const idx = typeof targetIndex === "number" ? targetIndex : curIdx;
+      const q = qs[idx];
+      if (!q || uAns[q.id]) return;
 
-    const nextAnswers = { ...uAns, [q.id]: key };
-    practiceStateRef.current.userAnswers = nextAnswers;
-    setUserAnswers(nextAnswers);
-    setShowExplanation((prev) => ({ ...prev, [q.id]: true }));
+      const nextAnswers = { ...uAns, [q.id]: key };
+      practiceStateRef.current.userAnswers = nextAnswers;
+      setUserAnswers(nextAnswers);
+      setShowExplanation((prev) => ({ ...prev, [q.id]: true }));
 
-    const isCorrect = key === q.correct_answer;
-    triggerHaptic(isCorrect ? [10, 25, 10] : 18);
+      const isCorrect = key === q.correct_answer;
+      triggerHaptic(isCorrect ? [10, 25, 10] : 18);
 
-    if (eId) {
-      persistDraft(nextAnswers, idx);
-    }
+      if (eId) {
+        persistDraft(nextAnswers, idx);
+      }
 
-    if (key !== q.correct_answer) {
-      recordMistake({
-        questionId: q.id,
-        examId: curExam?.id,
-        categoryId: curExam?.category_id,
-        wrongAnswer: key,
-      });
-    }
-  };
+      if (key !== q.correct_answer) {
+        recordMistake({
+          questionId: q.id,
+          examId: curExam?.id,
+          categoryId: curExam?.category_id,
+          wrongAnswer: key,
+        });
+      }
+    },
+    [persistDraft]
+  );
 
-  const handleToggleFav = () => {
+  const handleToggleFav = useCallback(() => {
     const {
       questions: qs,
       currentIndex: cIdx,
       exam: curExam,
       editingNotes: notes,
     } = practiceStateRef.current;
-    const q = qs[cIdx] || qs[0];
+    const q = qs[cIdx];
     if (!q) return;
     toggleFavorite({
       questionId: q.id,
@@ -299,37 +302,44 @@ export function usePracticeSession(examId: string | null) {
       else next.add(q.id);
       return next;
     });
-  };
+  }, []);
 
-  const handleSaveNote = (noteText: string, explicitQuestionId?: string) => {
-    const q = explicitQuestionId
-      ? questions.find((item) => item.id === explicitQuestionId)
-      : questions[currentIndex] || questions[0];
-    const targetId = explicitQuestionId || q?.id;
-    if (!targetId) return;
-    setEditingNotes((prev) => ({ ...prev, [targetId]: noteText }));
-    // Auto-favorite when writing a non-empty note on an unfavorited question so note persists in V2 backup (P3-2)
-    if (noteText.trim() && !favoriteIds.has(targetId)) {
-      toggleFavorite({
-        questionId: targetId,
-        examId: practiceStateRef.current.exam?.id || "",
-        note: noteText,
-      });
+  const handleSaveNote = useCallback(
+    (noteText: string, explicitQuestionId?: string) => {
+      const { questions: qs, currentIndex: cIdx } = practiceStateRef.current;
+      const q = explicitQuestionId
+        ? qs.find((item) => item.id === explicitQuestionId)
+        : qs[cIdx];
+      const targetId = explicitQuestionId || q?.id;
+      if (!targetId) return;
+      setEditingNotes((prev) => ({ ...prev, [targetId]: noteText }));
+      // Auto-favorite when writing a non-empty note on an unfavorited question so note persists in V2 backup (P3-2)
       setFavoriteIds((prev) => {
-        const next = new Set(prev);
-        next.add(targetId);
-        return next;
+        if (noteText.trim() && !prev.has(targetId)) {
+          toggleFavorite({
+            questionId: targetId,
+            examId: practiceStateRef.current.exam?.id || "",
+            note: noteText,
+          });
+          const next = new Set(prev);
+          next.add(targetId);
+          return next;
+        }
+        updateFavoriteNote(targetId, noteText);
+        return prev;
       });
-      return;
-    }
-    updateFavoriteNote(targetId, noteText);
-  };
+    },
+    []
+  );
 
-  const handleJumpToQuestion = (targetIdx: number) => {
-    navigateTo(targetIdx);
-    setShowAnswerSheet(false);
-    setPracticeMobileTab("question");
-  };
+  const handleJumpToQuestion = useCallback(
+    (targetIdx: number) => {
+      navigateTo(targetIdx);
+      setShowAnswerSheet(false);
+      setPracticeMobileTab("question");
+    },
+    [navigateTo]
+  );
 
   const handleJumpToFirstUnanswered = () => {
     const firstUnansweredIdx = questions.findIndex((q) => !userAnswers[q.id]);
@@ -406,7 +416,7 @@ export function usePracticeSession(examId: string | null) {
     };
 
     const handleStorage = (e: StorageEvent) => {
-      if (e.key === null || e.key === "enway_local_sync_epoch" || e.key === "enway_learning_state_v1") {
+      if (e.key === null || e.key === "enway_local_sync_epoch" || e.key === "enway_local_learning_data") {
         handleSyncCheck();
       }
     };
@@ -415,14 +425,16 @@ export function usePracticeSession(examId: string | null) {
     return () => {
       window.removeEventListener("enway_local_state_updated", handleSyncCheck);
       window.removeEventListener("storage", handleStorage);
-      flushPendingDrafts();
+      if (getLocalSyncEpoch() <= syncEpochRef.current && getLastLocalUserId()) {
+        flushPendingDrafts();
+      }
     };
   }, [examId, loading]);
 
   useEffect(() => {
     if (!examId || loading) return;
     const handleBeforeUnload = () => {
-      if (getLocalSyncEpoch() > syncEpochRef.current) return;
+      if (getLocalSyncEpoch() > syncEpochRef.current || !getLastLocalUserId()) return;
       const { userAnswers: uAns, currentIndex: cIdx } = practiceStateRef.current;
       if (Object.keys(uAns).length > 0) {
         persistDraft(uAns, cIdx, true);
@@ -442,7 +454,12 @@ export function usePracticeSession(examId: string | null) {
         isOverlayOpen,
       } = practiceStateRef.current;
 
-      // Block all session shortcuts when an external modal/popover (e.g., Navbar Logout Modal or DictionaryPopover) is open
+      // Always yield to floating DictionaryPopover even if a session overlay is open
+      if (typeof document !== "undefined" && document.querySelector(".dictionary-popover-container")) {
+        return;
+      }
+
+      // Block all session shortcuts when an external modal/popover (e.g., Navbar dropdown/Logout Modal) is open
       if (!isOverlayOpen && hasActiveModalOrPopover()) {
         return;
       }
@@ -474,7 +491,7 @@ export function usePracticeSession(examId: string | null) {
         return;
       }
 
-      if (key === "M" || e.key === "Tab") {
+      if (key === "M" || (e.key === "Tab" && !e.shiftKey && !isOverlayOpen)) {
         if (isOverlayOpen && !showAnswerSheet) return;
         e.preventDefault();
         setShowAnswerSheet((prev) => !prev);
@@ -546,6 +563,7 @@ export function usePracticeSession(examId: string | null) {
     handleTouchStart,
     handleTouchEnd,
     navigateTo,
+    navigateBy,
     handleJumpToQuestion,
     handleJumpToFirstUnanswered,
     handleResetPractice,

@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useMountTransition } from "@/components/motion/useMountTransition";
 
 export interface ModalProps {
@@ -27,8 +28,10 @@ export function Modal({
   children,
   footer,
 }: ModalProps) {
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const { mounted, exiting } = useMountTransition(open, 200);
   useBodyScrollLock(mounted);
+  useFocusTrap(open, panelRef);
 
   useEffect(() => {
     if (!open || disableClose) return;
@@ -38,8 +41,8 @@ export function Modal({
         onClose();
       }
     };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
+    document.addEventListener("keydown", handleKey, true);
+    return () => document.removeEventListener("keydown", handleKey, true);
   }, [open, disableClose, onClose]);
 
   if (!mounted || typeof document === "undefined") return null;
@@ -51,6 +54,7 @@ export function Modal({
       }`}
       role="dialog"
       aria-modal="true"
+      data-exiting={exiting ? "true" : undefined}
     >
       <div
         className={`fixed inset-0 z-backdrop bg-overlay transition-opacity duration-200 ${
@@ -61,6 +65,7 @@ export function Modal({
         }}
       />
       <div
+        ref={panelRef}
         className={`relative z-modal w-full ${maxWidthClass} rounded-xl bg-surface text-fg border border-border shadow-pop overflow-hidden ${
           exiting ? "animate-modal-out" : "animate-modal-in"
         }`}

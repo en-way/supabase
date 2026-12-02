@@ -83,11 +83,23 @@ function cleanAndSplitSingleDefinition(rawSegment: string): FormattedDefinitionL
   return lines.length > 0 ? lines : [{ meaning: source }];
 }
 
+const MAX_PARSED_DEF_CACHE = 256;
+const parsedDefinitionCache = new Map<string, FormattedDefinitionLine[]>();
+
 /**
  * Clean raw offline dictionary strings and split by POS markers or compound word parts.
  */
 export function parseFormattedDefinition(raw: string): FormattedDefinitionLine[] {
   if (!raw || !raw.trim()) return [];
+
+  const cached = parsedDefinitionCache.get(raw);
+  if (cached) {
+    parsedDefinitionCache.delete(raw);
+    parsedDefinitionCache.set(raw, cached);
+    return cached;
+  }
+
+  let result: FormattedDefinitionLine[] | null = null;
 
   // Handle multi-line compound word definitions (e.g. "high：...\nvolume：...")
   if (raw.includes("\n")) {
@@ -111,10 +123,16 @@ export function parseFormattedDefinition(raw: string): FormattedDefinitionLine[]
         compoundLines.push(...cleanAndSplitSingleDefinition(line));
       }
     }
-    if (compoundLines.length > 0) return compoundLines;
+    if (compoundLines.length > 0) result = compoundLines;
   }
 
-  return cleanAndSplitSingleDefinition(raw);
+  const finalResult = result || cleanAndSplitSingleDefinition(raw);
+  if (parsedDefinitionCache.size >= MAX_PARSED_DEF_CACHE) {
+    const oldest = parsedDefinitionCache.keys().next().value;
+    if (oldest !== undefined) parsedDefinitionCache.delete(oldest);
+  }
+  parsedDefinitionCache.set(raw, finalResult);
+  return finalResult;
 }
 
 export type RawDictValue = string | { d: string; b?: string; p?: string; pos?: string };
@@ -140,6 +158,14 @@ const pendingLetterFetches = new Map<string, Promise<Record<string, RawDictValue
 
 export function clearResolvedWordCache(): void {
   resolvedWordCache.clear();
+  parsedDefinitionCache.clear();
+}
+
+// Listen for cross-module session clear event so local.ts stays decoupled from dictionary.ts bundle
+if (typeof window !== "undefined") {
+  window.addEventListener("enway_clear_dict_cache", () => {
+    clearResolvedWordCache();
+  });
 }
 
 function hasCacheStorage(): boolean {

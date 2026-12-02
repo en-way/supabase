@@ -233,3 +233,31 @@ export function normalizeAnnouncementType(val: unknown): AnnouncementType {
   if (val === "warning" || val === "alert") return val;
   return "info";
 }
+
+export function notifyExamSyncOutcome(
+  res: ExamSyncActionRpcResult | null,
+  successPrefix: string,
+  onNotify: (
+    type: "success" | "warning" | "error",
+    text: string,
+    options?: { actionLabel?: string; onAction?: () => void; persistent?: boolean }
+  ) => void,
+  onRetrySync?: () => void
+): void {
+  if (res && res.sync_ok === false) {
+    onNotify(
+      "warning",
+      `${successPrefix}，但边缘同步未触发或异常：${res.sync_message || "请手动重试边缘同步"}`,
+      onRetrySync
+        ? {
+            actionLabel: "重试边缘同步",
+            onAction: onRetrySync,
+            persistent: true,
+          }
+        : { persistent: true }
+    );
+  } else {
+    const syncHint = res?.sync_message ? `；边缘同步：${res.sync_message}` : "";
+    onNotify("success", `${successPrefix}${syncHint}`);
+  }
+}

@@ -27,6 +27,7 @@ import type {
   UserRole,
 } from "@/types/user";
 import { AdminExamsTab } from "@/components/admin/AdminExamsTab";
+import WidgetErrorBoundary from "@/components/WidgetErrorBoundary";
 import {
   getAdminErrorMessage,
   normalizeAnnouncementType,
@@ -302,7 +303,9 @@ export default function AdminPage() {
     try {
       const { data, error } = await supabase
         .from("password_reset_requests")
-        .select("id, user_id, username, nickname, role, status, created_at, reviewed_at, review_note")
+        .select(
+          "id, user_id, username, nickname, role, status, request_source, verification_code, expires_at, created_at, reviewed_at, review_note"
+        )
         .order("created_at", { ascending: false });
       if (error) throw error;
       if (mountedRef.current) {
@@ -448,10 +451,9 @@ export default function AdminPage() {
       }
     } else {
       if (!window.confirm(`确定要申请删除试卷 "${exam.title}" 吗？该操作需超级管理员批准后生效。`)) return;
-      const { error } = await supabase
-        .from("exams")
-        .update({ approval_status: "pending_delete" })
-        .eq("id", exam.id);
+      const { error } = await supabase.rpc("admin_request_exam_delete", {
+        p_exam_id: exam.id,
+      });
       if (!error) {
         loadExams();
         showNotification("success", "已提交删除申请，请等待超级管理员审批");
@@ -831,22 +833,24 @@ export default function AdminPage() {
       )}
 
       {activeTab === "approvals" && (
-        <AdminApprovalsTab
-          isSuperAdmin={isSuperAdmin}
-          pendingExams={pendingExams}
-          editRequests={editRequests}
-          onRefresh={() => {
-            loadExams();
-            loadEditRequests();
-          }}
-          onReloadAll={() => {
-            loadExams();
-            loadEditRequests();
-          }}
-          onApprovalAction={handleApprovalAction}
-          onRetrySync={handleManualCloudflareSync}
-          onNotify={showNotification}
-        />
+        <WidgetErrorBoundary fallbackTitle="审批与差异核对工作台">
+          <AdminApprovalsTab
+            isSuperAdmin={isSuperAdmin}
+            pendingExams={pendingExams}
+            editRequests={editRequests}
+            onRefresh={() => {
+              loadExams();
+              loadEditRequests();
+            }}
+            onReloadAll={() => {
+              loadExams();
+              loadEditRequests();
+            }}
+            onApprovalAction={handleApprovalAction}
+            onRetrySync={handleManualCloudflareSync}
+            onNotify={showNotification}
+          />
+        </WidgetErrorBoundary>
       )}
 
       {isSuperAdmin && activeTab === "pwdApprovals" && (

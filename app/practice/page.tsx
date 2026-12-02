@@ -1,9 +1,10 @@
 "use client";
 
-import { Suspense, useCallback, useMemo } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
+import { computePracticeStats } from "@/lib/storage/stats";
 import { usePracticeSession } from "@/hooks/usePracticeSession";
 import { useQuestionSwipe } from "@/hooks/useQuestionSwipe";
 import { useReaderPrefs } from "@/hooks/useReaderPrefs";
@@ -12,13 +13,29 @@ import { PassageReaderPane } from "@/components/reader/PassageReaderPane";
 import { ZenFloatingBar } from "@/components/reader/ZenFloatingBar";
 import { PracticeTopBar } from "@/components/practice/PracticeTopBar";
 import { PracticeQuestionCard } from "@/components/practice/PracticeQuestionCard";
-import { PracticePassageDrawer } from "@/components/practice/PracticePassageDrawer";
-import { PracticeAnswerSheetDrawer } from "@/components/practice/PracticeAnswerSheetDrawer";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Spinner } from "@/components/ui/Feedback";
 import { Kbd } from "@/components/ui/Kbd";
 import { BookOpen, ChevronLeft, ChevronRight, HelpCircle } from "lucide-react";
+
+const EMPTY_ANSWERS: Record<string, string> = {};
+
+const PracticePassageDrawer = dynamic(
+  () =>
+    import("@/components/practice/PracticePassageDrawer").then(
+      (m) => m.PracticePassageDrawer
+    ),
+  { ssr: false }
+);
+
+const PracticeAnswerSheetDrawer = dynamic(
+  () =>
+    import("@/components/practice/PracticeAnswerSheetDrawer").then(
+      (m) => m.PracticeAnswerSheetDrawer
+    ),
+  { ssr: false }
+);
 
 const KeyboardShortcutsModal = dynamic(
   () => import("@/components/KeyboardShortcutsModal"),
@@ -56,6 +73,7 @@ function PracticeContent() {
     setShowShortcutsModal,
     passageContainerRef,
     navigateTo,
+    navigateBy,
     handleJumpToQuestion,
     handleJumpToFirstUnanswered,
     handleResetPractice,
@@ -63,6 +81,23 @@ function PracticeContent() {
     handleToggleFav,
     handleSaveNote,
   } = session;
+
+  const [hasOpenedPassageSheet, setHasOpenedPassageSheet] = useState(false);
+  const [hasOpenedAnswerSheet, setHasOpenedAnswerSheet] = useState(false);
+  const [hasOpenedShortcuts, setHasOpenedShortcuts] = useState(false);
+
+  useEffect(() => {
+    if (showPassageSheet) setHasOpenedPassageSheet(true);
+  }, [showPassageSheet]);
+  useEffect(() => {
+    if (showAnswerSheet) setHasOpenedAnswerSheet(true);
+  }, [showAnswerSheet]);
+  useEffect(() => {
+    if (showShortcutsModal) setHasOpenedShortcuts(true);
+  }, [showShortcutsModal]);
+
+  const handleSwipePrev = useCallback(() => navigateBy(-1), [navigateBy]);
+  const handleSwipeNext = useCallback(() => navigateBy(1), [navigateBy]);
 
   const {
     swipeTargetRef,
@@ -79,38 +114,15 @@ function PracticeContent() {
       practiceMobileTab !== "question",
     canGoPrev: currentIndex > 0,
     canGoNext: currentIndex < questions.length - 1,
-    onPrev: () => navigateTo(currentIndex - 1),
-    onNext: () => navigateTo(currentIndex + 1),
+    onPrev: handleSwipePrev,
+    onNext: handleSwipeNext,
   });
 
   const { totalQuestions, answeredCount, currentScore, accuracy, progressPercent } =
-    useMemo(() => {
-      const total = questions.length;
-      let aCount = 0;
-      let cCount = 0;
-      let score = 0;
-      questions.forEach((q) => {
-        const ans = userAnswers[q.id];
-        if (ans) {
-          aCount++;
-          if (ans === q.correct_answer) {
-            cCount++;
-            const qPts =
-              q.points !== undefined && q.points !== null ? Number(q.points) : 2.0;
-            score += qPts;
-          }
-        }
-      });
-      const roundedScore = Math.round(score * 10) / 10;
-      return {
-        totalQuestions: total,
-        answeredCount: aCount,
-        correctCount: cCount,
-        currentScore: roundedScore,
-        accuracy: aCount > 0 ? Math.round((cCount / aCount) * 100) : 0,
-        progressPercent: total > 0 ? Math.round((aCount / total) * 100) : 0,
-      };
-    }, [questions, userAnswers]);
+    useMemo(
+      () => computePracticeStats(questions, userAnswers),
+      [questions, userAnswers]
+    );
 
   const currentQ = questions[currentIndex] || questions[0] || null;
   const currentQId = currentQ?.id || "";
@@ -136,8 +148,8 @@ function PracticeContent() {
   }, [setShowPassageSheet]);
 
   const handleCardSelectOption = useCallback(
-    (key: string) => handleSelectOption(key),
-    [handleSelectOption]
+    (key: string) => handleSelectOption(key, currentIndex),
+    [handleSelectOption, currentIndex]
   );
 
   const handleCardSaveNote = useCallback(
@@ -200,12 +212,16 @@ function PracticeContent() {
       passages={relatedPassageList}
       activePassageId={activePassageId}
       questions={questions}
-      answers={userAnswers}
-      focusedIndex={currentIndex}
+      answers={EMPTY_ANSWERS}
+      focusedIndex={-1}
       isZenMode={isZenMode}
       visibleOnMobile={practiceMobileTab === "passage"}
       onReturnToQuestions={handleReturnToQuestions}
-      returnLabel={`查看题目作答 (${currentIndex + 1}/${questions.length})`}
+      returnLabel={
+        practiceMobileTab === "passage"
+          ? `查看题目作答 (${currentIndex + 1}/${questions.length})`
+          : "查看题目作答"
+      }
       fontSize={fontSize}
       lineHeight={lineHeight}
       onUpdateFontSize={updateFontSize}
@@ -389,30 +405,34 @@ function PracticeContent() {
         <div className="max-w-3xl mx-auto">{rightPane}</div>
       )}
 
-      <PracticePassageDrawer
-        open={showPassageSheet}
-        onClose={() => setShowPassageSheet(false)}
-        passage={relatedPassage}
-        currentIndex={currentIndex}
-        fontSize={fontSize}
-        lineHeight={lineHeight}
-        onUpdateFontSize={updateFontSize}
-      />
+      {hasOpenedPassageSheet && (
+        <PracticePassageDrawer
+          open={showPassageSheet}
+          onClose={() => setShowPassageSheet(false)}
+          passage={relatedPassage}
+          currentIndex={currentIndex}
+          fontSize={fontSize}
+          lineHeight={lineHeight}
+          onUpdateFontSize={updateFontSize}
+        />
+      )}
 
-      <PracticeAnswerSheetDrawer
-        open={showAnswerSheet}
-        onClose={() => setShowAnswerSheet(false)}
-        questions={questions}
-        answers={userAnswers}
-        currentIndex={currentIndex}
-        answeredCount={answeredCount}
-        currentScore={currentScore}
-        accuracy={accuracy}
-        onJump={handleJumpToQuestion}
-        onJumpFirstUnanswered={handleJumpToFirstUnanswered}
-      />
+      {hasOpenedAnswerSheet && (
+        <PracticeAnswerSheetDrawer
+          open={showAnswerSheet}
+          onClose={() => setShowAnswerSheet(false)}
+          questions={questions}
+          answers={userAnswers}
+          currentIndex={currentIndex}
+          answeredCount={answeredCount}
+          currentScore={currentScore}
+          accuracy={accuracy}
+          onJump={handleJumpToQuestion}
+          onJumpFirstUnanswered={handleJumpToFirstUnanswered}
+        />
+      )}
 
-      {showShortcutsModal && (
+      {hasOpenedShortcuts && (
         <KeyboardShortcutsModal
           isOpen={showShortcutsModal}
           onClose={() => setShowShortcutsModal(false)}

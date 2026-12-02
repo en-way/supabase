@@ -88,13 +88,22 @@ export function AdminImportTab({
     setIsImporting(true);
     setImportStatus("正在解析并校验 JSON...");
     try {
+      if (new Blob([jsonText]).size > 2 * 1024 * 1024) {
+        throw new Error("导入的 JSON 文本超出 2MB 安全上限");
+      }
       const parsedRaw: unknown = JSON.parse(jsonText);
       if (!parsedRaw || typeof parsedRaw !== "object" || Array.isArray(parsedRaw)) {
         throw new Error("JSON 格式不符合规范，缺少必要字段 (title, category_id, passages)");
       }
       const data = parsedRaw as ImportExamInput;
-      if (!data.title?.trim() || !data.category_id?.trim() || !Array.isArray(data.passages)) {
-        throw new Error("JSON 格式不符合规范，缺少必要字段 (title, category_id, passages)");
+      if (
+        typeof data.title !== "string" ||
+        !data.title.trim() ||
+        typeof data.category_id !== "string" ||
+        !data.category_id.trim() ||
+        !Array.isArray(data.passages)
+      ) {
+        throw new Error("JSON 格式不符合规范，缺少必要字符串字段 (title, category_id) 或 passages 数组");
       }
 
       const categoryId = data.category_id.trim();
@@ -108,8 +117,17 @@ export function AdminImportTab({
         if (!p || typeof p !== "object") {
           throw new Error(`第 ${i + 1} 个篇章格式无效`);
         }
+        if (p.section_type !== undefined && p.section_type !== null && typeof p.section_type !== "string") {
+          throw new Error(`第 ${i + 1} 个篇章的 section_type 必须为字符串`);
+        }
         if (p.section_type && !["reading", "cloze", "single"].includes(p.section_type)) {
           throw new Error(`第 ${i + 1} 个篇章的 section_type 无效: ${p.section_type}`);
+        }
+        if (p.title !== undefined && p.title !== null && typeof p.title !== "string") {
+          throw new Error(`第 ${i + 1} 个篇章的 title 必须为字符串`);
+        }
+        if (p.content !== undefined && p.content !== null && typeof p.content !== "string") {
+          throw new Error(`第 ${i + 1} 个篇章的 content 必须为字符串`);
         }
         const qs = Array.isArray(p.questions) ? p.questions : [];
         totalQuestionsCount += qs.length;
@@ -118,22 +136,43 @@ export function AdminImportTab({
         }
         return {
           section_type: p.section_type || "reading",
-          title: p.title?.trim() || `Passage ${i + 1}`,
-          content: p.content || "",
+          title: (typeof p.title === "string" && p.title.trim()) || `Passage ${i + 1}`,
+          content: typeof p.content === "string" ? p.content : "",
           sort_order: i + 1,
           questions: qs.map((q, qIdx) => {
-            if (!q || typeof q !== "object" || !q.stem?.trim() || !q.correct_answer?.trim()) {
-              throw new Error(`第 ${i + 1} 篇第 ${qIdx + 1} 题缺少题干或正确答案`);
+            if (
+              !q ||
+              typeof q !== "object" ||
+              typeof q.stem !== "string" ||
+              !q.stem.trim() ||
+              typeof q.correct_answer !== "string" ||
+              !q.correct_answer.trim()
+            ) {
+              throw new Error(`第 ${i + 1} 篇第 ${qIdx + 1} 题缺少有效字符串题干或正确答案`);
             }
-            if (!Array.isArray(q.options) || q.options.length === 0) {
-              throw new Error(`第 ${i + 1} 篇第 ${qIdx + 1} 题 options 必须为非空数组`);
+            if (!Array.isArray(q.options) || q.options.length === 0 || q.options.length > 26) {
+              throw new Error(`第 ${i + 1} 篇第 ${qIdx + 1} 题 options 必须为 1 至 26 项的非空数组`);
+            }
+            const badOpt = q.options.some(
+              (o) =>
+                !o ||
+                typeof o !== "object" ||
+                typeof (o as { key?: unknown }).key !== "string" ||
+                !(o as { key: string }).key.trim() ||
+                typeof (o as { text?: unknown }).text !== "string"
+            );
+            if (badOpt) {
+              throw new Error(`第 ${i + 1} 篇第 ${qIdx + 1} 题选项格式须为 { key, text } 字符串对象`);
+            }
+            if (q.explanation !== undefined && q.explanation !== null && typeof q.explanation !== "string") {
+              throw new Error(`第 ${i + 1} 篇第 ${qIdx + 1} 题 explanation 必须为字符串`);
             }
             return {
-              q_type: q.q_type || "reading_item",
+              q_type: typeof q.q_type === "string" && q.q_type.trim() ? q.q_type.trim() : "reading_item",
               stem: q.stem.trim(),
               options: q.options,
               correct_answer: q.correct_answer.trim(),
-              explanation: q.explanation || "暂无详细解析",
+              explanation: typeof q.explanation === "string" && q.explanation.trim() ? q.explanation : "暂无详细解析",
               points: q.points !== undefined && q.points !== null ? Number(q.points) : 2.0,
               sort_order: qIdx + 1,
             };
@@ -145,16 +184,33 @@ export function AdminImportTab({
         throw new Error("整卷导入至少需包含 1 道有效试题");
       }
 
+      const yearNum = Number(data.year ?? new Date().getFullYear());
+      const durationNum = Number(data.duration_minutes ?? 75);
+      const totalScoreNum = Number(data.total_score ?? 60);
+      const passScoreNum = Number(data.pass_score ?? 36);
+      if (!Number.isInteger(yearNum) || yearNum < 1900 || yearNum > 2100) {
+        throw new Error("试卷年份 year 必须为 1900 至 2100 的整数");
+      }
+      if (!Number.isFinite(durationNum) || durationNum <= 0 || durationNum > 600) {
+        throw new Error("考试时长 duration_minutes 必须在 1 至 600 分钟之间");
+      }
+      if (!Number.isFinite(totalScoreNum) || totalScoreNum <= 0 || totalScoreNum > 999.99) {
+        throw new Error("试卷总分 total_score 必须在 0 至 999.99 之间");
+      }
+      if (!Number.isFinite(passScoreNum) || passScoreNum < 0 || passScoreNum > totalScoreNum) {
+        throw new Error("及格线 pass_score 必须在 0 至总分之间");
+      }
+
       setImportStatus("正在通过原子事务写入试卷、篇章与题目...");
       const { data: rpcRaw, error: rpcErr } = await supabase.rpc("admin_import_exam_payload", {
         p_payload: {
           title: data.title.trim(),
           category_id: categoryId,
-          year: data.year || new Date().getFullYear(),
-          exam_type: data.exam_type || "real",
-          duration_minutes: data.duration_minutes || 75,
-          total_score: data.total_score || 60,
-          pass_score: data.pass_score ?? 36,
+          year: yearNum,
+          exam_type: typeof data.exam_type === "string" && data.exam_type ? data.exam_type : "real",
+          duration_minutes: durationNum,
+          total_score: totalScoreNum,
+          pass_score: passScoreNum,
           passages: normalizedPassages,
         },
       });

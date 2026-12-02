@@ -6,12 +6,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import type { User as AuthUser } from "@supabase/supabase-js";
 import type { UserProfile, SystemAnnouncementRow } from "@/types/user";
-import {
-  clearAllUserSessionArtifacts,
-  uploadBackupToCloud,
-} from "@/lib/storage";
+import { clearAllUserSessionArtifacts } from "@/lib/storage/local";
 import { runWithHighPriority } from "@/lib/quotaSentinel";
-import { clearPendingSubmissionTasks } from "@/lib/submissionQueue";
+import { THEME_MODE_EVENT_NAME } from "@/lib/themeColor";
 import { useDismiss } from "@/hooks/useDismiss";
 import { Modal } from "@/components/ui/Modal";
 import { BottomSheet } from "@/components/ui/BottomSheet";
@@ -67,8 +64,21 @@ export default function Navbar() {
   useDismiss(showMotionMenu, () => setShowMotionMenu(false), motionMenuRef);
 
   useEffect(() => {
-    const isDarkMode = document.documentElement.classList.contains("dark");
-    setIsDark(isDarkMode);
+    const syncDark = () => {
+      setIsDark(document.documentElement.classList.contains("dark"));
+    };
+    syncDark();
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key === "enway_theme") {
+        syncDark();
+      }
+    };
+    window.addEventListener(THEME_MODE_EVENT_NAME, syncDark);
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      window.removeEventListener(THEME_MODE_EVENT_NAME, syncDark);
+      window.removeEventListener("storage", handleStorage);
+    };
   }, []);
 
   const toggleTheme = (e?: React.MouseEvent<HTMLElement>) => {
@@ -284,7 +294,12 @@ export default function Navbar() {
 
   const cleanupLocalSessionData = () => {
     clearAllUserSessionArtifacts();
-    clearPendingSubmissionTasks();
+    try {
+      localStorage.removeItem("enway_offline_submission_tasks");
+    } catch {}
+    import("@/lib/submissionQueue")
+      .then((m) => m.clearPendingSubmissionTasks())
+      .catch(() => {});
   };
 
   const handleConfirmLogout = async (backupFirst: boolean) => {
@@ -293,13 +308,14 @@ export default function Navbar() {
     setIsLoggingOut(true);
     try {
       if (backupFirst) {
+        const { uploadBackupToCloud } = await import("@/lib/storage/cloud");
         // Exempt pre-logout backup from Quota Sentinel circuit breaker so unsynced study progress is never stranded (P2-5)
         const uploadRes = await runWithHighPriority(() =>
           uploadBackupToCloud({ onConflict: "merge" })
         );
         if (!uploadRes.success) {
           const confirmForce = window.confirm(
-            `⚠️ 学习档案同步至云端未成功（原因: ${uploadRes.error || "网络波动/未完成"}）。\n\n如果此时退出，本终端未同步的学习记录将被清除并可能丢失。\n\n是否仍然强制退出？`
+            `⚠️ 学习档案同步至云端未成功（原因: ${uploadRes.error || uploadRes.message || "网络波动/未完成"}）。\n\n如果此时退出，本终端未同步的学习记录将被清除并可能丢失。\n\n是否仍然强制退出？`
           );
           if (!confirmForce) {
             return;

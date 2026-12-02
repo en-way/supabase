@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useDrawerSwipe } from "@/hooks/useDrawerSwipe";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useMountTransition } from "@/components/motion/useMountTransition";
 
 export interface BottomSheetProps {
@@ -47,6 +48,7 @@ export function BottomSheet({
 
   const { mounted, exiting } = useMountTransition(open, 210, skipExit);
   useBodyScrollLock(mounted && lockScroll);
+  useFocusTrap(open, panelRef);
 
   useEffect(() => {
     if (!open) return;
@@ -56,8 +58,8 @@ export function BottomSheet({
         onClose();
       }
     };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
+    document.addEventListener("keydown", handleKey, true);
+    return () => document.removeEventListener("keydown", handleKey, true);
   }, [open, onClose]);
 
   if (!mounted || typeof document === "undefined") return null;
@@ -69,6 +71,7 @@ export function BottomSheet({
       }`}
       role="dialog"
       aria-modal="true"
+      data-exiting={exiting ? "true" : undefined}
     >
       <div
         ref={backdropRef}

@@ -76,8 +76,8 @@ export function runViewTransition(
       .finally(() => {
         if (activeViewTransition === vt) {
           activeViewTransition = null;
+          root.classList.remove("theme-switching");
         }
-        root.classList.remove("theme-switching");
       });
   } catch {
     root.classList.remove("theme-switching");

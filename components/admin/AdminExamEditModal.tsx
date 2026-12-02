@@ -202,23 +202,28 @@ export function AdminExamEditModal({
   if (!exam) return null;
 
   const validateFormBasics = (): { durationNum: number; totalScoreNum: number; passScoreNum: number } | null => {
+    const yearNum = Number(editFormData.year);
     const durationNum = Number(editFormData.duration_minutes);
     const totalScoreNum = Number(editFormData.total_score);
     const passScoreNum = Number(editFormData.pass_score);
-    if (!editFormData.title.trim()) {
-      onNotify("error", "试卷标题不能为空");
+    if (!editFormData.title.trim() || editFormData.title.trim().length > 300) {
+      onNotify("error", "试卷标题长度须在 1 至 300 字符之间");
       return null;
     }
-    if (!Number.isFinite(durationNum) || durationNum <= 0) {
-      onNotify("error", "考试时长必须大于 0 分钟");
+    if (!Number.isInteger(yearNum) || yearNum < 1900 || yearNum > 2100) {
+      onNotify("error", "试卷年份必须为 1900 至 2100 的整数");
       return null;
     }
-    if (!Number.isFinite(totalScoreNum) || totalScoreNum <= 0) {
-      onNotify("error", "试卷满分必须大于 0 分");
+    if (!Number.isFinite(durationNum) || durationNum <= 0 || durationNum > 600) {
+      onNotify("error", "考试时长必须在 1 至 600 分钟之间");
       return null;
     }
-    if (!Number.isFinite(passScoreNum) || passScoreNum < 0) {
-      onNotify("error", "及格线不能为负数");
+    if (!Number.isFinite(totalScoreNum) || totalScoreNum <= 0 || totalScoreNum > 999.99) {
+      onNotify("error", "试卷满分必须在 0 至 999.99 分之间");
+      return null;
+    }
+    if (!Number.isFinite(passScoreNum) || passScoreNum < 0 || passScoreNum > totalScoreNum) {
+      onNotify("error", "及格线必须在 0 至总分之间");
       return null;
     }
     return { durationNum, totalScoreNum, passScoreNum };
@@ -254,6 +259,9 @@ export function AdminExamEditModal({
   };
 
   const parseCanonicalPayloadFromJson = (): CanonicalExamPayload => {
+    if (new Blob([editJsonText]).size > 2 * 1024 * 1024) {
+      throw new Error("JSON 文本超出 2MB 安全上限");
+    }
     let parsedRaw: unknown;
     try {
       parsedRaw = JSON.parse(editJsonText);
@@ -291,8 +299,19 @@ export function AdminExamEditModal({
               if (!correct) {
                 throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题缺少正确答案 correct_answer`);
               }
-              if (!Array.isArray(q?.options) || q.options.length === 0) {
-                throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题 options 必须为非空数组`);
+              if (!Array.isArray(q?.options) || q.options.length === 0 || q.options.length > 26) {
+                throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题 options 必须为 1 至 26 项的非空数组`);
+              }
+              const badOpt = q.options.some(
+                (o) =>
+                  !o ||
+                  typeof o !== "object" ||
+                  typeof (o as { key?: unknown }).key !== "string" ||
+                  !(o as { key: string }).key.trim() ||
+                  typeof (o as { text?: unknown }).text !== "string"
+              );
+              if (badOpt) {
+                throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题选项格式须为 { key, text } 字符串对象`);
               }
               if (!Number.isFinite(pts) || pts < 0) {
                 throw new Error(`第 ${pIdx + 1} 篇第 ${qIdx + 1} 题分值 points 必须为非负数字`);
@@ -325,8 +344,8 @@ export function AdminExamEditModal({
       throw new Error("试卷年份 year 必须为 1900 至 2100 的整数");
     }
 
-    const duration = Number(parsed.duration_minutes || 75);
-    const totalScore = Number(parsed.total_score || 60);
+    const duration = Number(parsed.duration_minutes ?? 75);
+    const totalScore = Number(parsed.total_score ?? 60);
     const passScore =
       parsed.pass_score !== undefined && parsed.pass_score !== null
         ? Number(parsed.pass_score)

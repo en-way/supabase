@@ -93,11 +93,13 @@ export function AdminApprovalsTab({
 
   const [withdrawingId, setWithdrawingId] = useState<string | null>(null);
   const approveModalSeqRef = useRef(0);
+  const bundleLoadSeqRef = useRef(0);
 
   const loadBundleForExam = async (examId: string, force = false): Promise<ExamEditBundle | null> => {
     if (!force && bundleByExamId[examId]) {
       return bundleByExamId[examId];
     }
+    const reqSeq = ++bundleLoadSeqRef.current;
     setLoadingBundleId(examId);
     try {
       const { data, error } = await supabase.rpc("admin_get_exam_edit_bundle", {
@@ -111,7 +113,9 @@ export function AdminApprovalsTab({
       onNotify("error", `拉取线上原卷对比数据失败: ${getAdminErrorMessage(err, "未知错误")}`);
       return null;
     } finally {
-      setLoadingBundleId(null);
+      if (reqSeq === bundleLoadSeqRef.current) {
+        setLoadingBundleId(null);
+      }
     }
   };
 

@@ -7,14 +7,15 @@ import {
   flushPendingDrafts,
   getExamDraft,
   getExamResult,
+  getLastLocalUserId,
   getLocalSyncEpoch,
   normalizeOptions,
   recordMistakesBatch,
   saveExamDraft,
   saveExamDraftDebounced,
   saveExamResult,
-  type ExamResult,
-} from "@/lib/storage";
+} from "@/lib/storage/local";
+import type { ExamResult } from "@/types/storage";
 import { enqueueSubmissionTask } from "@/lib/submissionQueue";
 import { useExamDetail } from "@/hooks/useExamDetail";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
@@ -466,7 +467,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     };
 
     const handleStorage = (e: StorageEvent) => {
-      if (e.key === null || e.key === "enway_local_sync_epoch" || e.key === "enway_learning_state_v1") {
+      if (e.key === null || e.key === "enway_local_sync_epoch" || e.key === "enway_local_learning_data") {
         handleSyncCheck();
       }
     };
@@ -475,29 +476,44 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     return () => {
       window.removeEventListener("enway_local_state_updated", handleSyncCheck);
       window.removeEventListener("storage", handleStorage);
-      flushPendingDrafts();
+      if (getLocalSyncEpoch() <= syncEpochRef.current && getLastLocalUserId()) {
+        flushPendingDrafts();
+      }
     };
   }, [examId, loading, isPrintMode, setRemainingSeconds]);
 
-  // 2b. Periodic 5s draft sync
+  // 2b. Periodic 30s draft timer checkpoint (skipped on hidden tabs; immediate flush on visibilitychange hidden)
   useEffect(() => {
     if (!examId || isSubmitted || loading || isPrintMode) return;
-    const draftInterval = setInterval(() => {
-      if (getLocalSyncEpoch() > syncEpochRef.current) return;
+    const persistTimerCheckpoint = () => {
+      if (getLocalSyncEpoch() > syncEpochRef.current || !getLastLocalUserId()) return;
       const { answers: curAns, remainingSeconds: curSec, focusedIndex: curIdx } =
         latestRef.current;
       if (examId && Object.keys(curAns).length > 0) {
         saveExamDraft(examId, curAns, curSec, curIdx);
       }
-    }, 5000);
-    return () => clearInterval(draftInterval);
+    };
+    const draftInterval = setInterval(() => {
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+      persistTimerCheckpoint();
+    }, 30_000);
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        persistTimerCheckpoint();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      clearInterval(draftInterval);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
   }, [examId, isSubmitted, loading, isPrintMode]);
 
   // 3. BeforeUnload Exit Protection (only persist when at least 1 answer exists so untouched visits don't mask pastResult)
   useEffect(() => {
     if (!examId || isSubmitted || loading || isPrintMode) return;
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (getLocalSyncEpoch() > syncEpochRef.current) return;
+      if (getLocalSyncEpoch() > syncEpochRef.current || !getLastLocalUserId()) return;
       const { answers: curAns, remainingSeconds: curSec, focusedIndex: curIdx } =
         latestRef.current;
       if (examId && Object.keys(curAns).length > 0) {
@@ -602,7 +618,12 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     } = keydownRef.current;
     if (!qs || qs.length === 0) return;
 
-    // Block all exam shortcuts when an external modal/popover (e.g., Navbar Logout Modal or DictionaryPopover) is open
+    // Always yield to floating DictionaryPopover even if a session overlay is open
+    if (typeof document !== "undefined" && document.querySelector(".dictionary-popover-container")) {
+      return;
+    }
+
+    // Block all exam shortcuts when an external modal/popover (e.g., Navbar dropdown/Logout Modal) is open
     if (!isOverlayOpen && hasActiveModalOrPopover()) {
       return;
     }
@@ -634,7 +655,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       return;
     }
 
-    if (key === "M" || e.key === "Tab") {
+    if (key === "M" || (e.key === "Tab" && !e.shiftKey && !isOverlayOpen)) {
       if (inPrintMode || (isOverlayOpen && !answerSheetOpen)) return;
       e.preventDefault();
       if (!latestRef.current.isTimeUp && (answerSheetOpen || !hasBlockingOverlay)) {
@@ -670,6 +691,9 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       }
     } else if (isNextKey) {
       e.preventDefault();
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
       const nextIdx = Math.min(qs.length - 1, fIdx + 1);
       keydownRef.current.focusedIndex = nextIdx;
       latestRef.current.focusedIndex = nextIdx;
@@ -677,6 +701,9 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       scrollToQuestion(qs[nextIdx]?.id);
     } else if (isPrevKey) {
       e.preventDefault();
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
       const prevIdx = Math.max(0, fIdx - 1);
       keydownRef.current.focusedIndex = prevIdx;
       latestRef.current.focusedIndex = prevIdx;

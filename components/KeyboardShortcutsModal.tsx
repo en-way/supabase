@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useMountTransition } from "@/components/motion/useMountTransition";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
+import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { Keyboard, X } from "lucide-react";
 
 interface KeyboardShortcutsModalProps {
@@ -15,8 +16,10 @@ export default function KeyboardShortcutsModal({
   isOpen,
   onClose,
 }: KeyboardShortcutsModalProps) {
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const { mounted, exiting } = useMountTransition(isOpen, 200);
   useBodyScrollLock(mounted);
+  useFocusTrap(isOpen, panelRef);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -28,8 +31,8 @@ export default function KeyboardShortcutsModal({
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown, true);
+    return () => document.removeEventListener("keydown", handleKeyDown, true);
   }, [isOpen, onClose]);
 
   if (!mounted || typeof document === "undefined") return null;
@@ -71,6 +74,7 @@ export default function KeyboardShortcutsModal({
       role="dialog"
       aria-modal="true"
       aria-label="PC 端键盘快捷键速查"
+      data-exiting={exiting ? "true" : undefined}
       className={`fixed inset-0 z-modal flex items-center justify-center p-4 overflow-y-auto overscroll-contain ${
         exiting ? "pointer-events-none" : ""
       }`}
@@ -82,6 +86,7 @@ export default function KeyboardShortcutsModal({
         onClick={onClose}
       />
       <div
+        ref={panelRef}
         className={`relative z-modal bg-surface rounded-3xl border border-border p-6 shadow-pop w-full max-w-lg max-h-[85dvh] flex flex-col overflow-hidden ${
           exiting ? "animate-modal-out" : "animate-modal-in"
         }`}

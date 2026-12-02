@@ -69,22 +69,49 @@ export interface ExamPayloadDiff {
   hasAnyChanges: boolean;
 }
 
+function toSafeText(val: unknown): string {
+  if (typeof val === "string") return val;
+  if (val === null || val === undefined) return "";
+  try {
+    return JSON.stringify(val);
+  } catch {
+    return String(val);
+  }
+}
+
 function formatOptionsForDiff(raw: CanonicalQuestionPayload["options"]): string {
   const normalized = normalizeOptions(raw);
   if (normalized.length === 0) return "（无选项）";
-  return normalized.map((o) => `${o.key}. ${o.text}`).join("\n");
+  const formatted = normalized.map((o) => `${o.key}. ${toSafeText(o.text)}`).join("\n");
+  // Expose malformed / extra raw option payloads so they cannot slip past visual diff inspection
+  if (Array.isArray(raw)) {
+    const hasNonStandard = raw.some(
+      (item) =>
+        !item ||
+        typeof item !== "object" ||
+        typeof (item as { key?: unknown }).key !== "string" ||
+        typeof (item as { text?: unknown }).text !== "string" ||
+        Object.keys(item as object).some((k) => k !== "key" && k !== "text")
+    );
+    if (hasNonStandard) {
+      return `${formatted}\n[原始异常结构: ${toSafeText(raw).slice(0, 400)}]`;
+    }
+  }
+  return formatted;
 }
 
-function splitParagraphs(content: string): string[] {
-  return (content || "")
+function splitParagraphs(content: unknown): string[] {
+  return toSafeText(content)
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
 }
 
-function diffParagraphs(beforeContent: string, afterContent: string): ParagraphDiffChunk[] {
-  const a = splitParagraphs(beforeContent);
-  const b = splitParagraphs(afterContent);
+function diffParagraphs(beforeContent: unknown, afterContent: unknown): ParagraphDiffChunk[] {
+  const safeBefore = toSafeText(beforeContent);
+  const safeAfter = toSafeText(afterContent);
+  const a = splitParagraphs(safeBefore);
+  const b = splitParagraphs(safeAfter);
   const maxLen = Math.max(a.length, b.length);
   const chunks: ParagraphDiffChunk[] = [];
 
@@ -99,12 +126,12 @@ function diffParagraphs(beforeContent: string, afterContent: string): ParagraphD
       chunks.push({ index: i + 1, kind: "modified", before: pA, after: pB });
     }
   }
-  if (chunks.length === 0 && (beforeContent || "") !== (afterContent || "")) {
+  if (chunks.length === 0 && safeBefore !== safeAfter) {
     chunks.push({
       index: 1,
       kind: "modified",
-      before: beforeContent || "",
-      after: afterContent || "",
+      before: safeBefore,
+      after: safeAfter,
     });
   }
   return chunks;

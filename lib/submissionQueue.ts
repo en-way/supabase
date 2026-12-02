@@ -266,7 +266,7 @@ export async function flushSubmissionQueue(): Promise<{
               updatedById.set(task.id, task);
               continue;
             }
-            throw new Error(backupRes.error);
+            throw new Error(backupRes.error || backupRes.message || "云端存档同步未完成");
           }
           processed += 1;
           processedIds.add(task.id);
@@ -280,7 +280,7 @@ export async function flushSubmissionQueue(): Promise<{
               updatedById.set(task.id, task);
               continue;
             }
-            throw new Error(backupRes.error);
+            throw new Error(backupRes.error || backupRes.message || "云端存档同步未完成");
           }
           processed += 1;
           processedIds.add(task.id);
