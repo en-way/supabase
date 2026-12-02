@@ -567,7 +567,7 @@ export function AdminExamEditModal({
             <button
               type="button"
               onClick={() => setEditTab("form")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-[background-color,color,box-shadow] flex items-center space-x-1.5 ${
                 editTab === "form"
                   ? "bg-primary text-primary-fg shadow-sm"
                   : "text-fg-muted hover:text-fg hover:bg-surface-2"
@@ -580,7 +580,7 @@ export function AdminExamEditModal({
             <button
               type="button"
               onClick={() => setEditTab("json")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-[background-color,color,box-shadow] flex items-center space-x-1.5 ${
                 editTab === "json"
                   ? "bg-primary text-primary-fg shadow-sm"
                   : "text-fg-muted hover:text-fg hover:bg-surface-2"

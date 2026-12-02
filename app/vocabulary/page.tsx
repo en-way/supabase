@@ -326,16 +326,22 @@ export default function VocabularyPage() {
   const safeCardIndex =
     flashcardDeck.length === 0 ? 0 : Math.min(cardIndex, flashcardDeck.length - 1);
   const currentCard = flashcardDeck[safeCardIndex] || null;
+  const [cardNavTransition, setCardNavTransition] = useState<{
+    dir: "next" | "prev" | "none";
+    seq: number;
+  }>({ dir: "none", seq: 0 });
 
   const handleNextCard = useCallback(() => {
     if (flashcardDeck.length <= 1) return;
     setIsFlipped(false);
+    setCardNavTransition((prev) => ({ dir: "next", seq: prev.seq + 1 }));
     setCardIndex((prev) => (prev + 1 < flashcardDeck.length ? prev + 1 : 0));
   }, [flashcardDeck.length]);
 
   const handlePrevCard = useCallback(() => {
     if (flashcardDeck.length <= 1) return;
     setIsFlipped(false);
+    setCardNavTransition((prev) => ({ dir: "prev", seq: prev.seq + 1 }));
     setCardIndex((prev) => (prev > 0 ? prev - 1 : flashcardDeck.length - 1));
   }, [flashcardDeck.length]);
 
@@ -515,7 +521,7 @@ export default function VocabularyPage() {
 
       {/* MODE A: 3D FLASHCARD STUDIO */}
       {viewMode === "flashcard" && (
-        <div className="space-y-4 animate-in fade-in duration-200 no-print">
+        <div className="space-y-4 animate-tab-fade-in no-print">
           <Card className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <SegmentedControl
               value={masteryFilter}
@@ -645,7 +651,14 @@ export default function VocabularyPage() {
 
               {/* 3D Flip Card Container */}
               <div
-                className="relative w-full h-[400px] sm:h-[430px] perspective-1000 select-none"
+                key={`${currentCard.word}-${cardNavTransition.seq}`}
+                className={`relative w-full h-[400px] sm:h-[430px] perspective-1000 select-none ${
+                  cardNavTransition.dir === "next"
+                    ? "animate-q-slide-next"
+                    : cardNavTransition.dir === "prev"
+                      ? "animate-q-slide-prev"
+                      : ""
+                }`}
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
               >
@@ -656,7 +669,7 @@ export default function VocabularyPage() {
                   }`}
                 >
                   {/* FRONT SIDE */}
-                  <div className="absolute inset-0 w-full h-full backface-hidden bg-surface bg-mesh rounded-3xl border border-border shadow-brand p-6 sm:p-8 flex flex-col justify-between hover:border-primary/50 transition-all duration-200 overflow-hidden">
+                  <div className="absolute inset-0 w-full h-full backface-hidden bg-surface bg-mesh rounded-3xl border border-border shadow-brand p-6 sm:p-8 flex flex-col justify-between hover:border-primary/50 transition-colors duration-200 overflow-hidden">
                     <div aria-hidden="true" className="absolute top-0 inset-x-0 h-1 bg-brand-wide" />
                     <div className="flex items-center justify-between text-xs text-fg-subtle font-mono shrink-0">
                       <div className="flex items-center gap-1.5">
@@ -879,7 +892,7 @@ export default function VocabularyPage() {
 
       {/* MODE B: LIST VIEW */}
       {viewMode === "list" && (
-        <div className="space-y-4 animate-in fade-in duration-200">
+        <div className="space-y-4 animate-tab-fade-in">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
             <div className="relative max-w-md w-full">
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
@@ -949,7 +962,10 @@ export default function VocabularyPage() {
               />
             </Card>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div
+              key={masteryFilter}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 animate-tab-fade-in"
+            >
               {filteredVocab.map((item, idx) => (
                 <Card
                   key={item.word}
@@ -1012,7 +1028,7 @@ export default function VocabularyPage() {
                     )}
 
                     <div
-                      className={`mt-3 text-xs text-fg font-medium bg-surface-2/80 p-2.5 rounded-xl border border-border leading-relaxed transition-all space-y-1 ${
+                      className={`mt-3 text-xs text-fg font-medium bg-surface-2/80 p-2.5 rounded-xl border border-border leading-relaxed transition-[filter,opacity,background-color] duration-200 space-y-1 ${
                         hideListTranslation ? "blur-sm select-none print:filter-none" : ""
                       }`}
                     >

@@ -21,9 +21,6 @@ import { Card } from "@/components/ui/Card";
 import { Spinner } from "@/components/ui/Feedback";
 import { Input } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
-import { MotionToggle } from "@/components/motion/MotionToggle";
-import { ThemeColorPicker } from "@/components/motion/ThemeColorPicker";
-import { ThemeToggleButton, toggleThemeWithTransition } from "@/components/motion/ThemeToggle";
 import {
   KeyRound,
   User,
@@ -61,33 +58,6 @@ export default function LoginPage() {
     currentStudentCount?: number;
     isFull?: boolean;
   } | null>(null);
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-  }, []);
-
-  const handleToggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const next = !document.documentElement.classList.contains("dark");
-    toggleThemeWithTransition(
-      next,
-      (dark) => {
-        setIsDark(dark);
-        if (dark) {
-          document.documentElement.classList.add("dark");
-          try {
-            localStorage.setItem("enway_theme", "dark");
-          } catch {}
-        } else {
-          document.documentElement.classList.remove("dark");
-          try {
-            localStorage.setItem("enway_theme", "light");
-          } catch {}
-        }
-      },
-      e
-    );
-  };
 
   useEffect(() => {
     let isMounted = true;
@@ -447,16 +417,7 @@ export default function LoginPage() {
     settings && (!settings.registrationEnabled || settings.isFull);
 
   return (
-    <div className="relative min-h-[calc(100dvh-4rem)] flex items-center justify-center px-4 py-12 overflow-hidden">
-      {/* Top-right Theme Color, Dark Mode & Motion Quick Controls */}
-      <div className="absolute top-3 right-3 sm:top-5 sm:right-5 z-20 flex flex-wrap items-center justify-end gap-2">
-        <div className="px-2.5 py-1.5 rounded-full bg-surface/90 border border-border shadow-1 flex items-center">
-          <ThemeColorPicker compact />
-        </div>
-        <MotionToggle compact />
-        <ThemeToggleButton isDark={isDark} onToggle={handleToggleTheme} />
-      </div>
-
+    <div className="relative min-h-[calc(100dvh-4rem)] flex items-center justify-center px-4 py-8 sm:py-12 overflow-hidden">
       {/* Decorative floating gradient orbs (full motion mode only) */}
       <div
         aria-hidden="true"
@@ -567,17 +528,21 @@ export default function LoginPage() {
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-1 p-1 bg-surface-2 border border-border rounded-xl mb-5">
+          <div className="relative grid grid-cols-2 p-1 bg-surface-2 border border-border rounded-xl mb-5">
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-lg bg-brand shadow-brand transition-transform duration-250 ease-spring will-change-transform ${
+                isRegister ? "translate-x-full" : "translate-x-0"
+              }`}
+            />
             <button
               type="button"
               onClick={() => {
                 setIsRegister(false);
                 setErrorMsg("");
               }}
-              className={`py-2 text-xs font-semibold rounded-lg transition-all duration-200 ease-spring ${
-                !isRegister
-                  ? "bg-brand text-primary-fg shadow-brand"
-                  : "text-fg-muted hover:text-fg"
+              className={`relative z-10 py-2 text-xs font-semibold rounded-lg transition-colors duration-200 ${
+                !isRegister ? "text-primary-fg" : "text-fg-muted hover:text-fg"
               }`}
             >
               学员登录
@@ -589,9 +554,9 @@ export default function LoginPage() {
                 setIsRegister(true);
                 setErrorMsg("");
               }}
-              className={`py-2 text-xs font-semibold rounded-lg transition-all duration-200 ease-spring ${
+              className={`relative z-10 py-2 text-xs font-semibold rounded-lg transition-colors duration-200 ${
                 isRegister
-                  ? "bg-brand text-primary-fg shadow-brand"
+                  ? "text-primary-fg"
                   : isRegistrationBlocked
                     ? "text-fg-subtle opacity-50 cursor-not-allowed"
                     : "text-fg-muted hover:text-fg"
@@ -614,7 +579,11 @@ export default function LoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form
+            key={isRegister ? "register" : "login"}
+            onSubmit={handleSubmit}
+            className="space-y-4 animate-tab-fade-in"
+          >
             <div>
               <label className="block text-xs font-semibold text-fg mb-1.5">
                 用户名 / 学号

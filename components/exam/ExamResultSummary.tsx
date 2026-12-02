@@ -258,7 +258,7 @@ export default function ExamResultSummary({
             )}
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 min-h-11 sm:min-h-10 rounded-md border border-border bg-surface hover:bg-surface-2 hover:border-primary/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-fg-muted hover:text-fg transition-all duration-200"
+              className="inline-flex items-center justify-center gap-2 min-h-11 sm:min-h-10 rounded-md border border-border bg-surface hover:bg-surface-2 hover:border-primary/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-fg-muted hover:text-fg transition-[background-color,border-color,color] duration-200"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>返回真题大厅</span>

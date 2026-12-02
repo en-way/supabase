@@ -714,7 +714,7 @@ export default function AdminPage() {
         <div className="flex items-center gap-1 p-1 bg-surface-2 border border-border rounded-xl overflow-x-auto no-scrollbar max-w-full">
           <button
             onClick={() => setActiveTab("exams")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-200 ease-spring ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-[background-color,color,box-shadow] duration-200 ease-spring ${
               activeTab === "exams"
                 ? "bg-brand text-primary-fg font-bold shadow-brand"
                 : "text-fg-muted hover:text-fg"
@@ -727,7 +727,7 @@ export default function AdminPage() {
             <>
               <button
                 onClick={() => setActiveTab("approvals")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-200 ease-spring flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-[background-color,color,box-shadow] duration-200 ease-spring flex items-center gap-1.5 ${
                   activeTab === "approvals"
                     ? "bg-brand text-primary-fg font-bold shadow-brand"
                     : "text-fg-muted hover:text-fg"
@@ -743,7 +743,7 @@ export default function AdminPage() {
 
               <button
                 onClick={() => setActiveTab("pwdApprovals")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-200 ease-spring flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-[background-color,color,box-shadow] duration-200 ease-spring flex items-center gap-1.5 ${
                   activeTab === "pwdApprovals"
                     ? "bg-brand text-primary-fg font-bold shadow-brand"
                     : "text-fg-muted hover:text-fg"
@@ -815,6 +815,7 @@ export default function AdminPage() {
         </div>
       </div>
 
+      <div key={activeTab} className="animate-tab-fade-in">
       {activeTab === "exams" && (
         <AdminExamsTab
           exams={exams}
@@ -906,6 +907,7 @@ export default function AdminPage() {
           onResetSentinel={handleResetSentinel}
         />
       )}
+      </div>
 
       {editingExam && (
         <AdminExamEditModal

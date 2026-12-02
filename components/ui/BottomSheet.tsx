@@ -101,7 +101,7 @@ export function BottomSheet({
               type="button"
               onClick={onClose}
               aria-label="关闭"
-              className="p-1.5 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-all duration-150 active:scale-90 shrink-0"
+              className="p-1.5 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-[transform,background-color,color] duration-150 active:scale-90 shrink-0"
             >
               <X className="w-4 h-4" />
             </button>

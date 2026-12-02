@@ -22,7 +22,7 @@ export function ThemeColorPicker({
   className = "",
   onSelect,
 }: ThemeColorPickerProps) {
-  const [active, setActive] = useState<ThemeColorId>("violet");
+  const [active, setActive] = useState<ThemeColorId>("emerald");
 
   useEffect(() => {
     setActive(getActiveThemeColor());

@@ -59,8 +59,8 @@ export function PracticeTopBar({
         className="absolute bottom-0 left-0 right-0 h-[3px] bg-surface-3/70"
       >
         <div
-          className="h-full bg-brand transition-all duration-300 ease-spring"
-          style={{ width: `${Math.max(0, Math.min(100, progressPercent))}%` }}
+          className="h-full w-full bg-brand origin-left transition-transform duration-300 ease-spring"
+          style={{ transform: `scaleX(${Math.max(0, Math.min(100, progressPercent)) / 100})` }}
         />
       </div>
       <div className="flex items-center gap-3 min-w-0">

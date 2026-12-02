@@ -515,6 +515,18 @@ textarea {
   transform: translateX(120%);
 }
 
+/* 120Hz Touch Device Optimization: disable sticky hover lift, mask-composite borders, and sheen layers on coarse/non-hover pointers */
+@media (hover: none) {
+  .card-vivid-hover::before,
+  .btn-sheen::after {
+    display: none !important;
+  }
+  .card-vivid-hover:hover {
+    transform: none !important;
+    box-shadow: var(--shadow-1) !important;
+  }
+}
+
 /* Button click ripple span */
 .enway-ripple {
   position: absolute;

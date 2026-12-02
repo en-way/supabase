@@ -195,7 +195,7 @@ export const PassageReaderPane = memo(function PassageReaderPane({
       >
         {parsedPassages.map(({ p, isCloze, clozeParas }) => {
           return (
-            <div key={p.id} className="space-y-4">
+            <div key={p.id} className="space-y-4 animate-tab-fade-in">
               <div className="flex items-center justify-between pb-2.5 border-b border-border/80">
                 <h4 className="font-bold text-sm tracking-wide text-fg font-sans">
                   {p.title}

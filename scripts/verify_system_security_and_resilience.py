@@ -336,13 +336,13 @@ def check_12_mobile_viewport_gesture_and_scroll_isolation():
     assert "useBodyScrollLock(showAnswerSheet || showPassageSheet || showShortcutsModal)" in practice_hook_code, "hooks/usePracticeSession.ts 抽屉缺少 useBodyScrollLock 滚动锁"
     assert "if (showAnswerSheet || showPassageSheet || showShortcutsModal) return;" in practice_hook_code, "hooks/usePracticeSession.ts handleTouchEnd 缺少抽屉打开态手势切题阻断"
 
-    for drawer_rel in [
-        os.path.join("components", "practice", "PracticePassageDrawer.tsx"),
-        os.path.join("components", "practice", "PracticeAnswerSheetDrawer.tsx"),
+    for drawer_rel, expected_max_h in [
+        (os.path.join("components", "practice", "PracticePassageDrawer.tsx"), "max-h-[92dvh]"),
+        (os.path.join("components", "practice", "PracticeAnswerSheetDrawer.tsx"), "max-h-[85dvh]"),
     ]:
         with open(os.path.join(REPO_ROOT, drawer_rel), "r", encoding="utf-8") as fp:
             drawer_code = fp.read()
-        assert "max-h-[85dvh]" in drawer_code, f"{drawer_rel} 抽屉缺少 max-h-[85dvh] 动态视口高度适配"
+        assert expected_max_h in drawer_code, f"{drawer_rel} 抽屉缺少 {expected_max_h} 动态视口高度适配"
         assert "overscroll-contain" in drawer_code, f"{drawer_rel} 缺少 overscroll-contain 抽屉滚动防穿透"
 
     popover_path = os.path.join(REPO_ROOT, "components", "DictionaryPopover.tsx")

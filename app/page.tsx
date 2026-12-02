@@ -197,7 +197,7 @@ function ExamCard({
         <div className="flex items-center gap-2 flex-1 min-w-0">
           <Link
             href={`/practice?id=${exam.id}`}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-surface-2 hover:bg-primary-soft hover:text-primary-soft-fg hover:border-primary/30 text-fg border border-border transition-all duration-200 ease-spring active:scale-[0.97] min-w-0"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-surface-2 hover:bg-primary-soft hover:text-primary-soft-fg hover:border-primary/30 text-fg border border-border transition-[transform,background-color,border-color,color] duration-200 ease-spring active:scale-[0.97] min-w-0"
           >
             <BookOpen className="w-3.5 h-3.5 text-primary shrink-0" />
             <span className="truncate">
@@ -209,7 +209,7 @@ function ExamCard({
 
           <Link
             href={`/exam?id=${exam.id}`}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand text-primary-fg shadow-brand hover:shadow-brand-lg hover:-translate-y-0.5 btn-sheen transition-all duration-200 ease-spring active:scale-[0.97] min-w-0"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand text-primary-fg shadow-brand hover:shadow-brand-lg hover:-translate-y-0.5 btn-sheen transition-[transform,box-shadow,opacity] duration-200 ease-spring active:scale-[0.97] min-w-0"
           >
             <Play className="w-3 h-3 fill-current shrink-0" />
             <span className="truncate">
@@ -222,7 +222,7 @@ function ExamCard({
           href={`/exam?id=${exam.id}&mode=print`}
           title="导出或打印标准纸质练习卷"
           aria-label={`打印或导出 ${exam.title}`}
-          className="inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-medium text-fg-muted hover:text-primary hover:bg-primary-soft/60 border border-transparent hover:border-primary/25 rounded-xl transition-all duration-200 shrink-0"
+          className="inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-medium text-fg-muted hover:text-primary hover:bg-primary-soft/60 border border-transparent hover:border-primary/25 rounded-xl transition-[background-color,border-color,color] duration-200 shrink-0"
         >
           <Printer className="w-4 h-4" />
           <span className="sm:hidden">打印</span>
@@ -599,7 +599,7 @@ function ExamLobbyContent() {
                 <div className="flex-1 grid grid-cols-3 gap-2 sm:gap-3">
                   <Link
                     href="/mistakes"
-                    className="group bg-surface/90 hover:bg-surface p-2.5 sm:p-3 rounded-xl border border-border hover:border-accent-coral/45 shadow-1 transition-all duration-200 hover:-translate-y-0.5 min-w-0"
+                    className="group bg-surface/90 hover:bg-surface p-2.5 sm:p-3 rounded-xl border border-border hover:border-accent-coral/45 shadow-1 transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 min-w-0"
                   >
                     <span className="text-[11px] text-fg-subtle block font-semibold truncate">
                       待攻克错题
@@ -611,7 +611,7 @@ function ExamLobbyContent() {
                   </Link>
                   <Link
                     href="/vocabulary"
-                    className="group bg-surface/90 hover:bg-surface p-2.5 sm:p-3 rounded-xl border border-border hover:border-accent-sky/45 shadow-1 transition-all duration-200 hover:-translate-y-0.5 min-w-0"
+                    className="group bg-surface/90 hover:bg-surface p-2.5 sm:p-3 rounded-xl border border-border hover:border-accent-sky/45 shadow-1 transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 min-w-0"
                   >
                     <span className="text-[11px] text-fg-subtle block font-semibold truncate">
                       核心词汇
@@ -623,7 +623,7 @@ function ExamLobbyContent() {
                   </Link>
                   <Link
                     href="/profile"
-                    className="group bg-surface/90 hover:bg-surface p-2.5 sm:p-3 rounded-xl border border-border hover:border-primary/45 shadow-1 transition-all duration-200 hover:-translate-y-0.5 min-w-0"
+                    className="group bg-surface/90 hover:bg-surface p-2.5 sm:p-3 rounded-xl border border-border hover:border-primary/45 shadow-1 transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 min-w-0"
                   >
                     <span className="text-[11px] text-fg-subtle block font-semibold truncate">
                       已精读题数
@@ -697,7 +697,7 @@ function ExamLobbyContent() {
                   {resumeTarget.kind === "exam-draft" ? (
                     <Link
                       href={`/exam?id=${resumeTarget.exam.id}`}
-                      className="group w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-all duration-200 active:scale-[0.98]"
+                      className="group w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-[transform,opacity] duration-200 active:scale-[0.98]"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
                       <span>恢复模考现场</span>
@@ -706,7 +706,7 @@ function ExamLobbyContent() {
                   ) : resumeTarget.kind === "practice-draft" ? (
                     <Link
                       href={`/practice?id=${resumeTarget.exam.id}`}
-                      className="group w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-all duration-200 active:scale-[0.98]"
+                      className="group w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-[transform,opacity] duration-200 active:scale-[0.98]"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       <span>继续逐题精读</span>
@@ -716,14 +716,14 @@ function ExamLobbyContent() {
                     <div className="flex items-center gap-2">
                       <Link
                         href={`/practice?id=${resumeTarget.exam.id}`}
-                        className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl text-xs font-bold bg-surface/15 hover:bg-surface/25 text-primary-fg border border-primary-fg/25 transition-all duration-200"
+                        className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl text-xs font-bold bg-surface/15 hover:bg-surface/25 text-primary-fg border border-primary-fg/25 transition-colors duration-200"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>精读练习</span>
                       </Link>
                       <Link
                         href={`/exam?id=${resumeTarget.exam.id}`}
-                        className="group flex-1 inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-all duration-200"
+                        className="group flex-1 inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-opacity duration-200"
                       >
                         <Play className="w-3 h-3 fill-current" />
                         <span>开始模考</span>
@@ -739,131 +739,224 @@ function ExamLobbyContent() {
         </div>
       </Card>
 
-      {/* Category Tabs & Quick Refresh */}
-      <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 border-b border-border pb-2.5">
-        <div
-          className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar pb-0.5 w-full sm:w-auto min-w-0"
-          role="tablist"
-          aria-label="真题科目分类"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeCat === "all"}
-            onClick={() => handleCatChange("all")}
-            className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ease-spring ${
-              activeCat === "all"
-                ? "bg-brand text-primary-fg shadow-brand"
-                : "text-fg-muted hover:text-fg hover:bg-surface-2"
-            }`}
-          >
-            全部科目真题
-          </button>
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              role="tab"
-              aria-selected={activeCat === cat.id}
-              onClick={() => handleCatChange(cat.id)}
-              className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ease-spring ${
-                activeCat === cat.id
-                  ? "bg-brand text-primary-fg shadow-brand"
-                  : "text-fg-muted hover:text-fg hover:bg-surface-2"
-              }`}
-            >
-              {cat.name}
-            </button>
-          ))}
-        </div>
+      {/* Unified Filter & Search Tool Card (Mobile-first compact + Desktop spacious) */}
+      {(() => {
+        const getShortCatLabel = (cat: CategoryRecord) => {
+          if (cat.id === "ky1" || cat.name.includes("英语一")) return "英语一";
+          if (cat.id === "ky2" || cat.name.includes("英语二")) return "英语二";
+          return cat.name.replace(/\s*\([^)]*\)/g, "").trim() || cat.name;
+        };
+        const tabItems = [
+          { id: "all", shortLabel: "全部", fullLabel: "全部科目真题" },
+          ...categories.map((cat) => ({
+            id: cat.id,
+            shortLabel: getShortCatLabel(cat),
+            fullLabel: cat.name,
+          })),
+        ];
+        const activeTabIdx = Math.max(
+          0,
+          tabItems.findIndex((item) => item.id === activeCat)
+        );
+        const useMobileSegmented = tabItems.length <= 4;
 
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={handleForceRefresh}
-          disabled={loading}
-          title="清除本地短期缓存，秒级同步最新发布的真题与考卷"
-          className="ml-auto sm:ml-0 shrink-0"
-        >
-          <RefreshCw
-            className={`w-3.5 h-3.5 ${loading ? "animate-spin text-primary" : "text-fg-subtle"}`}
-          />
-          <span className="hidden sm:inline">{loading ? "同步中..." : "刷新题库"}</span>
-        </Button>
-      </div>
+        return (
+          <div className="bg-surface border border-border rounded-2xl p-2.5 sm:p-3.5 shadow-card space-y-2.5">
+            {/* Row 1: Category Tabs */}
+            <div className="flex items-center justify-between gap-2.5">
+              {useMobileSegmented ? (
+                <div
+                  role="tablist"
+                  aria-label="真题科目分类"
+                  style={{
+                    gridTemplateColumns: `repeat(${tabItems.length}, minmax(0, 1fr))`,
+                  }}
+                  className="sm:hidden relative grid w-full p-1 rounded-xl bg-surface-2 border border-border"
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: `calc((100% - 0.5rem) / ${tabItems.length})`,
+                      transform: `translate3d(${activeTabIdx * 100}%, 0, 0)`,
+                    }}
+                    className="pointer-events-none absolute top-1 bottom-1 left-1 rounded-lg bg-brand shadow-brand transition-transform duration-250 ease-spring will-change-transform"
+                  />
+                  {tabItems.map((item) => {
+                    const isActive = activeCat === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => handleCatChange(item.id)}
+                        className={`relative z-10 py-1.5 px-2 rounded-lg text-xs font-bold truncate transition-colors duration-200 ${
+                          isActive ? "text-primary-fg" : "text-fg-muted hover:text-fg"
+                        }`}
+                      >
+                        {item.shortLabel}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div
+                  className="sm:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full"
+                  role="tablist"
+                  aria-label="真题科目分类"
+                >
+                  {tabItems.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeCat === item.id}
+                      onClick={() => handleCatChange(item.id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-[background-color,color,box-shadow] duration-200 ${
+                        activeCat === item.id
+                          ? "bg-brand text-primary-fg shadow-brand"
+                          : "bg-surface-2 text-fg-muted hover:text-fg"
+                      }`}
+                    >
+                      {item.shortLabel}
+                    </button>
+                  ))}
+                </div>
+              )}
 
-      {/* Keyword Search Bar & Desktop View Mode Switcher */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-surface-2/70 p-2.5 rounded-2xl border border-border">
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
-          <input
-            type="text"
-            value={searchInput}
-            onChange={(e) => handleSearchInputChange(e.target.value)}
-            placeholder="搜索真题关键词（如：2024、英语一、英语二、阅读、完形...）"
-            aria-label="搜索真题关键词"
-            className="input-compact w-full h-9 pl-10 pr-9 text-xs rounded-xl bg-surface border border-border text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors"
-          />
-          {searchInput && (
-            <button
-              type="button"
-              onClick={handleClearSearch}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-fg-subtle hover:text-fg rounded-md transition-colors"
-              title="清除搜索关键字"
-              aria-label="清除搜索关键字"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
+              {/* Desktop (sm+) Full-Label Category Tabs */}
+              <div
+                className="hidden sm:flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0"
+                role="tablist"
+                aria-label="真题科目分类"
+              >
+                {tabItems.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeCat === item.id}
+                    onClick={() => handleCatChange(item.id)}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-[transform,background-color,color,box-shadow] duration-200 ease-spring active:scale-[0.97] ${
+                      activeCat === item.id
+                        ? "bg-brand text-primary-fg shadow-brand"
+                        : "text-fg-muted hover:text-fg hover:bg-surface-2"
+                    }`}
+                  >
+                    {item.fullLabel}
+                  </button>
+                ))}
+              </div>
 
-        <div className="flex items-center justify-between sm:justify-end gap-2 text-xs text-fg-muted px-1">
-          <span className="font-medium font-mono tabular-nums">
-            共找到 <strong className="text-primary font-bold">{filteredExams.length}</strong> 套真题
-          </span>
-          {searchInput && (
-            <button
-              type="button"
-              onClick={handleClearSearch}
-              className="text-[11px] px-2 py-0.5 rounded-md bg-surface border border-border text-fg-muted hover:text-fg transition-colors"
-            >
-              清空搜索
-            </button>
-          )}
+              {/* Desktop Refresh Button */}
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handleForceRefresh}
+                disabled={loading}
+                title="清除本地短期缓存，秒级同步最新发布的真题与考卷"
+                className="hidden sm:inline-flex shrink-0"
+              >
+                <RefreshCw
+                  className={`w-3.5 h-3.5 ${loading ? "animate-spin text-primary" : "text-fg-subtle"}`}
+                />
+                <span>{loading ? "同步中..." : "刷新题库"}</span>
+              </Button>
+            </div>
 
-          {/* Desktop-only (md+) View Mode Switcher */}
-          <div className="hidden md:flex items-center gap-0.5 bg-surface p-0.5 rounded-lg border border-border ml-1">
-            <button
-              type="button"
-              onClick={() => handleViewModeChange("grid")}
-              title="网格卡片视图"
-              aria-label="网格卡片视图"
-              aria-pressed={viewMode === "grid"}
-              className={`p-1.5 rounded-md transition-colors ${
-                viewMode === "grid"
-                  ? "bg-surface-2 text-fg shadow-1 font-semibold"
-                  : "text-fg-subtle hover:text-fg"
-              }`}
-            >
-              <LayoutGrid className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => handleViewModeChange("table")}
-              title="紧凑高密列表视图"
-              aria-label="紧凑高密列表视图"
-              aria-pressed={viewMode === "table"}
-              className={`p-1.5 rounded-md transition-colors ${
-                viewMode === "table"
-                  ? "bg-surface-2 text-fg shadow-1 font-semibold"
-                  : "text-fg-subtle hover:text-fg"
-              }`}
-            >
-              <List className="w-3.5 h-3.5" />
-            </button>
+            {/* Row 2: Single-Row Compact Search + Embedded Count + Mobile Refresh / Desktop View Switcher */}
+            <div className="flex items-center gap-2">
+              <div className="relative flex-1 min-w-0">
+                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchInput}
+                  onChange={(e) => handleSearchInputChange(e.target.value)}
+                  placeholder="搜年份、英语一/二..."
+                  aria-label="搜索真题关键词"
+                  className="input-compact w-full h-9 pl-9 pr-16 sm:pr-9 text-xs rounded-xl bg-surface-2/80 border border-border text-fg placeholder:text-fg-subtle focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/30 transition-[background-color,border-color,box-shadow] duration-150"
+                />
+                {searchInput ? (
+                  <button
+                    type="button"
+                    onClick={handleClearSearch}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-fg-subtle hover:text-fg rounded-md transition-colors"
+                    title="清除搜索关键字"
+                    aria-label="清除搜索关键字"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                ) : (
+                  <span className="sm:hidden pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-md bg-surface border border-border/80 text-[10px] font-mono font-bold tabular-nums text-primary">
+                    {filteredExams.length} 套
+                  </span>
+                )}
+              </div>
+
+              {/* Mobile Compact Refresh Button (Same Row, Zero Empty Space) */}
+              <button
+                type="button"
+                onClick={handleForceRefresh}
+                disabled={loading}
+                title="刷新同步最新真题"
+                aria-label="刷新同步最新真题"
+                className="sm:hidden w-9 h-9 shrink-0 rounded-xl border border-border bg-surface-2/80 hover:bg-surface-2 text-fg-muted hover:text-primary flex items-center justify-center transition-[transform,background-color,color] duration-150 active:scale-95 disabled:opacity-50"
+              >
+                <RefreshCw
+                  className={`w-4 h-4 ${loading ? "animate-spin text-primary" : ""}`}
+                />
+              </button>
+
+              {/* Desktop Count + Grid/Table Switcher */}
+              <div className="hidden sm:flex items-center gap-2 text-xs text-fg-muted shrink-0 pl-1">
+                <span className="font-medium font-mono tabular-nums whitespace-nowrap">
+                  共 <strong className="text-primary font-bold">{filteredExams.length}</strong> 套
+                </span>
+                {searchInput && (
+                  <button
+                    type="button"
+                    onClick={handleClearSearch}
+                    className="text-[11px] px-2 py-0.5 rounded-md bg-surface-2 border border-border text-fg-muted hover:text-fg transition-colors"
+                  >
+                    清空
+                  </button>
+                )}
+
+                <div className="hidden md:flex items-center gap-0.5 bg-surface-2 p-0.5 rounded-lg border border-border">
+                  <button
+                    type="button"
+                    onClick={() => handleViewModeChange("grid")}
+                    title="网格卡片视图"
+                    aria-label="网格卡片视图"
+                    aria-pressed={viewMode === "grid"}
+                    className={`p-1.5 rounded-md transition-colors ${
+                      viewMode === "grid"
+                        ? "bg-surface text-fg shadow-1 font-semibold"
+                        : "text-fg-subtle hover:text-fg"
+                    }`}
+                  >
+                    <LayoutGrid className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleViewModeChange("table")}
+                    title="紧凑高密列表视图"
+                    aria-label="紧凑高密列表视图"
+                    aria-pressed={viewMode === "table"}
+                    className={`p-1.5 rounded-md transition-colors ${
+                      viewMode === "table"
+                        ? "bg-surface text-fg shadow-1 font-semibold"
+                        : "text-fg-subtle hover:text-fg"
+                    }`}
+                  >
+                    <List className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        );
+      })()}
 
       <div id="exam-list-top" className="scroll-mt-24" />
 
@@ -999,7 +1092,7 @@ function ExamLobbyContent() {
 
                             <Link
                               href={`/exam?id=${exam.id}`}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-primary hover:opacity-95 text-primary-fg shadow-1 transition-all active:scale-95"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-primary hover:opacity-95 text-primary-fg shadow-1 transition-[transform,opacity] active:scale-95"
                             >
                               <Play className="w-3 h-3 fill-current" />
                               <span>
@@ -1033,7 +1126,10 @@ function ExamLobbyContent() {
           </div>
         </>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div
+          key={`${activeCat}-${safePage}-grid`}
+          className="grid grid-cols-1 md:grid-cols-2 gap-5 animate-tab-fade-in"
+        >
           {pagedExams.map((exam, idx) => (
             <ExamCard key={exam.id} exam={exam} localState={localState} index={idx} />
           ))}

@@ -1,4 +1,4 @@
-export type ThemeColorId = "violet" | "emerald" | "ocean" | "rose" | "amber";
+export type ThemeColorId = "emerald" | "violet" | "ocean" | "rose" | "amber";
 
 export interface ThemeColorOption {
   id: ThemeColorId;
@@ -7,12 +7,13 @@ export interface ThemeColorOption {
   swatchClass: string;
 }
 
+export const DEFAULT_THEME_COLOR: ThemeColorId = "emerald";
 export const THEME_COLOR_STORAGE_KEY = "enway_theme_color";
 export const THEME_COLOR_EVENT_NAME = "enway_theme_color_changed";
 
 export const VALID_THEME_COLORS: readonly ThemeColorId[] = [
-  "violet",
   "emerald",
+  "violet",
   "ocean",
   "rose",
   "amber",
@@ -20,16 +21,16 @@ export const VALID_THEME_COLORS: readonly ThemeColorId[] = [
 
 export const THEME_COLOR_OPTIONS: readonly ThemeColorOption[] = [
   {
-    id: "violet",
-    label: "靛紫",
-    desc: "活力紫靛渐变（默认）",
-    swatchClass: "swatch-violet",
-  },
-  {
     id: "emerald",
     label: "翡翠绿",
-    desc: "清透护眼森系青绿",
+    desc: "清透护眼森系青绿（默认）",
     swatchClass: "swatch-emerald",
+  },
+  {
+    id: "violet",
+    label: "靛紫",
+    desc: "活力紫靛渐变",
+    swatchClass: "swatch-violet",
   },
   {
     id: "ocean",
@@ -53,8 +54,8 @@ export const THEME_COLOR_OPTIONS: readonly ThemeColorOption[] = [
 
 export function isValidThemeColor(value: string | null | undefined): value is ThemeColorId {
   return (
-    value === "violet" ||
     value === "emerald" ||
+    value === "violet" ||
     value === "ocean" ||
     value === "rose" ||
     value === "amber"
@@ -62,12 +63,12 @@ export function isValidThemeColor(value: string | null | undefined): value is Th
 }
 
 export function getSavedThemeColor(): ThemeColorId {
-  if (typeof window === "undefined") return "violet";
+  if (typeof window === "undefined") return DEFAULT_THEME_COLOR;
   try {
     const raw = localStorage.getItem(THEME_COLOR_STORAGE_KEY);
     if (isValidThemeColor(raw)) return raw;
   } catch {}
-  return "violet";
+  return DEFAULT_THEME_COLOR;
 }
 
 export function getActiveThemeColor(): ThemeColorId {
@@ -79,21 +80,55 @@ export function getActiveThemeColor(): ThemeColorId {
 }
 
 export function applyThemeColor(color: ThemeColorId, persist = true): void {
+  const safeColor: ThemeColorId = isValidThemeColor(color) ? color : DEFAULT_THEME_COLOR;
   if (typeof document !== "undefined") {
-    if (color === "violet") {
+    if (safeColor === "violet") {
       delete document.documentElement.dataset.themeColor;
     } else {
-      document.documentElement.dataset.themeColor = color;
+      document.documentElement.dataset.themeColor = safeColor;
     }
   }
   if (persist && typeof window !== "undefined") {
     try {
-      localStorage.setItem(THEME_COLOR_STORAGE_KEY, color);
+      localStorage.setItem(THEME_COLOR_STORAGE_KEY, safeColor);
     } catch {}
   }
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent(THEME_COLOR_EVENT_NAME, { detail: { color } }));
+    window.dispatchEvent(
+      new CustomEvent(THEME_COLOR_EVENT_NAME, { detail: { color: safeColor } })
+    );
   }
+}
+
+export function syncThemeFromPreferences(isLoginRoute: boolean): void {
+  if (typeof document === "undefined" || typeof window === "undefined") return;
+  if (isLoginRoute) {
+    // Login/Register page always uses clean default Emerald + system dark/light preference
+    document.documentElement.dataset.themeColor = DEFAULT_THEME_COLOR;
+    try {
+      const sysDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", Boolean(sysDark));
+    } catch {}
+    return;
+  }
+
+  const savedColor = getSavedThemeColor();
+  if (savedColor === "violet") {
+    delete document.documentElement.dataset.themeColor;
+  } else {
+    document.documentElement.dataset.themeColor = savedColor;
+  }
+
+  try {
+    const savedTheme = localStorage.getItem("enway_theme");
+    const isDark =
+      savedTheme === "dark"
+        ? true
+        : savedTheme === "light"
+          ? false
+          : Boolean(window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", isDark);
+  } catch {}
 }
 
 export function subscribeThemeColor(listener: (color: ThemeColorId) => void): () => void {

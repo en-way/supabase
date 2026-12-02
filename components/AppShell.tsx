@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import MobileTabBar from "@/components/MobileTabBar";
 import { PageTransition } from "@/components/motion/PageTransition";
+import { syncThemeFromPreferences } from "@/lib/themeColor";
 
 const DictionaryPopover = dynamic(
   () => import("@/components/DictionaryPopover"),
@@ -31,6 +32,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       delete document.body.dataset.chrome;
     };
   }, [isImmersive]);
+
+  useEffect(() => {
+    syncThemeFromPreferences(Boolean(isLogin));
+  }, [isLogin]);
 
   return (
     <>

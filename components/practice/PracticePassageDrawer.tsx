@@ -32,7 +32,6 @@ export function PracticePassageDrawer({
   onUpdateFontSize,
 }: PracticePassageDrawerProps) {
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const scrollPosRef = useRef<Record<string, number>>({});
   const lastPassageRef = useRef<PassageRecord | null>(passage);
   if (passage) lastPassageRef.current = passage;
@@ -41,25 +40,28 @@ export function PracticePassageDrawer({
   const {
     panelRef,
     footerRef,
+    scrollBodyRef,
     backdropRef,
-    heightVh,
     isExpanded,
     skipExit,
     toggleExpand,
-    handlePointerDown,
-    handlePointerMove,
-    handlePointerUp,
-    handlePointerCancel,
+    handleTouchStart,
+    handleTouchMove,
+    handleTouchEnd,
+    handleMouseDown,
     handleScrollTouchStart,
     handleScrollTouchMove,
     handleScrollTouchEnd,
   } = useResizableSheet({
-    open,
+    open: open && Boolean(passage),
     onClose,
-    defaultHeightVh: 62,
+    panelHeightVh: 92,
+    defaultVisibleVh: 58,
+    minVisibleVh: 24,
+    maxVisibleVh: 92,
     halfSnapVh: 50,
-    expandedSnapVh: 85,
-    maxHeightVh: 85,
+    expandedSnapVh: 90,
+    dismissBelowVh: 19,
     onHaptic: () => triggerHaptic(8),
   });
 
@@ -72,15 +74,15 @@ export function PracticePassageDrawer({
   useEffect(() => {
     if (open && activePassage?.id) {
       const timer = setTimeout(() => {
-        if (scrollContainerRef.current) {
+        if (scrollBodyRef.current) {
           const savedTop = scrollPosRef.current[activePassage.id] || 0;
-          scrollContainerRef.current.scrollTop = savedTop;
+          scrollBodyRef.current.scrollTop = savedTop;
           setShowBackToTop(savedTop > 160);
         }
       }, 40);
       return () => clearTimeout(timer);
     }
-  }, [open, activePassage?.id]);
+  }, [open, activePassage?.id, scrollBodyRef]);
 
   if (!mounted || !activePassage || typeof document === "undefined") return null;
 
@@ -102,33 +104,30 @@ export function PracticePassageDrawer({
     >
       <div
         ref={backdropRef}
-        className={`fixed inset-0 bg-overlay transition-opacity duration-200 ${
-          exiting ? "opacity-0" : "opacity-100 animate-fade-only"
-        }`}
+        className="fixed inset-0 bg-overlay"
         onClick={onClose}
       />
 
+      {/* Fixed 92dvh shell driven 100% by GPU translate3d — zero CSS height reflow & zero release jump */}
       <div
         ref={panelRef}
-        style={{ height: `${heightVh}dvh` }}
-        className={`relative bg-surface rounded-t-3xl border-t border-border shadow-pop max-h-[85dvh] min-h-[34dvh] flex flex-col overflow-hidden ${
-          exiting ? "animate-slide-down-sheet" : "animate-slide-up-sheet"
-        }`}
+        className="relative bg-surface rounded-t-3xl border-t border-border shadow-pop h-[92dvh] max-h-[92dvh] flex flex-col overflow-hidden"
       >
         <div aria-hidden="true" className="h-[3px] w-full bg-brand-wide shrink-0" />
 
-        {/* Draggable Resize Handle & Header */}
+        {/* Generous 120Hz Draggable Resize Handle & Header (Touch + Mouse) */}
         <div
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerCancel}
-          className="touch-none select-none cursor-grab active:cursor-grabbing px-5 pt-2.5 pb-2 shrink-0 bg-surface"
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
+          onMouseDown={handleMouseDown}
+          className="touch-none select-none cursor-grab active:cursor-grabbing px-5 pt-3 pb-2 shrink-0 bg-surface"
         >
           <div className="flex flex-col items-center mb-2">
-            <div className="w-12 h-1.5 bg-border-strong/75 rounded-full" />
+            <div className="w-12 h-1.5 bg-border-strong/80 rounded-full" />
             <span className="text-[10px] text-fg-subtle mt-1">
-              上下拖动调高 · 双击切换半屏/全屏 · 双击查词/划选高亮
+              上下拖动自由调高 · 双击切换半屏/全屏 · 双击查词/划选高亮
             </span>
           </div>
           <div className="flex items-center justify-between pb-2 border-b border-border gap-2">
@@ -175,9 +174,9 @@ export function PracticePassageDrawer({
           </div>
         </div>
 
-        {/* Scrollable Passage Content with PassageHighlighter (supports highlights & dictionary lookup) */}
+        {/* Scrollable Passage Content with PassageHighlighter */}
         <div
-          ref={scrollContainerRef}
+          ref={scrollBodyRef}
           onScroll={handleScroll}
           onTouchStart={handleScrollTouchStart}
           onTouchMove={handleScrollTouchMove}
@@ -193,22 +192,22 @@ export function PracticePassageDrawer({
           />
         </div>
 
-        {showBackToTop && (
-          <button
-            type="button"
-            onClick={() =>
-              scrollContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" })
-            }
-            className="absolute bottom-20 right-5 z-20 px-3 py-1.5 rounded-full bg-fg text-bg text-[11px] font-bold shadow-pop active:scale-95 animate-pop"
-          >
-            ↑ 回到段首
-          </button>
-        )}
-
+        {/* Counter-translated footer stays flush at viewport bottom at any height (24%~92%) */}
         <div
           ref={footerRef}
-          className="px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-border flex justify-center shrink-0 bg-surface"
+          className="relative px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-border flex justify-center shrink-0 bg-surface"
         >
+          {showBackToTop && (
+            <button
+              type="button"
+              onClick={() =>
+                scrollBodyRef.current?.scrollTo({ top: 0, behavior: "smooth" })
+              }
+              className="absolute -top-11 right-5 z-20 px-3 py-1.5 rounded-full bg-fg text-bg text-[11px] font-bold shadow-pop active:scale-95 animate-pop"
+            >
+              ↑ 回到段首
+            </button>
+          )}
           <Button size="sm" className="w-full max-w-[240px]" onClick={onClose}>
             返回作答（第 {currentIndex + 1} 题）
           </Button>

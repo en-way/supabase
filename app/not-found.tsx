@@ -49,7 +49,7 @@ export default function NotFoundPage() {
         <div className="pt-1">
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand text-primary-fg px-5 py-2.5 text-sm font-semibold shadow-brand hover:shadow-brand-lg hover:-translate-y-0.5 btn-sheen transition-all duration-200"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand text-primary-fg px-5 py-2.5 text-sm font-semibold shadow-brand hover:shadow-brand-lg hover:-translate-y-0.5 btn-sheen transition-[transform,box-shadow,opacity] duration-200"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>返回真题大厅</span>

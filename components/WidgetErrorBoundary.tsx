@@ -55,7 +55,7 @@ export class WidgetErrorBoundary extends Component<Props, State> {
           </div>
           <button
             onClick={this.handleReset}
-            className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-medium text-[11px] flex items-center space-x-1 shadow-sm transition-all flex-shrink-0 self-end sm:self-center"
+            className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-medium text-[11px] flex items-center space-x-1 shadow-sm transition-colors flex-shrink-0 self-end sm:self-center"
           >
             <RotateCcw className="w-3 h-3" />
             <span>重试加载</span>

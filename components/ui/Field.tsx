@@ -1,7 +1,7 @@
 import React from "react";
 
 const BASE_FIELD_CLASS =
-  "rounded-md border border-border bg-surface text-fg placeholder:text-fg-subtle px-3 py-2 text-sm transition-all duration-200 ease-spring focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
+  "rounded-md border border-border bg-surface text-fg placeholder:text-fg-subtle px-3 py-2 text-sm transition-[border-color,box-shadow,background-color] duration-200 ease-spring focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   compact?: boolean;
@@ -57,7 +57,7 @@ export function Switch({ checked, onChange, disabled = false, ariaLabel }: Switc
       aria-label={ariaLabel}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-all duration-200 ease-spring disabled:opacity-50 disabled:cursor-not-allowed ${
+      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-[background-color,border-color,opacity] duration-200 ease-spring disabled:opacity-50 disabled:cursor-not-allowed ${
         checked ? "bg-brand border-transparent shadow-1" : "bg-surface-3 border-border-strong"
       }`}
     >

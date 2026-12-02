@@ -219,14 +219,14 @@ export default function SplitPane({
           className="hidden lg:flex w-4 shrink-0 -mx-1 group relative items-center justify-center cursor-col-resize self-stretch z-10 select-none py-4"
         >
           <div
-            className={`w-1 h-full rounded-full transition-all duration-150 ${
+            className={`w-1 h-full rounded-full transition-[background-color,transform] duration-150 ${
               isDragging
-                ? "bg-primary w-1.5"
+                ? "bg-primary scale-x-150"
                 : "bg-transparent group-hover:bg-primary/40"
             }`}
           />
           <div
-            className={`absolute top-1/2 -translate-y-1/2 w-3.5 h-7 rounded-full bg-surface border border-border shadow-1 flex items-center justify-center transition-all ${
+            className={`absolute top-1/2 -translate-y-1/2 w-3.5 h-7 rounded-full bg-surface border border-border shadow-1 flex items-center justify-center transition-[transform,border-color,color] duration-150 ${
               isDragging
                 ? "scale-110 border-primary text-primary"
                 : "group-hover:scale-105 text-fg-subtle"

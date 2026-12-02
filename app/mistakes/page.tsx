@@ -473,9 +473,15 @@ export default function MistakesPage() {
     });
   }, [categoryMistakes, selectedExamId, questionMap]);
 
+  const [studioNavTransition, setStudioNavTransition] = useState<{
+    dir: "next" | "prev" | "none";
+    seq: number;
+  }>({ dir: "none", seq: 0 });
+
   const handleOpenSideBySide = (mistake: MistakeItem, index: number) => {
     const detail = questionMap[mistake.questionId];
     if (detail) {
+      setStudioNavTransition({ dir: "none", seq: 0 });
       setSideBySideItem({ mistake, detail, index });
     } else {
       showToast("题目正在联网拉取中，请稍候点击...");
@@ -507,6 +513,7 @@ export default function MistakesPage() {
     if (nextMistake) {
       const detail = questionMap[nextMistake.questionId];
       if (detail) {
+        setStudioNavTransition((prev) => ({ dir: direction, seq: prev.seq + 1 }));
         setSideBySideItem({ mistake: nextMistake, detail, index: targetIdx });
       }
     }
@@ -723,7 +730,10 @@ export default function MistakesPage() {
           />
         </Card>
       ) : (
-        <div className="space-y-4">
+        <div
+          key={`${activeTab}-${categoryFilter}-${selectedExamId}`}
+          className="space-y-4 animate-tab-fade-in"
+        >
           {filteredMistakes.map((item, idx) => {
             const detail = questionMap[item.questionId];
             const retestAns = retestAnswers[item.questionId];
@@ -984,8 +994,9 @@ export default function MistakesPage() {
             <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
               {sideBySideItem.detail.passages?.content ? (
                 <div
+                  key={`studio-passage-${sideBySideItem.detail.passages.title || "default"}-${studioMobileTab}`}
                   className={`${
-                    studioMobileTab === "passage" ? "flex" : "hidden"
+                    studioMobileTab === "passage" ? "flex animate-tab-fade-in lg:animate-none" : "hidden"
                   } lg:flex lg:w-[55%] border-r border-border flex-col bg-bg h-full overflow-hidden`}
                 >
                   <div className="px-5 py-3 border-b border-border bg-surface-2/80 flex items-center justify-between shrink-0">
@@ -1107,7 +1118,16 @@ export default function MistakesPage() {
                   </div>
                 </div>
 
-                <div className="flex-1 p-6 overflow-y-auto overscroll-contain space-y-6">
+                <div
+                  key={`${sideBySideItem.detail.id}-${studioNavTransition.seq}-${studioMobileTab}`}
+                  className={`flex-1 p-6 overflow-y-auto overscroll-contain space-y-6 ${
+                    studioNavTransition.dir === "next"
+                      ? "animate-q-slide-next"
+                      : studioNavTransition.dir === "prev"
+                        ? "animate-q-slide-prev"
+                        : "animate-tab-fade-in"
+                  }`}
+                >
                   <h3 className="text-base sm:text-lg font-bold text-fg leading-relaxed font-reading">
                     {sideBySideItem.detail.stem}
                   </h3>

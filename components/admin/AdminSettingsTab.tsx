@@ -139,7 +139,7 @@ export function AdminSettingsTab({
           {/* Visual Progress Bar Track */}
           <div className="w-full h-3 bg-surface-2 rounded-full overflow-hidden p-0.5 border border-border">
             <div
-              className={`h-full rounded-full transition-all duration-500 ${
+              className={`h-full rounded-full transition-[width] duration-500 ${
                 settings.maxStudentsLimit === 0
                   ? "w-full bg-gradient-to-r from-emerald-500 to-teal-400"
                   : totalUsersCount / settings.maxStudentsLimit >= 0.95
@@ -203,7 +203,7 @@ export function AdminSettingsTab({
               <button
                 type="button"
                 onClick={() => onChangeAnnouncement({ ...announcementSettings, type: "info" })}
-                className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-all ${
+                className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-[background-color,border-color,color,box-shadow] ${
                   announcementSettings.type === "info"
                     ? "bg-info-soft border-info/30 text-info ring-2 ring-blue-400/20 shadow-xs"
                     : "bg-surface-2 border-border text-fg-muted hover:bg-surface-2"
@@ -216,7 +216,7 @@ export function AdminSettingsTab({
               <button
                 type="button"
                 onClick={() => onChangeAnnouncement({ ...announcementSettings, type: "warning" })}
-                className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-all ${
+                className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-[background-color,border-color,color,box-shadow] ${
                   announcementSettings.type === "warning"
                     ? "bg-warning-soft border-amber-500 text-warning ring-2 ring-amber-400/20 shadow-xs"
                     : "bg-surface-2 border-border text-fg-muted hover:bg-surface-2"
@@ -229,7 +229,7 @@ export function AdminSettingsTab({
               <button
                 type="button"
                 onClick={() => onChangeAnnouncement({ ...announcementSettings, type: "alert" })}
-                className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-all ${
+                className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-[background-color,border-color,color,box-shadow] ${
                   announcementSettings.type === "alert"
                     ? "bg-danger-soft border-rose-500 text-danger ring-2 ring-rose-400/20 shadow-xs"
                     : "bg-surface-2 border-border text-fg-muted hover:bg-surface-2"
@@ -324,7 +324,7 @@ export function AdminSettingsTab({
               type="button"
               onClick={onClearAnnouncement}
               disabled={isSavingAnnouncement || (!announcementSettings.text && !announcementSettings.enabled)}
-              className="px-4 py-2.5 bg-danger-soft hover:bg-rose-100 disabled:opacity-40 disabled:cursor-not-allowed text-danger border border-danger/30 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-all"
+              className="px-4 py-2.5 bg-danger-soft hover:bg-rose-100 disabled:opacity-40 disabled:cursor-not-allowed text-danger border border-danger/30 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-[background-color,opacity]"
               title="一键清空文案并关闭全站公告"
             >
               <Trash2 className="w-4 h-4" />
@@ -334,7 +334,7 @@ export function AdminSettingsTab({
             <button
               onClick={onSaveAnnouncement}
               disabled={isSavingAnnouncement || isAnnouncementClean}
-              className={`px-6 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 transition-all ${
+              className={`px-6 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 transition-[background-color,color,opacity,box-shadow] ${
                 isAnnouncementClean
                   ? "bg-surface-2 text-fg-subtle cursor-not-allowed border border-border"
                   : "bg-primary hover:opacity-95 text-primary-fg shadow-md shadow-indigo-200"
@@ -459,7 +459,7 @@ export function AdminSettingsTab({
 
           <button
             onClick={onResetSentinel}
-            className="px-3.5 py-2 rounded-xl bg-surface-2 hover:bg-border/60 border border-border text-fg text-xs font-semibold flex items-center space-x-1.5 transition-all self-start sm:self-center"
+            className="px-3.5 py-2 rounded-xl bg-surface-2 hover:bg-border/60 border border-border text-fg text-xs font-semibold flex items-center space-x-1.5 transition-colors self-start sm:self-center"
           >
             <RefreshCw className="w-3.5 h-3.5 text-fg-muted" />
             <span>重置哨兵状态</span>
