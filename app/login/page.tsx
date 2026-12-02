@@ -21,6 +21,8 @@ import { Card } from "@/components/ui/Card";
 import { Spinner } from "@/components/ui/Feedback";
 import { Input } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
+import { MotionToggle } from "@/components/motion/MotionToggle";
+import { ThemeToggleButton, toggleThemeWithTransition } from "@/components/motion/ThemeToggle";
 import {
   KeyRound,
   User,
@@ -58,6 +60,33 @@ export default function LoginPage() {
     currentStudentCount?: number;
     isFull?: boolean;
   } | null>(null);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  const handleToggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const next = !isDark;
+    toggleThemeWithTransition(
+      next,
+      (dark) => {
+        setIsDark(dark);
+        if (dark) {
+          document.documentElement.classList.add("dark");
+          try {
+            localStorage.setItem("enway_theme", "dark");
+          } catch {}
+        } else {
+          document.documentElement.classList.remove("dark");
+          try {
+            localStorage.setItem("enway_theme", "light");
+          } catch {}
+        }
+      },
+      e
+    );
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -417,166 +446,255 @@ export default function LoginPage() {
     settings && (!settings.registrationEnabled || settings.isFull);
 
   return (
-    <div className="min-h-[calc(100dvh-5rem)] flex flex-col justify-center items-center px-4 py-8">
-      <Card className="w-full max-w-md p-7 sm:p-8 shadow-2">
-        <div className="text-center mb-7">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary text-primary-fg shadow-1 mb-3.5 tracking-tight font-black font-reading text-lg">
-            EW
-          </div>
-          <h1 className="text-xl font-bold text-fg tracking-tight">
-            Enway 在线英语平台
-          </h1>
-          <p className="text-xs text-fg-muted mt-1">
-            全国统考硕士研招 · 考研英语一与英语二历年全真真题研习
-          </p>
-        </div>
+    <div className="relative min-h-[calc(100dvh-4rem)] flex items-center justify-center px-4 py-12 overflow-hidden">
+      {/* Top-right Theme & Motion Quick Controls */}
+      <div className="absolute top-3 right-3 sm:top-5 sm:right-5 z-20 flex items-center gap-2">
+        <MotionToggle compact />
+        <ThemeToggleButton isDark={isDark} onToggle={handleToggleTheme} />
+      </div>
 
-        {settings && !settings.registrationEnabled && (
-          <div className="mb-4 p-3 bg-warning-soft border border-warning/30 rounded-xl flex items-center gap-2 text-xs text-fg">
-            <Lock className="w-4 h-4 text-warning shrink-0" />
-            <span>系统已由管理员暂停新学员注册，已注册学员可正常登录。</span>
-          </div>
-        )}
-        {settings && settings.isFull && (
-          <div className="mb-4 p-3 bg-warning-soft border border-warning/30 rounded-xl flex items-center gap-2 text-xs text-fg">
-            <Users className="w-4 h-4 text-warning shrink-0" />
-            <span>
-              注册学员已达到系统设定的最大人数上限（{settings.maxStudentsLimit}人），暂不开放新注册。
-            </span>
-          </div>
-        )}
+      {/* Decorative floating gradient orbs (full motion mode only) */}
+      <div
+        aria-hidden="true"
+        className="orb orb-indigo decor-loop animate-float-slow w-[26rem] h-[26rem] -top-28 -left-28"
+      />
+      <div
+        aria-hidden="true"
+        className="orb orb-sky decor-loop animate-float-slow-alt w-[28rem] h-[28rem] -bottom-32 -right-24"
+      />
+      <div
+        aria-hidden="true"
+        className="orb orb-coral decor-loop animate-float-slow w-[22rem] h-[22rem] top-1/4 right-1/4"
+      />
 
-        <div className="grid grid-cols-2 gap-1 p-1 bg-surface-2 border border-border rounded-xl mb-5">
-          <button
-            type="button"
-            onClick={() => {
-              setIsRegister(false);
-              setErrorMsg("");
-            }}
-            className={`py-2 text-xs font-semibold rounded-lg transition-colors ${
-              !isRegister
-                ? "bg-surface text-fg shadow-1"
-                : "text-fg-muted hover:text-fg"
-            }`}
-          >
-            学员登录
-          </button>
-          <button
-            type="button"
-            disabled={Boolean(isRegistrationBlocked)}
-            onClick={() => {
-              setIsRegister(true);
-              setErrorMsg("");
-            }}
-            className={`py-2 text-xs font-semibold rounded-lg transition-colors ${
-              isRegister
-                ? "bg-surface text-fg shadow-1"
-                : isRegistrationBlocked
-                  ? "text-fg-subtle opacity-50 cursor-not-allowed"
-                  : "text-fg-muted hover:text-fg"
-            }`}
-          >
-            快速注册 {isRegistrationBlocked && (settings && !settings.registrationEnabled ? " (已关闭)" : " (已满)")}
-          </button>
-        </div>
+      <div className="relative z-10 w-full max-w-4xl grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] rounded-xl border border-border bg-surface shadow-pop overflow-hidden animate-modal-in">
+        {/* Left Brand Showcase Panel (Vivid Gradient + Inline SVG Illustration) */}
+        <div className="relative bg-brand text-primary-fg p-7 sm:p-9 flex flex-col justify-between overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-brand-wide opacity-90 bg-[length:200%_200%] animate-gradient-pan decor-loop"
+          />
+          <div className="relative z-10 space-y-6">
+            <div className="inline-flex items-center gap-2.5">
+              <div className="w-10 h-10 rounded-xl bg-surface/20 backdrop-blur-md border border-primary-fg/25 flex items-center justify-center font-black font-reading text-base shadow-1">
+                EW
+              </div>
+              <div>
+                <div className="text-sm font-extrabold tracking-wide">ENWAY 考研英语</div>
+                <div className="text-[11px] opacity-85">全国统考硕士研招真题系统</div>
+              </div>
+            </div>
 
-        {errorMsg && (
-          <div className="mb-4 p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{errorMsg}</span>
-          </div>
-        )}
-        {successMsg && (
-          <div className="mb-4 p-3 rounded-xl bg-success-soft border border-success/30 text-success text-xs flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
-            <span>{successMsg}</span>
-          </div>
-        )}
+            <div className="space-y-2.5">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+                沉浸研习历年真题
+                <br />
+                每一分进步清晰可见
+              </h1>
+              <p className="text-xs sm:text-sm opacity-90 leading-relaxed max-w-sm">
+                涵盖英语一与英语二全真试卷、黄皮书级逐题精析、智能错题与生词闪卡，多端安全加密存档。
+              </p>
+            </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-medium text-fg mb-1.5">
-              用户名 / 学号
-            </label>
-            <div className="relative">
-              <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
-              <Input
-                compact
-                type="text"
-                required
-                autoCapitalize="none"
-                autoCorrect="off"
-                spellCheck={false}
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="例如: student01 或 20240901"
-                className="pl-10"
-              />
+            {/* Inline SVG Brand Illustration (Zero external asset / CSP-safe) */}
+            <div className="hidden lg:block py-2" aria-hidden="true">
+              <svg
+                viewBox="0 0 320 148"
+                className="w-full max-w-[300px] h-auto drop-shadow-sm"
+                fill="none"
+              >
+                <rect x="14" y="16" width="176" height="114" rx="16" fill="rgb(255 255 255 / 0.14)" stroke="rgb(255 255 255 / 0.35)" strokeWidth="1.5" />
+                <rect x="30" y="34" width="96" height="10" rx="5" fill="rgb(255 255 255 / 0.78)" />
+                <rect x="30" y="54" width="140" height="7" rx="3.5" fill="rgb(255 255 255 / 0.42)" />
+                <rect x="30" y="68" width="124" height="7" rx="3.5" fill="rgb(255 255 255 / 0.35)" />
+                <rect x="30" y="88" width="66" height="24" rx="8" fill="rgb(255 255 255 / 0.25)" />
+                <rect x="104" y="88" width="66" height="24" rx="8" fill="rgb(255 255 255 / 0.92)" />
+                <circle cx="246" cy="74" r="44" fill="rgb(255 255 255 / 0.14)" stroke="rgb(255 255 255 / 0.32)" strokeWidth="1.5" />
+                <circle cx="246" cy="74" r="32" stroke="rgb(255 255 255 / 0.28)" strokeWidth="6" />
+                <circle cx="246" cy="74" r="32" stroke="rgb(255 255 255 / 0.95)" strokeWidth="6" strokeDasharray="155 205" strokeLinecap="round" transform="rotate(-90 246 74)" />
+                <path d="M235 74l7 7 15-16" stroke="rgb(255 255 255)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="205" cy="26" r="5" fill="rgb(255 255 255 / 0.7)" />
+                <circle cx="294" cy="118" r="7" fill="rgb(255 255 255 / 0.45)" />
+              </svg>
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-medium text-fg mb-1.5">
-              密码
-            </label>
-            <div className="relative">
-              <KeyRound className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
-              <Input
-                compact
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="至少 6 位密码"
-                className="pl-10"
-              />
-            </div>
+          <ul className="relative z-10 hidden lg:grid grid-cols-1 gap-2.5 pt-4 border-t border-primary-fg/20 text-xs">
+            <li className="stagger-item flex items-center gap-2.5" style={{ "--i": 0 } as React.CSSProperties}>
+              <span className="w-5 h-5 rounded-full bg-surface/20 flex items-center justify-center text-[11px] font-bold">1</span>
+              <span>双栏分屏阅读 · 即划即查词与原文高亮</span>
+            </li>
+            <li className="stagger-item flex items-center gap-2.5" style={{ "--i": 1 } as React.CSSProperties}>
+              <span className="w-5 h-5 rounded-full bg-surface/20 flex items-center justify-center text-[11px] font-bold">2</span>
+              <span>Local-First 离线秒开 · 断网交卷不丢分</span>
+            </li>
+            <li className="stagger-item flex items-center gap-2.5" style={{ "--i": 2 } as React.CSSProperties}>
+              <span className="w-5 h-5 rounded-full bg-surface/20 flex items-center justify-center text-[11px] font-bold">3</span>
+              <span>V2 加密云端存档 · 跨设备智能合并续学</span>
+            </li>
+          </ul>
+        </div>
+
+        {/* Right Form Panel */}
+        <div className="p-7 sm:p-9 bg-surface flex flex-col justify-center">
+          <div className="mb-6">
+            <h2 className="text-xl font-extrabold text-fg tracking-tight">
+              {isRegister ? "创建学员账号" : "欢迎回到 Enway"}
+            </h2>
+            <p className="text-xs text-fg-muted mt-1">
+              {isRegister
+                ? "注册后即可开启全真模考与跨设备 V2 云端存档"
+                : "输入用户名或学号登录，自动同步你的学习进度"}
+            </p>
           </div>
 
-          <Button
-            type="submit"
-            disabled={loading || (isRegister && Boolean(isRegistrationBlocked))}
-            className="w-full mt-2"
-          >
-            {loading ? (
-              <span className="inline-flex items-center gap-2">
-                <Spinner className="w-4 h-4 text-primary-fg" />
-                <span>
-                  {retryStatus || (isRegister ? "正在处理注册..." : "安全登录中...")}
-                </span>
+          {settings && !settings.registrationEnabled && (
+            <div className="mb-4 p-3 bg-warning-soft border border-warning/30 rounded-xl flex items-center gap-2 text-xs text-fg">
+              <Lock className="w-4 h-4 text-warning shrink-0" />
+              <span>系统已由管理员暂停新学员注册，已注册学员可正常登录。</span>
+            </div>
+          )}
+          {settings && settings.isFull && (
+            <div className="mb-4 p-3 bg-warning-soft border border-warning/30 rounded-xl flex items-center gap-2 text-xs text-fg">
+              <Users className="w-4 h-4 text-warning shrink-0" />
+              <span>
+                注册学员已达到系统设定的最大人数上限（{settings.maxStudentsLimit}人），暂不开放新注册。
               </span>
-            ) : (
-              <span>{isRegister ? "立即完成注册" : "安全登录系统"}</span>
-            )}
-          </Button>
-        </form>
+            </div>
+          )}
 
-        {!isRegister && (
-          <div className="mt-3 flex justify-end">
+          <div className="grid grid-cols-2 gap-1 p-1 bg-surface-2 border border-border rounded-xl mb-5">
             <button
               type="button"
               onClick={() => {
-                setShowForgotModal(true);
-                setForgotNotice(null);
-                setForgotUsername(username);
-                setForgotNewPassword("");
-                setForgotConfirmPassword("");
+                setIsRegister(false);
+                setErrorMsg("");
               }}
-              className="text-xs text-fg-muted hover:text-primary transition-colors inline-flex items-center gap-1"
+              className={`py-2 text-xs font-semibold rounded-lg transition-all duration-200 ease-spring ${
+                !isRegister
+                  ? "bg-brand text-primary-fg shadow-brand"
+                  : "text-fg-muted hover:text-fg"
+              }`}
             >
-              <HelpCircle className="w-3.5 h-3.5" />
-              <span>忘记密码？申请重置</span>
+              学员登录
+            </button>
+            <button
+              type="button"
+              disabled={Boolean(isRegistrationBlocked)}
+              onClick={() => {
+                setIsRegister(true);
+                setErrorMsg("");
+              }}
+              className={`py-2 text-xs font-semibold rounded-lg transition-all duration-200 ease-spring ${
+                isRegister
+                  ? "bg-brand text-primary-fg shadow-brand"
+                  : isRegistrationBlocked
+                    ? "text-fg-subtle opacity-50 cursor-not-allowed"
+                    : "text-fg-muted hover:text-fg"
+              }`}
+            >
+              快速注册 {isRegistrationBlocked && (settings && !settings.registrationEnabled ? " (已关闭)" : " (已满)")}
             </button>
           </div>
-        )}
 
-        <div className="mt-6 pt-5 border-t border-border text-center">
-          <p className="text-[11px] text-fg-subtle leading-relaxed flex items-center justify-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
-            <span>登录自动同步云端做题快照 · 退出彻底隔离设备本地数据</span>
-          </p>
+          {errorMsg && (
+            <div className="mb-4 p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs flex items-center gap-2 animate-shake">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
+          {successMsg && (
+            <div className="mb-4 p-3 rounded-xl bg-success-soft border border-success/30 text-success text-xs flex items-center gap-2 animate-pop">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>{successMsg}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-xs font-semibold text-fg mb-1.5">
+                用户名 / 学号
+              </label>
+              <div className="relative">
+                <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
+                <Input
+                  compact
+                  type="text"
+                  required
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="例如: student01 或 20240901"
+                  className="pl-10"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-fg mb-1.5">
+                密码
+              </label>
+              <div className="relative">
+                <KeyRound className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
+                <Input
+                  compact
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="至少 6 位密码"
+                  className="pl-10"
+                />
+              </div>
+            </div>
+
+            <Button
+              type="submit"
+              disabled={loading || (isRegister && Boolean(isRegistrationBlocked))}
+              className="w-full mt-2"
+            >
+              {loading ? (
+                <span className="inline-flex items-center gap-2">
+                  <Spinner className="w-4 h-4 text-primary-fg" />
+                  <span>
+                    {retryStatus || (isRegister ? "正在处理注册..." : "安全登录中...")}
+                  </span>
+                </span>
+              ) : (
+                <span>{isRegister ? "立即完成注册" : "安全登录系统"}</span>
+              )}
+            </Button>
+          </form>
+
+          {!isRegister && (
+            <div className="mt-3 flex justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowForgotModal(true);
+                  setForgotNotice(null);
+                  setForgotUsername(username);
+                  setForgotNewPassword("");
+                  setForgotConfirmPassword("");
+                }}
+                className="text-xs text-fg-muted hover:text-primary transition-colors inline-flex items-center gap-1"
+              >
+                <HelpCircle className="w-3.5 h-3.5" />
+                <span>忘记密码？申请重置</span>
+              </button>
+            </div>
+          )}
+
+          <div className="mt-6 pt-5 border-t border-border text-center">
+            <p className="text-[11px] text-fg-subtle leading-relaxed flex items-center justify-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
+              <span>登录自动同步云端做题快照 · 退出彻底隔离设备本地数据</span>
+            </p>
+          </div>
         </div>
-      </Card>
+      </div>
 
       <Modal
         open={showForgotModal}

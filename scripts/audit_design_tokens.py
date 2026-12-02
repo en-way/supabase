@@ -38,6 +38,14 @@ def main() -> int:
     print(f"Scanned {len(files)} TSX files:")
     for k, count in totals.items():
         print(f"  - {k}: {count}")
+
+    # Verify animate-in classes are backed by an active Tailwind plugin definition
+    tw_cfg = (REPO_ROOT / "tailwind.config.ts").read_text(encoding="utf-8")
+    has_animate_plugin = '".animate-in"' in tw_cfg or "tailwindcss-animate" in tw_cfg
+    if not has_animate_plugin:
+        print("  - missing_animate_plugin: 1")
+        return 1
+
     return 1 if any(count > 0 for count in totals.values()) else 0
 
 

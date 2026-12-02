@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
 import Link from "next/link";
+import { getActiveMotionLevel } from "@/lib/motionPref";
 import {
   getLocalState,
   subscribeLocalState,
@@ -345,25 +346,54 @@ export default function MistakesPage() {
     }
   };
 
-  const handleToggle = (qId: string) => {
-    toggleMistakeMastered(qId);
-    if (sideBySideItem && sideBySideItem.mistake.questionId === qId) {
-      setSideBySideItem({
-        ...sideBySideItem,
-        mistake: {
-          ...sideBySideItem.mistake,
-          isMastered: !sideBySideItem.mistake.isMastered,
-        },
-      });
+  const [exitingIds, setExitingIds] = useState<Set<string>>(() => new Set());
+
+  const runWithRowExit = (qId: string, action: () => void) => {
+    if (getActiveMotionLevel() === "off") {
+      action();
+      return;
     }
+    setExitingIds((prev) => {
+      const next = new Set(prev);
+      next.add(qId);
+      return next;
+    });
+    setTimeout(() => {
+      action();
+      if (mountedRef.current) {
+        setExitingIds((prev) => {
+          if (!prev.has(qId)) return prev;
+          const next = new Set(prev);
+          next.delete(qId);
+          return next;
+        });
+      }
+    }, 280);
+  };
+
+  const handleToggle = (qId: string) => {
+    runWithRowExit(qId, () => {
+      toggleMistakeMastered(qId);
+      if (sideBySideItem && sideBySideItem.mistake.questionId === qId) {
+        setSideBySideItem({
+          ...sideBySideItem,
+          mistake: {
+            ...sideBySideItem.mistake,
+            isMastered: !sideBySideItem.mistake.isMastered,
+          },
+        });
+      }
+    });
   };
 
   const handleDelete = (qId: string) => {
     if (window.confirm("确定将这道错题从错题本中移除吗？")) {
-      removeMistake(qId);
-      if (sideBySideItem && sideBySideItem.mistake.questionId === qId) {
-        setSideBySideItem(null);
-      }
+      runWithRowExit(qId, () => {
+        removeMistake(qId);
+        if (sideBySideItem && sideBySideItem.mistake.questionId === qId) {
+          setSideBySideItem(null);
+        }
+      });
     }
   };
 
@@ -379,14 +409,16 @@ export default function MistakesPage() {
   };
 
   const handleConfirmMastered = (qId: string) => {
-    toggleMistakeMastered(qId, true);
     setCongratsId(null);
-    if (sideBySideItem && sideBySideItem.mistake.questionId === qId) {
-      setSideBySideItem({
-        ...sideBySideItem,
-        mistake: { ...sideBySideItem.mistake, isMastered: true },
-      });
-    }
+    runWithRowExit(qId, () => {
+      toggleMistakeMastered(qId, true);
+      if (sideBySideItem && sideBySideItem.mistake.questionId === qId) {
+        setSideBySideItem({
+          ...sideBySideItem,
+          mistake: { ...sideBySideItem.mistake, isMastered: true },
+        });
+      }
+    });
   };
 
   const categoryMistakes = useMemo(() => {
@@ -702,8 +734,16 @@ export default function MistakesPage() {
             const explanation =
               detail?.explanation || item.explanation || "（解析加载中...）";
 
+            const isExiting = exitingIds.has(item.questionId);
             return (
-              <Card key={item.questionId} className="p-5 sm:p-6 print-card space-y-4">
+              <Card
+                key={item.questionId}
+                accent={item.isMastered ? "lime" : "coral"}
+                style={{ "--i": idx } as CSSProperties}
+                className={`p-5 sm:p-6 print-card space-y-4 ${
+                  isExiting ? "row-exiting" : "stagger-item"
+                }`}
+              >
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center flex-wrap gap-2">
                     <Badge tone="neutral" className="font-mono font-bold">

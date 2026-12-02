@@ -73,8 +73,9 @@ export default function MobileTabBar() {
   return (
     <nav
       aria-label="移动端底部导航"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-nav min-h-[var(--bottom-nav-h)] bg-surface/95 backdrop-blur-md border-t border-border px-3 pt-1.5 pb-[max(0.5rem,var(--safe-bottom))] transition-colors duration-150"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-nav min-h-[var(--bottom-nav-h)] bg-surface/92 backdrop-blur-lg border-t border-border px-3 pt-1.5 pb-[max(0.5rem,var(--safe-bottom))] shadow-pop transition-colors duration-200"
     >
+      <div aria-hidden="true" className="absolute top-0 inset-x-0 h-[2px] bg-brand-wide opacity-60" />
       <div className="flex items-center justify-around max-w-md mx-auto">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -82,15 +83,19 @@ export default function MobileTabBar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex-1 flex flex-col items-center justify-center py-1 rounded-md transition-colors duration-150 active:scale-95 ${
+              className={`flex-1 flex flex-col items-center justify-center py-1 rounded-md transition-all duration-200 ease-spring active:scale-95 ${
                 item.isActive ? "text-primary font-bold" : "text-fg-muted hover:text-fg font-medium"
               }`}
             >
-              <div className="relative">
-                <Icon className="w-5 h-5" />
+              <div
+                className={`relative px-3 py-1 rounded-full transition-all duration-200 ease-spring ${
+                  item.isActive ? "bg-brand text-primary-fg shadow-brand scale-105" : ""
+                }`}
+              >
+                <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 {item.badge !== null && (
                   <span
-                    className={`absolute -top-1.5 -right-3 text-[10px] font-mono font-bold px-1.5 py-0.5 leading-none rounded-full ring-2 ring-surface ${item.badgeClass}`}
+                    className={`absolute -top-1.5 -right-2 text-[10px] font-mono font-bold px-1.5 py-0.5 leading-none rounded-full ring-2 ring-surface ${item.badgeClass}`}
                   >
                     {item.badge}
                   </span>

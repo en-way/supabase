@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
+import { getActiveMotionLevel } from "@/lib/motionPref";
 import {
   getLocalState,
   subscribeLocalState,
@@ -152,10 +153,35 @@ export default function VocabularyPage() {
     }
   }, []);
 
+  const [exitingWords, setExitingWords] = useState<Set<string>>(() => new Set());
+
+  const runWordExit = useCallback((word: string, action: () => void) => {
+    if (getActiveMotionLevel() === "off") {
+      action();
+      return;
+    }
+    setExitingWords((prev) => {
+      const next = new Set(prev);
+      next.add(word);
+      return next;
+    });
+    setTimeout(() => {
+      action();
+      setExitingWords((prev) => {
+        if (!prev.has(word)) return prev;
+        const next = new Set(prev);
+        next.delete(word);
+        return next;
+      });
+    }, 260);
+  }, []);
+
   const handleDelete = (word: string) => {
     if (window.confirm(`确定从生词本中移除单词 "${word}" 吗？`)) {
-      removeVocab(word);
-      loadVocab();
+      runWordExit(word, () => {
+        removeVocab(word);
+        loadVocab();
+      });
     }
   };
 
@@ -612,12 +638,13 @@ export default function VocabularyPage() {
               >
                 <div
                   onClick={() => setIsFlipped(!isFlipped)}
-                  className={`relative w-full h-full duration-500 transform-style-3d transition-transform cursor-pointer ${
+                  className={`relative w-full h-full duration-500 ease-spring transform-style-3d transition-transform cursor-pointer ${
                     isFlipped ? "rotate-y-180" : ""
                   }`}
                 >
                   {/* FRONT SIDE */}
-                  <div className="absolute inset-0 w-full h-full backface-hidden bg-surface rounded-3xl border border-border shadow-2 p-6 sm:p-8 flex flex-col justify-between hover:border-primary/40 transition-colors">
+                  <div className="absolute inset-0 w-full h-full backface-hidden bg-surface bg-mesh rounded-3xl border border-border shadow-brand p-6 sm:p-8 flex flex-col justify-between hover:border-primary/50 transition-all duration-200 overflow-hidden">
+                    <div aria-hidden="true" className="absolute top-0 inset-x-0 h-1 bg-brand-wide" />
                     <div className="flex items-center justify-between text-xs text-fg-subtle font-mono shrink-0">
                       <div className="flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -670,7 +697,8 @@ export default function VocabularyPage() {
                   </div>
 
                   {/* BACK SIDE */}
-                  <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-surface rounded-3xl border border-primary/40 shadow-2 p-6 sm:p-8 flex flex-col justify-between">
+                  <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-surface bg-mesh rounded-3xl border border-primary/50 shadow-brand-lg p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+                    <div aria-hidden="true" className="absolute top-0 inset-x-0 h-1 bg-lime" />
                     <div className="flex items-center justify-between text-xs font-mono text-fg-subtle shrink-0">
                       <div className="flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-success" />
@@ -909,11 +937,15 @@ export default function VocabularyPage() {
             </Card>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredVocab.map((item) => (
+              {filteredVocab.map((item, idx) => (
                 <Card
                   key={item.word}
                   interactive
-                  className="p-5 flex flex-col justify-between print-card hover:border-primary/40"
+                  accent={item.mastered ? "lime" : "sky"}
+                  style={{ "--i": idx } as CSSProperties}
+                  className={`p-5 flex flex-col justify-between print-card ${
+                    exitingWords.has(item.word) ? "row-exiting" : "stagger-item"
+                  }`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">

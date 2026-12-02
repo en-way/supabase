@@ -47,12 +47,12 @@ export const QuestionOptionList = memo(function QuestionOptionList({
         if (showResult) {
           if (isCorrectKey) {
             optionCls =
-              "bg-success-soft border-success/50 text-fg font-semibold ring-1 ring-success/40";
-            badgeCls = "bg-success text-white border-success font-bold";
+              "bg-success-soft border-success/60 text-fg font-semibold ring-1 ring-success/40 animate-nudge-correct";
+            badgeCls = "bg-success text-primary-fg border-success font-bold";
           } else if (isSelected && !isCorrectKey) {
             optionCls =
-              "bg-danger-soft border-danger/50 text-fg font-semibold";
-            badgeCls = "bg-danger text-white border-danger font-bold";
+              "bg-danger-soft border-danger/60 text-fg font-semibold animate-shake";
+            badgeCls = "bg-danger text-primary-fg border-danger font-bold";
           } else {
             optionCls =
               "bg-surface-2/40 border-border/60 text-fg-subtle opacity-65";
@@ -60,7 +60,7 @@ export const QuestionOptionList = memo(function QuestionOptionList({
           }
         } else if (isSelected) {
           optionCls =
-            "bg-primary border-primary text-primary-fg font-bold shadow-1";
+            "bg-brand border-transparent text-primary-fg font-bold shadow-brand animate-pop";
           badgeCls = "bg-surface text-primary border-surface font-bold";
         }
 
@@ -76,8 +76,8 @@ export const QuestionOptionList = memo(function QuestionOptionList({
             title={opt.text}
             className={
               isGrid && !isLongGrid
-                ? `min-h-[44px] p-2 sm:p-2.5 rounded-xl border text-left flex items-center gap-2 transition-all duration-150 active:scale-[0.98] disabled:cursor-default ${optionCls}`
-                : `w-full min-h-[44px] p-3 sm:p-3.5 rounded-xl border text-left flex items-start gap-3 transition-all duration-150 active:scale-[0.99] disabled:cursor-default ${optionCls}`
+                ? `min-h-[44px] p-2 sm:p-2.5 rounded-xl border text-left flex items-center gap-2 transition-all duration-200 ease-spring active:scale-[0.97] disabled:cursor-default ${optionCls}`
+                : `w-full min-h-[44px] p-3 sm:p-3.5 rounded-xl border text-left flex items-start gap-3 transition-all duration-200 ease-spring active:scale-[0.985] disabled:cursor-default ${optionCls}`
             }
           >
             <span

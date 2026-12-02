@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { Suspense, useState, useEffect, useRef, useCallback, useMemo, type CSSProperties } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -11,11 +11,13 @@ import {
 } from "@/lib/storage";
 import { fetchExamLobbyData, clearStaticExamCache } from "@/lib/examLoader";
 import type { CategoryRecord, ExamLobbyData, ExamRecord } from "@/types/exam";
-import { Badge } from "@/components/ui/Badge";
+import { Badge, type BadgeTone } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Card, type CardAccent } from "@/components/ui/Card";
 import { EmptyState, Skeleton } from "@/components/ui/Feedback";
 import { ProgressBar } from "@/components/ui/ProgressBar";
+import { CountUp } from "@/components/motion/CountUp";
+import { RingProgress } from "@/components/motion/RingProgress";
 import {
   BookOpen,
   Clock,
@@ -62,38 +64,59 @@ function formatRemainingMinutes(seconds: number): string {
   return `剩余约 ${mins} 分钟`;
 }
 
+function getExamAccent(categoryId?: string): CardAccent {
+  const id = (categoryId || "").toLowerCase();
+  if (id.includes("2") || id.includes("two") || id.includes("ii")) return "sky";
+  if (id.includes("1") || id.includes("one") || id.includes("i")) return "brand";
+  return "coral";
+}
+
+function getExamCategoryBadgeTone(categoryId?: string): BadgeTone {
+  const accent = getExamAccent(categoryId);
+  if (accent === "sky") return "sky";
+  if (accent === "brand") return "violet";
+  return "coral";
+}
+
 function ExamCard({
   exam,
   localState,
+  index = 0,
 }: {
   exam: ExamRecord;
   localState: LocalLearningState | null;
+  index?: number;
 }) {
   const pastResult = localState?.examResults?.[exam.id];
   const draft = localState?.examDrafts?.[exam.id];
   const qCount = exam.questions?.[0]?.count || 0;
   const stats = getExamCardStats(exam.id, exam.total_score, qCount, localState);
+  const accent = getExamAccent(exam.category_id);
+  const catTone = getExamCategoryBadgeTone(exam.category_id);
+  const barTone = accent === "sky" ? "sky" : accent === "coral" ? "coral" : "primary";
 
   return (
     <Card
       interactive
-      className="p-5 sm:p-6 flex flex-col justify-between group hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-200"
+      accent={accent}
+      style={{ "--i": index } as CSSProperties}
+      className="stagger-item p-5 sm:p-6 flex flex-col justify-between group"
     >
       <div>
         <div className="flex items-start justify-between gap-2.5 mb-2.5">
-          <Badge tone="neutral" className="font-mono uppercase tracking-wide">
+          <Badge tone={catTone} className="font-mono uppercase tracking-wide">
             {exam.category_id} · {exam.year} 年
           </Badge>
 
           {pastResult ? (
-            <Badge tone={pastResult.isPassed ? "success" : "danger"} className="shrink-0">
+            <Badge tone={pastResult.isPassed ? "success" : "danger"} className="shrink-0 animate-pop">
               <Award className="w-3 h-3" />
               <span>
                 最近 {pastResult.score}分（{pastResult.isPassed ? "合格" : "未达标"}）
               </span>
             </Badge>
           ) : draft ? (
-            <Badge tone="warning" className="shrink-0">
+            <Badge tone="warning" className="shrink-0 animate-pop">
               <Clock className="w-3 h-3" />
               <span>模考暂存中</span>
             </Badge>
@@ -106,21 +129,21 @@ function ExamCard({
 
         <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-fg-subtle font-medium">
           <span className="inline-flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5 text-fg-subtle/80" />
+            <Clock className="w-3.5 h-3.5 text-primary/70" />
             <span>限时 {exam.duration_minutes} 分钟</span>
           </span>
           <span className="inline-flex items-center gap-1">
-            <HelpCircle className="w-3.5 h-3.5 text-fg-subtle/80" />
+            <HelpCircle className="w-3.5 h-3.5 text-accent-violet/80" />
             <span>满分 {exam.total_score} 分</span>
           </span>
           <span className="font-mono tabular-nums">共 {qCount} 题</span>
         </div>
 
         {/* Learning Stats & Progress */}
-        <div className="mt-4 p-3 rounded-xl bg-surface-2/80 border border-border/80 space-y-2.5">
+        <div className="mt-4 p-3.5 rounded-xl bg-surface-2/85 border border-border/80 space-y-2.5">
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 text-fg-muted font-medium">
-              <Award className="w-3.5 h-3.5 text-warning shrink-0" />
+              <Award className="w-3.5 h-3.5 text-accent-coral shrink-0" />
               <span>限时模考</span>
             </span>
             {stats.hasExamRecord ? (
@@ -152,9 +175,11 @@ function ExamCard({
                     {stats.practiceAnsweredCount}/{stats.practiceTotalQuestions} 题（
                     {stats.practicePercent}%）
                   </span>
-                  <Badge tone="primary" className="text-[10px]">
-                    正确率 {stats.practiceAccuracy}%
-                  </Badge>
+                  {!stats.practiceStatsDirty && (
+                    <Badge tone="primary" className="text-[10px]">
+                      正确率 {stats.practiceAccuracy}%
+                    </Badge>
+                  )}
                 </div>
               ) : (
                 <span className="text-[11px] text-fg-subtle font-mono tabular-nums">
@@ -162,7 +187,7 @@ function ExamCard({
                 </span>
               )}
             </div>
-            <ProgressBar value={stats.practicePercent} max={100} tone="primary" />
+            <ProgressBar value={stats.practicePercent} max={100} tone={barTone} />
           </div>
         </div>
       </div>
@@ -172,9 +197,9 @@ function ExamCard({
         <div className="flex items-center gap-2 flex-1 min-w-0">
           <Link
             href={`/practice?id=${exam.id}`}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-surface-2 hover:bg-border/60 text-fg border border-border transition-colors active:scale-[0.98] min-w-0"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-surface-2 hover:bg-primary-soft hover:text-primary-soft-fg hover:border-primary/30 text-fg border border-border transition-all duration-200 ease-spring active:scale-[0.97] min-w-0"
           >
-            <BookOpen className="w-3.5 h-3.5 text-fg-muted shrink-0" />
+            <BookOpen className="w-3.5 h-3.5 text-primary shrink-0" />
             <span className="truncate">
               {stats.hasPracticeRecord
                 ? `继续精读 (${stats.practiceAnsweredCount}/${stats.practiceTotalQuestions})`
@@ -184,7 +209,7 @@ function ExamCard({
 
           <Link
             href={`/exam?id=${exam.id}`}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-primary hover:opacity-95 text-primary-fg shadow-1 transition-all active:scale-[0.98] min-w-0"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand text-primary-fg shadow-brand hover:shadow-brand-lg hover:-translate-y-0.5 btn-sheen transition-all duration-200 ease-spring active:scale-[0.97] min-w-0"
           >
             <Play className="w-3 h-3 fill-current shrink-0" />
             <span className="truncate">
@@ -197,7 +222,7 @@ function ExamCard({
           href={`/exam?id=${exam.id}&mode=print`}
           title="导出或打印标准纸质练习卷"
           aria-label={`打印或导出 ${exam.title}`}
-          className="inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-medium text-fg-muted hover:text-fg hover:bg-surface-2 border border-transparent hover:border-border rounded-xl transition-colors shrink-0"
+          className="inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-medium text-fg-muted hover:text-primary hover:bg-primary-soft/60 border border-transparent hover:border-primary/25 rounded-xl transition-all duration-200 shrink-0"
         >
           <Printer className="w-4 h-4" />
           <span className="sm:hidden">打印</span>
@@ -503,83 +528,134 @@ function ExamLobbyContent() {
     : 0;
   const vocabCount = localState ? localState.vocabulary.length : 0;
   const completedExamCount = localState ? Object.keys(localState.examResults).length : 0;
+  const totalPracticedQuestions = useMemo(() => {
+    if (!localState?.practiceDrafts) return 0;
+    return Object.values(localState.practiceDrafts).reduce(
+      (sum, d) => sum + Object.keys(d?.answers || {}).length,
+      0
+    );
+  }, [localState]);
+  const avgExamScore = useMemo(() => {
+    if (!localState?.examResults) return 0;
+    const vals = Object.values(localState.examResults);
+    if (vals.length === 0) return 0;
+    const sum = vals.reduce((acc, r) => acc + (Number(r?.score) || 0), 0);
+    return Math.round((sum / vals.length) * 10) / 10;
+  }, [localState]);
+  const overallExamPct =
+    exams.length > 0 ? Math.min(100, Math.round((completedExamCount / exams.length) * 100)) : 0;
 
   return (
-    <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-200">
-      {/* Editorial Hero & Quick Resume */}
-      <Card className="p-5 sm:p-8">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 items-start">
-          <div className="min-w-0">
-            <Badge tone="neutral" className="mb-3">
-              <Flame className="w-3.5 h-3.5 text-warning" />
-              <span>全国统考硕士研招 · 考研英语一与英语二权威真题</span>
-            </Badge>
+    <div className="relative space-y-6 sm:space-y-8">
+      {/* Vivid Learning Dashboard Hero & Quick Resume */}
+      <Card accent="brand" className="relative overflow-hidden p-5 sm:p-8 bg-mesh shadow-card">
+        <div
+          aria-hidden="true"
+          className="orb orb-indigo decor-loop animate-float-slow w-64 h-64 -top-24 -left-16"
+        />
+        <div
+          aria-hidden="true"
+          className="orb orb-sky decor-loop animate-float-slow-alt w-64 h-64 -bottom-24 right-1/4"
+        />
 
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg leading-tight">
-              权威真题研习 · 全真限时模考
-            </h1>
-            <p className="mt-2 text-xs sm:text-sm text-fg-muted leading-relaxed max-w-2xl">
-              严谨还原官方试卷结构，长篇仔细阅读与客观题左右分栏对照；实时单词即查与形态还原，客观题即刻反馈精析与考点定位，做题状态本地可靠暂存。
-            </p>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-6 items-stretch">
+          <div className="min-w-0 flex flex-col justify-between gap-5">
+            <div>
+              <Badge tone="violet" className="mb-3 animate-pop">
+                <Flame className="w-3.5 h-3.5 text-accent-coral" />
+                <span>全国统考硕士研招 · 考研英语一与英语二权威真题</span>
+              </Badge>
 
-            {/* Quick Learning Stats (Compact & Safe on <=375px screens) */}
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-fg leading-tight">
+                <span className="text-brand-gradient">权威真题研习</span> · 全真限时模考
+              </h1>
+              <p className="mt-2 text-xs sm:text-sm text-fg-muted leading-relaxed max-w-2xl">
+                严谨还原官方试卷结构，长篇仔细阅读与客观题左右分栏对照；实时单词即查与形态还原，客观题即刻反馈精析与考点定位，做题状态本地可靠暂存。
+              </p>
+            </div>
+
+            {/* Vivid Learning Dashboard Metrics + Completion Ring */}
             {localState && (
-              <div className="mt-5 pt-4 border-t border-border/80 grid grid-cols-3 gap-2 sm:gap-3.5 max-w-md">
-                <Link
-                  href="/mistakes"
-                  className="bg-surface-2/80 hover:bg-surface-2 p-2.5 sm:p-3 rounded-xl border border-border/80 transition-colors min-w-0"
-                >
-                  <span className="text-[11px] text-fg-subtle block font-medium truncate">
-                    待攻克错题
-                  </span>
-                  <span className="text-lg sm:text-xl font-bold font-mono tabular-nums text-fg mt-0.5 block">
-                    {unmasteredMistakes}
-                  </span>
-                </Link>
-                <Link
-                  href="/vocabulary"
-                  className="bg-surface-2/80 hover:bg-surface-2 p-2.5 sm:p-3 rounded-xl border border-border/80 transition-colors min-w-0"
-                >
-                  <span className="text-[11px] text-fg-subtle block font-medium truncate">
-                    核心词汇
-                  </span>
-                  <span className="text-lg sm:text-xl font-bold font-mono tabular-nums text-fg mt-0.5 block">
-                    {vocabCount}
-                  </span>
-                </Link>
-                <Link
-                  href="/profile"
-                  className="bg-surface-2/80 hover:bg-surface-2 p-2.5 sm:p-3 rounded-xl border border-border/80 transition-colors min-w-0"
-                >
-                  <span className="text-[11px] text-fg-subtle block font-medium truncate">
-                    已测模考
-                  </span>
-                  <span className="text-lg sm:text-xl font-bold font-mono tabular-nums text-primary mt-0.5 block">
-                    {completedExamCount}
-                  </span>
-                </Link>
+              <div className="pt-4 border-t border-border/80 flex flex-col sm:flex-row sm:items-center gap-4">
+                <div className="flex items-center gap-3.5 shrink-0 bg-surface/90 px-3.5 py-2.5 rounded-xl border border-border shadow-1">
+                  <RingProgress value={overallExamPct} max={100} size={58} strokeWidth={6} tone="brand">
+                    <span className="text-xs font-extrabold font-mono text-primary">
+                      {overallExamPct}%
+                    </span>
+                  </RingProgress>
+                  <div>
+                    <span className="text-[11px] font-semibold text-fg-subtle block">真题模考进度</span>
+                    <span className="text-sm font-extrabold font-mono tabular-nums text-fg">
+                      <CountUp value={completedExamCount} /> / {exams.length || 41} 卷
+                    </span>
+                    {completedExamCount > 0 && (
+                      <span className="text-[10px] text-primary font-semibold block">
+                        均分 <CountUp value={avgExamScore} decimals={1} /> 分
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex-1 grid grid-cols-3 gap-2 sm:gap-3">
+                  <Link
+                    href="/mistakes"
+                    className="group bg-surface/90 hover:bg-surface p-2.5 sm:p-3 rounded-xl border border-border hover:border-accent-coral/45 shadow-1 transition-all duration-200 hover:-translate-y-0.5 min-w-0"
+                  >
+                    <span className="text-[11px] text-fg-subtle block font-semibold truncate">
+                      待攻克错题
+                    </span>
+                    <CountUp
+                      value={unmasteredMistakes}
+                      className="text-lg sm:text-xl font-extrabold text-accent-coral-strong mt-0.5 block"
+                    />
+                  </Link>
+                  <Link
+                    href="/vocabulary"
+                    className="group bg-surface/90 hover:bg-surface p-2.5 sm:p-3 rounded-xl border border-border hover:border-accent-sky/45 shadow-1 transition-all duration-200 hover:-translate-y-0.5 min-w-0"
+                  >
+                    <span className="text-[11px] text-fg-subtle block font-semibold truncate">
+                      核心词汇
+                    </span>
+                    <CountUp
+                      value={vocabCount}
+                      className="text-lg sm:text-xl font-extrabold text-accent-sky-strong mt-0.5 block"
+                    />
+                  </Link>
+                  <Link
+                    href="/profile"
+                    className="group bg-surface/90 hover:bg-surface p-2.5 sm:p-3 rounded-xl border border-border hover:border-primary/45 shadow-1 transition-all duration-200 hover:-translate-y-0.5 min-w-0"
+                  >
+                    <span className="text-[11px] text-fg-subtle block font-semibold truncate">
+                      已精读题数
+                    </span>
+                    <CountUp
+                      value={totalPracticedQuestions}
+                      className="text-lg sm:text-xl font-extrabold text-primary mt-0.5 block"
+                    />
+                  </Link>
+                </div>
               </div>
             )}
           </div>
 
-          {/* Right Column: Continue Last Draft / Start Latest Exam */}
-          <div className="bg-surface-2/70 border border-border rounded-2xl p-4 sm:p-5 overflow-visible flex flex-col justify-between gap-4">
+          {/* Right Column: Vivid Continue Learning Hero Card */}
+          <div className="relative overflow-hidden rounded-2xl p-5 flex flex-col justify-between gap-4 bg-brand text-primary-fg shadow-brand">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-brand-wide opacity-90 bg-[length:200%_200%] animate-gradient-pan decor-loop"
+            />
             {loading && !resumeTarget ? (
-              <div className="space-y-3">
-                <Skeleton className="h-4 w-24" />
-                <Skeleton className="h-5 w-full" />
-                <Skeleton className="h-3 w-36" />
-                <Skeleton className="h-9 w-full rounded-xl" />
+              <div className="relative z-10 space-y-3">
+                <Skeleton className="h-4 w-24 opacity-40" />
+                <Skeleton className="h-5 w-full opacity-40" />
+                <Skeleton className="h-3 w-36 opacity-40" />
+                <Skeleton className="h-9 w-full rounded-xl opacity-40" />
               </div>
             ) : resumeTarget ? (
               <>
-                <div className="space-y-2.5 pt-0.5 overflow-visible">
+                <div className="relative z-10 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Badge
-                      tone={
-                        resumeTarget.kind === "latest-exam" ? "primary" : "warning"
-                      }
-                    >
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-surface/20 backdrop-blur-md border border-primary-fg/25">
                       {resumeTarget.kind === "exam-draft" ? (
                         <>
                           <Clock className="w-3 h-3" />
@@ -596,17 +672,17 @@ function ExamLobbyContent() {
                           <span>推荐最新真题</span>
                         </>
                       )}
-                    </Badge>
-                    <span className="text-[11px] font-mono text-fg-subtle">
+                    </span>
+                    <span className="text-[11px] font-mono opacity-85 uppercase">
                       {resumeTarget.exam.category_id} · {resumeTarget.exam.year}
                     </span>
                   </div>
 
-                  <h2 className="text-sm font-bold text-fg leading-snug line-clamp-2">
+                  <h2 className="text-base font-extrabold leading-snug line-clamp-2">
                     {resumeTarget.exam.title}
                   </h2>
 
-                  <p className="text-xs text-fg-muted font-mono tabular-nums">
+                  <p className="text-xs opacity-90 font-mono tabular-nums">
                     {resumeTarget.kind === "exam-draft"
                       ? `已作答 ${resumeTarget.answeredCount} 题 · ${formatRemainingMinutes(
                           resumeTarget.remainingSeconds
@@ -617,45 +693,47 @@ function ExamLobbyContent() {
                   </p>
                 </div>
 
-                {resumeTarget.kind === "exam-draft" ? (
-                  <Link
-                    href={`/exam?id=${resumeTarget.exam.id}`}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-primary text-primary-fg hover:opacity-95 shadow-1 transition-all active:scale-[0.98]"
-                  >
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>恢复模考现场</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                ) : resumeTarget.kind === "practice-draft" ? (
-                  <Link
-                    href={`/practice?id=${resumeTarget.exam.id}`}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-primary text-primary-fg hover:opacity-95 shadow-1 transition-all active:scale-[0.98]"
-                  >
-                    <BookOpen className="w-3.5 h-3.5" />
-                    <span>继续逐题精读</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                ) : (
-                  <div className="flex items-center gap-2">
-                    <Link
-                      href={`/practice?id=${resumeTarget.exam.id}`}
-                      className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-surface hover:bg-surface-2 text-fg border border-border transition-colors"
-                    >
-                      <BookOpen className="w-3.5 h-3.5 text-fg-muted" />
-                      <span>精读练习</span>
-                    </Link>
+                <div className="relative z-10">
+                  {resumeTarget.kind === "exam-draft" ? (
                     <Link
                       href={`/exam?id=${resumeTarget.exam.id}`}
-                      className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl text-xs font-bold bg-primary text-primary-fg hover:opacity-95 shadow-1 transition-all"
+                      className="group w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-all duration-200 active:scale-[0.98]"
                     >
-                      <Play className="w-3 h-3 fill-current" />
-                      <span>开始模考</span>
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>恢复模考现场</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </Link>
-                  </div>
-                )}
+                  ) : resumeTarget.kind === "practice-draft" ? (
+                    <Link
+                      href={`/practice?id=${resumeTarget.exam.id}`}
+                      className="group w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-all duration-200 active:scale-[0.98]"
+                    >
+                      <BookOpen className="w-3.5 h-3.5" />
+                      <span>继续逐题精读</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </Link>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <Link
+                        href={`/practice?id=${resumeTarget.exam.id}`}
+                        className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl text-xs font-bold bg-surface/15 hover:bg-surface/25 text-primary-fg border border-primary-fg/25 transition-all duration-200"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>精读练习</span>
+                      </Link>
+                      <Link
+                        href={`/exam?id=${resumeTarget.exam.id}`}
+                        className="group flex-1 inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-all duration-200"
+                      >
+                        <Play className="w-3 h-3 fill-current" />
+                        <span>开始模考</span>
+                      </Link>
+                    </div>
+                  )}
+                </div>
               </>
             ) : (
-              <p className="text-xs text-fg-muted">暂无可用真题，请稍后刷新题库。</p>
+              <p className="relative z-10 text-xs opacity-90">暂无可用真题，请稍后刷新题库。</p>
             )}
           </div>
         </div>
@@ -673,9 +751,9 @@ function ExamLobbyContent() {
             role="tab"
             aria-selected={activeCat === "all"}
             onClick={() => handleCatChange("all")}
-            className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+            className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ease-spring ${
               activeCat === "all"
-                ? "bg-primary text-primary-fg shadow-1"
+                ? "bg-brand text-primary-fg shadow-brand"
                 : "text-fg-muted hover:text-fg hover:bg-surface-2"
             }`}
           >
@@ -688,9 +766,9 @@ function ExamLobbyContent() {
               role="tab"
               aria-selected={activeCat === cat.id}
               onClick={() => handleCatChange(cat.id)}
-              className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+              className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ease-spring ${
                 activeCat === cat.id
-                  ? "bg-primary text-primary-fg shadow-1"
+                  ? "bg-brand text-primary-fg shadow-brand"
                   : "text-fg-muted hover:text-fg hover:bg-surface-2"
               }`}
             >
@@ -949,15 +1027,15 @@ function ExamLobbyContent() {
 
           {/* Mobile (< md) Card Fallback with Full Information Hierarchy */}
           <div className="grid grid-cols-1 gap-4 md:hidden">
-            {pagedExams.map((exam) => (
-              <ExamCard key={exam.id} exam={exam} localState={localState} />
+            {pagedExams.map((exam, idx) => (
+              <ExamCard key={exam.id} exam={exam} localState={localState} index={idx} />
             ))}
           </div>
         </>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {pagedExams.map((exam) => (
-            <ExamCard key={exam.id} exam={exam} localState={localState} />
+          {pagedExams.map((exam, idx) => (
+            <ExamCard key={exam.id} exam={exam} localState={localState} index={idx} />
           ))}
         </div>
       )}

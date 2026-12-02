@@ -27,6 +27,8 @@ import { Card } from "@/components/ui/Card";
 import { Skeleton, Spinner } from "@/components/ui/Feedback";
 import { Input } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
+import { CountUp } from "@/components/motion/CountUp";
+import { MotionToggle } from "@/components/motion/MotionToggle";
 import {
   CloudUpload,
   CloudDownload,
@@ -42,6 +44,7 @@ import {
   Loader2,
   Info,
   X,
+  Sparkles,
 } from "lucide-react";
 
 function getErrorMessage(err: unknown, fallback: string): string {
@@ -706,111 +709,134 @@ export default function ProfilePage() {
         </div>
       )}
 
-      {/* User Info Card */}
-      <Card className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-primary text-primary-fg flex items-center justify-center text-xl font-bold shadow-1 shrink-0">
-            {profile?.nickname?.[0] || profile?.username?.[0] || "U"}
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              {!isEditingNick ? (
-                <>
-                  <h2 className="text-lg font-bold text-fg">
-                    {profile?.nickname || profile?.username}
-                  </h2>
-                  <button
-                    type="button"
-                    onClick={() => setIsEditingNick(true)}
-                    className="text-fg-subtle hover:text-fg p-1 rounded-md transition-colors"
-                    title="修改昵称"
-                    aria-label="修改昵称"
-                  >
-                    <Edit2 className="w-3.5 h-3.5" />
-                  </button>
-                </>
-              ) : (
-                <div className="flex items-center gap-1.5">
-                  <Input
-                    compact
-                    type="text"
-                    value={nicknameInput}
-                    onChange={(e) => setNicknameInput(e.target.value)}
-                    className="h-8 text-xs font-bold w-36"
-                  />
-                  <Button size="sm" onClick={handleUpdateNickname}>
-                    <Save className="w-3.5 h-3.5" />
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => setIsEditingNick(false)}
-                  >
-                    取消
-                  </Button>
-                </div>
-              )}
+      {/* Vivid Identity Hero Banner */}
+      <Card className="relative overflow-hidden p-6 sm:p-7 bg-brand text-primary-fg border-transparent shadow-brand">
+        <div aria-hidden="true" className="orb orb-sky decor-loop animate-float-slow w-52 h-52 -top-16 -right-12" />
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 rounded-2xl bg-surface/20 backdrop-blur-md border border-primary-fg/30 text-primary-fg flex items-center justify-center text-2xl font-extrabold shadow-1 shrink-0 animate-pop">
+              {profile?.nickname?.[0] || profile?.username?.[0] || "U"}
             </div>
+            <div>
+              <div className="flex items-center gap-2">
+                {!isEditingNick ? (
+                  <>
+                    <h2 className="text-xl font-extrabold tracking-tight">
+                      {profile?.nickname || profile?.username}
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={() => setIsEditingNick(true)}
+                      className="text-primary-fg/80 hover:text-primary-fg hover:bg-surface/15 p-1.5 rounded-md transition-colors"
+                      title="修改昵称"
+                      aria-label="修改昵称"
+                    >
+                      <Edit2 className="w-3.5 h-3.5" />
+                    </button>
+                  </>
+                ) : (
+                  <div className="flex items-center gap-1.5">
+                    <Input
+                      compact
+                      type="text"
+                      value={nicknameInput}
+                      onChange={(e) => setNicknameInput(e.target.value)}
+                      className="h-8 text-xs font-bold w-36 bg-surface text-fg"
+                    />
+                    <Button variant="secondary" size="sm" onClick={handleUpdateNickname}>
+                      <Save className="w-3.5 h-3.5" />
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setIsEditingNick(false)}
+                    >
+                      取消
+                    </Button>
+                  </div>
+                )}
+              </div>
 
-            <div className="flex items-center gap-2 mt-1">
-              <span className="text-xs text-fg-muted font-mono">
-                账号/学号：<strong className="text-fg">{profile?.username}</strong>
-              </span>
-              <Badge tone={profile?.role === "super_admin" ? "info" : "neutral"}>
-                {profile?.role === "super_admin"
-                  ? "超管"
-                  : profile?.role === "admin"
-                    ? "管理员"
-                    : "学员"}
-              </Badge>
+              <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+                <span className="text-xs opacity-90 font-mono">
+                  账号/学号：<strong>{profile?.username}</strong>
+                </span>
+                <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[11px] font-bold bg-surface/20 border border-primary-fg/25">
+                  {profile?.role === "super_admin"
+                    ? "超级管理员"
+                    : profile?.role === "admin"
+                      ? "考务管理员"
+                      : "研习学员"}
+                </span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="text-xs text-fg-subtle font-mono tabular-nums">
-          注册时间：
-          {profile?.created_at
-            ? new Date(profile.created_at).toLocaleDateString()
-            : "--"}
+          <div className="text-xs opacity-85 font-mono tabular-nums">
+            注册时间：
+            {profile?.created_at && Number.isFinite(Date.parse(profile.created_at))
+              ? new Date(profile.created_at).toLocaleDateString()
+              : "--"}
+          </div>
         </div>
       </Card>
 
-      {/* Local Data Stats */}
+      {/* Local Data Stats (Vivid Accent Top Bars + CountUp) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <Card className="p-5 text-center">
-          <span className="text-xs text-fg-subtle block font-medium">待复习错题</span>
-          <span className="text-2xl font-bold font-mono tabular-nums text-fg mt-1 block">
-            {localState?.mistakes.filter((m) => !m.isMastered).length || 0}
-          </span>
+        <Card accent="coral" interactive className="p-5 text-center stagger-item" style={{ "--i": 0 } as React.CSSProperties}>
+          <span className="text-xs text-fg-subtle block font-semibold">待复习错题</span>
+          <CountUp
+            value={localState?.mistakes.filter((m) => !m.isMastered).length || 0}
+            className="text-2xl font-extrabold text-accent-coral-strong mt-1 block"
+          />
           <span className="text-[10px] text-fg-subtle">
             已攻克：{localState?.mistakes.filter((m) => m.isMastered).length || 0} 道
           </span>
         </Card>
-        <Card className="p-5 text-center">
-          <span className="text-xs text-fg-subtle block font-medium">已存生词</span>
-          <span className="text-2xl font-bold font-mono tabular-nums text-fg mt-1 block">
-            {localState?.vocabulary.length || 0}
-          </span>
+        <Card accent="sky" interactive className="p-5 text-center stagger-item" style={{ "--i": 1 } as React.CSSProperties}>
+          <span className="text-xs text-fg-subtle block font-semibold">已存生词</span>
+          <CountUp
+            value={localState?.vocabulary.length || 0}
+            className="text-2xl font-extrabold text-accent-sky-strong mt-1 block"
+          />
           <span className="text-[10px] text-fg-subtle">真题阅读双击收录</span>
         </Card>
-        <Card className="p-5 text-center">
-          <span className="text-xs text-fg-subtle block font-medium">收藏题目</span>
-          <span className="text-2xl font-bold font-mono tabular-nums text-fg mt-1 block">
-            {localState?.favorites.length || 0}
-          </span>
+        <Card accent="violet" interactive className="p-5 text-center stagger-item" style={{ "--i": 2 } as React.CSSProperties}>
+          <span className="text-xs text-fg-subtle block font-semibold">收藏题目</span>
+          <CountUp
+            value={localState?.favorites.length || 0}
+            className="text-2xl font-extrabold text-accent-violet-strong mt-1 block"
+          />
           <span className="text-[10px] text-fg-subtle">含专属做题心得</span>
         </Card>
-        <Card className="p-5 text-center">
-          <span className="text-xs text-fg-subtle block font-medium">已测模考</span>
-          <span className="text-2xl font-bold font-mono tabular-nums text-primary mt-1 block">
-            {Object.keys(localState?.examResults || {}).length}
-          </span>
+        <Card accent="lime" interactive className="p-5 text-center stagger-item" style={{ "--i": 3 } as React.CSSProperties}>
+          <span className="text-xs text-fg-subtle block font-semibold">已测模考</span>
+          <CountUp
+            value={Object.keys(localState?.examResults || {}).length}
+            className="text-2xl font-extrabold text-accent-lime-strong mt-1 block"
+          />
           <span className="text-[10px] text-fg-subtle">客观题精准计分</span>
         </Card>
       </div>
 
+      {/* Motion & Visual Preference Panel */}
+      <Card accent="violet" className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl bg-accent-violet-soft border border-accent-violet/25 text-accent-violet-strong flex items-center justify-center shrink-0">
+            <Sparkles className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="text-sm sm:text-base font-bold text-fg">界面动效强度偏好</h3>
+            <p className="text-xs text-fg-subtle mt-0.5 leading-relaxed">
+              默认跟随系统减弱动效与设备性能自动适配；精简档隐藏背景漂浮光球，关闭档消除全部过渡动画。
+            </p>
+          </div>
+        </div>
+        <MotionToggle className="shrink-0 self-start sm:self-center" />
+      </Card>
+
       {/* Cloud Backup & Local-First Data Sovereignty Panel */}
-      <Card className="p-6 sm:p-8 space-y-6">
+      <Card accent="brand" className="p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-3 pb-4 border-b border-border">
           <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border text-primary flex items-center justify-center shrink-0">
             <Database className="w-5 h-5" />

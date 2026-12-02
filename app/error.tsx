@@ -51,7 +51,8 @@ export default function GlobalError({
 
   return (
     <div className="min-h-[60vh] flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-surface rounded-3xl border border-border shadow-2 p-8 text-center space-y-5 animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative overflow-hidden max-w-md w-full bg-surface bg-mesh rounded-3xl border border-border shadow-pop p-8 text-center space-y-5 animate-modal-in">
+        <div aria-hidden="true" className="absolute top-0 inset-x-0 h-[3px] bg-brand-wide" />
         <div
           className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto border ${
             isChunkError

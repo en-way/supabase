@@ -53,7 +53,16 @@ export function PracticeTopBar({
   onCycleFontSize,
 }: PracticeTopBarProps) {
   return (
-    <div className="lg:sticky lg:top-16 lg:z-sticky flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-surface/95 backdrop-blur-xl p-3.5 sm:p-4 rounded-2xl border border-border shadow-1 transition-colors duration-200">
+    <div className="relative overflow-hidden lg:sticky lg:top-16 lg:z-sticky flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-surface/95 backdrop-blur-xl p-3.5 sm:p-4 rounded-2xl border border-border shadow-card transition-colors duration-200">
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 right-0 h-[3px] bg-surface-3/70"
+      >
+        <div
+          className="h-full bg-brand transition-all duration-300 ease-spring"
+          style={{ width: `${Math.max(0, Math.min(100, progressPercent))}%` }}
+        />
+      </div>
       <div className="flex items-center gap-3 min-w-0">
         <Link
           href="/"
@@ -65,7 +74,7 @@ export function PracticeTopBar({
         </Link>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <Badge tone="neutral" className="font-mono tracking-wide shrink-0">
+            <Badge tone="violet" className="font-mono tracking-wide shrink-0">
               精读逐题练
             </Badge>
             <h2 className="text-sm sm:text-base font-bold text-fg truncate">

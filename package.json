@@ -10,8 +10,9 @@
     "test:security": "python scripts/verify_system_security_and_resilience.py",
     "test:calibrate": "python scripts/verify_deep_text_calibration.py",
     "audit:tokens": "python scripts/audit_design_tokens.py",
+    "audit:motion": "python scripts/verify_motion_and_contrast.py",
     "check:scripts": "node --check scripts/sync_export_from_supabase.mjs && node --check scripts/generate_static_version.mjs",
-    "verify:all": "npm run lint && npm run test:security && npm run test:calibrate && npm run audit:tokens && npm run check:scripts",
+    "verify:all": "npm run lint && npm run test:security && npm run test:calibrate && npm run audit:tokens && npm run audit:motion && npm run check:scripts",
     "export:static": "node scripts/sync_export_from_supabase.mjs",
     "sync:export": "node scripts/sync_export_from_supabase.mjs",
     "sync:deploy": "node scripts/sync_export_from_supabase.mjs && git add public/data && git commit -m \"chore(sync): automated exam sync from supabase\" && git push origin main"

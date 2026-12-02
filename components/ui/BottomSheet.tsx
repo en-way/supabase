@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import { X } from "lucide-react";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useDrawerSwipe } from "@/hooks/useDrawerSwipe";
+import { useMountTransition } from "@/components/motion/useMountTransition";
 
 export interface BottomSheetProps {
   open: boolean;
@@ -30,6 +31,7 @@ export function BottomSheet({
   lockScroll = true,
   onDismissHaptic,
 }: BottomSheetProps) {
+  const { mounted, exiting } = useMountTransition(open, 210);
   useBodyScrollLock(open && lockScroll);
 
   const {
@@ -53,7 +55,7 @@ export function BottomSheet({
     return () => window.removeEventListener("keydown", handleKey);
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   return (
     <div
@@ -62,14 +64,19 @@ export function BottomSheet({
       aria-modal="true"
     >
       <div
-        className="fixed inset-0 bg-overlay backdrop-blur-xs animate-in fade-in duration-150"
+        className={`fixed inset-0 bg-overlay backdrop-blur-sm transition-opacity duration-200 ${
+          exiting ? "opacity-0" : "opacity-100 animate-fade-only"
+        }`}
         style={backdropStyle}
         onClick={onClose}
       />
       <div
         style={panelStyle}
-        className={`relative w-full sm:max-w-lg max-h-[85dvh] flex flex-col rounded-t-xl sm:rounded-xl bg-surface text-fg border border-border shadow-pop overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200 ${className}`}
+        className={`relative w-full sm:max-w-lg max-h-[85dvh] flex flex-col rounded-t-xl sm:rounded-xl bg-surface text-fg border border-border shadow-pop overflow-hidden ${
+          exiting ? "animate-slide-down-sheet" : "animate-slide-up-sheet"
+        } ${className}`}
       >
+        <div aria-hidden="true" className="h-[3px] w-full bg-brand-wide shrink-0" />
         <div
           onTouchStart={handleDrawerTouchStart}
           onTouchMove={handleDrawerTouchMove}
@@ -87,7 +94,7 @@ export function BottomSheet({
               type="button"
               onClick={onClose}
               aria-label="关闭"
-              className="p-1.5 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-colors shrink-0"
+              className="p-1.5 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-all duration-150 active:scale-90 shrink-0"
             >
               <X className="w-4 h-4" />
             </button>

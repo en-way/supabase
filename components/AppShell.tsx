@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import MobileTabBar from "@/components/MobileTabBar";
+import { PageTransition } from "@/components/motion/PageTransition";
 
 const DictionaryPopover = dynamic(
   () => import("@/components/DictionaryPopover"),
@@ -41,7 +42,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             : "pb-[calc(var(--bottom-nav-h)+var(--safe-bottom)+1rem)] md:pb-6"
         }`}
       >
-        {children}
+        <PageTransition immersive={isImmersive}>{children}</PageTransition>
       </main>
       <MobileTabBar />
       {enableDictionary && <DictionaryPopover />}

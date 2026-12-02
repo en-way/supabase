@@ -1,7 +1,7 @@
 import React from "react";
 
 const BASE_FIELD_CLASS =
-  "rounded-md border border-border bg-surface text-fg placeholder:text-fg-subtle px-3 py-2 text-sm transition-colors duration-150 focus:outline-none focus:border-primary";
+  "rounded-md border border-border bg-surface text-fg placeholder:text-fg-subtle px-3 py-2 text-sm transition-all duration-200 ease-spring focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   compact?: boolean;
@@ -57,12 +57,12 @@ export function Switch({ checked, onChange, disabled = false, ariaLabel }: Switc
       aria-label={ariaLabel}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-150 ease-out disabled:opacity-50 disabled:cursor-not-allowed ${
-        checked ? "bg-primary border-primary" : "bg-surface-3 border-border-strong"
+      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-all duration-200 ease-spring disabled:opacity-50 disabled:cursor-not-allowed ${
+        checked ? "bg-brand border-transparent shadow-1" : "bg-surface-3 border-border-strong"
       }`}
     >
       <span
-        className={`inline-block h-4 w-4 rounded-full bg-surface shadow-1 transition-transform duration-150 ease-out ${
+        className={`inline-block h-4 w-4 rounded-full bg-surface shadow-1 transition-transform duration-200 ease-bounce-subtle ${
           checked ? "translate-x-5" : "translate-x-1"
         }`}
       />

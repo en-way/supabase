@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -16,6 +16,8 @@ import { useDismiss } from "@/hooks/useDismiss";
 import { Modal } from "@/components/ui/Modal";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
+import { MotionToggle } from "@/components/motion/MotionToggle";
+import { ThemeToggleButton, toggleThemeWithTransition } from "@/components/motion/ThemeToggle";
 import {
   BookOpen,
   User,
@@ -31,6 +33,7 @@ import {
   ChevronRight,
   Sun,
   Moon,
+  Sparkles,
 } from "lucide-react";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import { getSafeAnnouncementHref } from "@/lib/safeUrl";
@@ -51,29 +54,41 @@ export default function Navbar() {
 
   const [activeAnnouncement, setActiveAnnouncement] = useState<SystemAnnouncementRow | null>(null);
   const [showAnnouncementDetail, setShowAnnouncementDetail] = useState(false);
+  const [showMotionMenu, setShowMotionMenu] = useState(false);
   const announcementRef = useRef<HTMLDivElement>(null);
+  const motionMenuRef = useRef<HTMLDivElement>(null);
+  const desktopNavRef = useRef<HTMLElement>(null);
+  const navLinkRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
+  const [navPill, setNavPill] = useState<{ left: number; width: number } | null>(null);
 
   useDismiss(showAnnouncementDetail, () => setShowAnnouncementDetail(false), announcementRef);
+  useDismiss(showMotionMenu, () => setShowMotionMenu(false), motionMenuRef);
 
   useEffect(() => {
     const isDarkMode = document.documentElement.classList.contains("dark");
     setIsDark(isDarkMode);
   }, []);
 
-  const toggleTheme = () => {
+  const toggleTheme = (e?: React.MouseEvent<HTMLElement>) => {
     const nextIsDark = !isDark;
-    setIsDark(nextIsDark);
-    if (nextIsDark) {
-      document.documentElement.classList.add("dark");
-      try {
-        localStorage.setItem("enway_theme", "dark");
-      } catch {}
-    } else {
-      document.documentElement.classList.remove("dark");
-      try {
-        localStorage.setItem("enway_theme", "light");
-      } catch {}
-    }
+    toggleThemeWithTransition(
+      nextIsDark,
+      (dark) => {
+        setIsDark(dark);
+        if (dark) {
+          document.documentElement.classList.add("dark");
+          try {
+            localStorage.setItem("enway_theme", "dark");
+          } catch {}
+        } else {
+          document.documentElement.classList.remove("dark");
+          try {
+            localStorage.setItem("enway_theme", "light");
+          } catch {}
+        }
+      },
+      e
+    );
   };
 
   useEffect(() => {
@@ -323,9 +338,42 @@ export default function Navbar() {
 
   const isLoginPage =
     pathname === "/login" || pathname === "/login/" || pathname?.startsWith("/login");
+  const isAnyAdmin = profile?.role === "admin" || profile?.role === "super_admin";
+
+  const activeNavKey =
+    pathname === "/"
+      ? "/"
+      : pathname?.startsWith("/mistakes")
+        ? "/mistakes"
+        : pathname?.startsWith("/vocabulary")
+          ? "/vocabulary"
+          : pathname?.startsWith("/admin")
+            ? "/admin"
+            : null;
+
+  useLayoutEffect(() => {
+    if (isLoginPage || !activeNavKey) {
+      setNavPill(null);
+      return;
+    }
+    const updatePill = () => {
+      const activeEl = navLinkRefs.current.get(activeNavKey);
+      if (!activeEl) {
+        setNavPill(null);
+        return;
+      }
+      setNavPill({ left: activeEl.offsetLeft, width: activeEl.offsetWidth });
+    };
+    updatePill();
+    if (typeof ResizeObserver !== "undefined" && desktopNavRef.current) {
+      const ro = new ResizeObserver(updatePill);
+      ro.observe(desktopNavRef.current);
+      return () => ro.disconnect();
+    }
+  }, [activeNavKey, isAnyAdmin, isLoginPage]);
+
   if (isLoginPage) return null;
 
-  const isAnyAdmin = profile?.role === "admin" || profile?.role === "super_admin";
   const safeAnnouncementHref = getSafeAnnouncementHref(activeAnnouncement?.announcement_link_url);
   const displayName = profile?.nickname || profile?.username || "学员";
   const avatarInitial = displayName[0]?.toUpperCase() || "U";
@@ -333,63 +381,86 @@ export default function Navbar() {
   return (
     <>
       <AnnouncementBanner externalData={activeAnnouncement} />
-      <header className="sticky top-0 z-nav w-full border-b border-border bg-surface/90 backdrop-blur-md transition-colors duration-150">
+      <header className="sticky top-0 z-nav w-full border-b border-border bg-surface/85 backdrop-blur-lg transition-colors duration-200">
+        <div aria-hidden="true" className="absolute bottom-0 inset-x-0 h-[2px] bg-brand-wide opacity-55 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
           {/* Brand Logo + Desktop Nav */}
           <div className="flex items-center gap-7">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-md bg-primary text-primary-fg flex items-center justify-center font-bold shadow-1 group-hover:bg-primary-hover transition-colors duration-150">
+              <div className="w-9 h-9 rounded-lg bg-brand text-primary-fg flex items-center justify-center font-bold shadow-brand group-hover:scale-105 group-hover:shadow-brand-lg transition-all duration-200 ease-spring">
                 <BookOpen className="w-4 h-4" />
               </div>
               <div className="flex flex-col">
-                <span className="text-base font-bold tracking-tight text-fg leading-none group-hover:text-primary transition-colors">
+                <span className="text-base font-extrabold tracking-tight text-brand-gradient leading-none">
                   ENWAY
                 </span>
-                <span className="text-[10px] text-fg-subtle font-medium tracking-wider mt-0.5">
+                <span className="text-[10px] text-fg-subtle font-semibold tracking-wider mt-0.5">
                   真题研习 · 全真模考
                 </span>
               </div>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-1 bg-surface-2 p-1 rounded-md border border-border">
+            <nav
+              ref={desktopNavRef}
+              className="relative hidden md:flex items-center gap-1 bg-surface-2/90 p-1 rounded-lg border border-border shadow-1"
+            >
+              {navPill && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1 bottom-1 rounded-md bg-brand shadow-brand pointer-events-none transition-all duration-300 ease-spring"
+                  style={{ left: navPill.left, width: navPill.width }}
+                />
+              )}
               <Link
                 href="/"
-                className={`px-3 py-1.5 rounded-sm text-xs font-semibold transition-colors duration-150 ${
-                  pathname === "/"
-                    ? "bg-surface text-primary shadow-1"
-                    : "text-fg-muted hover:text-fg hover:bg-surface/60"
+                ref={(el) => {
+                  if (el) navLinkRefs.current.set("/", el);
+                  else navLinkRefs.current.delete("/");
+                }}
+                className={`relative z-10 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-200 ${
+                  activeNavKey === "/"
+                    ? "text-primary-fg"
+                    : "text-fg-muted hover:text-fg"
                 }`}
               >
                 <span className="flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5 opacity-80" />
+                  <FileText className="w-3.5 h-3.5" />
                   <span>真题大厅</span>
                 </span>
               </Link>
 
               <Link
                 href="/mistakes"
-                className={`px-3 py-1.5 rounded-sm text-xs font-semibold transition-colors duration-150 ${
-                  pathname.startsWith("/mistakes")
-                    ? "bg-surface text-primary shadow-1"
-                    : "text-fg-muted hover:text-fg hover:bg-surface/60"
+                ref={(el) => {
+                  if (el) navLinkRefs.current.set("/mistakes", el);
+                  else navLinkRefs.current.delete("/mistakes");
+                }}
+                className={`relative z-10 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-200 ${
+                  activeNavKey === "/mistakes"
+                    ? "text-primary-fg"
+                    : "text-fg-muted hover:text-fg"
                 }`}
               >
                 <span className="flex items-center gap-1.5">
-                  <AlertCircle className="w-3.5 h-3.5 text-warning opacity-90" />
+                  <AlertCircle className={`w-3.5 h-3.5 ${activeNavKey === "/mistakes" ? "text-primary-fg" : "text-accent-coral"}`} />
                   <span>智能错题集</span>
                 </span>
               </Link>
 
               <Link
                 href="/vocabulary"
-                className={`px-3 py-1.5 rounded-sm text-xs font-semibold transition-colors duration-150 ${
-                  pathname.startsWith("/vocabulary")
-                    ? "bg-surface text-primary shadow-1"
-                    : "text-fg-muted hover:text-fg hover:bg-surface/60"
+                ref={(el) => {
+                  if (el) navLinkRefs.current.set("/vocabulary", el);
+                  else navLinkRefs.current.delete("/vocabulary");
+                }}
+                className={`relative z-10 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-200 ${
+                  activeNavKey === "/vocabulary"
+                    ? "text-primary-fg"
+                    : "text-fg-muted hover:text-fg"
                 }`}
               >
                 <span className="flex items-center gap-1.5">
-                  <Bookmark className="w-3.5 h-3.5 text-primary opacity-90" />
+                  <Bookmark className={`w-3.5 h-3.5 ${activeNavKey === "/vocabulary" ? "text-primary-fg" : "text-accent-sky"}`} />
                   <span>核心词汇库</span>
                 </span>
               </Link>
@@ -397,10 +468,14 @@ export default function Navbar() {
               {isAnyAdmin && (
                 <Link
                   href="/admin"
-                  className={`px-3 py-1.5 rounded-sm text-xs font-semibold transition-colors duration-150 ${
-                    pathname.startsWith("/admin")
-                      ? "bg-primary-soft text-primary-soft-fg shadow-1"
-                      : "text-primary hover:bg-primary-soft/60"
+                  ref={(el) => {
+                    if (el) navLinkRefs.current.set("/admin", el);
+                    else navLinkRefs.current.delete("/admin");
+                  }}
+                  className={`relative z-10 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-200 ${
+                    activeNavKey === "/admin"
+                      ? "text-primary-fg"
+                      : "text-primary hover:text-primary-hover"
                   }`}
                 >
                   <span className="flex items-center gap-1.5">
@@ -414,20 +489,49 @@ export default function Navbar() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2">
-            {/* Theme Toggle */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              title={isDark ? "切换为暖纸浅色模式" : "切换为护眼深炭模式"}
-              aria-label={isDark ? "切换为暖纸浅色模式" : "切换为护眼深炭模式"}
-              className="p-2 rounded-md border border-border bg-surface text-fg-muted hover:text-fg hover:bg-surface-2 shadow-1 active:scale-[0.96] transition-colors duration-150"
-            >
-              {isDark ? (
-                <Sun className="w-4 h-4 text-warning" />
-              ) : (
-                <Moon className="w-4 h-4 text-primary" />
+            {/* Motion Preference Quick Switcher (Desktop) */}
+            <div ref={motionMenuRef} className="relative hidden sm:block">
+              <button
+                type="button"
+                onClick={() => setShowMotionMenu((prev) => !prev)}
+                aria-expanded={showMotionMenu}
+                title="调整界面动效强度"
+                aria-label="调整界面动效强度"
+                className={`p-2 rounded-md border transition-all duration-200 ease-spring active:scale-[0.94] shadow-1 ${
+                  showMotionMenu
+                    ? "bg-brand text-primary-fg border-transparent shadow-brand"
+                    : "bg-surface border-border text-fg-muted hover:text-primary hover:border-primary/40 hover:bg-surface-2"
+                }`}
+              >
+                <Sparkles className="w-4 h-4" />
+              </button>
+              {showMotionMenu && (
+                <div
+                  role="dialog"
+                  aria-label="动效强度偏好"
+                  className="absolute right-0 mt-2 w-60 bg-surface border border-border rounded-xl shadow-pop p-3.5 z-dropdown animate-modal-in space-y-2.5"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-fg">动效强度偏好</span>
+                    <button
+                      type="button"
+                      onClick={() => setShowMotionMenu(false)}
+                      aria-label="关闭动效菜单"
+                      className="p-0.5 text-fg-subtle hover:text-fg rounded-sm"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                  <MotionToggle compact className="w-full grid grid-cols-3" />
+                  <p className="text-[11px] text-fg-subtle leading-relaxed">
+                    精简档关闭背景装饰循环，关闭档消除全部过渡动画。
+                  </p>
+                </div>
               )}
-            </button>
+            </div>
+
+            {/* Theme Toggle with View Transition circular reveal */}
+            <ThemeToggleButton isDark={isDark} onToggle={(e) => toggleTheme(e)} />
 
             {/* Sitewide Announcement Megaphone */}
             {activeAnnouncement?.announcement_enabled &&
@@ -625,16 +729,24 @@ export default function Navbar() {
 
           <button
             type="button"
-            onClick={() => {
-              toggleTheme();
+            onClick={(e) => {
+              toggleTheme(e);
             }}
             className="w-full flex items-center justify-between p-3 rounded-md bg-surface-2 hover:bg-surface-3 border border-border transition-colors"
           >
             <span className="flex items-center gap-2.5 text-sm font-semibold text-fg">
               {isDark ? <Sun className="w-4 h-4 text-warning" /> : <Moon className="w-4 h-4 text-primary" />}
-              <span>{isDark ? "切换为暖纸浅色模式" : "切换为护眼深炭模式"}</span>
+              <span>{isDark ? "切换为活力暖白浅色模式" : "切换为深邃靛蓝暗色模式"}</span>
             </span>
           </button>
+
+          <div className="p-3 rounded-md bg-surface-2 border border-border flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2 text-sm font-semibold text-fg">
+              <Sparkles className="w-4 h-4 text-accent-violet" />
+              <span>界面动效</span>
+            </span>
+            <MotionToggle compact />
+          </div>
 
           <button
             type="button"

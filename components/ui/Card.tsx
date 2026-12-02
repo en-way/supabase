@@ -1,24 +1,40 @@
 import React from "react";
 
+export type CardAccent = "brand" | "violet" | "coral" | "lime" | "sky";
+
+const ACCENT_BAR_CLASSES: Record<CardAccent, string> = {
+  brand: "bg-brand",
+  violet: "bg-brand-wide",
+  coral: "bg-warm",
+  lime: "bg-lime",
+  sky: "bg-fresh",
+};
+
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   interactive?: boolean;
+  accent?: CardAccent;
 }
 
 export function Card({
   interactive = false,
+  accent,
   className = "",
   children,
   ...props
 }: CardProps) {
   return (
     <div
-      className={`bg-surface text-fg border border-border rounded-lg shadow-1 ${
-        interactive
-          ? "transition-all duration-150 ease-out hover:shadow-2 hover:border-border-strong"
-          : ""
-      } ${className}`}
+      className={`relative bg-surface text-fg border border-border rounded-lg shadow-card ${
+        accent ? "overflow-hidden" : ""
+      } ${interactive ? "card-vivid-hover" : ""} ${className}`}
       {...props}
     >
+      {accent && (
+        <div
+          aria-hidden="true"
+          className={`absolute top-0 inset-x-0 h-[3px] ${ACCENT_BAR_CLASSES[accent]}`}
+        />
+      )}
       {children}
     </div>
   );

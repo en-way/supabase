@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useLayoutEffect, useRef, useState } from "react";
 
 export interface SegmentedOption<T extends string> {
   value: T;
@@ -20,25 +22,56 @@ export function SegmentedControl<T extends string>({
   className = "",
   size = "sm",
 }: SegmentedControlProps<T>) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const updatePill = () => {
+      const container = containerRef.current;
+      const activeEl = itemRefs.current.get(value);
+      if (!container || !activeEl) return;
+      setPill({ left: activeEl.offsetLeft, width: activeEl.offsetWidth });
+    };
+    updatePill();
+    if (typeof ResizeObserver !== "undefined" && containerRef.current) {
+      const ro = new ResizeObserver(updatePill);
+      ro.observe(containerRef.current);
+      return () => ro.disconnect();
+    }
+  }, [value, options.length]);
+
   return (
     <div
+      ref={containerRef}
       role="tablist"
-      className={`inline-flex items-center rounded-md bg-surface-3 p-1 border border-border ${className}`}
+      className={`relative inline-flex items-center rounded-md bg-surface-2 p-1 border border-border ${className}`}
     >
+      {pill && (
+        <span
+          aria-hidden="true"
+          className="absolute top-1 bottom-1 rounded-sm bg-brand shadow-1 pointer-events-none transition-all duration-300 ease-spring"
+          style={{ left: pill.left, width: pill.width }}
+        />
+      )}
       {options.map((opt) => {
         const active = opt.value === value;
         return (
           <button
             key={opt.value}
+            ref={(el) => {
+              if (el) itemRefs.current.set(opt.value, el);
+              else itemRefs.current.delete(opt.value);
+            }}
             type="button"
             role="tab"
             aria-selected={active}
             onClick={() => onChange(opt.value)}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-sm font-semibold transition-all duration-150 ease-out whitespace-nowrap ${
+            className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-sm font-semibold transition-colors duration-200 whitespace-nowrap ${
               size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-xs sm:text-sm"
             } ${
               active
-                ? "bg-surface text-fg shadow-1"
+                ? "text-primary-fg"
                 : "text-fg-muted hover:text-fg"
             }`}
           >

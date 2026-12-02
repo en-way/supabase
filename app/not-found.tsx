@@ -31,15 +31,15 @@ export default function NotFoundPage() {
 
   return (
     <div className="max-w-lg mx-auto py-12 sm:py-20">
-      <Card className="p-6 sm:p-8 text-center space-y-5">
-        <div className="w-12 h-12 rounded-2xl bg-surface-2 border border-border text-primary mx-auto flex items-center justify-center">
+      <Card accent="brand" className="p-6 sm:p-8 text-center space-y-5 bg-mesh animate-modal-in">
+        <div className="w-14 h-14 rounded-2xl bg-brand text-primary-fg shadow-brand mx-auto flex items-center justify-center animate-pop">
           <Compass className="w-6 h-6" />
         </div>
         <div className="space-y-2">
-          <p className="text-xs font-mono uppercase tracking-widest text-fg-subtle">
+          <p className="text-xs font-mono font-bold uppercase tracking-widest text-primary">
             404 · Page Not Found
           </p>
-          <h1 className="text-lg sm:text-xl font-bold text-fg">
+          <h1 className="text-lg sm:text-xl font-extrabold text-fg">
             未找到对应研习页面
           </h1>
           <p className="text-xs sm:text-sm text-fg-muted leading-relaxed">
@@ -49,7 +49,7 @@ export default function NotFoundPage() {
         <div className="pt-1">
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-fg px-5 py-2.5 text-sm font-semibold shadow-1 hover:opacity-95 transition-opacity"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand text-primary-fg px-5 py-2.5 text-sm font-semibold shadow-brand hover:shadow-brand-lg hover:-translate-y-0.5 btn-sheen transition-all duration-200"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>返回真题大厅</span>

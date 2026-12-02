@@ -3,32 +3,77 @@
 @tailwind utilities;
 
 :root {
-  /* Editorial & Focus-First - Light (Warm Paper) */
-  --bg: 250 247 240;
-  --surface: 255 253 248;
-  --surface-2: 243 239 229;
-  --surface-3: 234 228 214;
-  --border: 228 222 208;
-  --border-strong: 207 199 179;
-  --fg: 35 31 26;
-  --fg-muted: 94 86 74;
-  --fg-subtle: 122 112 95;
-  --primary: 47 107 79;
-  --primary-hover: 38 90 66;
+  /* Vivid Gradient Learning — Light (Warm Eye-Care Paper + Indigo-Violet Energy) */
+  --bg: 251 249 244;
+  --surface: 255 255 255;
+  --surface-2: 245 243 252;
+  --surface-3: 235 232 248;
+  --border: 226 223 240;
+  --border-strong: 196 191 226;
+  --fg: 28 25 48;
+  --fg-muted: 82 78 110;
+  --fg-subtle: 100 96 130;
+
+  --primary: 79 70 229;
+  --primary-hover: 67 56 202;
   --primary-fg: 255 255 255;
-  --primary-soft: 227 239 232;
-  --primary-soft-fg: 31 77 55;
-  --success: 46 122 78;
-  --success-soft: 225 240 231;
-  --danger: 179 57 47;
-  --danger-soft: 248 227 224;
-  --warning: 168 101 15;
-  --warning-soft: 247 234 210;
-  --info: 47 95 143;
-  --info-soft: 224 234 244;
-  --hl-yellow: #f4de8e;
-  --hl-green: #c5e2ce;
-  --overlay: rgba(35, 31, 26, 0.45);
+  --primary-soft: 238 238 255;
+  --primary-soft-fg: 55 48 163;
+
+  --accent-violet: 139 92 246;
+  --accent-violet-strong: 109 40 217;
+  --accent-violet-soft: 243 236 255;
+
+  --accent-coral: 249 92 66;
+  --accent-coral-strong: 194 54 16;
+  --accent-coral-soft: 255 239 235;
+
+  --accent-lime: 101 163 13;
+  --accent-lime-strong: 63 98 18;
+  --accent-lime-soft: 236 252 203;
+
+  --accent-sky: 14 165 233;
+  --accent-sky-strong: 3 105 161;
+  --accent-sky-soft: 224 242 254;
+
+  --success: 21 128 61;
+  --success-soft: 220 252 231;
+  --danger: 205 32 32;
+  --danger-soft: 254 226 226;
+  --warning: 161 74 8;
+  --warning-soft: 254 243 199;
+  --info: 3 105 161;
+  --info-soft: 224 242 254;
+
+  --hl-yellow: rgba(250, 204, 21, 0.34);
+  --hl-green: rgba(52, 211, 153, 0.30);
+  --overlay: rgba(20, 18, 42, 0.48);
+
+  /* Brand & Semantic Gradients */
+  --grad-brand: linear-gradient(135deg, rgb(79 70 229), rgb(124 58 237));
+  --grad-brand-wide: linear-gradient(120deg, rgb(79 70 229), rgb(124 58 237), rgb(2 132 199));
+  --grad-warm: linear-gradient(135deg, rgb(249 92 66), rgb(251 146 60));
+  --grad-fresh: linear-gradient(135deg, rgb(14 165 233), rgb(79 70 229));
+  --grad-lime: linear-gradient(135deg, rgb(101 163 13), rgb(14 165 233));
+  --grad-mesh:
+    radial-gradient(58% 48% at 14% 0%, rgb(139 92 246 / 0.16), transparent 72%),
+    radial-gradient(50% 44% at 88% 8%, rgb(14 165 233 / 0.13), transparent 72%),
+    radial-gradient(45% 40% at 55% 100%, rgb(249 92 66 / 0.08), transparent 70%);
+
+  /* Colored Shadow Tokens */
+  --shadow-color: 28 25 48;
+  --shadow-brand: 0 10px 26px -10px rgb(79 70 229 / 0.42), 0 3px 10px -4px rgb(139 92 246 / 0.25);
+  --shadow-brand-lg: 0 18px 38px -12px rgb(79 70 229 / 0.48), 0 6px 16px -6px rgb(139 92 246 / 0.28);
+  --shadow-coral: 0 10px 26px -10px rgb(249 92 66 / 0.42);
+  --shadow-sky: 0 10px 26px -10px rgb(14 165 233 / 0.38);
+
+  /* Motion Tokens */
+  --dur-fast: 130ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+  --dur-enter: 500ms;
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Layout & Typography Tokens */
   --nav-h: 4rem;
@@ -40,32 +85,67 @@
 }
 
 .dark {
-  /* Editorial & Focus-First - Dark (Warm Charcoal) */
-  --bg: 27 25 22;
-  --surface: 35 32 25;
-  --surface-2: 43 40 34;
-  --surface-3: 53 49 42;
-  --border: 56 52 43;
-  --border-strong: 74 69 56;
-  --fg: 236 230 218;
-  --fg-muted: 185 177 162;
-  --fg-subtle: 140 133 118;
-  --primary: 111 178 143;
-  --primary-hover: 134 195 162;
-  --primary-fg: 18 36 26;
-  --primary-soft: 34 53 43;
-  --primary-soft-fg: 169 214 191;
-  --success: 124 196 154;
-  --success-soft: 31 51 40;
-  --danger: 229 138 128;
-  --danger-soft: 58 36 33;
-  --warning: 224 176 96;
-  --warning-soft: 58 47 27;
-  --info: 141 180 224;
-  --info-soft: 34 48 63;
-  --hl-yellow: rgba(224, 176, 96, 0.35);
-  --hl-green: rgba(111, 178, 143, 0.32);
-  --overlay: rgba(0, 0, 0, 0.6);
+  /* Vivid Gradient Learning — Dark (Deep Indigo-Slate + Luminous Violet/Sky Accents) */
+  --bg: 13 15 31;
+  --surface: 21 24 48;
+  --surface-2: 29 33 64;
+  --surface-3: 40 45 84;
+  --border: 47 53 96;
+  --border-strong: 72 80 138;
+  --fg: 240 242 255;
+  --fg-muted: 184 189 224;
+  --fg-subtle: 148 154 196;
+
+  --primary: 88 80 236;
+  --primary-hover: 108 100 245;
+  --primary-fg: 255 255 255;
+  --primary-soft: 37 42 92;
+  --primary-soft-fg: 208 216 255;
+
+  --accent-violet: 167 139 250;
+  --accent-violet-strong: 196 181 253;
+  --accent-violet-soft: 46 34 86;
+
+  --accent-coral: 255 128 102;
+  --accent-coral-strong: 255 168 148;
+  --accent-coral-soft: 74 31 35;
+
+  --accent-lime: 163 230 53;
+  --accent-lime-strong: 190 242 100;
+  --accent-lime-soft: 34 58 29;
+
+  --accent-sky: 56 189 248;
+  --accent-sky-strong: 125 211 252;
+  --accent-sky-soft: 20 52 78;
+
+  --success: 74 222 128;
+  --success-soft: 20 58 44;
+  --danger: 248 113 113;
+  --danger-soft: 72 28 38;
+  --warning: 251 191 36;
+  --warning-soft: 68 50 22;
+  --info: 96 165 250;
+  --info-soft: 25 46 84;
+
+  --hl-yellow: rgba(251, 191, 36, 0.30);
+  --hl-green: rgba(74, 222, 128, 0.28);
+  --overlay: rgba(6, 8, 20, 0.72);
+
+  --grad-brand: linear-gradient(135deg, rgb(88 80 236), rgb(147 51 234));
+  --grad-brand-wide: linear-gradient(120deg, rgb(88 80 236), rgb(147 51 234), rgb(14 165 233));
+  --grad-warm: linear-gradient(135deg, rgb(234 88 12), rgb(225 29 72));
+  --grad-fresh: linear-gradient(135deg, rgb(2 132 199), rgb(88 80 236));
+  --grad-lime: linear-gradient(135deg, rgb(77 124 15), rgb(2 132 199));
+  --grad-mesh:
+    radial-gradient(58% 48% at 14% 0%, rgb(139 92 246 / 0.24), transparent 72%),
+    radial-gradient(50% 44% at 88% 8%, rgb(56 189 248 / 0.18), transparent 72%),
+    radial-gradient(45% 40% at 55% 100%, rgb(249 92 66 / 0.12), transparent 70%);
+
+  --shadow-color: 4 6 18;
+  --shadow-brand: 0 10px 28px -10px rgb(129 140 248 / 0.45), 0 4px 12px -4px rgb(168 85 247 / 0.30);
+  --shadow-brand-lg: 0 18px 42px -12px rgb(129 140 248 / 0.55), 0 6px 18px -6px rgb(168 85 247 / 0.35);
+  --shadow-coral: 0 10px 28px -10px rgb(255 128 102 / 0.42);
+  --shadow-sky: 0 10px 28px -10px rgb(56 189 248 / 0.42);
 }
 
 html,
@@ -101,7 +181,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+  transition: background-color 0.28s var(--ease-spring), color 0.28s var(--ease-spring);
 }
 
 /* Default 16px floor prevents iOS Safari auto-zoom without forcing !important on compact controls */
@@ -122,7 +202,7 @@ textarea {
   outline-offset: 2px;
 }
 
-/* Editorial long-form English reading typography */
+/* Editorial long-form English reading typography (kept calm and pure for eye comfort) */
 .reading-prose {
   font-family: var(--font-reading);
   line-height: 1.8;
@@ -146,7 +226,7 @@ textarea {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Restrained editorial scrollbar */
+/* Restrained scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -160,17 +240,267 @@ textarea {
   transition: background-color 0.15s ease-out;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--border-strong));
+  background: rgb(var(--primary) / 0.65);
+}
+
+/* ==================== Vivid Visual & Motion Primitives ==================== */
+
+/* Animated gradient text */
+.text-brand-gradient {
+  background-image: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Interactive card gradient border ring on hover */
+.card-vivid-hover {
+  position: relative;
+  transition: transform var(--dur-base) var(--ease-spring),
+    box-shadow var(--dur-base) var(--ease-spring),
+    border-color var(--dur-base) var(--ease-spring);
+}
+.card-vivid-hover::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--grad-brand-wide);
+  background-size: 200% 200%;
+  -webkit-mask: linear-gradient(rgb(255 255 255) 0 0) content-box, linear-gradient(rgb(255 255 255) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) ease-out;
+}
+.card-vivid-hover:hover::before {
+  opacity: 1;
+}
+.card-vivid-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-brand);
+}
+
+/* Primary button sheen sweep */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.24) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+  transition: transform 0.65s var(--ease-spring);
+}
+.btn-sheen:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+
+/* Button click ripple span */
+.enway-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  transform: scale(0);
+  background: currentColor;
+  opacity: 0.22;
+  pointer-events: none;
+  animation: enway-ripple-burst 520ms var(--ease-spring) forwards;
+}
+
+@keyframes enway-ripple-burst {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Staggered list item entrance driven by CSS var --i */
+.stagger-item {
+  opacity: 0;
+  animation: enway-stagger-in var(--dur-enter) var(--ease-spring) forwards;
+  animation-delay: calc(min(var(--i, 0), 12) * 45ms);
+}
+
+@keyframes enway-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Skeleton shimmer surface */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: rgb(var(--surface-3) / 0.72);
+}
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(var(--surface) / 0.65) 48%,
+    transparent 100%
+  );
+  animation: enway-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes enway-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Decorative floating orbs (pure soft radial gradients — zero filter blur box clipping, GPU-friendly, full motion only) */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0.45;
+  will-change: transform;
+}
+.dark .orb {
+  opacity: 0.32;
+}
+.orb-indigo {
+  background: radial-gradient(
+    circle at center,
+    rgb(var(--primary) / 0.48) 0%,
+    rgb(var(--accent-violet) / 0.22) 36%,
+    rgb(var(--accent-violet) / 0.05) 56%,
+    transparent 70%
+  );
+}
+.orb-sky {
+  background: radial-gradient(
+    circle at center,
+    rgb(var(--accent-sky) / 0.44) 0%,
+    rgb(var(--primary) / 0.18) 36%,
+    rgb(var(--accent-sky) / 0.04) 56%,
+    transparent 70%
+  );
+}
+.orb-coral {
+  background: radial-gradient(
+    circle at center,
+    rgb(var(--accent-coral) / 0.40) 0%,
+    rgb(var(--accent-violet) / 0.14) 36%,
+    rgb(var(--accent-coral) / 0.03) 56%,
+    transparent 70%
+  );
+}
+
+/* Progress bar inner shine */
+.progress-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.progress-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  transform: translateX(-100%);
+  animation: enway-shimmer 2.4s ease-in-out infinite;
+}
+
+/* Mistake / Vocab row exit animation */
+.row-exiting {
+  animation: enway-row-out 300ms var(--ease-spring) forwards;
+  pointer-events: none;
+}
+
+@keyframes enway-row-out {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    max-height: 500px;
+  }
+  55% {
+    opacity: 0;
+    transform: translateX(28px) scale(0.96);
+    max-height: 500px;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(36px) scale(0.95);
+    max-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-width: 0;
+    overflow: hidden;
+  }
+}
+
+/* View Transition API circular theme reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: enway-theme-reveal 480ms var(--ease-spring) both;
+}
+@keyframes enway-theme-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-x, 90%) var(--theme-y, 32px));
+  }
+  to {
+    clip-path: circle(150vmax at var(--theme-x, 90%) var(--theme-y, 32px));
+  }
+}
+
+/* ==================== 3-Level Motion Control & Reduced Motion ==================== */
+
+[data-motion="lite"] .decor-loop,
+[data-motion="off"] .decor-loop {
+  display: none !important;
+}
+[data-motion="lite"] .progress-shimmer::after,
+[data-motion="off"] .progress-shimmer::after {
+  animation: none !important;
+}
+
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+[data-motion="off"] .stagger-item {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-ping,
-  .animate-pulse {
+  :root:not([data-motion="full"]):not([data-motion="lite"]) .decor-loop {
+    display: none !important;
+  }
+  :root:not([data-motion="full"]):not([data-motion="lite"]) .animate-ping,
+  :root:not([data-motion="full"]):not([data-motion="lite"]) .animate-pulse {
     animation: none !important;
   }
-  *,
-  *::before,
-  *::after {
+  :root:not([data-motion="full"]):not([data-motion="lite"]) *,
+  :root:not([data-motion="full"]):not([data-motion="lite"]) *::before,
+  :root:not([data-motion="full"]):not([data-motion="lite"]) *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
@@ -183,7 +513,9 @@ textarea {
   footer,
   button,
   .no-print,
-  .action-toolbar {
+  .action-toolbar,
+  .decor-loop,
+  .orb {
     display: none !important;
   }
 
@@ -230,7 +562,7 @@ body.enway-zen-mode main {
 
 /* 3D Flashcard Studio Transform Utilities */
 .perspective-1000 {
-  perspective: 1000px;
+  perspective: 1100px;
 }
 .transform-style-3d {
   transform-style: preserve-3d;

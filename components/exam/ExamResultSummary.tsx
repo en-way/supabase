@@ -1,5 +1,6 @@
 "use client";
 
+import type React from "react";
 import Link from "next/link";
 import type { ExamRecord, QuestionRecord } from "@/types/exam";
 import type { ExamResult } from "@/lib/storage";
@@ -7,7 +8,10 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import { ArrowLeft, BookOpenCheck, Clock, RotateCcw } from "lucide-react";
+import { CountUp } from "@/components/motion/CountUp";
+import { RingProgress } from "@/components/motion/RingProgress";
+import { ConfettiBurst } from "@/components/motion/ConfettiBurst";
+import { ArrowLeft, Award, BookOpenCheck, Clock, RotateCcw, Sparkles, AlertTriangle } from "lucide-react";
 
 interface ExamResultSummaryProps {
   exam: ExamRecord;
@@ -27,19 +31,21 @@ interface SectionBreakdown {
   answeredCount: number;
   earnedScore: number;
   maxScore: number;
+  tone: "sky" | "primary" | "coral";
 }
 
 function buildSectionBreakdown(
   questions: QuestionRecord[],
   answers: ExamResult["answers"]
 ): SectionBreakdown[] {
-  const defs = [
-    { key: "cloze", label: "Section I · 完形填空 (1-20)", list: questions.slice(0, 20) },
-    { key: "partA", label: "Section II · Part A 阅读 (21-40)", list: questions.slice(20, 40) },
+  const defs: Array<{ key: string; label: string; list: QuestionRecord[]; tone: "sky" | "primary" | "coral" }> = [
+    { key: "cloze", label: "Section I · 完形填空 (1-20)", list: questions.slice(0, 20), tone: "sky" },
+    { key: "partA", label: "Section II · Part A 阅读 (21-40)", list: questions.slice(20, 40), tone: "primary" },
     {
       key: "partB",
       label: `Section II · Part B 新题型 (41-${questions.length})`,
       list: questions.slice(40),
+      tone: "coral",
     },
   ];
 
@@ -70,6 +76,7 @@ function buildSectionBreakdown(
         answeredCount,
         earnedScore: Math.round(earnedScore * 10) / 10,
         maxScore: Math.round(maxScore * 10) / 10,
+        tone: d.tone,
       };
     });
 }
@@ -86,6 +93,7 @@ export default function ExamResultSummary({
   const answerEntries = Object.values(result.answers || {});
   const correctCount = answerEntries.filter((a) => a?.isCorrect).length;
   const answeredCount = answerEntries.filter((a) => Boolean(a?.userAnswer)).length;
+  const wrongCount = Math.max(0, totalQuestions - correctCount);
   const accuracy =
     totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
   const totalScore = result.totalScore || exam.total_score || 60;
@@ -97,44 +105,70 @@ export default function ExamResultSummary({
   const sections = buildSectionBreakdown(questions, result.answers || {});
   const mins = Math.floor(result.durationSeconds / 60);
   const secs = result.durationSeconds % 60;
+  const hasDecimalScore = Math.abs(result.score - Math.round(result.score)) > 0.01;
+  const celebrationKey = `${exam.id}:${result.submittedAt}:${result.score}`;
 
   if (standalone) {
     return (
-      <div className="max-w-3xl mx-auto py-4 sm:py-8 animate-in fade-in zoom-in-95 duration-200 no-print">
-        <Card className="p-6 sm:p-8 space-y-6">
+      <div className="max-w-3xl mx-auto py-4 sm:py-8 animate-fade-up no-print">
+        <ConfettiBurst active={result.isPassed} celebrationKey={celebrationKey} />
+        <Card
+          accent={result.isPassed ? "lime" : "coral"}
+          className="p-6 sm:p-8 space-y-6 bg-mesh shadow-brand"
+        >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-6 border-b border-border">
-            <div className="flex items-center gap-4 sm:gap-5">
-              <div
-                className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex flex-col items-center justify-center border shrink-0 font-mono tabular-nums ${
-                  result.isPassed
-                    ? "bg-success-soft border-success/40 text-success"
-                    : "bg-danger-soft border-danger/40 text-danger"
-                }`}
+            <div className="flex items-center gap-4 sm:gap-6">
+              <RingProgress
+                value={result.score}
+                max={totalScore}
+                size={104}
+                strokeWidth={9}
+                tone={result.isPassed ? "success" : "coral"}
               >
-                <span className="text-3xl sm:text-4xl font-black leading-none">
-                  {result.score}
-                </span>
-                <span className="text-[11px] font-semibold mt-1 opacity-80">
+                <CountUp
+                  value={result.score}
+                  decimals={hasDecimalScore ? 1 : 0}
+                  className={`text-2xl sm:text-3xl font-black leading-none ${
+                    result.isPassed ? "text-success" : "text-danger"
+                  }`}
+                />
+                <span className="text-[11px] font-semibold text-fg-subtle mt-1">
                   / {totalScore} 分
                 </span>
-              </div>
+              </RingProgress>
 
-              <div className="space-y-1.5 min-w-0">
+              <div className="space-y-2 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge tone={result.isPassed ? "success" : "danger"}>
-                    {result.isPassed ? "达到合格线" : "未达合格基准分（需重点攻关）"}
+                  <Badge
+                    tone={result.isPassed ? "success" : "danger"}
+                    className="animate-badge-bounce shadow-1"
+                  >
+                    {result.isPassed ? (
+                      <Award className="w-3.5 h-3.5" />
+                    ) : (
+                      <AlertTriangle className="w-3.5 h-3.5" />
+                    )}
+                    <span>
+                      {result.isPassed ? "恭喜达到合格线" : "未达合格基准分（需重点攻关）"}
+                    </span>
                   </Badge>
+                  {result.isPassed && accuracy >= 80 && (
+                    <Badge tone="brand" className="animate-badge-bounce">
+                      <Sparkles className="w-3 h-3" />
+                      <span>高分突破</span>
+                    </Badge>
+                  )}
                   <span className="text-xs text-fg-subtle font-mono tabular-nums">
                     及格线：{passScore} 分
                   </span>
                 </div>
-                <h2 className="text-lg sm:text-xl font-bold text-fg leading-snug">
+                <h2 className="text-lg sm:text-xl font-extrabold text-fg leading-snug">
                   {result.examTitle} · 全真模考成绩报告
                 </h2>
                 <p className="text-xs text-fg-muted flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-fg-subtle shrink-0" />
+                  <Clock className="w-3.5 h-3.5 text-primary shrink-0" />
                   <span>
-                    答题用时：{mins} 分 {secs} 秒 · 错题与未答题目已自动归入“智能错题集”
+                    答题用时：{mins} 分 {secs} 秒 · 错题与未答题目已自动归入「智能错题集」
                   </span>
                 </p>
               </div>
@@ -143,24 +177,29 @@ export default function ExamResultSummary({
 
           {/* Core Metrics */}
           <div className="grid grid-cols-3 gap-3">
-            <div className="p-3.5 rounded-xl bg-surface-2 border border-border text-center">
-              <span className="text-[11px] text-fg-subtle block">全卷正确率</span>
-              <span className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-primary mt-0.5 block">
-                {accuracy}%
+            <Card accent="brand" className="p-3.5 text-center stagger-item" style={{ "--i": 0 } as React.CSSProperties}>
+              <span className="text-[11px] text-fg-subtle block font-medium">全卷正确率</span>
+              <CountUp
+                value={accuracy}
+                suffix="%"
+                className="text-xl sm:text-2xl font-extrabold text-brand-gradient mt-0.5 block"
+              />
+            </Card>
+            <Card accent="sky" className="p-3.5 text-center stagger-item" style={{ "--i": 1 } as React.CSSProperties}>
+              <span className="text-[11px] text-fg-subtle block font-medium">答对 / 总题数</span>
+              <span className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-fg mt-0.5 block">
+                <CountUp value={correctCount} /> / {totalQuestions}
               </span>
-            </div>
-            <div className="p-3.5 rounded-xl bg-surface-2 border border-border text-center">
-              <span className="text-[11px] text-fg-subtle block">答对 / 总题数</span>
-              <span className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-fg mt-0.5 block">
-                {correctCount} / {totalQuestions}
+            </Card>
+            <Card accent="coral" className="p-3.5 text-center stagger-item" style={{ "--i": 2 } as React.CSSProperties}>
+              <span className="text-[11px] text-fg-subtle block font-medium">错题归集</span>
+              <span className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-accent-coral-strong mt-0.5 block">
+                <CountUp value={wrongCount} /> 题
               </span>
-            </div>
-            <div className="p-3.5 rounded-xl bg-surface-2 border border-border text-center">
-              <span className="text-[11px] text-fg-subtle block">已作答 / 未答</span>
-              <span className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-fg mt-0.5 block">
-                {answeredCount} / {Math.max(0, totalQuestions - answeredCount)}
+              <span className="text-[10px] text-fg-subtle block">
+                已答 {answeredCount} / 未答 {Math.max(0, totalQuestions - answeredCount)}
               </span>
-            </div>
+            </Card>
           </div>
 
           {/* Per-Section Score Breakdown */}
@@ -174,13 +213,14 @@ export default function ExamResultSummary({
                   sections.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"
                 }`}
               >
-                {sections.map((sec) => {
+                {sections.map((sec, idx) => {
                   const pct =
                     sec.maxScore > 0 ? Math.round((sec.earnedScore / sec.maxScore) * 100) : 0;
                   return (
                     <div
                       key={sec.key}
-                      className="p-4 rounded-xl bg-surface-2/80 border border-border space-y-2.5"
+                      style={{ "--i": idx + 2 } as React.CSSProperties}
+                      className="stagger-item p-4 rounded-xl bg-surface border border-border shadow-1 space-y-2.5"
                     >
                       <div className="text-xs font-bold text-fg leading-snug">{sec.label}</div>
                       <div className="flex items-baseline justify-between font-mono tabular-nums">
@@ -194,7 +234,7 @@ export default function ExamResultSummary({
                           对 {sec.correctCount}/{sec.totalCount} 题
                         </span>
                       </div>
-                      <ProgressBar value={pct} max={100} tone="primary" />
+                      <ProgressBar value={pct} max={100} tone={sec.tone} />
                     </div>
                   );
                 })}
@@ -218,7 +258,7 @@ export default function ExamResultSummary({
             )}
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 min-h-11 sm:min-h-10 rounded-md border border-border bg-surface hover:bg-surface-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-fg-muted hover:text-fg transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-11 sm:min-h-10 rounded-md border border-border bg-surface hover:bg-surface-2 hover:border-primary/40 px-5 py-2.5 text-xs sm:text-sm font-semibold text-fg-muted hover:text-fg transition-all duration-200"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>返回真题大厅</span>
@@ -230,21 +270,30 @@ export default function ExamResultSummary({
   }
 
   return (
-    <Card className="p-5 sm:p-7 space-y-4 animate-in fade-in zoom-in-95 duration-200 no-print">
+    <Card
+      accent={result.isPassed ? "lime" : "coral"}
+      className="p-5 sm:p-7 space-y-4 animate-fade-up bg-mesh no-print"
+    >
       <div className="flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-4 sm:gap-5">
-          <div
-            className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl font-black font-mono tabular-nums border shrink-0 ${
-              result.isPassed
-                ? "bg-success-soft border-success/40 text-success"
-                : "bg-danger-soft border-danger/40 text-danger"
-            }`}
+          <RingProgress
+            value={result.score}
+            max={totalScore}
+            size={84}
+            strokeWidth={7}
+            tone={result.isPassed ? "success" : "coral"}
           >
-            {result.score}
-          </div>
+            <CountUp
+              value={result.score}
+              decimals={hasDecimalScore ? 1 : 0}
+              className={`text-xl sm:text-2xl font-black leading-none ${
+                result.isPassed ? "text-success" : "text-danger"
+              }`}
+            />
+          </RingProgress>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone={result.isPassed ? "success" : "danger"}>
+              <Badge tone={result.isPassed ? "success" : "danger"} className="animate-badge-bounce">
                 {result.isPassed ? "达到合格线" : "未达合格基准分（需重点攻关）"}
               </Badge>
               <span className="text-xs text-fg-subtle font-mono tabular-nums">
@@ -255,24 +304,26 @@ export default function ExamResultSummary({
               {result.examTitle} 测评报告
             </h3>
             <p className="text-xs text-fg-muted mt-1">
-              答题耗时：{mins} 分 {secs} 秒 · 做错小题已自动归入“智能错题集”
+              答题耗时：{mins} 分 {secs} 秒 · 做错小题已自动归入「智能错题集」
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-4 bg-surface-2 px-4 py-3.5 rounded-xl border border-border shrink-0">
+        <div className="flex items-center gap-4 bg-surface/90 px-4 py-3.5 rounded-xl border border-border shadow-1 shrink-0">
           <div className="text-center px-2 sm:px-3">
             <span className="text-[11px] text-fg-subtle block">答对题数</span>
             <span className="text-lg sm:text-xl font-bold font-mono tabular-nums text-fg">
-              {correctCount} / {totalQuestions}
+              <CountUp value={correctCount} /> / {totalQuestions}
             </span>
           </div>
           <div className="h-8 w-px bg-border" />
           <div className="text-center px-2 sm:px-3">
             <span className="text-[11px] text-fg-subtle block">得分率</span>
-            <span className="text-lg sm:text-xl font-bold font-mono tabular-nums text-primary">
-              {accuracy}%
-            </span>
+            <CountUp
+              value={accuracy}
+              suffix="%"
+              className="text-lg sm:text-xl font-extrabold text-brand-gradient"
+            />
           </div>
         </div>
       </div>
@@ -286,7 +337,7 @@ export default function ExamResultSummary({
           {sections.map((sec) => (
             <div
               key={sec.key}
-              className="px-3.5 py-2.5 rounded-xl bg-surface-2/70 border border-border flex items-center justify-between gap-2 text-xs"
+              className="px-3.5 py-2.5 rounded-xl bg-surface/85 border border-border flex items-center justify-between gap-2 text-xs"
             >
               <span className="font-semibold text-fg-muted truncate">{sec.label}</span>
               <span className="font-mono tabular-nums font-bold text-fg shrink-0">

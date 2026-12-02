@@ -135,28 +135,32 @@ export default function AnnouncementBanner({ externalData }: AnnouncementBannerP
 
   const themeStyles = {
     info: {
-      wrapper: "bg-info-soft border-b border-info/20 text-info",
-      icon: <Info className="w-3.5 h-3.5 text-info shrink-0" />,
-      btn: "bg-info text-primary-fg hover:opacity-90",
-      closeBtn: "text-info/70 hover:text-info hover:bg-surface/40",
+      wrapper: "bg-brand text-primary-fg border-b border-primary-fg/15",
+      icon: <Info className="w-3.5 h-3.5 text-primary-fg shrink-0" />,
+      text: "text-primary-fg",
+      btn: "bg-surface text-primary-soft-fg hover:opacity-95 shadow-1",
+      closeBtn: "text-primary-fg/80 hover:text-primary-fg hover:bg-surface/15",
     },
     warning: {
-      wrapper: "bg-warning-soft border-b border-warning/20 text-warning",
-      icon: <AlertTriangle className="w-3.5 h-3.5 text-warning shrink-0" />,
-      btn: "bg-warning text-primary-fg hover:opacity-90",
-      closeBtn: "text-warning/70 hover:text-warning hover:bg-surface/40",
+      wrapper: "bg-warm text-primary-fg border-b border-primary-fg/15",
+      icon: <AlertTriangle className="w-3.5 h-3.5 text-primary-fg shrink-0" />,
+      text: "text-primary-fg",
+      btn: "bg-surface text-accent-coral-strong hover:opacity-95 shadow-1",
+      closeBtn: "text-primary-fg/80 hover:text-primary-fg hover:bg-surface/15",
     },
     alert: {
-      wrapper: "bg-danger-soft border-b border-danger/20 text-danger",
-      icon: <AlertCircle className="w-3.5 h-3.5 text-danger shrink-0" />,
-      btn: "bg-danger text-primary-fg hover:opacity-90",
-      closeBtn: "text-danger/70 hover:text-danger hover:bg-surface/40",
+      wrapper: "bg-danger text-primary-fg border-b border-primary-fg/15",
+      icon: <AlertCircle className="w-3.5 h-3.5 text-primary-fg shrink-0" />,
+      text: "text-primary-fg",
+      btn: "bg-surface text-danger hover:opacity-95 shadow-1",
+      closeBtn: "text-primary-fg/80 hover:text-primary-fg hover:bg-surface/15",
     },
   }[announcement.type] || {
-    wrapper: "bg-info-soft border-b border-info/20 text-info",
-    icon: <Info className="w-3.5 h-3.5 text-info shrink-0" />,
-    btn: "bg-info text-primary-fg hover:opacity-90",
-    closeBtn: "text-info/70 hover:text-info hover:bg-surface/40",
+    wrapper: "bg-brand text-primary-fg border-b border-primary-fg/15",
+    icon: <Info className="w-3.5 h-3.5 text-primary-fg shrink-0" />,
+    text: "text-primary-fg",
+    btn: "bg-surface text-primary hover:opacity-95 shadow-1",
+    closeBtn: "text-primary-fg/80 hover:text-primary-fg hover:bg-surface/15",
   };
 
   const safeLinkHref = getSafeAnnouncementHref(announcement.linkUrl);
@@ -164,14 +168,14 @@ export default function AnnouncementBanner({ externalData }: AnnouncementBannerP
 
   return (
     <div
-      className={`w-full text-xs transition-colors duration-150 relative z-nav ${themeStyles.wrapper} no-print`}
+      className={`w-full text-xs animate-fade-down relative z-nav ${themeStyles.wrapper} no-print`}
       role="alert"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 flex-1 min-w-0">
           <div className="flex items-center shrink-0">{themeStyles.icon}</div>
 
-          <p className="font-medium text-xs leading-relaxed truncate select-text text-fg">
+          <p className={`font-semibold text-xs leading-relaxed truncate select-text ${themeStyles.text}`}>
             {announcement.text}
           </p>
 

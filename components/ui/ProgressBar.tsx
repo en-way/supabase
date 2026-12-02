@@ -3,21 +3,25 @@ import React from "react";
 export interface ProgressBarProps {
   value: number;
   max?: number;
-  tone?: "primary" | "success" | "warning" | "danger";
+  tone?: "primary" | "success" | "warning" | "danger" | "sky" | "coral";
+  shimmer?: boolean;
   className?: string;
 }
 
 const TONE_FILL: Record<NonNullable<ProgressBarProps["tone"]>, string> = {
-  primary: "bg-primary",
-  success: "bg-success",
-  warning: "bg-warning",
+  primary: "bg-brand",
+  success: "bg-lime",
+  warning: "bg-warm",
   danger: "bg-danger",
+  sky: "bg-fresh",
+  coral: "bg-warm",
 };
 
 export function ProgressBar({
   value,
   max = 100,
   tone = "primary",
+  shimmer = true,
   className = "",
 }: ProgressBarProps) {
   const safeMax = max > 0 ? max : 100;
@@ -32,7 +36,9 @@ export function ProgressBar({
       className={`w-full h-2 rounded-full bg-surface-3 overflow-hidden ${className}`}
     >
       <div
-        className={`h-full rounded-full transition-all duration-200 ease-out ${TONE_FILL[tone]}`}
+        className={`h-full rounded-full origin-left animate-progress-grow transition-all duration-500 ease-spring ${TONE_FILL[tone]} ${
+          shimmer && pct > 0 ? "progress-shimmer" : ""
+        }`}
         style={{ width: `${pct}%` }}
       />
     </div>

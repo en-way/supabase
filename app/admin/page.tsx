@@ -614,8 +614,8 @@ export default function AdminPage() {
   if (currentRole === null) {
     return (
       <div className="py-20 text-center">
-        <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-        <p className="text-slate-500 font-medium text-sm">正在验证管理权限...</p>
+        <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+        <p className="text-fg-muted font-medium text-sm">正在验证管理权限...</p>
       </div>
     );
   }
@@ -687,18 +687,19 @@ export default function AdminPage() {
       )}
 
       {/* Admin Header */}
-      <div className="bg-surface p-6 sm:p-7 rounded-2xl border border-border shadow-1 flex flex-col lg:flex-row lg:items-center justify-between gap-5 transition-colors duration-200">
+      <div className="relative overflow-hidden bg-surface bg-mesh p-6 sm:p-7 rounded-2xl border border-border shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-5 transition-colors duration-200">
+        <div aria-hidden="true" className="absolute top-0 inset-x-0 h-[3px] bg-brand-wide" />
         <div className="flex items-center gap-4">
-          <div className="w-11 h-11 rounded-xl bg-primary-soft border border-primary/25 flex items-center justify-center shrink-0">
-            <Shield className="w-5 h-5 text-primary" />
+          <div className="w-12 h-12 rounded-xl bg-brand text-primary-fg shadow-brand flex items-center justify-center shrink-0">
+            <Shield className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-surface-2 text-primary border border-border">
+              <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold bg-primary-soft text-primary-soft-fg border border-primary/25">
                 {isSuperAdmin ? "超级管理中心" : "普通管理员工作台"}
               </span>
             </div>
-            <h1 className="text-xl font-bold tracking-tight mt-1 text-fg">
+            <h1 className="text-xl font-extrabold tracking-tight mt-1 text-fg">
               Enway 考务与真题题库控制台
             </h1>
             <p className="text-xs text-fg-muted mt-0.5">
@@ -713,9 +714,9 @@ export default function AdminPage() {
         <div className="flex items-center gap-1 p-1 bg-surface-2 border border-border rounded-xl overflow-x-auto no-scrollbar max-w-full">
           <button
             onClick={() => setActiveTab("exams")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-200 ease-spring ${
               activeTab === "exams"
-                ? "bg-primary text-primary-fg font-bold shadow-1"
+                ? "bg-brand text-primary-fg font-bold shadow-brand"
                 : "text-fg-muted hover:text-fg"
             }`}
           >
@@ -726,15 +727,15 @@ export default function AdminPage() {
             <>
               <button
                 onClick={() => setActiveTab("approvals")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-200 ease-spring flex items-center gap-1.5 ${
                   activeTab === "approvals"
-                    ? "bg-primary text-primary-fg font-bold shadow-1"
+                    ? "bg-brand text-primary-fg font-bold shadow-brand"
                     : "text-fg-muted hover:text-fg"
                 }`}
               >
                 <span>考务审批</span>
                 {totalPendingApprovalsCount > 0 && (
-                  <span className="px-1.5 py-0.5 bg-danger text-white text-[10px] font-bold rounded-full">
+                  <span className="px-1.5 py-0.5 bg-danger text-primary-fg text-[10px] font-bold rounded-full">
                     {totalPendingApprovalsCount}
                   </span>
                 )}
@@ -742,16 +743,16 @@ export default function AdminPage() {
 
               <button
                 onClick={() => setActiveTab("pwdApprovals")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-200 ease-spring flex items-center gap-1.5 ${
                   activeTab === "pwdApprovals"
-                    ? "bg-primary text-primary-fg font-bold shadow-1"
+                    ? "bg-brand text-primary-fg font-bold shadow-brand"
                     : "text-fg-muted hover:text-fg"
                 }`}
               >
                 <KeyRound className="w-3.5 h-3.5" />
                 <span>密码审批</span>
                 {pendingPasswordRequests.length > 0 && (
-                  <span className="px-1.5 py-0.5 bg-warning text-white text-[10px] font-bold rounded-full">
+                  <span className="px-1.5 py-0.5 bg-warning text-primary-fg text-[10px] font-bold rounded-full">
                     {pendingPasswordRequests.length}
                   </span>
                 )}

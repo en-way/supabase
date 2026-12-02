@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import { X } from "lucide-react";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
+import { useMountTransition } from "@/components/motion/useMountTransition";
 
 export interface ModalProps {
   open: boolean;
@@ -25,6 +26,7 @@ export function Modal({
   children,
   footer,
 }: ModalProps) {
+  const { mounted, exiting } = useMountTransition(open, 190);
   useBodyScrollLock(open);
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export function Modal({
     return () => window.removeEventListener("keydown", handleKey);
   }, [open, disableClose, onClose]);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   return (
     <div
@@ -45,14 +47,19 @@ export function Modal({
       aria-modal="true"
     >
       <div
-        className="fixed inset-0 z-backdrop bg-overlay backdrop-blur-sm animate-in fade-in duration-150"
+        className={`fixed inset-0 z-backdrop bg-overlay backdrop-blur-sm transition-opacity duration-200 ${
+          exiting ? "opacity-0" : "opacity-100 animate-fade-only"
+        }`}
         onClick={() => {
           if (!disableClose) onClose();
         }}
       />
       <div
-        className={`relative z-modal w-full ${maxWidthClass} rounded-xl bg-surface text-fg border border-border shadow-pop overflow-hidden animate-in fade-in zoom-in-95 duration-150`}
+        className={`relative z-modal w-full ${maxWidthClass} rounded-xl bg-surface text-fg border border-border shadow-pop overflow-hidden ${
+          exiting ? "animate-modal-out" : "animate-modal-in"
+        }`}
       >
+        <div aria-hidden="true" className="h-[3px] w-full bg-brand-wide" />
         {(title || !disableClose) && (
           <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-border">
             <div className="min-w-0">
@@ -64,7 +71,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="关闭"
-                className="p-1.5 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-colors"
+                className="p-1.5 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-all duration-150 active:scale-90"
               >
                 <X className="w-4 h-4" />
               </button>
