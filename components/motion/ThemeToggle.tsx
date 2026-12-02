@@ -4,19 +4,16 @@ import React from "react";
 import { Moon, Sun } from "lucide-react";
 import { getActiveMotionLevel } from "@/lib/motionPref";
 
-export function toggleThemeWithTransition(
-  nextIsDark: boolean,
-  applyDom: (isDark: boolean) => void,
+export function runViewTransition(
+  applyDom: () => void,
   originEvent?: React.MouseEvent<HTMLElement>
 ): void {
-  const runDomChange = () => applyDom(nextIsDark);
-
   if (
     typeof document === "undefined" ||
     getActiveMotionLevel() === "off" ||
     !("startViewTransition" in document)
   ) {
-    runDomChange();
+    applyDom();
     return;
   }
 
@@ -30,10 +27,18 @@ export function toggleThemeWithTransition(
       document as Document & {
         startViewTransition: (cb: () => void) => { finished: Promise<void> };
       }
-    ).startViewTransition(runDomChange);
+    ).startViewTransition(applyDom);
   } catch {
-    runDomChange();
+    applyDom();
   }
+}
+
+export function toggleThemeWithTransition(
+  nextIsDark: boolean,
+  applyDom: (isDark: boolean) => void,
+  originEvent?: React.MouseEvent<HTMLElement>
+): void {
+  runViewTransition(() => applyDom(nextIsDark), originEvent);
 }
 
 export function ThemeToggleButton({
@@ -49,9 +54,9 @@ export function ThemeToggleButton({
     <button
       type="button"
       onClick={onToggle}
-      title={isDark ? "切换为活力暖白浅色模式" : "切换为深邃靛蓝暗色模式"}
-      aria-label={isDark ? "切换为活力暖白浅色模式" : "切换为深邃靛蓝暗色模式"}
-      className={`group relative p-2 rounded-md border border-border bg-surface text-fg-muted hover:text-fg hover:border-primary/40 hover:bg-surface-2 shadow-1 active:scale-[0.94] transition-all duration-200 ease-spring ${className}`}
+      title={isDark ? "切换为暖白浅色模式" : "切换为深邃暗色模式"}
+      aria-label={isDark ? "切换为暖白浅色模式" : "切换为深邃暗色模式"}
+      className={`group relative p-2 rounded-md border border-border bg-surface text-fg-muted hover:text-fg hover:border-primary/40 hover:bg-surface-2 shadow-1 active:scale-[0.94] transition-[transform,background-color,border-color,color] duration-200 ease-spring ${className}`}
     >
       {isDark ? (
         <Sun className="w-4 h-4 text-warning transition-transform duration-300 ease-bounce-subtle group-hover:rotate-45" />

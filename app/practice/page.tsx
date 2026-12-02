@@ -1,10 +1,11 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useMemo } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { usePracticeSession } from "@/hooks/usePracticeSession";
+import { useQuestionSwipe } from "@/hooks/useQuestionSwipe";
 import { useReaderPrefs } from "@/hooks/useReaderPrefs";
 import SplitPane from "@/components/SplitPane";
 import { PassageReaderPane } from "@/components/reader/PassageReaderPane";
@@ -38,6 +39,7 @@ function PracticeContent() {
     questions,
     loading,
     currentIndex,
+    navTransition,
     userAnswers,
     favoriteIds,
     editingNotes,
@@ -53,8 +55,6 @@ function PracticeContent() {
     showShortcutsModal,
     setShowShortcutsModal,
     passageContainerRef,
-    handleTouchStart,
-    handleTouchEnd,
     navigateTo,
     handleJumpToQuestion,
     handleJumpToFirstUnanswered,
@@ -63,6 +63,54 @@ function PracticeContent() {
     handleToggleFav,
     handleSaveNote,
   } = session;
+
+  const {
+    swipeTargetRef,
+    handleSwipeTouchStart,
+    handleSwipeTouchMove,
+    handleSwipeTouchEnd,
+    handleSwipeTouchCancel,
+  } = useQuestionSwipe({
+    disabled:
+      loading ||
+      showAnswerSheet ||
+      showPassageSheet ||
+      showShortcutsModal ||
+      practiceMobileTab !== "question",
+    canGoPrev: currentIndex > 0,
+    canGoNext: currentIndex < questions.length - 1,
+    onPrev: () => navigateTo(currentIndex - 1),
+    onNext: () => navigateTo(currentIndex + 1),
+  });
+
+  const { totalQuestions, answeredCount, currentScore, accuracy, progressPercent } =
+    useMemo(() => {
+      const total = questions.length;
+      let aCount = 0;
+      let cCount = 0;
+      let score = 0;
+      questions.forEach((q) => {
+        const ans = userAnswers[q.id];
+        if (ans) {
+          aCount++;
+          if (ans === q.correct_answer) {
+            cCount++;
+            const qPts =
+              q.points !== undefined && q.points !== null ? Number(q.points) : 2.0;
+            score += qPts;
+          }
+        }
+      });
+      const roundedScore = Math.round(score * 10) / 10;
+      return {
+        totalQuestions: total,
+        answeredCount: aCount,
+        correctCount: cCount,
+        currentScore: roundedScore,
+        accuracy: aCount > 0 ? Math.round((cCount / aCount) * 100) : 0,
+        progressPercent: total > 0 ? Math.round((aCount / total) * 100) : 0,
+      };
+    }, [questions, userAnswers]);
 
   if (!examId) {
     return (
@@ -107,27 +155,12 @@ function PracticeContent() {
     ? passages.find((p) => p.id === currentQ.passage_id) || passages[0] || null
     : passages[0] || null;
 
-  const totalQuestions = questions.length;
-  let answeredCount = 0;
-  let correctCount = 0;
-  let currentScore = 0;
-  questions.forEach((q) => {
-    const ans = userAnswers[q.id];
-    if (ans) {
-      answeredCount++;
-      if (ans === q.correct_answer) {
-        correctCount++;
-        const qPts =
-          q.points !== undefined && q.points !== null ? Number(q.points) : 2.0;
-        currentScore += qPts;
-      }
-    }
-  });
-  currentScore = Math.round(currentScore * 10) / 10;
-  const accuracy =
-    answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
-  const progressPercent =
-    totalQuestions > 0 ? Math.round((answeredCount / totalQuestions) * 100) : 0;
+  const questionMotionClass =
+    navTransition.dir === "next"
+      ? "animate-q-slide-next"
+      : navTransition.dir === "prev"
+        ? "animate-q-slide-prev"
+        : "";
 
   const cycleFontSize = () => {
     updateFontSize((prev) => (prev < 17 ? 17 : prev < 19 ? 19 : 15));
@@ -155,7 +188,7 @@ function PracticeContent() {
   const rightPane = (
     <div
       className={`${
-        practiceMobileTab === "question" ? "block" : "hidden"
+        practiceMobileTab === "question" ? "block animate-tab-fade-in lg:animate-none" : "hidden"
       } ${
         isZenMode
           ? "lg:flex lg:flex-col lg:justify-between lg:h-[calc(100dvh-5.5rem)]"
@@ -165,22 +198,26 @@ function PracticeContent() {
       <div
         className={
           isZenMode
-            ? "lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-1 space-y-5"
-            : "space-y-5"
+            ? "lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-1 space-y-5 overflow-x-clip"
+            : "space-y-5 overflow-x-clip"
         }
       >
-        <PracticeQuestionCard
-          question={currentQ}
-          index={currentIndex}
-          hasPassage={Boolean(relatedPassage)}
-          selectedAnswer={userAnswers[currentQ.id]}
-          isFavorited={favoriteIds.has(currentQ.id)}
-          noteValue={editingNotes[currentQ.id] || ""}
-          onOpenPassageDrawer={() => setShowPassageSheet(true)}
-          onToggleFavorite={handleToggleFav}
-          onSelectOption={(key) => handleSelectOption(key)}
-          onSaveNote={(noteText) => handleSaveNote(noteText, currentQ.id)}
-        />
+        <div ref={swipeTargetRef} className="touch-pan-y">
+          <div key={`${currentQ.id}-${navTransition.seq}`} className={questionMotionClass}>
+            <PracticeQuestionCard
+              question={currentQ}
+              index={currentIndex}
+              hasPassage={Boolean(relatedPassage)}
+              selectedAnswer={userAnswers[currentQ.id]}
+              isFavorited={favoriteIds.has(currentQ.id)}
+              noteValue={editingNotes[currentQ.id] || ""}
+              onOpenPassageDrawer={() => setShowPassageSheet(true)}
+              onToggleFavorite={handleToggleFav}
+              onSelectOption={(key) => handleSelectOption(key)}
+              onSaveNote={(noteText) => handleSaveNote(noteText, currentQ.id)}
+            />
+          </div>
+        </div>
       </div>
 
       <div
@@ -219,14 +256,18 @@ function PracticeContent() {
   );
 
   const tabPillContent = (
-    <div className="flex items-center bg-surface-2 p-1 rounded-xl border border-border shadow-1">
+    <div className="relative grid grid-cols-2 items-center bg-surface-2 p-1 rounded-xl border border-border shadow-1">
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-lg bg-surface shadow-1 transition-transform duration-250 ease-spring ${
+          practiceMobileTab === "question" ? "translate-x-full" : "translate-x-0"
+        }`}
+      />
       <button
         type="button"
         onClick={() => setPracticeMobileTab("passage")}
-        className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
-          practiceMobileTab === "passage"
-            ? "bg-surface text-primary shadow-1"
-            : "text-fg-muted"
+        className={`relative z-10 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
+          practiceMobileTab === "passage" ? "text-primary" : "text-fg-muted"
         }`}
       >
         <BookOpen className="w-3.5 h-3.5" />
@@ -235,10 +276,8 @@ function PracticeContent() {
       <button
         type="button"
         onClick={() => setPracticeMobileTab("question")}
-        className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
-          practiceMobileTab === "question"
-            ? "bg-surface text-primary shadow-1"
-            : "text-fg-muted"
+        className={`relative z-10 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
+          practiceMobileTab === "question" ? "text-primary" : "text-fg-muted"
         }`}
       >
         <HelpCircle className="w-3.5 h-3.5" />
@@ -253,7 +292,7 @@ function PracticeContent() {
     ? isZenMode
       ? <div className="lg:hidden">{tabPillContent}</div>
       : (
-        <div className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/95 backdrop-blur-md border-b border-border/50 no-print">
+        <div className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/95 backdrop-blur-sm border-b border-border/50 no-print">
           {tabPillContent}
         </div>
       )
@@ -261,14 +300,16 @@ function PracticeContent() {
 
   return (
     <div
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
+      onTouchStart={handleSwipeTouchStart}
+      onTouchMove={handleSwipeTouchMove}
+      onTouchEnd={handleSwipeTouchEnd}
+      onTouchCancel={handleSwipeTouchCancel}
       className={`space-y-6 animate-in fade-in duration-200 pb-6 ${
         isZenMode ? "lg:pb-2" : "lg:pb-0"
       }`}
     >
       {isZenMode ? (
-        <div className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/95 backdrop-blur-md border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print">
+        <div className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/95 backdrop-blur-sm border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print">
           <ZenFloatingBar
             sticky={false}
             modeLabel="专注模式"

@@ -148,6 +148,219 @@
   --shadow-sky: 0 10px 28px -10px rgb(56 189 248 / 0.42);
 }
 
+/* ==================== Multi-Color Theme Palettes (Light + Dark, WCAG AA >= 4.5:1) ==================== */
+
+/* 1. Emerald (翡翠绿) */
+[data-theme-color="emerald"] {
+  --surface-2: 241 249 246;
+  --surface-3: 228 242 236;
+  --border: 214 234 226;
+  --border-strong: 178 214 200;
+  --primary: 5 122 85;
+  --primary-hover: 4 108 78;
+  --primary-fg: 255 255 255;
+  --primary-soft: 229 249 240;
+  --primary-soft-fg: 6 95 70;
+  --grad-brand: linear-gradient(135deg, rgb(5 122 85), rgb(15 118 110));
+  --grad-brand-wide: linear-gradient(120deg, rgb(5 122 85), rgb(15 118 110), rgb(2 132 199));
+  --grad-mesh:
+    radial-gradient(58% 48% at 14% 0%, rgb(16 185 129 / 0.16), transparent 72%),
+    radial-gradient(50% 44% at 88% 8%, rgb(20 184 166 / 0.14), transparent 72%),
+    radial-gradient(45% 40% at 55% 100%, rgb(101 163 13 / 0.09), transparent 70%);
+  --shadow-brand: 0 10px 26px -10px rgb(5 122 85 / 0.40), 0 3px 10px -4px rgb(15 118 110 / 0.24);
+  --shadow-brand-lg: 0 18px 38px -12px rgb(5 122 85 / 0.46), 0 6px 16px -6px rgb(15 118 110 / 0.28);
+}
+
+.dark[data-theme-color="emerald"] {
+  --bg: 10 20 19;
+  --surface: 16 31 28;
+  --surface-2: 22 43 39;
+  --surface-3: 32 58 53;
+  --border: 42 74 68;
+  --border-strong: 64 106 98;
+  --fg: 236 250 245;
+  --fg-muted: 175 210 199;
+  --fg-subtle: 146 186 174;
+  --primary: 5 122 85;
+  --primary-hover: 4 140 98;
+  --primary-fg: 255 255 255;
+  --primary-soft: 18 58 48;
+  --primary-soft-fg: 167 243 208;
+  --grad-brand: linear-gradient(135deg, rgb(5 122 85), rgb(15 118 110));
+  --grad-brand-wide: linear-gradient(120deg, rgb(5 122 85), rgb(15 118 110), rgb(14 165 233));
+  --grad-mesh:
+    radial-gradient(58% 48% at 14% 0%, rgb(16 185 129 / 0.22), transparent 72%),
+    radial-gradient(50% 44% at 88% 8%, rgb(45 212 191 / 0.16), transparent 72%),
+    radial-gradient(45% 40% at 55% 100%, rgb(132 204 22 / 0.11), transparent 70%);
+  --shadow-brand: 0 10px 28px -10px rgb(16 185 129 / 0.42), 0 4px 12px -4px rgb(20 184 166 / 0.28);
+  --shadow-brand-lg: 0 18px 42px -12px rgb(16 185 129 / 0.50), 0 6px 18px -6px rgb(20 184 166 / 0.32);
+}
+
+/* 2. Ocean (晴空蓝) */
+[data-theme-color="ocean"] {
+  --surface-2: 242 246 254;
+  --surface-3: 230 238 252;
+  --border: 216 228 246;
+  --border-strong: 180 202 234;
+  --primary: 29 78 216;
+  --primary-hover: 30 64 175;
+  --primary-fg: 255 255 255;
+  --primary-soft: 232 242 255;
+  --primary-soft-fg: 30 64 175;
+  --grad-brand: linear-gradient(135deg, rgb(29 78 216), rgb(3 105 161));
+  --grad-brand-wide: linear-gradient(120deg, rgb(29 78 216), rgb(3 105 161), rgb(13 148 136));
+  --grad-mesh:
+    radial-gradient(58% 48% at 14% 0%, rgb(59 130 246 / 0.16), transparent 72%),
+    radial-gradient(50% 44% at 88% 8%, rgb(14 165 233 / 0.15), transparent 72%),
+    radial-gradient(45% 40% at 55% 100%, rgb(99 102 241 / 0.09), transparent 70%);
+  --shadow-brand: 0 10px 26px -10px rgb(29 78 216 / 0.42), 0 3px 10px -4px rgb(3 105 161 / 0.24);
+  --shadow-brand-lg: 0 18px 38px -12px rgb(29 78 216 / 0.48), 0 6px 16px -6px rgb(3 105 161 / 0.28);
+}
+
+.dark[data-theme-color="ocean"] {
+  --bg: 10 17 31;
+  --surface: 16 26 46;
+  --surface-2: 23 37 64;
+  --surface-3: 34 52 86;
+  --border: 44 65 104;
+  --border-strong: 68 95 144;
+  --fg: 238 245 255;
+  --fg-muted: 178 197 228;
+  --fg-subtle: 150 174 212;
+  --primary: 37 99 235;
+  --primary-hover: 59 116 242;
+  --primary-fg: 255 255 255;
+  --primary-soft: 24 46 88;
+  --primary-soft-fg: 191 219 254;
+  --grad-brand: linear-gradient(135deg, rgb(37 99 235), rgb(3 105 161));
+  --grad-brand-wide: linear-gradient(120deg, rgb(37 99 235), rgb(3 105 161), rgb(20 184 166));
+  --grad-mesh:
+    radial-gradient(58% 48% at 14% 0%, rgb(59 130 246 / 0.24), transparent 72%),
+    radial-gradient(50% 44% at 88% 8%, rgb(56 189 248 / 0.18), transparent 72%),
+    radial-gradient(45% 40% at 55% 100%, rgb(45 212 191 / 0.11), transparent 70%);
+  --shadow-brand: 0 10px 28px -10px rgb(59 130 246 / 0.44), 0 4px 12px -4px rgb(56 189 248 / 0.28);
+  --shadow-brand-lg: 0 18px 42px -12px rgb(59 130 246 / 0.52), 0 6px 18px -6px rgb(56 189 248 / 0.34);
+}
+
+/* 3. Rose (绯樱红) */
+[data-theme-color="rose"] {
+  --surface-2: 253 243 245;
+  --surface-3: 248 232 236;
+  --border: 240 218 224;
+  --border-strong: 222 186 196;
+  --primary: 190 18 60;
+  --primary-hover: 159 18 57;
+  --primary-fg: 255 255 255;
+  --primary-soft: 255 234 239;
+  --primary-soft-fg: 159 18 57;
+  --grad-brand: linear-gradient(135deg, rgb(190 18 60), rgb(194 65 12));
+  --grad-brand-wide: linear-gradient(120deg, rgb(190 18 60), rgb(219 39 119), rgb(194 65 12));
+  --grad-mesh:
+    radial-gradient(58% 48% at 14% 0%, rgb(244 63 94 / 0.15), transparent 72%),
+    radial-gradient(50% 44% at 88% 8%, rgb(249 115 22 / 0.12), transparent 72%),
+    radial-gradient(45% 40% at 55% 100%, rgb(236 72 153 / 0.08), transparent 70%);
+  --shadow-brand: 0 10px 26px -10px rgb(190 18 60 / 0.40), 0 3px 10px -4px rgb(244 63 94 / 0.24);
+  --shadow-brand-lg: 0 18px 38px -12px rgb(190 18 60 / 0.46), 0 6px 16px -6px rgb(244 63 94 / 0.28);
+}
+
+.dark[data-theme-color="rose"] {
+  --bg: 24 12 18;
+  --surface: 36 18 27;
+  --surface-2: 50 26 38;
+  --surface-3: 68 37 52;
+  --border: 84 48 66;
+  --border-strong: 118 70 94;
+  --fg: 255 241 245;
+  --fg-muted: 224 186 198;
+  --fg-subtle: 200 158 174;
+  --primary: 190 18 60;
+  --primary-hover: 212 28 74;
+  --primary-fg: 255 255 255;
+  --primary-soft: 76 24 42;
+  --primary-soft-fg: 254 205 211;
+  --grad-brand: linear-gradient(135deg, rgb(190 18 60), rgb(194 65 12));
+  --grad-brand-wide: linear-gradient(120deg, rgb(190 18 60), rgb(219 39 119), rgb(194 65 12));
+  --grad-mesh:
+    radial-gradient(58% 48% at 14% 0%, rgb(244 63 94 / 0.22), transparent 72%),
+    radial-gradient(50% 44% at 88% 8%, rgb(251 113 133 / 0.16), transparent 72%),
+    radial-gradient(45% 40% at 55% 100%, rgb(249 115 22 / 0.12), transparent 70%);
+  --shadow-brand: 0 10px 28px -10px rgb(244 63 94 / 0.44), 0 4px 12px -4px rgb(251 113 133 / 0.28);
+  --shadow-brand-lg: 0 18px 42px -12px rgb(244 63 94 / 0.52), 0 6px 18px -6px rgb(251 113 133 / 0.34);
+}
+
+/* 4. Amber (琥珀橙) */
+[data-theme-color="amber"] {
+  --surface-2: 253 247 238;
+  --surface-3: 247 236 220;
+  --border: 238 223 200;
+  --border-strong: 216 193 160;
+  --primary: 180 83 9;
+  --primary-hover: 146 64 14;
+  --primary-fg: 255 255 255;
+  --primary-soft: 254 242 220;
+  --primary-soft-fg: 146 64 14;
+  --grad-brand: linear-gradient(135deg, rgb(180 83 9), rgb(194 65 12));
+  --grad-brand-wide: linear-gradient(120deg, rgb(180 83 9), rgb(194 65 12), rgb(190 18 60));
+  --grad-mesh:
+    radial-gradient(58% 48% at 14% 0%, rgb(245 158 11 / 0.17), transparent 72%),
+    radial-gradient(50% 44% at 88% 8%, rgb(249 115 22 / 0.13), transparent 72%),
+    radial-gradient(45% 40% at 55% 100%, rgb(234 88 12 / 0.08), transparent 70%);
+  --shadow-brand: 0 10px 26px -10px rgb(180 83 9 / 0.40), 0 3px 10px -4px rgb(234 88 12 / 0.24);
+  --shadow-brand-lg: 0 18px 38px -12px rgb(180 83 9 / 0.46), 0 6px 16px -6px rgb(234 88 12 / 0.28);
+}
+
+.dark[data-theme-color="amber"] {
+  --bg: 23 16 11;
+  --surface: 35 24 17;
+  --surface-2: 49 35 25;
+  --surface-3: 66 48 34;
+  --border: 84 62 44;
+  --border-strong: 116 88 64;
+  --fg: 254 246 236;
+  --fg-muted: 224 200 176;
+  --fg-subtle: 200 172 146;
+  --primary: 180 83 9;
+  --primary-hover: 196 96 18;
+  --primary-fg: 255 255 255;
+  --primary-soft: 74 44 18;
+  --primary-soft-fg: 253 230 138;
+  --grad-brand: linear-gradient(135deg, rgb(180 83 9), rgb(194 65 12));
+  --grad-brand-wide: linear-gradient(120deg, rgb(180 83 9), rgb(194 65 12), rgb(225 29 72));
+  --grad-mesh:
+    radial-gradient(58% 48% at 14% 0%, rgb(245 158 11 / 0.22), transparent 72%),
+    radial-gradient(50% 44% at 88% 8%, rgb(249 115 22 / 0.16), transparent 72%),
+    radial-gradient(45% 40% at 55% 100%, rgb(251 146 60 / 0.11), transparent 70%);
+  --shadow-brand: 0 10px 28px -10px rgb(245 158 11 / 0.42), 0 4px 12px -4px rgb(249 115 22 / 0.28);
+  --shadow-brand-lg: 0 18px 42px -12px rgb(245 158 11 / 0.50), 0 6px 18px -6px rgb(249 115 22 / 0.34);
+}
+
+/* Theme Color Picker Swatches (Semantic classes — zero raw hex in TSX) */
+.swatch-violet {
+  background: linear-gradient(135deg, rgb(79 70 229), rgb(124 58 237));
+}
+.swatch-emerald {
+  background: linear-gradient(135deg, rgb(5 122 85), rgb(15 118 110));
+}
+.swatch-ocean {
+  background: linear-gradient(135deg, rgb(29 78 216), rgb(3 105 161));
+}
+.swatch-rose {
+  background: linear-gradient(135deg, rgb(190 18 60), rgb(194 65 12));
+}
+.swatch-amber {
+  background: linear-gradient(135deg, rgb(180 83 9), rgb(194 65 12));
+}
+
+/* Content-visibility isolation for long lists (exam cards, lobby cards, mistakes, vocabulary) */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+.cv-auto-sm {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 150px;
+}
+
 html,
 body {
   -webkit-tap-highlight-color: transparent;
@@ -474,6 +687,17 @@ textarea {
 [data-motion="lite"] .progress-shimmer::after,
 [data-motion="off"] .progress-shimmer::after {
   animation: none !important;
+}
+[data-motion="lite"] .backdrop-blur-sm,
+[data-motion="lite"] .backdrop-blur-md,
+[data-motion="lite"] .backdrop-blur-lg,
+[data-motion="lite"] .backdrop-blur-xl,
+[data-motion="off"] .backdrop-blur-sm,
+[data-motion="off"] .backdrop-blur-md,
+[data-motion="off"] .backdrop-blur-lg,
+[data-motion="off"] .backdrop-blur-xl {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 [data-motion="off"] *,

@@ -76,8 +76,8 @@ export const QuestionOptionList = memo(function QuestionOptionList({
             title={opt.text}
             className={
               isGrid && !isLongGrid
-                ? `min-h-[44px] p-2 sm:p-2.5 rounded-xl border text-left flex items-center gap-2 transition-all duration-200 ease-spring active:scale-[0.97] disabled:cursor-default ${optionCls}`
-                : `w-full min-h-[44px] p-3 sm:p-3.5 rounded-xl border text-left flex items-start gap-3 transition-all duration-200 ease-spring active:scale-[0.985] disabled:cursor-default ${optionCls}`
+                ? `min-h-[44px] p-2 sm:p-2.5 rounded-xl border text-left flex items-center gap-2 transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-spring active:scale-[0.97] disabled:cursor-default ${optionCls}`
+                : `w-full min-h-[44px] p-3 sm:p-3.5 rounded-xl border text-left flex items-start gap-3 transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-spring active:scale-[0.985] disabled:cursor-default ${optionCls}`
             }
           >
             <span

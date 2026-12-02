@@ -1,0 +1,124 @@
+export type ThemeColorId = "violet" | "emerald" | "ocean" | "rose" | "amber";
+
+export interface ThemeColorOption {
+  id: ThemeColorId;
+  label: string;
+  desc: string;
+  swatchClass: string;
+}
+
+export const THEME_COLOR_STORAGE_KEY = "enway_theme_color";
+export const THEME_COLOR_EVENT_NAME = "enway_theme_color_changed";
+
+export const VALID_THEME_COLORS: readonly ThemeColorId[] = [
+  "violet",
+  "emerald",
+  "ocean",
+  "rose",
+  "amber",
+] as const;
+
+export const THEME_COLOR_OPTIONS: readonly ThemeColorOption[] = [
+  {
+    id: "violet",
+    label: "靛紫",
+    desc: "活力紫靛渐变（默认）",
+    swatchClass: "swatch-violet",
+  },
+  {
+    id: "emerald",
+    label: "翡翠绿",
+    desc: "清透护眼森系青绿",
+    swatchClass: "swatch-emerald",
+  },
+  {
+    id: "ocean",
+    label: "晴空蓝",
+    desc: "沉静理性海洋天蓝",
+    swatchClass: "swatch-ocean",
+  },
+  {
+    id: "rose",
+    label: "绯樱红",
+    desc: "明快热忱绯红珊瑚",
+    swatchClass: "swatch-rose",
+  },
+  {
+    id: "amber",
+    label: "琥珀橙",
+    desc: "温暖晨光琥珀暖橘",
+    swatchClass: "swatch-amber",
+  },
+] as const;
+
+export function isValidThemeColor(value: string | null | undefined): value is ThemeColorId {
+  return (
+    value === "violet" ||
+    value === "emerald" ||
+    value === "ocean" ||
+    value === "rose" ||
+    value === "amber"
+  );
+}
+
+export function getSavedThemeColor(): ThemeColorId {
+  if (typeof window === "undefined") return "violet";
+  try {
+    const raw = localStorage.getItem(THEME_COLOR_STORAGE_KEY);
+    if (isValidThemeColor(raw)) return raw;
+  } catch {}
+  return "violet";
+}
+
+export function getActiveThemeColor(): ThemeColorId {
+  if (typeof document !== "undefined") {
+    const attr = document.documentElement.dataset.themeColor;
+    if (isValidThemeColor(attr)) return attr;
+  }
+  return getSavedThemeColor();
+}
+
+export function applyThemeColor(color: ThemeColorId, persist = true): void {
+  if (typeof document !== "undefined") {
+    if (color === "violet") {
+      delete document.documentElement.dataset.themeColor;
+    } else {
+      document.documentElement.dataset.themeColor = color;
+    }
+  }
+  if (persist && typeof window !== "undefined") {
+    try {
+      localStorage.setItem(THEME_COLOR_STORAGE_KEY, color);
+    } catch {}
+  }
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(THEME_COLOR_EVENT_NAME, { detail: { color } }));
+  }
+}
+
+export function subscribeThemeColor(listener: (color: ThemeColorId) => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const handleCustom = (e: Event) => {
+    const detailColor = (e as CustomEvent<{ color?: ThemeColorId }>).detail?.color;
+    listener(isValidThemeColor(detailColor) ? detailColor : getActiveThemeColor());
+  };
+  const handleStorage = (e: StorageEvent) => {
+    if (e.key === null || e.key === THEME_COLOR_STORAGE_KEY) {
+      const next = getSavedThemeColor();
+      if (typeof document !== "undefined") {
+        if (next === "violet") {
+          delete document.documentElement.dataset.themeColor;
+        } else {
+          document.documentElement.dataset.themeColor = next;
+        }
+      }
+      listener(next);
+    }
+  };
+  window.addEventListener(THEME_COLOR_EVENT_NAME, handleCustom);
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    window.removeEventListener(THEME_COLOR_EVENT_NAME, handleCustom);
+    window.removeEventListener("storage", handleStorage);
+  };
+}

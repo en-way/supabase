@@ -1,7 +1,9 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import { useDrawerSwipe } from "@/hooks/useDrawerSwipe";
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
+import { useMountTransition } from "@/components/motion/useMountTransition";
 import { Button } from "@/components/ui/Button";
 import { CheckCircle2, FileCheck, X } from "lucide-react";
 
@@ -30,9 +32,10 @@ export function ExamSubmitReviewSheet({
   onJumpToQuestion,
   onConfirmSubmit,
 }: ExamSubmitReviewSheetProps) {
+  const { mounted, exiting } = useMountTransition(open, 210);
   const {
-    panelStyle,
-    backdropStyle,
+    panelRef,
+    backdropRef,
     handleDrawerTouchStart,
     handleDrawerTouchMove,
     handleDrawerTouchEnd,
@@ -42,11 +45,11 @@ export function ExamSubmitReviewSheet({
     onDismissHaptic: () => triggerHaptic(8),
   });
 
-  if (!open) return null;
+  if (!mounted || typeof document === "undefined") return null;
 
   const unansweredCount = unansweredQuestions.length;
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-modal flex items-end sm:items-center justify-center p-0 sm:p-4"
       role="dialog"
@@ -54,13 +57,17 @@ export function ExamSubmitReviewSheet({
       aria-label="考卷作答核验与交卷"
     >
       <div
-        className="fixed inset-0 bg-overlay/50 backdrop-blur-sm animate-in fade-in duration-150"
-        style={backdropStyle}
+        ref={backdropRef}
+        className={`fixed inset-0 bg-overlay backdrop-blur-sm transition-opacity duration-200 ${
+          exiting ? "opacity-0" : "opacity-100 animate-fade-only"
+        }`}
         onClick={onClose}
       />
       <div
-        style={panelStyle}
-        className="relative bg-surface rounded-t-3xl sm:rounded-3xl border-t sm:border border-border p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-pop max-h-[85dvh] w-full max-w-lg flex flex-col animate-in slide-in-from-bottom duration-200"
+        ref={panelRef}
+        className={`relative bg-surface rounded-t-3xl sm:rounded-3xl border-t sm:border border-border p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-pop max-h-[85dvh] w-full max-w-lg flex flex-col overflow-hidden ${
+          exiting ? "animate-slide-down-sheet" : "animate-slide-up-sheet"
+        }`}
       >
         <div
           onTouchStart={handleDrawerTouchStart}
@@ -155,6 +162,7 @@ export function ExamSubmitReviewSheet({
           </Button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

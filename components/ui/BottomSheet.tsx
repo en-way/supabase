@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useDrawerSwipe } from "@/hooks/useDrawerSwipe";
@@ -35,8 +36,8 @@ export function BottomSheet({
   useBodyScrollLock(open && lockScroll);
 
   const {
-    panelStyle,
-    backdropStyle,
+    panelRef,
+    backdropRef,
     handleDrawerTouchStart,
     handleDrawerTouchMove,
     handleDrawerTouchEnd,
@@ -55,23 +56,23 @@ export function BottomSheet({
     return () => window.removeEventListener("keydown", handleKey);
   }, [open, onClose]);
 
-  if (!mounted) return null;
+  if (!mounted || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       className={`fixed inset-0 ${zIndexClass} flex items-end sm:items-center justify-center sm:p-4`}
       role="dialog"
       aria-modal="true"
     >
       <div
+        ref={backdropRef}
         className={`fixed inset-0 bg-overlay backdrop-blur-sm transition-opacity duration-200 ${
           exiting ? "opacity-0" : "opacity-100 animate-fade-only"
         }`}
-        style={backdropStyle}
         onClick={onClose}
       />
       <div
-        style={panelStyle}
+        ref={panelRef}
         className={`relative w-full sm:max-w-lg max-h-[85dvh] flex flex-col rounded-t-xl sm:rounded-xl bg-surface text-fg border border-border shadow-pop overflow-hidden ${
           exiting ? "animate-slide-down-sheet" : "animate-slide-up-sheet"
         } ${className}`}
@@ -111,6 +112,7 @@ export function BottomSheet({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

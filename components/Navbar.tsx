@@ -17,6 +17,7 @@ import { Modal } from "@/components/ui/Modal";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { MotionToggle } from "@/components/motion/MotionToggle";
+import { ThemeColorPicker } from "@/components/motion/ThemeColorPicker";
 import { ThemeToggleButton, toggleThemeWithTransition } from "@/components/motion/ThemeToggle";
 import {
   BookOpen,
@@ -34,6 +35,7 @@ import {
   Sun,
   Moon,
   Sparkles,
+  Palette,
 } from "lucide-react";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import { getSafeAnnouncementHref } from "@/lib/safeUrl";
@@ -381,7 +383,7 @@ export default function Navbar() {
   return (
     <>
       <AnnouncementBanner externalData={activeAnnouncement} />
-      <header className="sticky top-0 z-nav w-full border-b border-border bg-surface/85 backdrop-blur-lg transition-colors duration-200">
+      <header className="sticky top-0 z-nav w-full border-b border-border bg-surface/92 sm:bg-surface/85 backdrop-blur-sm sm:backdrop-blur-lg transition-colors duration-200">
         <div aria-hidden="true" className="absolute bottom-0 inset-x-0 h-[2px] bg-brand-wide opacity-55 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
           {/* Brand Logo + Desktop Nav */}
@@ -489,43 +491,59 @@ export default function Navbar() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2">
-            {/* Motion Preference Quick Switcher (Desktop) */}
+            {/* Appearance (Theme Color + Motion) Quick Switcher (Desktop) */}
             <div ref={motionMenuRef} className="relative hidden sm:block">
               <button
                 type="button"
                 onClick={() => setShowMotionMenu((prev) => !prev)}
                 aria-expanded={showMotionMenu}
-                title="调整界面动效强度"
-                aria-label="调整界面动效强度"
-                className={`p-2 rounded-md border transition-all duration-200 ease-spring active:scale-[0.94] shadow-1 ${
+                title="自定义主题色与界面动效"
+                aria-label="自定义主题色与界面动效"
+                className={`p-2 rounded-md border transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-spring active:scale-[0.94] shadow-1 ${
                   showMotionMenu
                     ? "bg-brand text-primary-fg border-transparent shadow-brand"
                     : "bg-surface border-border text-fg-muted hover:text-primary hover:border-primary/40 hover:bg-surface-2"
                 }`}
               >
-                <Sparkles className="w-4 h-4" />
+                <Palette className="w-4 h-4" />
               </button>
               {showMotionMenu && (
                 <div
                   role="dialog"
-                  aria-label="动效强度偏好"
-                  className="absolute right-0 mt-2 w-60 bg-surface border border-border rounded-xl shadow-pop p-3.5 z-dropdown animate-modal-in space-y-2.5"
+                  aria-label="外观主题与动效偏好"
+                  className="absolute right-0 mt-2 w-64 bg-surface border border-border rounded-xl shadow-pop p-3.5 z-dropdown animate-modal-in space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-fg">动效强度偏好</span>
+                    <span className="text-xs font-bold text-fg flex items-center gap-1.5">
+                      <Palette className="w-3.5 h-3.5 text-primary" />
+                      <span>外观与动效</span>
+                    </span>
                     <button
                       type="button"
                       onClick={() => setShowMotionMenu(false)}
-                      aria-label="关闭动效菜单"
+                      aria-label="关闭外观菜单"
                       className="p-0.5 text-fg-subtle hover:text-fg rounded-sm"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                  <MotionToggle compact className="w-full grid grid-cols-3" />
-                  <p className="text-[11px] text-fg-subtle leading-relaxed">
-                    精简档关闭背景装饰循环，关闭档消除全部过渡动画。
-                  </p>
+
+                  <div className="space-y-1.5">
+                    <span className="block text-[11px] font-semibold text-fg-muted">
+                      主题配色
+                    </span>
+                    <ThemeColorPicker compact className="w-full justify-between pt-0.5" />
+                  </div>
+
+                  <div className="pt-2.5 border-t border-border space-y-1.5">
+                    <span className="block text-[11px] font-semibold text-fg-muted">
+                      动效强度
+                    </span>
+                    <MotionToggle compact className="w-full grid grid-cols-3" />
+                    <p className="text-[11px] text-fg-subtle leading-relaxed">
+                      精简档关闭背景光球与模糊，关闭档消除过渡动画。
+                    </p>
+                  </div>
                 </div>
               )}
             </div>
@@ -739,6 +757,14 @@ export default function Navbar() {
               <span>{isDark ? "切换为活力暖白浅色模式" : "切换为深邃靛蓝暗色模式"}</span>
             </span>
           </button>
+
+          <div className="p-3 rounded-md bg-surface-2 border border-border flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2 text-sm font-semibold text-fg">
+              <Palette className="w-4 h-4 text-primary" />
+              <span>主题配色</span>
+            </span>
+            <ThemeColorPicker compact />
+          </div>
 
           <div className="p-3 rounded-md bg-surface-2 border border-border flex items-center justify-between gap-2">
             <span className="flex items-center gap-2 text-sm font-semibold text-fg">

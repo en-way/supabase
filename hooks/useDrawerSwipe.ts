@@ -1,166 +1,222 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+"use client";
+
+import { useCallback, useEffect, useRef } from "react";
 import type React from "react";
+import { getActiveMotionLevel } from "@/lib/motionPref";
 
 export interface UseDrawerSwipeOptions {
   open?: boolean;
   thresholdY?: number;
+  velocityThreshold?: number;
   ratio?: number;
   dismissDelayMs?: number;
   onDismissHaptic?: () => void;
 }
 
 /**
- * Handles interactive downward swipe-to-dismiss touch gestures for bottom sheets/drawers,
- * providing 1:1 drag follow, spring-back on cancel, and smooth slide-out on dismiss.
+ * Zero-rerender downward swipe-to-dismiss hook for bottom sheets/drawers.
+ * Drives GPU transform & backdrop opacity via direct DOM refs + requestAnimationFrame.
+ * Leaves inline transform unset when idle so CSS open/close keyframe animations play cleanly.
  */
 export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
   const {
     open = true,
-    thresholdY = 96,
-    ratio = 1.8,
+    thresholdY = 92,
+    velocityThreshold = 0.45,
+    ratio = 1.6,
     dismissDelayMs = 200,
     onDismissHaptic,
   } = options;
 
-  const [dragOffsetY, setDragOffsetY] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const [isDismissing, setIsDismissing] = useState(false);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const backdropRef = useRef<HTMLDivElement | null>(null);
 
-  const drawerTouchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number; t: number; dragging: boolean } | null>(null);
+  const isDismissingRef = useRef(false);
+  const rafRef = useRef<number | null>(null);
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dismissTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hapticRef = useRef(onDismissHaptic);
   hapticRef.current = onDismissHaptic;
 
-  const clearDismissTimer = useCallback(() => {
+  const clearTimers = useCallback(() => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    if (resetTimerRef.current !== null) {
+      clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
     if (dismissTimerRef.current !== null) {
       clearTimeout(dismissTimerRef.current);
       dismissTimerRef.current = null;
     }
   }, []);
 
+  const clearInlineStyles = useCallback(() => {
+    if (panelRef.current) {
+      panelRef.current.style.transform = "";
+      panelRef.current.style.transition = "";
+      panelRef.current.style.willChange = "";
+    }
+    if (backdropRef.current) {
+      backdropRef.current.style.opacity = "";
+      backdropRef.current.style.transition = "";
+    }
+  }, []);
+
   useEffect(() => {
     if (!open) {
-      clearDismissTimer();
-      drawerTouchStartRef.current = null;
-      setDragOffsetY(0);
-      setIsDragging(false);
-      setIsDismissing(false);
+      clearTimers();
+      touchStartRef.current = null;
+      isDismissingRef.current = false;
+      clearInlineStyles();
     }
-  }, [open, clearDismissTimer]);
+  }, [open, clearTimers, clearInlineStyles]);
 
-  useEffect(() => {
-    return () => {
-      clearDismissTimer();
+  useEffect(() => clearTimers, [clearTimers]);
+
+  const handleDrawerTouchStart = useCallback((e: React.TouchEvent) => {
+    if (isDismissingRef.current || e.touches.length !== 1) return;
+    if (resetTimerRef.current !== null) {
+      clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
+    const touch = e.touches[0];
+    touchStartRef.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+      t: performance.now(),
+      dragging: false,
     };
-  }, [clearDismissTimer]);
+  }, []);
 
-  const handleDrawerTouchStart = useCallback(
-    (e: React.TouchEvent) => {
-      if (isDismissing) return;
-      if (e.touches.length === 1) {
-        drawerTouchStartRef.current = {
-          x: e.touches[0].clientX,
-          y: e.touches[0].clientY,
-        };
-        setIsDragging(false);
-      }
-    },
-    [isDismissing]
-  );
+  const handleDrawerTouchMove = useCallback((e: React.TouchEvent) => {
+    const st = touchStartRef.current;
+    if (!st || isDismissingRef.current || e.touches.length !== 1) return;
+    const touch = e.touches[0];
+    const deltaX = touch.clientX - st.x;
+    const deltaY = touch.clientY - st.y;
 
-  const handleDrawerTouchMove = useCallback(
-    (e: React.TouchEvent) => {
-      if (!drawerTouchStartRef.current || isDismissing) return;
-      const touch = e.touches[0];
-      if (!touch) return;
-      const deltaX = touch.clientX - drawerTouchStartRef.current.x;
-      const deltaY = touch.clientY - drawerTouchStartRef.current.y;
+    if (deltaY > 4 && deltaY >= Math.abs(deltaX)) {
+      st.dragging = true;
+      const offset = Math.round(deltaY);
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = null;
+        if (panelRef.current) {
+          panelRef.current.style.willChange = "transform";
+          panelRef.current.style.transition = "none";
+          panelRef.current.style.transform = `translate3d(0, ${offset}px, 0)`;
+        }
+        if (backdropRef.current) {
+          backdropRef.current.style.transition = "none";
+          backdropRef.current.style.opacity = String(Math.max(0.18, 1 - offset / 340));
+        }
+      });
+    } else if (st.dragging && deltaY <= 0) {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = null;
+        if (panelRef.current) {
+          panelRef.current.style.transform = "translate3d(0, 0, 0)";
+        }
+        if (backdropRef.current) {
+          backdropRef.current.style.opacity = "1";
+        }
+      });
+    }
+  }, []);
 
-      if (deltaY > 0 && deltaY >= Math.abs(deltaX)) {
-        setIsDragging(true);
-        setDragOffsetY(Math.round(deltaY));
-      } else if (deltaY <= 0) {
-        setDragOffsetY(0);
-      }
-    },
-    [isDismissing]
-  );
+  const snapBack = useCallback(() => {
+    if (getActiveMotionLevel() === "off") {
+      clearInlineStyles();
+      return;
+    }
+    if (panelRef.current) {
+      panelRef.current.style.transition = "transform 220ms cubic-bezier(0.16, 1, 0.3, 1)";
+      panelRef.current.style.transform = "translate3d(0, 0, 0)";
+    }
+    if (backdropRef.current) {
+      backdropRef.current.style.transition = "opacity 200ms ease-out";
+      backdropRef.current.style.opacity = "1";
+    }
+    if (resetTimerRef.current !== null) clearTimeout(resetTimerRef.current);
+    resetTimerRef.current = setTimeout(() => {
+      resetTimerRef.current = null;
+      clearInlineStyles();
+    }, 230);
+  }, [clearInlineStyles]);
 
   const handleDrawerTouchEnd = useCallback(
     (e: React.TouchEvent, onClose: () => void) => {
-      if (!drawerTouchStartRef.current || isDismissing) return;
+      const st = touchStartRef.current;
+      touchStartRef.current = null;
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      if (!st || isDismissingRef.current || !st.dragging) return;
+
       const touch = e.changedTouches[0];
       if (!touch) {
-        drawerTouchStartRef.current = null;
-        setIsDragging(false);
-        setDragOffsetY(0);
+        snapBack();
         return;
       }
-      const deltaX = touch.clientX - drawerTouchStartRef.current.x;
-      const deltaY = touch.clientY - drawerTouchStartRef.current.y;
-      drawerTouchStartRef.current = null;
-      setIsDragging(false);
+      const deltaX = touch.clientX - st.x;
+      const deltaY = touch.clientY - st.y;
+      const elapsed = Math.max(16, performance.now() - st.t);
+      const velocityY = deltaY / elapsed;
 
-      // Downward swipe >= thresholdY with vertical dominance dismisses the drawer
-      if (deltaY >= thresholdY && deltaY > Math.abs(deltaX) * ratio) {
+      const shouldDismiss =
+        (deltaY >= thresholdY && deltaY > Math.abs(deltaX) * ratio) ||
+        (deltaY >= 40 && velocityY >= velocityThreshold && deltaY > Math.abs(deltaX));
+
+      if (shouldDismiss) {
         hapticRef.current?.();
-        setIsDismissing(true);
-        clearDismissTimer();
+        isDismissingRef.current = true;
+        if (getActiveMotionLevel() === "off") {
+          isDismissingRef.current = false;
+          clearInlineStyles();
+          onClose();
+          return;
+        }
+        if (panelRef.current) {
+          panelRef.current.style.transition = `transform ${dismissDelayMs}ms cubic-bezier(0.2, 0.8, 0.2, 1)`;
+          panelRef.current.style.transform = "translate3d(0, 100%, 0)";
+        }
+        if (backdropRef.current) {
+          backdropRef.current.style.transition = `opacity ${dismissDelayMs}ms ease-out`;
+          backdropRef.current.style.opacity = "0";
+        }
+        if (dismissTimerRef.current !== null) clearTimeout(dismissTimerRef.current);
         dismissTimerRef.current = setTimeout(() => {
           dismissTimerRef.current = null;
-          setIsDismissing(false);
-          setDragOffsetY(0);
+          isDismissingRef.current = false;
           onClose();
         }, dismissDelayMs);
       } else {
-        setDragOffsetY(0);
+        snapBack();
       }
     },
-    [isDismissing, thresholdY, ratio, dismissDelayMs, clearDismissTimer]
+    [thresholdY, ratio, velocityThreshold, dismissDelayMs, snapBack, clearInlineStyles]
   );
 
   const handleDrawerTouchCancel = useCallback(() => {
-    drawerTouchStartRef.current = null;
-    setIsDragging(false);
-    setDragOffsetY(0);
-  }, []);
-
-  const panelStyle: React.CSSProperties = isDismissing
-    ? {
-        transform: "translateY(100%)",
-        transition: `transform ${dismissDelayMs}ms cubic-bezier(0.2, 0.8, 0.2, 1)`,
-      }
-    : isDragging
-      ? {
-          transform: `translateY(${dragOffsetY}px)`,
-          transition: "none",
-        }
-      : {
-          transform: "translateY(0px)",
-          transition: "transform 200ms ease-out",
-        };
-
-  const backdropStyle: React.CSSProperties = isDismissing
-    ? {
-        opacity: 0,
-        transition: `opacity ${dismissDelayMs}ms ease-out`,
-      }
-    : isDragging
-      ? {
-          opacity: Math.max(0.2, 1 - dragOffsetY / 320),
-          transition: "none",
-        }
-      : {
-          opacity: 1,
-          transition: "opacity 200ms ease-out",
-        };
+    touchStartRef.current = null;
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    if (!isDismissingRef.current) {
+      snapBack();
+    }
+  }, [snapBack]);
 
   return {
-    dragOffsetY,
-    isDragging,
-    isDismissing,
-    panelStyle,
-    backdropStyle,
+    panelRef,
+    backdropRef,
     handleDrawerTouchStart,
     handleDrawerTouchMove,
     handleDrawerTouchEnd,

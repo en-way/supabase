@@ -100,7 +100,7 @@ function ExamCard({
       interactive
       accent={accent}
       style={{ "--i": index } as CSSProperties}
-      className="stagger-item p-5 sm:p-6 flex flex-col justify-between group"
+      className="stagger-item cv-auto p-5 sm:p-6 flex flex-col justify-between group"
     >
       <div>
         <div className="flex items-start justify-between gap-2.5 mb-2.5">

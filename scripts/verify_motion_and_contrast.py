@@ -3,9 +3,10 @@
 """
 scripts/verify_motion_and_contrast.py
 
-Automated WCAG 2.1 contrast & motion-safety gate for the vivid gradient design system:
-1. Parses light (:root) and dark (.dark) RGB token triplets from app/globals.css
-   and asserts >= 4.5:1 WCAG AA contrast for all foreground/background pairs.
+Automated WCAG 2.1 contrast & motion-safety gate for the multi-theme vivid design system:
+1. Parses all 5 theme colors (violet / emerald / ocean / rose / amber) across Light and Dark
+   modes (10 full variants) from app/globals.css, and asserts >= 4.5:1 WCAG AA contrast for
+   every foreground/background token pair AND every --grad-brand gradient endpoint.
 2. Verifies 3-level motion overrides ([data-motion="off"], [data-motion="lite"] .decor-loop),
    @media (prefers-reduced-motion: reduce), and @media print hiding of .decor-loop / .orb.
 3. Verifies every custom @keyframes in tailwind.config.ts is referenced by an animation
@@ -44,7 +45,7 @@ def contrast_ratio(c1: tuple[int, int, int], c2: tuple[int, int, int]) -> float:
 
 
 def extract_block(css: str, selector: str) -> str:
-    pat = re.compile(re.escape(selector) + r"\s*\{([\s\S]*?)\n\}")
+    pat = re.compile(r"(?:^|\n)" + re.escape(selector) + r"\s*\{([\s\S]*?)\n\}")
     m = pat.search(css)
     if not m:
         raise AssertionError(f"Could not locate CSS block for {selector}")
@@ -56,6 +57,16 @@ def parse_rgb_vars(block: str) -> dict[str, tuple[int, int, int]]:
     for m in re.finditer(r"--([a-z0-9-]+)\s*:\s*(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s*;", block):
         out[m.group(1)] = (int(m.group(2)), int(m.group(3)), int(m.group(4)))
     return out
+
+
+def parse_grad_brand_stops(block: str) -> list[tuple[int, int, int]]:
+    grad_m = re.search(r"--grad-brand\s*:\s*linear-gradient\(([^;]+)\);", block)
+    if not grad_m:
+        return []
+    return [
+        (int(r), int(g), int(b))
+        for r, g, b in re.findall(r"rgb\(\s*(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s*\)", grad_m.group(1))
+    ]
 
 
 CONTRAST_PAIRS = [
@@ -77,37 +88,64 @@ CONTRAST_PAIRS = [
     ("info", "surface", 4.5),
 ]
 
+THEME_COLORS = ("violet", "emerald", "ocean", "rose", "amber")
+
 
 def verify_contrast(css: str) -> None:
-    for theme_name, selector in (("light", ":root"), ("dark", ".dark")):
-        tokens = parse_rgb_vars(extract_block(css, selector))
-        failures = []
-        for fg_key, bg_key, min_ratio in CONTRAST_PAIRS:
-            if fg_key not in tokens or bg_key not in tokens:
-                failures.append(f"[{theme_name}] missing token: {fg_key} or {bg_key}")
-                continue
-            ratio = contrast_ratio(tokens[fg_key], tokens[bg_key])
-            if ratio < min_ratio:
-                failures.append(
-                    f"[{theme_name}] {fg_key} on {bg_key} = {ratio:.2f}:1 (< {min_ratio}:1)"
-                )
-        if failures:
-            raise AssertionError("WCAG AA contrast failures:\n  " + "\n  ".join(failures))
+    base_light_block = extract_block(css, ":root")
+    base_dark_block = extract_block(css, ".dark")
+    base_light_tokens = parse_rgb_vars(base_light_block)
+    base_dark_tokens = parse_rgb_vars(base_dark_block)
 
-        # Also assert primary-fg contrast against --grad-brand gradient stops
-        grad_m = re.search(r"--grad-brand\s*:\s*linear-gradient\(([^;]+)\);", extract_block(css, selector))
-        if grad_m and "primary-fg" in tokens:
-            stops = [
-                (int(r), int(g), int(b))
-                for r, g, b in re.findall(r"rgb\(\s*(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s*\)", grad_m.group(1))
-            ]
-            for idx, stop_rgb in enumerate(stops):
-                ratio = contrast_ratio(tokens["primary-fg"], stop_rgb)
-                if ratio < 4.5:
-                    raise AssertionError(
-                        f"[{theme_name}] primary-fg on --grad-brand stop #{idx} {stop_rgb} = {ratio:.2f}:1 (< 4.5:1)"
+    total_pairs_checked = 0
+    total_stops_checked = 0
+    failures: list[str] = []
+
+    for color in THEME_COLORS:
+        for mode in ("light", "dark"):
+            tokens = dict(base_light_tokens if mode == "light" else base_dark_tokens)
+            active_block = base_light_block if mode == "light" else base_dark_block
+            if color != "violet":
+                sel = (
+                    f'[data-theme-color="{color}"]'
+                    if mode == "light"
+                    else f'.dark[data-theme-color="{color}"]'
+                )
+                override_block = extract_block(css, sel)
+                tokens.update(parse_rgb_vars(override_block))
+                active_block = override_block
+
+            label = f"{color}/{mode}"
+            for fg_key, bg_key, min_ratio in CONTRAST_PAIRS:
+                total_pairs_checked += 1
+                if fg_key not in tokens or bg_key not in tokens:
+                    failures.append(f"[{label}] missing token: {fg_key} or {bg_key}")
+                    continue
+                ratio = contrast_ratio(tokens[fg_key], tokens[bg_key])
+                if ratio < min_ratio:
+                    failures.append(
+                        f"[{label}] {fg_key} on {bg_key} = {ratio:.2f}:1 (< {min_ratio}:1)"
                     )
-    print("✅ WCAG AA Contrast: all 30 light + dark token pairs + brand gradient stops >= 4.5:1")
+
+            stops = parse_grad_brand_stops(active_block)
+            if not stops:
+                failures.append(f"[{label}] missing --grad-brand stops")
+            elif "primary-fg" in tokens:
+                for idx, stop_rgb in enumerate(stops):
+                    total_stops_checked += 1
+                    ratio = contrast_ratio(tokens["primary-fg"], stop_rgb)
+                    if ratio < 4.5:
+                        failures.append(
+                            f"[{label}] primary-fg on --grad-brand stop #{idx} {stop_rgb} = {ratio:.2f}:1 (< 4.5:1)"
+                        )
+
+    if failures:
+        raise AssertionError("WCAG AA contrast failures:\n  " + "\n  ".join(failures))
+
+    print(
+        f"✅ WCAG AA Contrast: {len(THEME_COLORS)} themes × light/dark "
+        f"({total_pairs_checked} token pairs + {total_stops_checked} brand gradient stops) >= 4.5:1"
+    )
 
 
 def verify_motion_guards(css: str) -> None:

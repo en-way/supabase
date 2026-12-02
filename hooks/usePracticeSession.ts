@@ -21,6 +21,10 @@ import { triggerHaptic } from "@/hooks/useReaderPrefs";
 
 export function usePracticeSession(examId: string | null) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [navTransition, setNavTransition] = useState<{
+    dir: "next" | "prev" | "none";
+    seq: number;
+  }>({ dir: "none", seq: 0 });
   const [userAnswers, setUserAnswers] = useState<Record<string, string>>({});
   const [showExplanation, setShowExplanation] = useState<Record<string, boolean>>({});
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
@@ -177,6 +181,10 @@ export function usePracticeSession(examId: string | null) {
     const safeIdx = Math.max(0, Math.min(qs.length - 1, newIdx));
     if (safeIdx !== cIdx) {
       triggerHaptic(8);
+      setNavTransition((prev) => ({
+        dir: safeIdx > cIdx ? "next" : "prev",
+        seq: prev.seq + 1,
+      }));
     }
     practiceStateRef.current.currentIndex = safeIdx;
     setCurrentIndex(safeIdx);
@@ -480,6 +488,7 @@ export function usePracticeSession(examId: string | null) {
     questions,
     loading,
     currentIndex,
+    navTransition,
     userAnswers,
     showExplanation,
     favoriteIds,

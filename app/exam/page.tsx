@@ -14,28 +14,24 @@ import {
 import { useReaderPrefs } from "@/hooks/useReaderPrefs";
 import SplitPane from "@/components/SplitPane";
 import { PassageReaderPane } from "@/components/reader/PassageReaderPane";
-import { QuestionOptionList } from "@/components/reader/QuestionOptionList";
 import { AnswerSheetSections } from "@/components/reader/AnswerSheetSections";
 import { ZenFloatingBar } from "@/components/reader/ZenFloatingBar";
 import { ExamTopBar } from "@/components/exam/ExamTopBar";
+import { ExamQuestionCard } from "@/components/exam/ExamQuestionCard";
 import ExamResultSummary from "@/components/exam/ExamResultSummary";
 import { TimeUpLockBanner } from "@/components/exam/TimeUpLockBanner";
 import { ExamAnswerSheetDrawer } from "@/components/exam/ExamAnswerSheetDrawer";
 import { ExamSubmitReviewSheet } from "@/components/exam/ExamSubmitReviewSheet";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Spinner } from "@/components/ui/Feedback";
 import { Kbd } from "@/components/ui/Kbd";
 import {
   BookOpen,
-  CheckCircle2,
   FileText,
-  HelpCircle,
   Keyboard,
   ListOrdered,
   Send,
-  XCircle,
 } from "lucide-react";
 
 const KeyboardShortcutsModal = dynamic(
@@ -123,6 +119,29 @@ function ExamContent() {
     setMobileTab("questions");
   }, [setMobileTab]);
 
+  const handleCardSelectAnswer = useCallback(
+    (questionId: string, key: string, idx: number) => {
+      setFocusedIndex(idx);
+      handleSelectAnswer(questionId, key);
+    },
+    [setFocusedIndex, handleSelectAnswer]
+  );
+
+  const handleInspectPassage = useCallback(
+    (passageId: string) => {
+      setActivePassageId(passageId);
+      setMobileTab("passage");
+    },
+    [setActivePassageId, setMobileTab]
+  );
+
+  const setCardRef = useCallback(
+    (questionId: string, el: HTMLDivElement | null) => {
+      questionRefs.current[questionId] = el;
+    },
+    [questionRefs]
+  );
+
   if (loading) {
     return (
       <div className="py-24 flex flex-col items-center justify-center gap-3 text-fg-muted">
@@ -184,7 +203,9 @@ function ExamContent() {
     <div
       ref={questionListContainerRef}
       className={`${
-        mobileTab === "questions" || isSubmitted || isPrintMode ? "block" : "hidden"
+        mobileTab === "questions" || isSubmitted || isPrintMode
+          ? "block animate-tab-fade-in lg:animate-none"
+          : "hidden"
       } lg:block w-full space-y-6 pb-28 lg:pb-2 ${
         !isPrintMode
           ? isZenMode
@@ -193,129 +214,26 @@ function ExamContent() {
           : ""
       }`}
     >
-      {questions.map((q, idx) => {
-        const userAns = answers[q.id];
-        const isQAnswered = Boolean(userAns);
-        const isQCorrect = userAns === q.correct_answer;
-        const isFocused = idx === focusedIndex;
-        const options = optionsByQuestionId.get(q.id) || [];
-
-        return (
-          <div
-            key={q.id}
-            ref={(el) => {
-              questionRefs.current[q.id] = el;
-            }}
-            className="scroll-mt-36"
-          >
-            <Card
-              onClick={() => setFocusedIndex(idx)}
-              className={`p-5 sm:p-6 transition-all duration-150 print-card cursor-pointer ${
-                isSubmitted
-                  ? isQCorrect
-                    ? "border-success/40 bg-success-soft/30"
-                    : "border-danger/40 bg-danger-soft/30"
-                  : isFocused
-                    ? "border-primary ring-1 ring-primary"
-                    : isQAnswered
-                      ? "bg-surface-2/40"
-                      : "hover:border-primary/40"
-              }`}
-            >
-            <div className="flex items-center justify-between gap-2 mb-3.5">
-              <div className="flex items-center gap-2">
-                <span
-                  className={`w-6 h-6 rounded-lg text-xs font-bold font-mono tabular-nums flex items-center justify-center ${
-                    isFocused
-                      ? "bg-primary text-primary-fg"
-                      : "bg-surface-2 text-fg-muted"
-                  }`}
-                >
-                  {idx + 1}
-                </span>
-                <span className="text-xs text-fg-subtle font-medium">
-                  分值：{q.points} 分
-                </span>
-                {isFocused && (
-                  <Badge tone="primary" className="text-[10px] font-mono">
-                    当前答题
-                  </Badge>
-                )}
-              </div>
-
-              {q.passage_id && passages.length > 0 && !isSubmitted && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (q.passage_id) setActivePassageId(q.passage_id);
-                    setMobileTab("passage");
-                  }}
-                  className="lg:hidden text-[11px] font-semibold text-primary bg-primary-soft border border-primary/25 px-2 py-0.5 rounded-md flex items-center gap-1 active:scale-95"
-                >
-                  <BookOpen className="w-3 h-3" />
-                  <span>查阅篇章</span>
-                </button>
-              )}
-
-              {isSubmitted && (
-                <div className="flex items-center gap-1.5 text-xs font-bold no-print">
-                  {isQCorrect ? (
-                    <span className="text-success flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>正确 (+{q.points}分)</span>
-                    </span>
-                  ) : (
-                    <span className="text-danger flex items-center gap-1">
-                      <XCircle className="w-3.5 h-3.5" />
-                      <span>选错 (正确: {q.correct_answer})</span>
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
-
-            <h4 className="text-sm sm:text-base font-bold text-fg mb-4 leading-relaxed">
-              {q.stem}
-            </h4>
-
-            <QuestionOptionList
-              options={options}
-              selectedAnswer={userAns}
-              correctAnswer={q.correct_answer}
-              showResult={isSubmitted}
-              disabled={isSubmitted || isTimeUp || isPrintMode}
-              onSelect={(key) => {
-                setFocusedIndex(idx);
-                handleSelectAnswer(q.id, key);
-              }}
-            />
-
-            {((isSubmitted && q.explanation) ||
-              (isPrintMode &&
-                showPrintAnswers &&
-                !hasActiveDraft &&
-                (q.explanation || q.correct_answer))) && (
-              <div
-                className={`mt-4 p-4 rounded-xl bg-surface-2/80 border border-border text-xs text-fg space-y-1 ${
-                  isPrintMode && showPrintAnswers ? "" : "no-print"
-                }`}
-              >
-                <div className="flex items-center gap-1.5 font-bold text-fg">
-                  <HelpCircle className="w-3.5 h-3.5 text-primary" />
-                  <span>考点精析 · 正确答案：{q.correct_answer}</span>
-                </div>
-                {q.explanation && (
-                  <p className="text-fg-muted leading-relaxed whitespace-pre-line pt-1">
-                    {q.explanation}
-                  </p>
-                )}
-              </div>
-            )}
-            </Card>
-          </div>
-        );
-      })}
+      {questions.map((q, idx) => (
+        <ExamQuestionCard
+          key={q.id}
+          question={q}
+          index={idx}
+          options={optionsByQuestionId.get(q.id) || []}
+          userAns={answers[q.id]}
+          isFocused={idx === focusedIndex}
+          isSubmitted={isSubmitted}
+          isTimeUp={isTimeUp}
+          isPrintMode={isPrintMode}
+          showPrintAnswers={showPrintAnswers}
+          hasActiveDraft={hasActiveDraft}
+          hasPassages={passages.length > 0}
+          onFocus={setFocusedIndex}
+          onSelectAnswer={handleCardSelectAnswer}
+          onInspectPassage={handleInspectPassage}
+          setCardRef={setCardRef}
+        />
+      ))}
 
       {/* Inline Answer Sheet Overview */}
       <Card className="p-5 sm:p-6 space-y-5 no-print">
@@ -351,14 +269,18 @@ function ExamContent() {
   );
 
   const tabPillContent = (
-    <div className="flex items-center bg-surface-2 p-1 rounded-xl border border-border shadow-1">
+    <div className="relative grid grid-cols-2 items-center bg-surface-2 p-1 rounded-xl border border-border shadow-1">
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-lg bg-surface shadow-1 transition-transform duration-250 ease-spring ${
+          mobileTab === "questions" ? "translate-x-full" : "translate-x-0"
+        }`}
+      />
       <button
         type="button"
         onClick={() => setMobileTab("passage")}
-        className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
-          mobileTab === "passage"
-            ? "bg-surface text-primary shadow-1"
-            : "text-fg-muted"
+        className={`relative z-10 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
+          mobileTab === "passage" ? "text-primary" : "text-fg-muted"
         }`}
       >
         <BookOpen className="w-3.5 h-3.5" />
@@ -367,10 +289,8 @@ function ExamContent() {
       <button
         type="button"
         onClick={() => setMobileTab("questions")}
-        className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
-          mobileTab === "questions"
-            ? "bg-surface text-primary shadow-1"
-            : "text-fg-muted"
+        className={`relative z-10 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
+          mobileTab === "questions" ? "text-primary" : "text-fg-muted"
         }`}
       >
         <FileText className="w-3.5 h-3.5" />
@@ -386,7 +306,7 @@ function ExamContent() {
       ? isZenMode
         ? <div className="lg:hidden">{tabPillContent}</div>
         : (
-          <div className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/95 backdrop-blur-md border-b border-border/50 no-print">
+          <div className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/95 backdrop-blur-sm border-b border-border/50 no-print">
             {tabPillContent}
           </div>
         )
@@ -395,7 +315,7 @@ function ExamContent() {
   return (
     <div className="space-y-6 pb-24 lg:pb-6 animate-in fade-in duration-200">
       {isZenMode && !isPrintMode ? (
-        <div className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/95 backdrop-blur-md border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print">
+        <div className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/95 backdrop-blur-sm border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print">
           <ZenFloatingBar
             sticky={false}
             modeLabel="专注考场"
@@ -509,7 +429,7 @@ function ExamContent() {
           )}
 
           {!isSubmitted && !isPrintMode && (
-            <div className="lg:hidden fixed bottom-0 left-0 right-0 z-nav bg-surface/95 backdrop-blur-xl border-t border-border px-4 py-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2 flex items-center justify-between gap-3 no-print">
+            <div className="lg:hidden fixed bottom-0 left-0 right-0 z-nav bg-surface/95 backdrop-blur-sm border-t border-border px-4 py-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2 flex items-center justify-between gap-3 no-print">
               <Button
                 variant="secondary"
                 size="sm"

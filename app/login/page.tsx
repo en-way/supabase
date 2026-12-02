@@ -22,6 +22,7 @@ import { Spinner } from "@/components/ui/Feedback";
 import { Input } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
 import { MotionToggle } from "@/components/motion/MotionToggle";
+import { ThemeColorPicker } from "@/components/motion/ThemeColorPicker";
 import { ThemeToggleButton, toggleThemeWithTransition } from "@/components/motion/ThemeToggle";
 import {
   KeyRound,
@@ -447,8 +448,11 @@ export default function LoginPage() {
 
   return (
     <div className="relative min-h-[calc(100dvh-4rem)] flex items-center justify-center px-4 py-12 overflow-hidden">
-      {/* Top-right Theme & Motion Quick Controls */}
-      <div className="absolute top-3 right-3 sm:top-5 sm:right-5 z-20 flex items-center gap-2">
+      {/* Top-right Theme Color, Dark Mode & Motion Quick Controls */}
+      <div className="absolute top-3 right-3 sm:top-5 sm:right-5 z-20 flex flex-wrap items-center justify-end gap-2">
+        <div className="px-2.5 py-1.5 rounded-full bg-surface/90 border border-border shadow-1 flex items-center">
+          <ThemeColorPicker compact />
+        </div>
         <MotionToggle compact />
         <ThemeToggleButton isDark={isDark} onToggle={handleToggleTheme} />
       </div>

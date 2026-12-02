@@ -741,7 +741,7 @@ export default function MistakesPage() {
                 accent={item.isMastered ? "lime" : "coral"}
                 style={{ "--i": idx } as CSSProperties}
                 className={`p-5 sm:p-6 print-card space-y-4 ${
-                  isExiting ? "row-exiting" : "stagger-item"
+                  isExiting ? "row-exiting" : "stagger-item cv-auto"
                 }`}
               >
                 <div className="flex items-center justify-between flex-wrap gap-2">

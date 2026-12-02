@@ -944,7 +944,7 @@ export default function VocabularyPage() {
                   accent={item.mastered ? "lime" : "sky"}
                   style={{ "--i": idx } as CSSProperties}
                   className={`p-5 flex flex-col justify-between print-card ${
-                    exitingWords.has(item.word) ? "row-exiting" : "stagger-item"
+                    exitingWords.has(item.word) ? "row-exiting" : "stagger-item cv-auto-sm"
                   }`}
                 >
                   <div>

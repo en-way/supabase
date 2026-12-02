@@ -27,6 +27,8 @@ export default function SplitPane({
   const [leftRatio, setLeftRatio] = useState<number>(defaultRatio);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const ratioLabelRef = useRef<HTMLSpanElement>(null);
+  const rafRef = useRef<number | null>(null);
 
   const leftRatioRef = useRef<number>(leftRatio);
   leftRatioRef.current = leftRatio;
@@ -83,13 +85,32 @@ export default function SplitPane({
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
-      const clientX = e.clientX;
-      const newRatio = ((clientX - rect.left) / rect.width) * 100;
-      updateRatio(newRatio, false);
+      const rawRatio = ((e.clientX - rect.left) / rect.width) * 100;
+      const clamped = clampRatio(rawRatio);
+      leftRatioRef.current = clamped;
+
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = null;
+        if (containerRef.current) {
+          containerRef.current.style.setProperty("--split-left", `${clamped}%`);
+          containerRef.current.style.setProperty("--split-right", `${100 - clamped}%`);
+        }
+        if (ratioLabelRef.current) {
+          const rounded = Math.round(clamped);
+          ratioLabelRef.current.textContent = `${rounded}% : ${100 - rounded}%`;
+        }
+      });
     };
 
     const handleMouseUp = () => {
-      persistRatio(leftRatioRef.current);
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      const finalRatio = leftRatioRef.current;
+      setLeftRatio(finalRatio);
+      persistRatio(finalRatio);
       setIsDragging(false);
     };
 
@@ -99,12 +120,16 @@ export default function SplitPane({
     document.body.style.userSelect = "none";
 
     return () => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseup", handleMouseUp);
       document.body.style.cursor = "";
       document.body.style.userSelect = "";
     };
-  }, [isDragging, updateRatio, persistRatio]);
+  }, [isDragging, clampRatio, persistRatio]);
 
   return (
     <div className={`space-y-2.5 ${className}`}>
@@ -113,7 +138,7 @@ export default function SplitPane({
         <div className="flex items-center gap-1.5 font-medium">
           <Split className="w-3.5 h-3.5 text-fg-subtle" />
           <span>分栏比例：</span>
-          <span className="font-mono font-bold text-fg tabular-nums">
+          <span ref={ratioLabelRef} className="font-mono font-bold text-fg tabular-nums">
             {Math.round(leftRatio)}% : {100 - Math.round(leftRatio)}%
           </span>
         </div>

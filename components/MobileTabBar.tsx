@@ -73,7 +73,7 @@ export default function MobileTabBar() {
   return (
     <nav
       aria-label="移动端底部导航"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-nav min-h-[var(--bottom-nav-h)] bg-surface/92 backdrop-blur-lg border-t border-border px-3 pt-1.5 pb-[max(0.5rem,var(--safe-bottom))] shadow-pop transition-colors duration-200"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-nav min-h-[var(--bottom-nav-h)] bg-surface/95 backdrop-blur-sm border-t border-border px-3 pt-1.5 pb-[max(0.5rem,var(--safe-bottom))] shadow-pop transition-colors duration-200"
     >
       <div aria-hidden="true" className="absolute top-0 inset-x-0 h-[2px] bg-brand-wide opacity-60" />
       <div className="flex items-center justify-around max-w-md mx-auto">
@@ -83,12 +83,12 @@ export default function MobileTabBar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex-1 flex flex-col items-center justify-center py-1 rounded-md transition-all duration-200 ease-spring active:scale-95 ${
+              className={`flex-1 flex flex-col items-center justify-center py-1 rounded-md transition-[transform,color] duration-200 ease-spring active:scale-95 ${
                 item.isActive ? "text-primary font-bold" : "text-fg-muted hover:text-fg font-medium"
               }`}
             >
               <div
-                className={`relative px-3 py-1 rounded-full transition-all duration-200 ease-spring ${
+                className={`relative px-3 py-1 rounded-full transition-[transform,background-color,box-shadow] duration-200 ease-spring ${
                   item.isActive ? "bg-brand text-primary-fg shadow-brand scale-105" : ""
                 }`}
               >

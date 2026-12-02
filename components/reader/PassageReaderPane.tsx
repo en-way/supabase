@@ -78,7 +78,7 @@ export const PassageReaderPane = memo(function PassageReaderPane({
   return (
     <div
       className={`${
-        visibleOnMobile ? "flex" : "hidden"
+        visibleOnMobile ? "flex animate-tab-fade-in lg:animate-none" : "hidden"
       } lg:flex w-full bg-surface rounded-2xl border border-border shadow-1 flex-col ${
         isPrintMode
           ? "h-auto overflow-visible"

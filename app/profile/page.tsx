@@ -29,6 +29,7 @@ import { Input } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
 import { CountUp } from "@/components/motion/CountUp";
 import { MotionToggle } from "@/components/motion/MotionToggle";
+import { ThemeColorPicker } from "@/components/motion/ThemeColorPicker";
 import {
   CloudUpload,
   CloudDownload,
@@ -819,20 +820,24 @@ export default function ProfilePage() {
         </Card>
       </div>
 
-      {/* Motion & Visual Preference Panel */}
-      <Card accent="violet" className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-accent-violet-soft border border-accent-violet/25 text-accent-violet-strong flex items-center justify-center shrink-0">
-            <Sparkles className="w-5 h-5" />
+      {/* Appearance Theme Color & Motion Preference Panel */}
+      <Card accent="brand" className="p-5 sm:p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-xl bg-primary-soft border border-primary/25 text-primary-soft-fg flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-sm sm:text-base font-bold text-fg">外观主题色与动效偏好</h3>
+              <p className="text-xs text-fg-subtle mt-0.5 leading-relaxed">
+                5 套精选双模式渐变主题色实时生效；动效强度默认跟随系统与设备性能自动适配。
+              </p>
+            </div>
           </div>
-          <div>
-            <h3 className="text-sm sm:text-base font-bold text-fg">界面动效强度偏好</h3>
-            <p className="text-xs text-fg-subtle mt-0.5 leading-relaxed">
-              默认跟随系统减弱动效与设备性能自动适配；精简档隐藏背景漂浮光球，关闭档消除全部过渡动画。
-            </p>
-          </div>
+          <MotionToggle className="shrink-0 self-start sm:self-center" />
         </div>
-        <MotionToggle className="shrink-0 self-start sm:self-center" />
+
+        <ThemeColorPicker />
       </Card>
 
       {/* Cloud Backup & Local-First Data Sovereignty Panel */}
