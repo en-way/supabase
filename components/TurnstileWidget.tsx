@@ -33,6 +33,7 @@ declare global {
 const TURNSTILE_SCRIPT_ID = "cf-turnstile-api-script";
 const TURNSTILE_SCRIPT_SRC =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+const TURNSTILE_LOAD_TIMEOUT_MS = 15000;
 
 let turnstileLoadPromise: Promise<TurnstileApi> | null = null;
 
@@ -48,48 +49,71 @@ function loadTurnstileScript(): Promise<TurnstileApi> {
   }
 
   turnstileLoadPromise = new Promise<TurnstileApi>((resolve, reject) => {
+    let settled = false;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
     const existing = document.getElementById(
       TURNSTILE_SCRIPT_ID
     ) as HTMLScriptElement | null;
+    const targetScript = existing || document.createElement("script");
 
-    const finishIfReady = () => {
+    const cleanup = () => {
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
+        timeoutId = null;
+      }
+      targetScript.removeEventListener("load", onLoad);
+      targetScript.removeEventListener("error", onError);
+    };
+
+    const failAndReset = (message: string) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      turnstileLoadPromise = null;
+      if (targetScript.parentNode) {
+        targetScript.remove();
+      }
+      reject(new Error(message));
+    };
+
+    const onLoad = () => {
+      if (settled) return;
       if (window.turnstile) {
+        settled = true;
+        cleanup();
         resolve(window.turnstile);
       } else {
-        turnstileLoadPromise = null;
-        reject(new Error("Turnstile API failed to initialize"));
+        failAndReset("Turnstile API failed to initialize");
       }
     };
+
+    const onError = () => {
+      failAndReset("Failed to load Cloudflare Turnstile script");
+    };
+
+    timeoutId = setTimeout(() => {
+      failAndReset("Cloudflare Turnstile script load timed out");
+    }, TURNSTILE_LOAD_TIMEOUT_MS);
 
     if (existing) {
       if (window.turnstile) {
+        settled = true;
+        cleanup();
         resolve(window.turnstile);
         return;
       }
-      existing.addEventListener("load", finishIfReady, { once: true });
-      existing.addEventListener(
-        "error",
-        () => {
-          turnstileLoadPromise = null;
-          reject(new Error("Failed to load Cloudflare Turnstile script"));
-        },
-        { once: true }
-      );
+      existing.addEventListener("load", onLoad, { once: true });
+      existing.addEventListener("error", onError, { once: true });
       return;
     }
 
-    const script = document.createElement("script");
-    script.id = TURNSTILE_SCRIPT_ID;
-    script.src = TURNSTILE_SCRIPT_SRC;
-    script.async = true;
-    script.defer = true;
-    script.onload = finishIfReady;
-    script.onerror = () => {
-      turnstileLoadPromise = null;
-      script.remove();
-      reject(new Error("Failed to load Cloudflare Turnstile script"));
-    };
-    document.head.appendChild(script);
+    targetScript.id = TURNSTILE_SCRIPT_ID;
+    targetScript.src = TURNSTILE_SCRIPT_SRC;
+    targetScript.async = true;
+    targetScript.defer = true;
+    targetScript.addEventListener("load", onLoad, { once: true });
+    targetScript.addEventListener("error", onError, { once: true });
+    document.head.appendChild(targetScript);
   });
 
   return turnstileLoadPromise;

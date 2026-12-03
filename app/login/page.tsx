@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import {
@@ -49,6 +49,20 @@ export default function LoginPage() {
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
   const [copiedCode, setCopiedCode] = useState(false);
+  const copyCodeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearCopyCodeTimer = () => {
+    if (copyCodeTimerRef.current !== null) {
+      clearTimeout(copyCodeTimerRef.current);
+      copyCodeTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      clearCopyCodeTimer();
+    };
+  }, []);
 
   const [showForgotModal, setShowForgotModal] = useState(false);
   const [forgotUsername, setForgotUsername] = useState("");
@@ -158,7 +172,7 @@ export default function LoginPage() {
 
     setLoading(true);
     setRetryStatus("");
-    const internalEmail = `${cleanUsername}@enway.com`;
+    const internalEmail = `${cleanUsername}@enway.invalid`;
     const activeCaptchaToken = TURNSTILE_SITE_KEY ? captchaToken || undefined : undefined;
     const authMaxRetries = TURNSTILE_SITE_KEY ? 1 : 3;
 
@@ -749,7 +763,11 @@ export default function LoginPage() {
 
       <Modal
         open={showForgotModal}
-        onClose={() => setShowForgotModal(false)}
+        onClose={() => {
+          clearCopyCodeTimer();
+          setCopiedCode(false);
+          setShowForgotModal(false);
+        }}
         title="申请重置密码"
       >
         <div className="space-y-3.5">
@@ -788,8 +806,12 @@ export default function LoginPage() {
                         navigator.clipboard
                           ?.writeText(code)
                           .then(() => {
+                            clearCopyCodeTimer();
                             setCopiedCode(true);
-                            setTimeout(() => setCopiedCode(false), 2000);
+                            copyCodeTimerRef.current = setTimeout(() => {
+                              copyCodeTimerRef.current = null;
+                              setCopiedCode(false);
+                            }, 2000);
                           })
                           .catch(() => {});
                       }}

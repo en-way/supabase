@@ -318,6 +318,32 @@ export function AdminPasswordApprovalsTab({
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2">
+                <span className="text-fg-muted">提交时间</span>
+                <span className="font-mono text-fg tabular-nums">
+                  {new Date(activeBlindReq.created_at).toLocaleString()}
+                  {(() => {
+                    const diffMin = Math.max(
+                      0,
+                      Math.floor(
+                        (Date.now() - new Date(activeBlindReq.created_at).getTime()) / 60000
+                      )
+                    );
+                    if (diffMin < 1) return "（刚刚）";
+                    if (diffMin < 60) return `（${diffMin} 分钟前）`;
+                    const diffHr = Math.floor(diffMin / 60);
+                    return `（${diffHr} 小时前）`;
+                  })()}
+                </span>
+              </div>
+              {activeBlindReq.expires_at && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-fg-muted">有效截止</span>
+                  <span className="font-mono text-fg-muted tabular-nums">
+                    {new Date(activeBlindReq.expires_at).toLocaleString()}
+                  </span>
+                </div>
+              )}
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-fg-muted">剩余核验机会</span>
                 <span className="font-mono font-bold text-primary">
                   {Math.max(

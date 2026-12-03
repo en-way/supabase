@@ -201,7 +201,7 @@ export default function ProfilePage() {
     try {
       const { data } = await supabase
         .from("password_reset_requests")
-        .select("id, status, created_at, reviewed_at, review_note")
+        .select("id, status, request_source, expires_at, created_at, reviewed_at, review_note")
         .eq("user_id", userId)
         .order("created_at", { ascending: false })
         .limit(1)
@@ -1246,6 +1246,20 @@ export default function ProfilePage() {
           <div className="space-y-4">
             {activePwdRequest?.status === "pending" ? (
               <div className="p-4 rounded-xl bg-warning-soft border border-warning/30 space-y-3">
+                {activePwdRequest.request_source === "unauthenticated" && (
+                  <div className="p-3 rounded-lg bg-danger-soft border border-danger/35 text-danger text-xs flex items-start gap-2 leading-relaxed">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <div className="space-y-0.5">
+                      <p className="font-bold">安全预警：检测到未登录状态下发起的改密申请</p>
+                      <p>
+                        若非您本人通过登录页「忘记密码」提交，请立即点击下方「撤回此申请」使其作废，防止异常接管尝试。
+                        {activePwdRequest.expires_at
+                          ? `（该申请将于 ${new Date(activePwdRequest.expires_at).toLocaleString()} 自动过期）`
+                          : ""}
+                      </p>
+                    </div>
+                  </div>
+                )}
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-2">
                     <span className="relative flex h-2.5 w-2.5">
@@ -1253,7 +1267,9 @@ export default function ProfilePage() {
                       <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-warning" />
                     </span>
                     <span className="text-xs font-bold text-fg">
-                      改密申请待审批中
+                      {activePwdRequest.request_source === "unauthenticated"
+                        ? "未登录改密申请待盲核审批"
+                        : "改密申请待审批中"}
                     </span>
                   </div>
                   <span className="text-[11px] text-warning font-mono tabular-nums">
@@ -1261,7 +1277,7 @@ export default function ProfilePage() {
                   </span>
                 </div>
                 <p className="text-xs text-fg-muted leading-relaxed">
-                  您的改密申请已提交并生成不可逆安全密文存入审批队列。请联系超级管理员在后台审核通过；通过后新密码将正式生效，原密码失效。在此之前，原密码仍可正常使用。
+                  您的改密申请已提交并生成不可逆安全密文存入审批队列。请联系超级管理员在后台审核通过；通过后新密码将正式生效，原密码及旧登录态将同步失效。在此之前，原密码仍可正常使用。
                 </p>
                 <Button
                   type="button"

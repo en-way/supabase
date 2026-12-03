@@ -484,6 +484,60 @@ def check_14_turnstile_csp_blind_reset_and_password_policy():
 
     return "已验证 Turnstile 精准 CSP、盲核 6 位码零明文存储与 5 次自动作废、fail-closed 注册锁及存量账号登录零阻塞"
 
+def check_15_auth_redteam_domain_session_and_resilience():
+    """断言 15：验证红队深度加固（@enway.invalid 隔离域、detectSessionInUrl:false、改密吊销旧会话、撤回清哈希与 Turnstile 超时）"""
+    mig_path = os.path.join(
+        REPO_ROOT,
+        "supabase",
+        "migrations",
+        "20261203000003_auth_redteam_hardening.sql",
+    )
+    assert os.path.exists(mig_path), "缺少 20261203000003_auth_redteam_hardening.sql 红队增量迁移"
+    with open(mig_path, "r", encoding="utf-8") as fp:
+        mig_sql = fp.read()
+
+    assert "DELETE FROM auth.refresh_tokens" in mig_sql and "DELETE FROM auth.sessions" in mig_sql, (
+        "super_admin_review_password_reset 缺少批准后强制吊销旧 refresh_tokens / sessions 逻辑"
+    )
+    assert "verification_code_hash = NULL" in mig_sql and "cancel_own_password_reset_request" in mig_sql, (
+        "cancel_own_password_reset_request 未清空 verification_code_hash"
+    )
+    assert "extracted_username || '@enway.invalid'" in mig_sql, (
+        "handle_new_user 未强制校验 RFC 2606 @enway.invalid 合成域与用户名精确匹配"
+    )
+    assert "v_enabled := COALESCE(v_enabled, false);" in mig_sql, (
+        "get_registration_quota_status 未改为 fail-closed 默认值"
+    )
+
+    supa_path = os.path.join(REPO_ROOT, "lib", "supabase.ts")
+    with open(supa_path, "r", encoding="utf-8") as fp:
+        supa_code = fp.read()
+    assert "detectSessionInUrl: false" in supa_code, (
+        "lib/supabase.ts 未显式关闭 detectSessionInUrl"
+    )
+
+    login_path = os.path.join(REPO_ROOT, "app", "login", "page.tsx")
+    with open(login_path, "r", encoding="utf-8") as fp:
+        login_code = fp.read()
+    assert "@enway.invalid" in login_code, "app/login/page.tsx 未使用 RFC 2606 @enway.invalid 合成域"
+    assert "@enway.com" not in login_code, "app/login/page.tsx 仍残留可被外部解析的 @enway.com 域名"
+
+    turnstile_path = os.path.join(REPO_ROOT, "components", "TurnstileWidget.tsx")
+    with open(turnstile_path, "r", encoding="utf-8") as fp:
+        turnstile_code = fp.read()
+    assert "TURNSTILE_LOAD_TIMEOUT_MS" in turnstile_code and "clearTimeout" in turnstile_code, (
+        "TurnstileWidget.tsx 缺少脚本加载超时与清理机制"
+    )
+
+    profile_path = os.path.join(REPO_ROOT, "app", "profile", "page.tsx")
+    with open(profile_path, "r", encoding="utf-8") as fp:
+        profile_code = fp.read()
+    assert "request_source" in profile_code and 'request_source === "unauthenticated"' in profile_code, (
+        "app/profile/page.tsx 缺少未登录改密申请入侵预警展示"
+    )
+
+    return "已验证 @enway.invalid 外域隔离、detectSessionInUrl:false、改密强制吊销会话、撤回清哈希、未登录改密预警及 Turnstile 加载超时恢复"
+
 def run_all_assertions():
     assertions = [
         ("1. 存储桶 RLS InitPlan 优化", check_1_storage_rls_initplan),
@@ -500,6 +554,7 @@ def run_all_assertions():
         ("12. 移动端动态视口、手势防冲突与防滚动穿透", check_12_mobile_viewport_gesture_and_scroll_isolation),
         ("13. 第四轮纵深加固（CAS/漂移拦截/直改吊销/核验码/单调合并）", check_13_round4_cas_isolation_and_hardening),
         ("14. Turnstile 精准 CSP、盲核审批与温和强密码防线", check_14_turnstile_csp_blind_reset_and_password_policy),
+        ("15. 认证红队纵深加固（@enway.invalid/吊销会话/撤回清哈希/超时恢复）", check_15_auth_redteam_domain_session_and_resilience),
     ]
 
     print("=" * 70)
