@@ -13,6 +13,8 @@ import {
   touchUserActivityThrottled,
 } from "@/lib/storage/local";
 import { getSafeRedirectTarget } from "@/lib/safeUrl";
+import { NEW_PASSWORD_HINT, validateNewPassword } from "@/lib/passwordPolicy";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Spinner } from "@/components/ui/Feedback";
@@ -27,17 +29,26 @@ import {
   Users,
   Lock,
   HelpCircle,
+  Copy,
+  Check,
 } from "lucide-react";
+
+const TURNSTILE_SITE_KEY = (
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""
+).trim();
 
 export default function LoginPage() {
   const router = useRouter();
   const [isRegister, setIsRegister] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [turnstileResetSeq, setTurnstileResetSeq] = useState(0);
   const [loading, setLoading] = useState(false);
   const [retryStatus, setRetryStatus] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+  const [copiedCode, setCopiedCode] = useState(false);
 
   const [showForgotModal, setShowForgotModal] = useState(false);
   const [forgotUsername, setForgotUsername] = useState("");
@@ -117,12 +128,17 @@ export default function LoginPage() {
       setErrorMsg("用户名/学号仅支持3~20位字母、数字、下划线或短横线");
       return;
     }
-    if (password.length < 6) {
-      setErrorMsg("密码至少需要 6 位");
+    if (!password) {
+      setErrorMsg("请输入密码");
       return;
     }
 
     if (isRegister) {
+      const pwdErr = validateNewPassword(password);
+      if (pwdErr) {
+        setErrorMsg(pwdErr);
+        return;
+      }
       if (settings?.registrationEnabled === false) {
         setErrorMsg("系统当前已暂停新用户注册，请联系管理员。");
         return;
@@ -135,9 +151,22 @@ export default function LoginPage() {
       }
     }
 
+    if (TURNSTILE_SITE_KEY && !captchaToken) {
+      setErrorMsg("请先完成安全人机校验后再提交");
+      return;
+    }
+
     setLoading(true);
     setRetryStatus("");
     const internalEmail = `${cleanUsername}@enway.com`;
+    const activeCaptchaToken = TURNSTILE_SITE_KEY ? captchaToken || undefined : undefined;
+    const authMaxRetries = TURNSTILE_SITE_KEY ? 1 : 3;
+
+    const resetTurnstile = () => {
+      if (!TURNSTILE_SITE_KEY) return;
+      setCaptchaToken(null);
+      setTurnstileResetSeq((seq) => seq + 1);
+    };
 
     const isRateLimitAuthError = (
       err: { status?: number; message?: string } | null | undefined
@@ -155,15 +184,17 @@ export default function LoginPage() {
     const signInWithBackoff = async (
       email: string,
       pass: string,
-      maxRetries = 3
+      token?: string,
+      maxRetries = authMaxRetries
     ) => {
       for (let attempt = 1; attempt <= maxRetries; attempt++) {
         const res = await supabase.auth.signInWithPassword({
           email,
           password: pass,
+          options: token ? { captchaToken: token } : undefined,
         });
         if (!res.error) return res;
-        if (isRateLimitAuthError(res.error) && attempt < maxRetries) {
+        if (!token && isRateLimitAuthError(res.error) && attempt < maxRetries) {
           const delay = Math.floor(
             1000 * Math.pow(1.5, attempt) + Math.random() * 800
           );
@@ -185,8 +216,8 @@ export default function LoginPage() {
     const signUpWithBackoff = async (
       email: string,
       pass: string,
-      options: { data?: { username: string; nickname: string } },
-      maxRetries = 3
+      options: { data?: { username: string; nickname: string }; captchaToken?: string },
+      maxRetries = authMaxRetries
     ) => {
       for (let attempt = 1; attempt <= maxRetries; attempt++) {
         const res = await supabase.auth.signUp({
@@ -195,7 +226,7 @@ export default function LoginPage() {
           options,
         });
         if (!res.error) return res;
-        if (isRateLimitAuthError(res.error) && attempt < maxRetries) {
+        if (!options.captchaToken && isRateLimitAuthError(res.error) && attempt < maxRetries) {
           const delay = Math.floor(
             1000 * Math.pow(1.5, attempt) + Math.random() * 800
           );
@@ -232,6 +263,7 @@ export default function LoginPage() {
             username: cleanUsername,
             nickname: cleanUsername,
           },
+          ...(activeCaptchaToken ? { captchaToken: activeCaptchaToken } : {}),
         });
 
         if (error) {
@@ -242,7 +274,7 @@ export default function LoginPage() {
         }
 
         let activeSession = data?.session || null;
-        if (!activeSession) {
+        if (!activeSession && !activeCaptchaToken) {
           const { data: signInData, error: signInErr } = await signInWithBackoff(
             internalEmail,
             password
@@ -256,7 +288,7 @@ export default function LoginPage() {
           (await supabase.auth.getSession()).data.session?.user ||
           null;
         if (!activeUser) {
-          throw new Error("注册已完成但未能建立登录会话，请切换登录页面直接登录");
+          throw new Error("注册已完成但未能自动建立会话，请切换登录页面直接登录");
         }
 
         clearCrossAccountClientCaches();
@@ -276,7 +308,8 @@ export default function LoginPage() {
 
         const { data: signInData, error } = await signInWithBackoff(
           internalEmail,
-          password
+          password,
+          activeCaptchaToken
         );
 
         if (error) {
@@ -354,13 +387,21 @@ export default function LoginPage() {
         router.replace(targetUrl);
       }
     } catch (err: unknown) {
+      resetTurnstile();
       const errMsg =
         err instanceof Error
           ? err.message
           : typeof err === "object" && err !== null && "message" in err
             ? String((err as { message?: unknown }).message || "")
             : "";
-      setErrorMsg(errMsg || "操作失败，请稍后重试");
+      const lowerMsg = errMsg.toLowerCase();
+      if (lowerMsg.includes("captcha")) {
+        setErrorMsg("人机验证未通过或已过期，请重新完成安全校验后再试");
+      } else if (lowerMsg.includes("password should be at least") || lowerMsg.includes("weak password")) {
+        setErrorMsg(`新密码不符合安全要求：${NEW_PASSWORD_HINT}`);
+      } else {
+        setErrorMsg(errMsg || "操作失败，请稍后重试");
+      }
     } finally {
       setLoginSyncInProgress(false);
       setLoading(false);
@@ -370,14 +411,16 @@ export default function LoginPage() {
   const handleForgotSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setForgotNotice(null);
+    setCopiedCode(false);
 
     const uname = forgotUsername.trim().toLowerCase();
     if (!uname) {
       setForgotNotice({ type: "error", text: "请输入用户名或学号" });
       return;
     }
-    if (forgotNewPassword.length < 6) {
-      setForgotNotice({ type: "error", text: "新密码长度至少需要 6 位" });
+    const pwdErr = validateNewPassword(forgotNewPassword);
+    if (pwdErr) {
+      setForgotNotice({ type: "error", text: pwdErr });
       return;
     }
     if (forgotNewPassword !== forgotConfirmPassword) {
@@ -553,6 +596,8 @@ export default function LoginPage() {
               onClick={() => {
                 setIsRegister(false);
                 setErrorMsg("");
+                setCaptchaToken(null);
+                setTurnstileResetSeq((s) => s + 1);
               }}
               className={`relative z-10 py-2 text-xs font-semibold rounded-lg transition-colors duration-200 ${
                 !isRegister ? "text-primary-fg" : "text-fg-muted hover:text-fg"
@@ -566,6 +611,8 @@ export default function LoginPage() {
               onClick={() => {
                 setIsRegister(true);
                 setErrorMsg("");
+                setCaptchaToken(null);
+                setTurnstileResetSeq((s) => s + 1);
               }}
               className={`relative z-10 py-2 text-xs font-semibold rounded-lg transition-colors duration-200 ${
                 isRegister
@@ -630,15 +677,33 @@ export default function LoginPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="至少 6 位密码"
+                  placeholder={isRegister ? NEW_PASSWORD_HINT : "请输入账号密码"}
                   className="pl-10"
                 />
               </div>
+              {isRegister && (
+                <p className="mt-1 text-[11px] text-fg-subtle">
+                  新账号密码要求：{NEW_PASSWORD_HINT}
+                </p>
+              )}
             </div>
+
+            {TURNSTILE_SITE_KEY && (
+              <TurnstileWidget
+                siteKey={TURNSTILE_SITE_KEY}
+                action={isRegister ? "register" : "login"}
+                resetSeq={turnstileResetSeq}
+                onTokenChange={setCaptchaToken}
+              />
+            )}
 
             <Button
               type="submit"
-              disabled={loading || (isRegister && Boolean(isRegistrationBlocked))}
+              disabled={
+                loading ||
+                (isRegister && Boolean(isRegistrationBlocked)) ||
+                (Boolean(TURNSTILE_SITE_KEY) && !captchaToken)
+              }
               className="w-full mt-2"
             >
               {loading ? (
@@ -710,11 +775,45 @@ export default function LoginPage() {
                 <span className="flex-1">{forgotNotice.text}</span>
               </div>
               {forgotNotice.verificationCode && (
-                <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-surface border border-primary/30 text-fg">
-                  <span className="text-[11px] text-fg-muted">本次 6 位审批核验码（24h 有效）</span>
-                  <span className="font-mono font-extrabold text-sm tracking-[0.2em] text-primary select-all">
+                <div className="space-y-1.5 px-3 py-2.5 rounded-lg bg-surface border border-primary/30 text-fg">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] text-fg-muted font-medium">
+                      6 位盲核核验码（24h 有效 · 仅展示这一次）
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const code = forgotNotice.verificationCode;
+                        if (!code) return;
+                        navigator.clipboard
+                          ?.writeText(code)
+                          .then(() => {
+                            setCopiedCode(true);
+                            setTimeout(() => setCopiedCode(false), 2000);
+                          })
+                          .catch(() => {});
+                      }}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface-2 hover:bg-primary-soft text-primary text-[11px] font-semibold border border-border transition-colors"
+                    >
+                      {copiedCode ? (
+                        <>
+                          <Check className="w-3 h-3" />
+                          <span>已复制</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3 h-3" />
+                          <span>复制</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  <div className="font-mono font-extrabold text-base tracking-[0.25em] text-primary select-all">
                     {forgotNotice.verificationCode}
-                  </span>
+                  </div>
+                  <p className="text-[10px] text-fg-subtle leading-relaxed">
+                    后台不可见此核验码，关闭弹窗后无法再次查看；请线下报给超级管理员核验审批。
+                  </p>
                 </div>
               )}
             </div>
@@ -748,7 +847,7 @@ export default function LoginPage() {
                 required
                 value={forgotNewPassword}
                 onChange={(e) => setForgotNewPassword(e.target.value)}
-                placeholder="至少 6 位密码"
+                placeholder={NEW_PASSWORD_HINT}
               />
             </div>
 

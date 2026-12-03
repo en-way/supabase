@@ -22,6 +22,7 @@ import {
 import type { ExamRecord } from "@/types/exam";
 import type {
   PasswordResetRequestRecord,
+  PasswordReviewOutcome,
   SystemAnnouncementRow,
   UserProfile,
   UserRole,
@@ -304,7 +305,7 @@ export default function AdminPage() {
       const { data, error } = await supabase
         .from("password_reset_requests")
         .select(
-          "id, user_id, username, nickname, role, status, request_source, verification_code, expires_at, created_at, reviewed_at, review_note"
+          "id, user_id, username, nickname, role, status, request_source, verify_attempts, max_verify_attempts, expires_at, created_at, reviewed_at, review_note"
         )
         .order("created_at", { ascending: false });
       if (error) throw error;
@@ -506,7 +507,11 @@ export default function AdminPage() {
     }
   };
 
-  const handleReviewPassword = async (requestId: string, approve: boolean) => {
+  const handleReviewPassword = async (
+    requestId: string,
+    approve: boolean,
+    verificationCode?: string
+  ): Promise<PasswordReviewOutcome> => {
     const defaultNote = approve ? "超级管理员审批通过" : "管理员驳回申请";
     const note = reviewNotes[requestId]?.trim() || defaultNote;
     setProcessingRequestId(requestId);
@@ -515,16 +520,25 @@ export default function AdminPage() {
         request_id: requestId,
         approve,
         note,
+        p_verification_code: approve ? (verificationCode?.trim() || null) : null,
       });
       if (error) throw error;
-      const rpcRes = (data as { message?: string } | null) ?? null;
+      const rpcRes = (data as PasswordReviewOutcome | null) ?? { success: true };
+      await loadPasswordRequests();
+      if (rpcRes.success === false) {
+        const errMsg = rpcRes.message || "核验码校验未通过，请重试";
+        showNotification("error", errMsg);
+        return rpcRes;
+      }
       showNotification(
         "success",
-        rpcRes?.message || (approve ? "已成功批准改密申请，新密码即刻生效！" : "已驳回该改密申请。")
+        rpcRes.message || (approve ? "已成功批准改密申请，新密码即刻生效！" : "已驳回该改密申请。")
       );
-      await loadPasswordRequests();
+      return { ...rpcRes, success: true };
     } catch (err: unknown) {
-      showNotification("error", `审批处理失败: ${getAdminErrorMessage(err, "未知错误")}`);
+      const msg = `审批处理失败: ${getAdminErrorMessage(err, "未知错误")}`;
+      showNotification("error", msg);
+      return { success: false, message: msg };
     } finally {
       setProcessingRequestId(null);
     }

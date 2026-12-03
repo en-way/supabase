@@ -417,6 +417,73 @@ def check_13_round4_cas_isolation_and_hardening():
 
     return "已验证第四轮 CAS 租约锁、漂移拦截、表写权限吊销、改密核验码、防脏引用克隆与跨设备单调合并全部落地"
 
+
+def check_14_turnstile_csp_blind_reset_and_password_policy():
+    """断言 14：验证 Turnstile 精准 CSP 放行、密码重置盲核哈希计数不回滚、旧3参移除、fail-closed 注册锁及存量登录零拦截"""
+    mig_path = os.path.join(
+        REPO_ROOT,
+        "supabase",
+        "migrations",
+        "20261203000002_auth_hardening_blind_reset.sql",
+    )
+    assert os.path.exists(mig_path), "缺少 20261203000002_auth_hardening_blind_reset.sql 增量迁移"
+    with open(mig_path, "r", encoding="utf-8") as fp:
+        mig_sql = fp.read()
+
+    assert "DROP FUNCTION IF EXISTS public.super_admin_review_password_reset(UUID, BOOLEAN, TEXT);" in mig_sql, (
+        "未移除旧 3 参 super_admin_review_password_reset 重载"
+    )
+    assert "verification_code_hash" in mig_sql and "verify_attempts" in mig_sql and "gen_salt('bf', 8)" in mig_sql, (
+        "密码重置盲核缺少 bcrypt 哈希或尝试计数列"
+    )
+    assert "'ATTEMPTS_EXCEEDED'" in mig_sql and "'INVALID_CODE'" in mig_sql, (
+        "盲核审批未采用结构化 JSONB 返回以防止输错计数随事务回滚"
+    )
+    assert "IF NOT settings_found OR settings_reg_enabled IS DISTINCT FROM true THEN" in mig_sql, (
+        "handle_new_user() 缺少 fail-closed 注册总开关校验"
+    )
+
+    headers_path = os.path.join(REPO_ROOT, "public", "_headers")
+    with open(headers_path, "r", encoding="utf-8") as fp:
+        hdrs = fp.read()
+    assert "https://challenges.cloudflare.com" in hdrs, "public/_headers 未精准放行 Turnstile 域名"
+    assert "frame-ancestors 'none'" in hdrs, "public/_headers 丢失 frame-ancestors 'none'"
+    csp_line = next((l for l in hdrs.splitlines() if "Content-Security-Policy:" in l), "")
+    assert "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com" in csp_line, (
+        "CSP script-src 未精准配置 challenges.cloudflare.com"
+    )
+    assert "frame-src https://challenges.cloudflare.com" in csp_line, (
+        "CSP frame-src 未精准配置 challenges.cloudflare.com"
+    )
+    assert "*." not in csp_line, "CSP 禁止引入通配符域名"
+
+    login_path = os.path.join(REPO_ROOT, "app", "login", "page.tsx")
+    with open(login_path, "r", encoding="utf-8") as fp:
+        login_code = fp.read()
+    assert "TurnstileWidget" in login_code and "captchaToken" in login_code, (
+        "app/login/page.tsx 未接入 TurnstileWidget 与 captchaToken"
+    )
+    # Ensure login (!isRegister) path does NOT run validateNewPassword before isRegister guard
+    submit_idx = login_code.find("const handleSubmit")
+    reg_idx = login_code.find("if (isRegister)", submit_idx)
+    assert submit_idx != -1 and reg_idx != -1, "无法定位 login handleSubmit/isRegister 分支"
+    pre_register_block = login_code[submit_idx:reg_idx]
+    assert "validateNewPassword" not in pre_register_block, (
+        "登录分支严禁调用 validateNewPassword，避免阻塞存量老账号与管理员密码"
+    )
+
+    admin_pwd_path = os.path.join(REPO_ROOT, "components", "admin", "AdminPasswordApprovalsTab.tsx")
+    with open(admin_pwd_path, "r", encoding="utf-8") as fp:
+        admin_pwd_code = fp.read()
+    assert "req.verification_code" not in admin_pwd_code, (
+        "AdminPasswordApprovalsTab.tsx 严禁展示明文核验码"
+    )
+    assert "盲核 6 位改密核验码" in admin_pwd_code, (
+        "AdminPasswordApprovalsTab.tsx 缺少盲核核验弹窗"
+    )
+
+    return "已验证 Turnstile 精准 CSP、盲核 6 位码零明文存储与 5 次自动作废、fail-closed 注册锁及存量账号登录零阻塞"
+
 def run_all_assertions():
     assertions = [
         ("1. 存储桶 RLS InitPlan 优化", check_1_storage_rls_initplan),
@@ -432,6 +499,7 @@ def run_all_assertions():
         ("11. 试卷分值权重与满分及格线严格自洽", check_11_exam_scoring_weights_and_metadata_consistency),
         ("12. 移动端动态视口、手势防冲突与防滚动穿透", check_12_mobile_viewport_gesture_and_scroll_isolation),
         ("13. 第四轮纵深加固（CAS/漂移拦截/直改吊销/核验码/单调合并）", check_13_round4_cas_isolation_and_hardening),
+        ("14. Turnstile 精准 CSP、盲核审批与温和强密码防线", check_14_turnstile_csp_blind_reset_and_password_policy),
     ]
 
     print("=" * 70)

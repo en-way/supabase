@@ -19,6 +19,7 @@ import {
   type UploadBackupOptions,
 } from "@/lib/storage";
 import { clearPendingSubmissionTasks } from "@/lib/submissionQueue";
+import { NEW_PASSWORD_HINT, validateNewPassword } from "@/lib/passwordPolicy";
 import type { User as AuthUser } from "@supabase/supabase-js";
 import type { PasswordResetRequestRecord, UserProfile } from "@/types/user";
 import { Badge } from "@/components/ui/Badge";
@@ -324,8 +325,9 @@ export default function ProfilePage() {
     e.preventDefault();
     setPwdNotice(null);
 
-    if (passwordInput.length < 6) {
-      setPwdNotice({ type: "error", text: "新密码长度至少需要 6 位" });
+    const pwdErr = validateNewPassword(passwordInput);
+    if (pwdErr) {
+      setPwdNotice({ type: "error", text: pwdErr });
       return;
     }
     if (passwordInput !== confirmPasswordInput) {
@@ -1216,7 +1218,7 @@ export default function ProfilePage() {
                   required
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
-                  placeholder="至少 6 位新密码"
+                  placeholder={NEW_PASSWORD_HINT}
                 />
               </div>
 
@@ -1310,7 +1312,7 @@ export default function ProfilePage() {
                       required
                       value={passwordInput}
                       onChange={(e) => setPasswordInput(e.target.value)}
-                      placeholder="至少 6 位新密码"
+                      placeholder={NEW_PASSWORD_HINT}
                     />
                   </div>
 

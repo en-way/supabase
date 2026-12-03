@@ -30,9 +30,20 @@ export interface PasswordResetRequestRecord {
   role?: UserRole;
   status: "pending" | "approved" | "rejected" | "canceled" | "expired";
   request_source?: "authenticated" | "unauthenticated" | null;
-  verification_code?: string | null;
+  verify_attempts?: number | null;
+  max_verify_attempts?: number | null;
   expires_at?: string | null;
   created_at: string;
   reviewed_at?: string | null;
   review_note?: string | null;
+}
+
+export interface PasswordReviewOutcome {
+  success: boolean;
+  error_code?: string;
+  invalidated?: boolean;
+  attempts_used?: number;
+  max_attempts?: number;
+  remaining_attempts?: number;
+  message?: string;
 }
