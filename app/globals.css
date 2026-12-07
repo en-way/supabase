@@ -360,6 +360,10 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 150px;
 }
+.cv-auto-lg {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 400px;
+}
 
 html,
 body {
@@ -466,11 +470,10 @@ textarea {
   color: transparent;
 }
 
-/* Interactive card gradient border ring on hover */
+/* Interactive card gradient border ring on hover (120Hz pure-GPU transform + opacity, zero box-shadow repaint interpolation) */
 .card-vivid-hover {
   position: relative;
   transition: transform var(--dur-base) var(--ease-spring),
-    box-shadow var(--dur-base) var(--ease-spring),
     border-color var(--dur-base) var(--ease-spring);
 }
 .card-vivid-hover::before {
@@ -492,7 +495,7 @@ textarea {
   opacity: 1;
 }
 .card-vivid-hover:hover {
-  transform: translateY(-3px);
+  transform: translate3d(0, -3px, 0);
   box-shadow: var(--shadow-brand);
 }
 
@@ -527,20 +530,21 @@ textarea {
   }
 }
 
-/* Button click ripple span */
+/* Button click ripple span (120Hz 3D GPU compositor) */
 .enway-ripple {
   position: absolute;
   border-radius: 9999px;
-  transform: scale(0);
+  transform: translate3d(0, 0, 0) scale3d(0, 0, 1);
   background: currentColor;
   opacity: 0.22;
   pointer-events: none;
-  animation: enway-ripple-burst 520ms var(--ease-spring) forwards;
+  will-change: transform, opacity;
+  animation: enway-ripple-burst 420ms var(--ease-spring) forwards;
 }
 
 @keyframes enway-ripple-burst {
   to {
-    transform: scale(2.6);
+    transform: translate3d(0, 0, 0) scale3d(2.6, 2.6, 1);
     opacity: 0;
   }
 }
@@ -548,18 +552,18 @@ textarea {
 /* Staggered list item entrance driven by CSS var --i */
 .stagger-item {
   opacity: 0;
-  animation: enway-stagger-in var(--dur-enter) var(--ease-spring) forwards;
-  animation-delay: calc(min(var(--i, 0), 12) * 45ms);
+  animation: enway-stagger-in 320ms var(--ease-spring) forwards;
+  animation-delay: calc(min(var(--i, 0), 10) * 32ms);
 }
 
 @keyframes enway-stagger-in {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translate3d(0, 12px, 0) scale3d(0.985, 0.985, 1);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
   }
 }
 
@@ -595,6 +599,7 @@ textarea {
   border-radius: 9999px;
   pointer-events: none;
   opacity: 0.45;
+  contain: strict;
   will-change: transform;
 }
 .dark .orb {
@@ -727,14 +732,26 @@ html.theme-switching *::after {
 [data-motion="off"] .progress-shimmer::after {
   animation: none !important;
 }
+[data-motion="lite"] .btn-sheen::after,
+[data-motion="off"] .btn-sheen::after {
+  display: none !important;
+}
+[data-motion="lite"] .stagger-item {
+  animation-delay: 0ms !important;
+}
+[data-motion="lite"] .enway-stagger-delay {
+  animation-delay: 0ms !important;
+}
 [data-motion="lite"] .backdrop-blur-sm,
 [data-motion="lite"] .backdrop-blur-md,
 [data-motion="lite"] .backdrop-blur-lg,
 [data-motion="lite"] .backdrop-blur-xl,
+[data-motion="lite"] .md\:backdrop-blur-md,
 [data-motion="off"] .backdrop-blur-sm,
 [data-motion="off"] .backdrop-blur-md,
 [data-motion="off"] .backdrop-blur-lg,
-[data-motion="off"] .backdrop-blur-xl {
+[data-motion="off"] .backdrop-blur-xl,
+[data-motion="off"] .md\:backdrop-blur-md {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
@@ -808,6 +825,13 @@ html.theme-switching *::after {
     break-inside: avoid;
     margin-bottom: 1rem;
     padding: 0.75rem;
+  }
+
+  .cv-auto,
+  .cv-auto-sm,
+  .cv-auto-lg {
+    content-visibility: visible !important;
+    contain-intrinsic-size: auto !important;
   }
 
   a {

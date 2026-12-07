@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import type { VocabItem } from "@/types/storage";
 import { parseFormattedDefinition } from "@/lib/dictionary";
 import { useKeyboardGuard } from "@/hooks/useKeyboardGuard";
+import { useQuestionSwipe } from "@/hooks/useQuestionSwipe";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -103,9 +104,6 @@ export default function VocabFlashcardStudio({
     dir: "next" | "prev" | "none";
     seq: number;
   }>({ dir: "none", seq: 0 });
-
-  const touchStartXRef = useRef<number | null>(null);
-  const touchStartYRef = useRef<number | null>(null);
 
   const handleToggleShuffle = () => {
     if (!isShuffled) {
@@ -224,23 +222,19 @@ export default function VocabFlashcardStudio({
     !disabledShortcuts
   );
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartXRef.current = e.touches[0].clientX;
-    touchStartYRef.current = e.touches[0].clientY;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartXRef.current === null || touchStartYRef.current === null) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
-    const deltaY = e.changedTouches[0].clientY - touchStartYRef.current;
-    touchStartXRef.current = null;
-    touchStartYRef.current = null;
-
-    if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
-      if (deltaX < 0) handleNextCard();
-      else handlePrevCard();
-    }
-  };
+  const {
+    swipeTargetRef,
+    handleSwipeTouchStart,
+    handleSwipeTouchMove,
+    handleSwipeTouchEnd,
+    handleSwipeTouchCancel,
+  } = useQuestionSwipe({
+    disabled: disabledShortcuts || flashcardDeck.length <= 1,
+    canGoPrev: flashcardDeck.length > 1,
+    canGoNext: flashcardDeck.length > 1,
+    onPrev: handlePrevCard,
+    onNext: handleNextCard,
+  });
 
   const parsedLines = useMemo(
     () => parseFormattedDefinition(currentCard?.translation || ""),
@@ -378,23 +372,29 @@ export default function VocabFlashcardStudio({
           </div>
 
           <div
-            key={`${currentCard.word}-${cardNavTransition.seq}`}
-            className={`relative w-full h-[400px] sm:h-[430px] perspective-1000 select-none ${
-              cardNavTransition.dir === "next"
-                ? "animate-q-slide-next"
-                : cardNavTransition.dir === "prev"
-                  ? "animate-q-slide-prev"
-                  : ""
-            }`}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
+            ref={swipeTargetRef}
+            onTouchStart={handleSwipeTouchStart}
+            onTouchMove={handleSwipeTouchMove}
+            onTouchEnd={handleSwipeTouchEnd}
+            onTouchCancel={handleSwipeTouchCancel}
+            className="touch-pan-y overflow-x-clip"
           >
             <div
-              onClick={() => setIsFlipped(!isFlipped)}
-              className={`relative w-full h-full duration-500 ease-spring transform-style-3d transition-transform cursor-pointer ${
-                isFlipped ? "rotate-y-180" : ""
+              key={`${currentCard.word}-${cardNavTransition.seq}`}
+              className={`relative w-full h-[400px] sm:h-[430px] perspective-1000 select-none ${
+                cardNavTransition.dir === "next"
+                  ? "animate-q-slide-next"
+                  : cardNavTransition.dir === "prev"
+                    ? "animate-q-slide-prev"
+                    : ""
               }`}
             >
+              <div
+                onClick={() => setIsFlipped(!isFlipped)}
+                className={`relative w-full h-full duration-[380ms] ease-spring transform-style-3d transition-transform will-change-transform cursor-pointer ${
+                  isFlipped ? "rotate-y-180" : ""
+                }`}
+              >
               {/* FRONT SIDE */}
               <div className="absolute inset-0 w-full h-full backface-hidden bg-surface bg-mesh rounded-3xl border border-border shadow-brand p-6 sm:p-8 flex flex-col justify-between hover:border-primary/50 transition-colors duration-200 overflow-hidden">
                 <div aria-hidden="true" className="absolute top-0 inset-x-0 h-1 bg-brand-wide" />
@@ -566,6 +566,7 @@ export default function VocabFlashcardStudio({
                   </button>
                 </div>
               </div>
+            </div>
             </div>
           </div>
 

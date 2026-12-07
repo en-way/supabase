@@ -32,7 +32,7 @@ export function markActivityTouched() {
   }
 }
 
-export default function PresenceProvider({ children }: { children: React.ReactNode }) {
+export default function PresenceProvider({ children = null }: { children?: React.ReactNode }) {
   const [lastTouch, setLastTouch] = React.useState<number>(0);
   const lastUserActionRef = useRef<number>(Date.now());
 

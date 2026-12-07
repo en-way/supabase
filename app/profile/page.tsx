@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import dynamic from "next/dynamic";
 import { supabase } from "@/lib/supabase";
 import {
   getLocalState,
@@ -27,10 +28,10 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Skeleton, Spinner } from "@/components/ui/Feedback";
 import { Input } from "@/components/ui/Field";
-import { Modal } from "@/components/ui/Modal";
 import { CountUp } from "@/components/motion/CountUp";
 import { MotionToggle } from "@/components/motion/MotionToggle";
 import { ThemeColorPicker } from "@/components/motion/ThemeColorPicker";
+import { useMountTransition } from "@/components/motion/useMountTransition";
 import {
   CloudUpload,
   CloudDownload,
@@ -48,6 +49,11 @@ import {
   X,
   Sparkles,
 } from "lucide-react";
+
+const ProfileModals = dynamic(
+  () => import("@/components/profile/ProfileModals").then((m) => m.ProfileModals),
+  { ssr: false }
+);
 
 function getErrorMessage(err: unknown, fallback: string): string {
   if (err instanceof Error && err.message) return err.message;
@@ -130,9 +136,16 @@ export default function ProfilePage() {
   } | null>(null);
 
   const [showWipeModal, setShowWipeModal] = useState(false);
+  const [hasOpenedProfileModals, setHasOpenedProfileModals] = useState(false);
   const [wipeScope, setWipeScope] = useState<
     "all" | "mistakes" | "vocab" | "examDrafts" | "practiceDrafts"
   >("all");
+
+  useEffect(() => {
+    if (confirmAction !== null || conflictCloudInfo !== null || showWipeModal) {
+      setHasOpenedProfileModals(true);
+    }
+  }, [confirmAction, conflictCloudInfo, showWipeModal]);
   const [loginSyncWarning, setLoginSyncWarning] = useState<string | null>(null);
 
   const mountedRef = useRef(true);
@@ -143,6 +156,14 @@ export default function ProfilePage() {
   const loadSeqRef = useRef(0);
   const opInFlightRef = useRef(false);
   const lastFocusRefreshRef = useRef(0);
+  const lastToastRef = useRef<{
+    tone: "success" | "info" | "error";
+    text: string;
+  } | null>(null);
+  if (toast) lastToastRef.current = toast;
+  const toastTransition = useMountTransition(Boolean(toast), 180);
+  const displayToast = toast || lastToastRef.current;
+
   const isSyncBusy = uploading || downloading || reconciling;
 
   const showTimedNotice = useCallback(
@@ -1359,290 +1380,58 @@ export default function ProfilePage() {
         )}
       </Card>
 
-      {/* Cloud Sync Confirmation & Restore Mode Modal */}
-      <Modal
-        open={confirmAction !== null}
-        onClose={() => setConfirmAction(null)}
-        title={
-          confirmAction === "force_upload"
-            ? "确认强制覆盖上传 V2 存档"
-            : confirmAction === "upload"
-              ? "确认备份到云端（V2）"
-              : "从云端 V2 存档恢复"
-        }
-      >
-        <div className="space-y-4">
-          {confirmAction === "download" ? (
-            <div className="space-y-3">
-              <p className="text-xs text-fg-muted leading-relaxed">
-                请选择将云端 V2 存档恢复到本机的方式：
-              </p>
-              <div className="space-y-2 bg-surface-2 p-3 rounded-xl border border-border text-xs text-fg">
-                <label className="flex items-start gap-2.5 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="restoreMode"
-                    checked={restoreMode === "merge"}
-                    onChange={() => setRestoreMode("merge")}
-                    className="mt-0.5"
-                  />
-                  <div>
-                    <div className="font-bold text-fg">与本机数据智能合并（推荐）</div>
-                    <div className="text-[11px] text-fg-muted mt-0.5">
-                      按每套试卷/单条记录的最新时间保留进度，精读作答、错题、生词、收藏与原文高亮自动去重合并，不丢失本机未同步改动。
-                    </div>
-                  </div>
-                </label>
-                <label className="flex items-start gap-2.5 cursor-pointer pt-1.5 border-t border-border">
-                  <input
-                    type="radio"
-                    name="restoreMode"
-                    checked={restoreMode === "overwrite"}
-                    onChange={() => setRestoreMode("overwrite")}
-                    className="mt-0.5"
-                  />
-                  <div>
-                    <div className="font-bold text-danger">完全覆盖本机数据</div>
-                    <div className="text-[11px] text-fg-muted mt-0.5">
-                      以云端 V2 存档原样替换本机全部学习记录、草稿与原文高亮，本机未上传的新改动将被覆盖。
-                    </div>
-                  </div>
-                </label>
-              </div>
-            </div>
-          ) : (
-            <div className="flex items-start gap-2.5 text-fg-muted text-xs leading-relaxed">
-              <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-              <span>
-                {confirmAction === "force_upload"
-                  ? "当前本地与云端数据指纹已一致。继续强制覆盖上传将重新打包 Gzip V2 存档并刷新云端同步时间。确定继续吗？"
-                  : "即将把本机全部学习数据（精读进度、模考草稿与成绩、错题、生词、收藏与原文高亮）备份至云端；若检测到另一台设备更新过云端，系统会自动拦截并提示您合并。"}
-              </span>
-            </div>
-          )}
-
-          <div className="flex justify-end gap-2 pt-2">
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={() => setConfirmAction(null)}
-            >
-              取消
-            </Button>
-            <Button
-              type="button"
-              variant={
-                confirmAction === "download" && restoreMode === "overwrite"
-                  ? "danger"
-                  : "primary"
-              }
-              size="sm"
-              disabled={isSyncBusy}
-              onClick={() => {
-                const action = confirmAction;
-                const mode = restoreMode;
-                setConfirmAction(null);
-                if (action === "upload") {
-                  void executeUploadBackup({ onConflict: "prompt" });
-                } else if (action === "force_upload") {
-                  void executeUploadBackup({ force: true, onConflict: "overwrite" });
-                } else if (action === "download") {
-                  void executeDownloadBackup(mode);
-                }
-              }}
-            >
-              {confirmAction === "force_upload"
-                ? "确认强制上传"
-                : confirmAction === "upload"
-                  ? "确认上传备份"
-                  : restoreMode === "overwrite"
-                    ? "确认完全覆盖本机"
-                    : "确认智能合并恢复"}
-            </Button>
-          </div>
-        </div>
-      </Modal>
-
-      {/* Multi-Device Cloud Conflict Modal */}
-      <Modal
-        open={conflictCloudInfo !== null}
-        onClose={() => setConflictCloudInfo(null)}
-        title="检测到多设备云端存档冲突"
-      >
-        <div className="space-y-4">
-          <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-xs text-fg flex items-start gap-2">
-            <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <p className="font-bold">另一台设备已更新过云端存档，已拦截盲目覆盖</p>
-              <p className="text-fg-muted">
-                云端更新时间：
-                <span className="font-mono tabular-nums">
-                  {conflictCloudInfo?.updatedAt
-                    ? new Date(conflictCloudInfo.updatedAt).toLocaleString()
-                    : "--"}
-                </span>
-                {conflictCloudInfo?.summary && (
-                  <>
-                    {" "}· 精读 {conflictCloudInfo.summary.practiceExamsCount ?? 0} 卷（
-                    {conflictCloudInfo.summary.practiceAnsweredCount ?? 0} 题）、模考{" "}
-                    {conflictCloudInfo.summary.examsCount ?? 0} 份、错题{" "}
-                    {conflictCloudInfo.summary.mistakesCount ?? 0} 道
-                  </>
-                )}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row justify-end gap-2 pt-1">
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={() => setConflictCloudInfo(null)}
-            >
-              取消
-            </Button>
-            <Button
-              type="button"
-              variant="danger"
-              size="sm"
-              disabled={isSyncBusy}
-              onClick={() => {
-                const expectedHash = conflictCloudInfo?.dataHash;
-                setConflictCloudInfo(null);
-                void executeUploadBackup({
-                  onConflict: "overwrite",
-                  expectedCloudHash: expectedHash,
-                });
-              }}
-            >
-              强制用本机覆盖云端
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              disabled={isSyncBusy}
-              onClick={() => {
-                setConflictCloudInfo(null);
-                void executeUploadBackup({ onConflict: "merge" });
-              }}
-            >
-              先与云端智能合并再上传（推荐）
-            </Button>
-          </div>
-        </div>
-      </Modal>
-
-      <Modal
-        open={showWipeModal}
-        onClose={() => setShowWipeModal(false)}
-        title="危险操作：清除本地数据"
-      >
-        <div className="space-y-4">
-          <div className="flex items-start gap-2.5 text-danger text-xs leading-relaxed">
-            <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
-            <span>
-              清除后本地存储的相关学习记录将被永久抹除。如果有重要进度，请确保已经点击“备份到云端”。
-            </span>
-          </div>
-
-          <div className="space-y-2 bg-surface-2 p-3 rounded-xl border border-border text-xs text-fg">
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="wipeScope"
-                checked={wipeScope === "all"}
-                onChange={() => setWipeScope("all")}
-              />
-              <span className="font-bold text-danger">
-                彻底清空全部本地数据（恢复出厂全新状态）
-              </span>
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="wipeScope"
-                checked={wipeScope === "mistakes"}
-                onChange={() => setWipeScope("mistakes")}
-              />
-              <span>仅清空【错题本】</span>
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="wipeScope"
-                checked={wipeScope === "vocab"}
-                onChange={() => setWipeScope("vocab")}
-              />
-              <span>仅清空【生词本】</span>
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="wipeScope"
-                checked={wipeScope === "examDrafts"}
-                onChange={() => setWipeScope("examDrafts")}
-              />
-              <span>仅清空【未交卷模考草稿】</span>
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="wipeScope"
-                checked={wipeScope === "practiceDrafts"}
-                onChange={() => setWipeScope("practiceDrafts")}
-              />
-              <span>仅清空【精读练习进度】</span>
-            </label>
-          </div>
-
-          <div className="flex justify-end gap-2 pt-2">
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={() => setShowWipeModal(false)}
-            >
-              取消
-            </Button>
-            <Button
-              type="button"
-              variant="danger"
-              size="sm"
-              disabled={isSyncBusy}
-              onClick={handleConfirmClear}
-            >
-              确认清除
-            </Button>
-          </div>
-        </div>
-      </Modal>
+      {hasOpenedProfileModals && (
+        <ProfileModals
+          confirmAction={confirmAction}
+          onCloseConfirm={() => setConfirmAction(null)}
+          restoreMode={restoreMode}
+          onChangeRestoreMode={setRestoreMode}
+          isSyncBusy={isSyncBusy}
+          onExecuteUpload={(opts) => {
+            void executeUploadBackup(opts);
+          }}
+          onExecuteDownload={(mode) => {
+            void executeDownloadBackup(mode);
+          }}
+          conflictCloudInfo={conflictCloudInfo}
+          onCloseConflict={() => setConflictCloudInfo(null)}
+          showWipeModal={showWipeModal}
+          onCloseWipe={() => setShowWipeModal(false)}
+          wipeScope={wipeScope}
+          onChangeWipeScope={setWipeScope}
+          onConfirmClear={handleConfirmClear}
+        />
+      )}
 
       {/* Bottom-right Floating Toast for immediate visibility regardless of scroll position */}
-      {toast && (
+      {toastTransition.mounted && displayToast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed left-4 right-4 sm:left-auto sm:right-5 bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] sm:bottom-5 z-toast sm:max-w-sm no-print animate-in fade-in slide-in-from-bottom-3 duration-200"
+          data-exiting={toastTransition.exiting ? "true" : undefined}
+          className={`fixed left-4 right-4 sm:left-auto sm:right-5 bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] sm:bottom-5 z-toast sm:max-w-sm no-print ${
+            toastTransition.exiting
+              ? "animate-out fade-out slide-out-to-bottom-3 duration-180 pointer-events-none"
+              : "animate-in fade-in slide-in-from-bottom-3 duration-200"
+          }`}
         >
           <div
             className={`px-4 py-3 rounded-xl shadow-pop border flex items-start gap-2.5 text-xs font-medium ${
-              toast.tone === "success"
+              displayToast.tone === "success"
                 ? "bg-surface border-success/40 text-fg"
-                : toast.tone === "info"
+                : displayToast.tone === "info"
                   ? "bg-surface border-info/40 text-fg"
                   : "bg-surface border-danger/40 text-danger"
             }`}
           >
-            {toast.tone === "success" ? (
+            {displayToast.tone === "success" ? (
               <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
-            ) : toast.tone === "info" ? (
+            ) : displayToast.tone === "info" ? (
               <Info className="w-4 h-4 text-info shrink-0 mt-0.5" />
             ) : (
               <AlertTriangle className="w-4 h-4 text-danger shrink-0 mt-0.5" />
             )}
-            <span className="flex-1 leading-relaxed">{toast.text}</span>
+            <span className="flex-1 leading-relaxed">{displayToast.text}</span>
             <button
               type="button"
               onClick={() => setToast(null)}

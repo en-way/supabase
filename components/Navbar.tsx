@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import type { User as AuthUser } from "@supabase/supabase-js";
@@ -10,32 +11,29 @@ import { clearAllUserSessionArtifacts } from "@/lib/storage/local";
 import { runWithHighPriority } from "@/lib/quotaSentinel";
 import { THEME_MODE_EVENT_NAME } from "@/lib/themeColor";
 import { useDismiss } from "@/hooks/useDismiss";
-import { Modal } from "@/components/ui/Modal";
-import { BottomSheet } from "@/components/ui/BottomSheet";
-import { Button } from "@/components/ui/Button";
+import { useMountTransition } from "@/components/motion/useMountTransition";
 import { MotionToggle } from "@/components/motion/MotionToggle";
 import { ThemeColorPicker } from "@/components/motion/ThemeColorPicker";
 import { ThemeToggleButton, toggleThemeWithTransition } from "@/components/motion/ThemeToggle";
 import {
   BookOpen,
-  User,
   LogOut,
   Shield,
   FileText,
   AlertCircle,
   Bookmark,
-  CloudUpload,
-  Trash2,
   X,
   Megaphone,
   ChevronRight,
-  Sun,
-  Moon,
-  Sparkles,
   Palette,
 } from "lucide-react";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import { getSafeAnnouncementHref } from "@/lib/safeUrl";
+
+const NavbarOverlays = dynamic(
+  () => import("@/components/NavbarOverlays").then((m) => m.NavbarOverlays),
+  { ssr: false }
+);
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -50,6 +48,13 @@ export default function Navbar() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const isLoggingOutRef = useRef(false);
   const [showMobileUserMenu, setShowMobileUserMenu] = useState(false);
+  const [hasOpenedOverlays, setHasOpenedOverlays] = useState(false);
+
+  useEffect(() => {
+    if (showLogoutModal || showMobileUserMenu) {
+      setHasOpenedOverlays(true);
+    }
+  }, [showLogoutModal, showMobileUserMenu]);
 
   const [activeAnnouncement, setActiveAnnouncement] = useState<SystemAnnouncementRow | null>(null);
   const [showAnnouncementDetail, setShowAnnouncementDetail] = useState(false);
@@ -62,6 +67,9 @@ export default function Navbar() {
 
   useDismiss(showAnnouncementDetail, () => setShowAnnouncementDetail(false), announcementRef);
   useDismiss(showMotionMenu, () => setShowMotionMenu(false), motionMenuRef);
+
+  const motionMenuTransition = useMountTransition(showMotionMenu, 160);
+  const announcementDetailTransition = useMountTransition(showAnnouncementDetail, 160);
 
   useEffect(() => {
     const syncDark = () => {
@@ -402,14 +410,14 @@ export default function Navbar() {
       <header className="sticky top-0 z-nav w-full border-b border-border transition-colors duration-200">
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-surface/92 sm:bg-surface/85 backdrop-blur-sm sm:backdrop-blur-lg pointer-events-none"
+          className="absolute inset-0 -z-10 bg-surface/96 md:bg-surface/88 md:backdrop-blur-md pointer-events-none"
         />
         <div aria-hidden="true" className="absolute bottom-0 inset-x-0 h-[2px] bg-brand-wide opacity-55 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
           {/* Brand Logo + Desktop Nav */}
           <div className="flex items-center gap-7">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-lg bg-brand text-primary-fg flex items-center justify-center font-bold shadow-brand group-hover:scale-105 group-hover:shadow-brand-lg transition-[transform,box-shadow] duration-200 ease-spring">
+              <div className="w-9 h-9 rounded-lg bg-brand text-primary-fg flex items-center justify-center font-bold shadow-brand group-hover:scale-105 group-hover:shadow-brand-lg transition-transform duration-200 ease-spring">
                 <BookOpen className="w-4 h-4" />
               </div>
               <div className="flex flex-col">
@@ -424,7 +432,7 @@ export default function Navbar() {
 
             <nav
               ref={desktopNavRef}
-              className="relative hidden md:flex items-center gap-1 bg-surface-2/90 p-1 rounded-lg border border-border shadow-1"
+              className="relative hidden md:flex items-center gap-1 bg-surface-2/90 p-1 rounded-lg border border-border shadow-1 [contain:layout_style]"
             >
               {navPill && (
                 <span
@@ -522,7 +530,7 @@ export default function Navbar() {
                 aria-expanded={showMotionMenu}
                 title="自定义主题色与界面动效"
                 aria-label="自定义主题色与界面动效"
-                className={`p-2 rounded-md border transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-spring active:scale-[0.94] shadow-1 ${
+                className={`p-2 rounded-md border transition-[transform,background-color,border-color,color] duration-150 ease-spring active:scale-[0.94] shadow-1 ${
                   showMotionMenu
                     ? "bg-brand text-primary-fg border-transparent shadow-brand"
                     : "bg-surface border-border text-fg-muted hover:text-primary hover:border-primary/40 hover:bg-surface-2"
@@ -530,11 +538,16 @@ export default function Navbar() {
               >
                 <Palette className="w-4 h-4" />
               </button>
-              {showMotionMenu && (
+              {motionMenuTransition.mounted && (
                 <div
                   role="dialog"
                   aria-label="外观主题与动效偏好"
-                  className="absolute right-0 mt-2 w-64 bg-surface border border-border rounded-xl shadow-pop p-3.5 z-dropdown animate-modal-in space-y-3"
+                  data-exiting={motionMenuTransition.exiting ? "true" : undefined}
+                  className={`absolute right-0 mt-2 w-64 bg-surface border border-border rounded-xl shadow-pop p-3.5 z-dropdown space-y-3 ${
+                    motionMenuTransition.exiting
+                      ? "animate-modal-out pointer-events-none"
+                      : "animate-modal-in"
+                  }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-fg flex items-center gap-1.5">
@@ -594,11 +607,16 @@ export default function Navbar() {
                     <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-warning ring-2 ring-surface" />
                   </button>
 
-                  {showAnnouncementDetail && (
+                  {announcementDetailTransition.mounted && (
                     <div
                       role="dialog"
                       aria-label="全站公告详情"
-                      className="fixed inset-x-3 top-[calc(var(--nav-h)+0.5rem)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-[22rem] sm:max-w-[calc(100vw-1.5rem)] bg-surface border border-border rounded-lg shadow-pop p-4 text-fg z-dropdown animate-in fade-in zoom-in-95 duration-150 text-left"
+                      data-exiting={announcementDetailTransition.exiting ? "true" : undefined}
+                      className={`fixed inset-x-3 top-[calc(var(--nav-h)+0.5rem)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-[22rem] sm:max-w-[calc(100vw-1.5rem)] bg-surface border border-border rounded-lg shadow-pop p-4 text-fg z-dropdown text-left ${
+                        announcementDetailTransition.exiting
+                          ? "animate-out fade-out zoom-out-95 duration-150 pointer-events-none"
+                          : "animate-in fade-in zoom-in-95 duration-150"
+                      }`}
                     >
                       <div className="flex items-center justify-between border-b border-border pb-2.5 mb-3">
                         <div className="flex items-center gap-2">
@@ -728,140 +746,25 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile User Menu BottomSheet */}
-      <BottomSheet
-        open={showMobileUserMenu}
-        onClose={() => setShowMobileUserMenu(false)}
-        title={displayName}
-        subtitle={
-          profile?.role === "super_admin"
-            ? "超级管理员"
-            : profile?.role === "admin"
-            ? "考务管理员"
-            : "研习学员"
-        }
-      >
-        <div className="space-y-2">
-          <Link
-            href="/profile"
-            onClick={() => setShowMobileUserMenu(false)}
-            className="flex items-center justify-between p-3 rounded-md bg-surface-2 hover:bg-surface-3 border border-border transition-colors"
-          >
-            <span className="flex items-center gap-2.5 text-sm font-semibold text-fg">
-              <User className="w-4 h-4 text-primary" />
-              <span>个人中心与云端归档</span>
-            </span>
-            <ChevronRight className="w-4 h-4 text-fg-subtle" />
-          </Link>
-
-          {isAnyAdmin && (
-            <Link
-              href="/admin"
-              onClick={() => setShowMobileUserMenu(false)}
-              className="flex items-center justify-between p-3 rounded-md bg-primary-soft border border-primary/20 text-primary-soft-fg transition-colors"
-            >
-              <span className="flex items-center gap-2.5 text-sm font-semibold">
-                <Shield className="w-4 h-4" />
-                <span>考务与题库管理台</span>
-              </span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-          )}
-
-          <button
-            type="button"
-            onClick={(e) => {
-              toggleTheme(e);
-            }}
-            className="w-full flex items-center justify-between p-3 rounded-md bg-surface-2 hover:bg-surface-3 border border-border transition-colors"
-          >
-            <span className="flex items-center gap-2.5 text-sm font-semibold text-fg">
-              {isDark ? <Sun className="w-4 h-4 text-warning" /> : <Moon className="w-4 h-4 text-primary" />}
-              <span>{isDark ? "切换为活力暖白浅色模式" : "切换为深邃靛蓝暗色模式"}</span>
-            </span>
-          </button>
-
-          <div className="p-3 rounded-md bg-surface-2 border border-border flex items-center justify-between gap-2">
-            <span className="flex items-center gap-2 text-sm font-semibold text-fg">
-              <Palette className="w-4 h-4 text-primary" />
-              <span>主题配色</span>
-            </span>
-            <ThemeColorPicker compact />
-          </div>
-
-          <div className="p-3 rounded-md bg-surface-2 border border-border flex items-center justify-between gap-2">
-            <span className="flex items-center gap-2 text-sm font-semibold text-fg">
-              <Sparkles className="w-4 h-4 text-accent-violet" />
-              <span>界面动效</span>
-            </span>
-            <MotionToggle compact />
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              setShowMobileUserMenu(false);
-              setShowLogoutModal(true);
-            }}
-            className="w-full flex items-center justify-between p-3 rounded-md bg-danger-soft text-danger border border-danger/20 transition-colors"
-          >
-            <span className="flex items-center gap-2.5 text-sm font-semibold">
-              <LogOut className="w-4 h-4" />
-              <span>安全退出系统</span>
-            </span>
-          </button>
-        </div>
-      </BottomSheet>
-
-      {/* Logout Confirmation Dialog */}
-      <Modal
-        open={showLogoutModal}
-        onClose={() => {
-          if (!isLoggingOut) setShowLogoutModal(false);
-        }}
-        disableClose={isLoggingOut}
-        maxWidthClass="max-w-sm"
-        title="安全退出系统"
-        subtitle="学习档案云端同步与终端隔离"
-      >
-        <div className="space-y-4">
-          <p className="text-xs text-fg-muted leading-relaxed">
-            为保障考场环境与个人学习进度安全，退出时将清除本终端本地缓存。请选择退出方式：
-          </p>
-
-          <div className="space-y-2">
-            <Button
-              variant="primary"
-              className="w-full"
-              loading={isLoggingOut}
-              onClick={() => handleConfirmLogout(true)}
-            >
-              {!isLoggingOut && <CloudUpload className="w-4 h-4" />}
-              <span>同步档案至云端并退出</span>
-            </Button>
-
-            <Button
-              variant="secondary"
-              className="w-full"
-              disabled={isLoggingOut}
-              onClick={() => handleConfirmLogout(false)}
-            >
-              <Trash2 className="w-3.5 h-3.5 text-fg-muted" />
-              <span>仅清除本地缓存退出</span>
-            </Button>
-
-            <Button
-              variant="ghost"
-              size="sm"
-              className="w-full"
-              disabled={isLoggingOut}
-              onClick={() => setShowLogoutModal(false)}
-            >
-              取消返回
-            </Button>
-          </div>
-        </div>
-      </Modal>
+      {hasOpenedOverlays && (
+        <NavbarOverlays
+          showMobileUserMenu={showMobileUserMenu}
+          onCloseMobileUserMenu={() => setShowMobileUserMenu(false)}
+          showLogoutModal={showLogoutModal}
+          onCloseLogoutModal={() => setShowLogoutModal(false)}
+          onRequestLogoutFromMobile={() => {
+            setShowMobileUserMenu(false);
+            setShowLogoutModal(true);
+          }}
+          isLoggingOut={isLoggingOut}
+          onConfirmLogout={handleConfirmLogout}
+          displayName={displayName}
+          profile={profile}
+          isAnyAdmin={isAnyAdmin}
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+        />
+      )}
     </>
   );
 }

@@ -29,6 +29,7 @@ import type {
 } from "@/types/user";
 import { AdminExamsTab } from "@/components/admin/AdminExamsTab";
 import WidgetErrorBoundary from "@/components/WidgetErrorBoundary";
+import { useMountTransition } from "@/components/motion/useMountTransition";
 import {
   getAdminErrorMessage,
   normalizeAnnouncementType,
@@ -654,6 +655,24 @@ export default function AdminPage() {
     );
   }
 
+  const lastNoticeRef = useRef<AdminNotice | null>(null);
+  if (notice) lastNoticeRef.current = notice;
+  const noticeTransition = useMountTransition(Boolean(notice), 180);
+  const displayNotice = notice || lastNoticeRef.current;
+
+  const lastEditingExamRef = useRef<ExamRecord | null>(null);
+  if (editingExam) lastEditingExamRef.current = editingExam;
+  const editModalTransition = useMountTransition(Boolean(editingExam), 180);
+  const activeEditingExam = editingExam || lastEditingExamRef.current;
+
+  const lastSnapshotExamRef = useRef<ExamRecord | null>(null);
+  if (snapshotExam) lastSnapshotExamRef.current = snapshotExam;
+  const snapshotModalTransition = useMountTransition(
+    Boolean(currentRole === "super_admin" && snapshotExam),
+    180
+  );
+  const activeSnapshotExam = snapshotExam || lastSnapshotExamRef.current;
+
   const isSuperAdmin = currentRole === "super_admin";
   const pendingEditRequestsCount = editRequests.filter((r) => r.status === "pending").length;
   const totalPendingApprovalsCount = pendingExams.length + pendingEditRequestsCount;
@@ -661,33 +680,38 @@ export default function AdminPage() {
   return (
     <div className="space-y-6 animate-in fade-in duration-150">
       {/* Notice Banner */}
-      {notice && (
+      {noticeTransition.mounted && displayNotice && (
         <div
+          data-exiting={noticeTransition.exiting ? "true" : undefined}
           className={`p-3.5 rounded-xl border text-xs font-medium flex flex-wrap items-center justify-between gap-3 ${
-            notice.type === "success"
+            noticeTransition.exiting
+              ? "animate-out fade-out slide-out-to-top-2 duration-180 pointer-events-none"
+              : "animate-in fade-in slide-in-from-top-2 duration-200"
+          } ${
+            displayNotice.type === "success"
               ? "bg-success-soft border-success/30 text-success"
-              : notice.type === "warning"
+              : displayNotice.type === "warning"
                 ? "bg-warning-soft border-warning/30 text-warning"
                 : "bg-danger-soft border-danger/30 text-danger"
           }`}
         >
           <div className="flex items-center gap-2 min-w-0">
-            {notice.type === "success" ? (
+            {displayNotice.type === "success" ? (
               <CheckCircle2 className="w-4 h-4 shrink-0" />
             ) : (
               <AlertCircle className="w-4 h-4 shrink-0" />
             )}
-            <span className="break-words">{notice.text}</span>
+            <span className="break-words">{displayNotice.text}</span>
           </div>
           <div className="flex items-center gap-2 shrink-0 ml-auto">
-            {notice.actionLabel && notice.onAction && (
+            {displayNotice.actionLabel && displayNotice.onAction && (
               <button
                 type="button"
-                onClick={notice.onAction}
+                onClick={displayNotice.onAction}
                 disabled={isSyncingCloudflare}
                 className="px-3 py-1 rounded-lg bg-surface border border-current/25 font-bold text-xs hover:opacity-90 disabled:opacity-50 transition-opacity"
               >
-                {isSyncingCloudflare ? "同步中..." : notice.actionLabel}
+                {isSyncingCloudflare ? "同步中..." : displayNotice.actionLabel}
               </button>
             )}
             <button
@@ -730,7 +754,7 @@ export default function AdminPage() {
         <div className="flex items-center gap-1 p-1 bg-surface-2 border border-border rounded-xl overflow-x-auto no-scrollbar max-w-full">
           <button
             onClick={() => setActiveTab("exams")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-[background-color,color,box-shadow] duration-200 ease-spring ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-[background-color,color] duration-150 ease-spring ${
               activeTab === "exams"
                 ? "bg-brand text-primary-fg font-bold shadow-brand"
                 : "text-fg-muted hover:text-fg"
@@ -743,7 +767,7 @@ export default function AdminPage() {
             <>
               <button
                 onClick={() => setActiveTab("approvals")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-[background-color,color,box-shadow] duration-200 ease-spring flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-[background-color,color] duration-150 ease-spring flex items-center gap-1.5 ${
                   activeTab === "approvals"
                     ? "bg-brand text-primary-fg font-bold shadow-brand"
                     : "text-fg-muted hover:text-fg"
@@ -759,7 +783,7 @@ export default function AdminPage() {
 
               <button
                 onClick={() => setActiveTab("pwdApprovals")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-[background-color,color,box-shadow] duration-200 ease-spring flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-[background-color,color] duration-150 ease-spring flex items-center gap-1.5 ${
                   activeTab === "pwdApprovals"
                     ? "bg-brand text-primary-fg font-bold shadow-brand"
                     : "text-fg-muted hover:text-fg"
@@ -927,9 +951,10 @@ export default function AdminPage() {
       )}
       </div>
 
-      {editingExam && (
+      {editModalTransition.mounted && activeEditingExam && (
         <AdminExamEditModal
-          exam={editingExam}
+          exam={activeEditingExam}
+          exiting={editModalTransition.exiting}
           currentRole={currentRole}
           currentUserId={currentUser?.id}
           onClose={() => setEditingExam(null)}
@@ -941,9 +966,10 @@ export default function AdminPage() {
         />
       )}
 
-      {isSuperAdmin && snapshotExam && (
+      {snapshotModalTransition.mounted && activeSnapshotExam && (
         <AdminExamSnapshotsModal
-          exam={snapshotExam}
+          exam={activeSnapshotExam}
+          exiting={snapshotModalTransition.exiting}
           onClose={() => setSnapshotExam(null)}
           onRestored={() => {
             loadExams();

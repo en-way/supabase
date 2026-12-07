@@ -139,9 +139,9 @@ export function AdminSettingsTab({
           {/* Visual Progress Bar Track */}
           <div className="w-full h-3 bg-surface-2 rounded-full overflow-hidden p-0.5 border border-border">
             <div
-              className={`h-full rounded-full transition-[width] duration-500 ${
+              className={`h-full w-full rounded-full origin-left transition-transform duration-300 ease-spring ${
                 settings.maxStudentsLimit === 0
-                  ? "w-full bg-gradient-to-r from-emerald-500 to-teal-400"
+                  ? "bg-gradient-to-r from-emerald-500 to-teal-400"
                   : totalUsersCount / settings.maxStudentsLimit >= 0.95
                   ? "bg-gradient-to-r from-amber-500 to-rose-500"
                   : totalUsersCount / settings.maxStudentsLimit >= 0.75
@@ -149,10 +149,11 @@ export function AdminSettingsTab({
                   : "bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400"
               }`}
               style={{
-                width:
+                transform: `scaleX(${
                   settings.maxStudentsLimit === 0
-                    ? "100%"
-                    : `${Math.min(100, Math.max(3, Math.round((totalUsersCount / settings.maxStudentsLimit) * 100)))}%`,
+                    ? 1
+                    : Math.min(1, Math.max(0.03, totalUsersCount / settings.maxStudentsLimit))
+                })`,
               }}
             />
           </div>
@@ -203,7 +204,7 @@ export function AdminSettingsTab({
               <button
                 type="button"
                 onClick={() => onChangeAnnouncement({ ...announcementSettings, type: "info" })}
-                className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-[background-color,border-color,color,box-shadow] ${
+                className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-[background-color,border-color,color] ${
                   announcementSettings.type === "info"
                     ? "bg-info-soft border-info/30 text-info ring-2 ring-blue-400/20 shadow-xs"
                     : "bg-surface-2 border-border text-fg-muted hover:bg-surface-2"
@@ -216,7 +217,7 @@ export function AdminSettingsTab({
               <button
                 type="button"
                 onClick={() => onChangeAnnouncement({ ...announcementSettings, type: "warning" })}
-                className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-[background-color,border-color,color,box-shadow] ${
+                className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-[background-color,border-color,color] ${
                   announcementSettings.type === "warning"
                     ? "bg-warning-soft border-amber-500 text-warning ring-2 ring-amber-400/20 shadow-xs"
                     : "bg-surface-2 border-border text-fg-muted hover:bg-surface-2"
@@ -229,7 +230,7 @@ export function AdminSettingsTab({
               <button
                 type="button"
                 onClick={() => onChangeAnnouncement({ ...announcementSettings, type: "alert" })}
-                className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-[background-color,border-color,color,box-shadow] ${
+                className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-[background-color,border-color,color] ${
                   announcementSettings.type === "alert"
                     ? "bg-danger-soft border-rose-500 text-danger ring-2 ring-rose-400/20 shadow-xs"
                     : "bg-surface-2 border-border text-fg-muted hover:bg-surface-2"
@@ -334,7 +335,7 @@ export function AdminSettingsTab({
             <button
               onClick={onSaveAnnouncement}
               disabled={isSavingAnnouncement || isAnnouncementClean}
-              className={`px-6 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 transition-[background-color,color,opacity,box-shadow] ${
+              className={`px-6 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 transition-[background-color,color,opacity] ${
                 isAnnouncementClean
                   ? "bg-surface-2 text-fg-subtle cursor-not-allowed border border-border"
                   : "bg-primary hover:opacity-95 text-primary-fg shadow-md shadow-indigo-200"

@@ -9,7 +9,7 @@
  */
 
 import { supabase } from "./supabase";
-import { getLastLocalUserId, isLoginSyncInProgress, uploadBackupToCloud } from "./storage";
+import { getLastLocalUserId, isLoginSyncInProgress } from "./storage/local";
 import { runWithHighPriority } from "./quotaSentinel";
 import type { SubmissionTaskPayload } from "@/types/storage";
 
@@ -257,6 +257,7 @@ export async function flushSubmissionQueue(): Promise<{
 
       try {
         if (task.type === "exam_result") {
+          const { uploadBackupToCloud } = await import("./storage/cloud");
           const backupRes = await runWithHighPriority(() =>
             uploadBackupToCloud({ onConflict: "merge" })
           );
@@ -271,6 +272,7 @@ export async function flushSubmissionQueue(): Promise<{
           processed += 1;
           processedIds.add(task.id);
         } else if (task.type === "cloud_backup") {
+          const { uploadBackupToCloud } = await import("./storage/cloud");
           const backupRes = await runWithHighPriority(() =>
             uploadBackupToCloud({ onConflict: "merge" })
           );

@@ -6,7 +6,10 @@ import { useDrawerSwipe } from "@/hooks/useDrawerSwipe";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
-import { useMountTransition } from "@/components/motion/useMountTransition";
+import {
+  useMountTransition,
+  useBackdropGuard,
+} from "@/components/motion/useMountTransition";
 import { AnswerSheetSections } from "@/components/reader/AnswerSheetSections";
 import { Button } from "@/components/ui/Button";
 import { ListOrdered, X } from "lucide-react";
@@ -51,6 +54,7 @@ export function ExamAnswerSheetDrawer({
     onDismissHaptic: () => triggerHaptic(8),
   });
   const { mounted, exiting } = useMountTransition(open, 210, skipExit);
+  const canDismissBackdrop = useBackdropGuard(open);
   useBodyScrollLock(mounted);
   useFocusTrap(open, panelRef);
 
@@ -71,7 +75,9 @@ export function ExamAnswerSheetDrawer({
         className={`fixed inset-0 bg-overlay transition-opacity duration-200 ${
           exiting ? "opacity-0" : "opacity-100 animate-fade-only"
         }`}
-        onClick={onClose}
+        onClick={() => {
+          if (canDismissBackdrop()) onClose();
+        }}
       />
       <div
         ref={panelRef}

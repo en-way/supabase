@@ -26,6 +26,7 @@ export function ProgressBar({
 }: ProgressBarProps) {
   const safeMax = max > 0 ? max : 100;
   const pct = Math.max(0, Math.min(100, (value / safeMax) * 100));
+  const scaleX = pct / 100;
 
   return (
     <div
@@ -36,10 +37,10 @@ export function ProgressBar({
       className={`w-full h-2 rounded-full bg-surface-3 overflow-hidden ${className}`}
     >
       <div
-        className={`h-full rounded-full origin-left animate-progress-grow transition-[width] duration-500 ease-spring ${TONE_FILL[tone]} ${
+        className={`h-full w-full rounded-full origin-left transition-transform duration-300 ease-spring ${TONE_FILL[tone]} ${
           shimmer && pct > 0 ? "progress-shimmer" : ""
         }`}
-        style={{ width: `${pct}%` }}
+        style={{ transform: `scaleX(${scaleX})` }}
       />
     </div>
   );

@@ -5,7 +5,10 @@ import { useDrawerSwipe } from "@/hooks/useDrawerSwipe";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
-import { useMountTransition } from "@/components/motion/useMountTransition";
+import {
+  useMountTransition,
+  useBackdropGuard,
+} from "@/components/motion/useMountTransition";
 import { Button } from "@/components/ui/Button";
 import { CheckCircle2, FileCheck, X } from "lucide-react";
 
@@ -47,6 +50,7 @@ export function ExamSubmitReviewSheet({
     onDismissHaptic: () => triggerHaptic(8),
   });
   const { mounted, exiting } = useMountTransition(open, 210, skipExit);
+  const canDismissBackdrop = useBackdropGuard(open);
   useBodyScrollLock(mounted);
   useFocusTrap(open, panelRef);
 
@@ -69,7 +73,9 @@ export function ExamSubmitReviewSheet({
         className={`fixed inset-0 bg-overlay transition-opacity duration-200 ${
           exiting ? "opacity-0" : "opacity-100 animate-fade-only"
         }`}
-        onClick={onClose}
+        onClick={() => {
+          if (canDismissBackdrop()) onClose();
+        }}
       />
       <div
         ref={panelRef}

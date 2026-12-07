@@ -34,6 +34,7 @@ const ExamDiffViewer = dynamic(
 
 interface AdminExamSnapshotsModalProps {
   exam: ExamRecord | null;
+  exiting?: boolean;
   onClose: () => void;
   onRestored: () => void;
   onRetrySync?: () => void;
@@ -57,6 +58,7 @@ function countPayloadStats(payload?: CanonicalExamPayload | null) {
 
 export function AdminExamSnapshotsModal({
   exam,
+  exiting = false,
   onClose,
   onRestored,
   onRetrySync,
@@ -249,12 +251,24 @@ export function AdminExamSnapshotsModal({
 
   return (
     <div
-      className="fixed inset-0 z-modal bg-overlay backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+      data-exiting={exiting ? "true" : undefined}
+      className={`fixed inset-0 z-modal flex items-center justify-center p-3 sm:p-4 overflow-y-auto ${
+        exiting ? "pointer-events-none" : ""
+      }`}
       role="dialog"
       aria-modal="true"
       aria-label="真题 3 档手动存档与回滚"
     >
-      <div className="bg-surface rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-pop border border-border animate-in fade-in zoom-in-95 duration-150 overflow-hidden">
+      <div
+        className={`fixed inset-0 bg-overlay transition-opacity duration-200 ${
+          exiting ? "opacity-0" : "opacity-100 animate-fade-only"
+        }`}
+      />
+      <div
+        className={`relative z-modal bg-surface rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-pop border border-border overflow-hidden ${
+          exiting ? "animate-modal-out" : "animate-modal-in"
+        }`}
+      >
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-border flex items-center justify-between shrink-0 bg-surface-2">
           <div className="flex items-center gap-3 min-w-0">

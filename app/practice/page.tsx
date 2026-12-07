@@ -96,6 +96,28 @@ function PracticeContent() {
     if (showShortcutsModal) setHasOpenedShortcuts(true);
   }, [showShortcutsModal]);
 
+  // Idle-prewarm high-frequency dynamic drawer chunks once exam content is ready (zero DOM cost, 0ms first-click open)
+  useEffect(() => {
+    if (loading || questions.length === 0 || typeof window === "undefined") return;
+    const prewarm = () => {
+      void import("@/components/practice/PracticeAnswerSheetDrawer").catch(() => {});
+      if (window.innerWidth < 1024) {
+        void import("@/components/practice/PracticePassageDrawer").catch(() => {});
+      }
+    };
+    type IdleWindow = Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout?: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const w = window as IdleWindow;
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(prewarm, { timeout: 2200 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = setTimeout(prewarm, 1400);
+    return () => clearTimeout(timer);
+  }, [loading, questions.length]);
+
   const handleSwipePrev = useCallback(() => navigateBy(-1), [navigateBy]);
   const handleSwipeNext = useCallback(() => navigateBy(1), [navigateBy]);
 
@@ -344,7 +366,7 @@ function PracticeContent() {
     ? isZenMode
       ? <div className="lg:hidden">{tabPillContent}</div>
       : (
-        <div className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/95 backdrop-blur-sm border-b border-border/50 no-print">
+        <div className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/96 border-b border-border/50 no-print">
           {tabPillContent}
         </div>
       )
@@ -357,7 +379,7 @@ function PracticeContent() {
       }`}
     >
       {isZenMode ? (
-        <div className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/95 backdrop-blur-sm border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print">
+        <div className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/96 border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print">
           <ZenFloatingBar
             sticky={false}
             modeLabel="专注模式"

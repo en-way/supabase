@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useMemo, useState } from "react";
 import type { QuestionRecord } from "@/types/exam";
-import { normalizeOptions } from "@/lib/storage";
+import { normalizeOptions } from "@/lib/storage/local";
 import { QuestionOptionList } from "@/components/reader/QuestionOptionList";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
@@ -120,9 +120,9 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
       />
 
       {isAnswered && (
-        <div className="pt-4 border-t border-border animate-in fade-in duration-200 space-y-3.5">
+        <div className="pt-4 border-t border-border space-y-3.5">
           <div
-            className={`p-3.5 rounded-xl border flex items-center gap-2 ${
+            className={`p-3.5 rounded-xl border flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2 duration-200 ${
               isCorrect
                 ? "bg-success-soft border-success/40 text-fg"
                 : "bg-danger-soft border-danger/40 text-fg"
@@ -145,7 +145,10 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
             )}
           </div>
 
-          <div className="p-4 rounded-xl bg-surface-2/80 border border-border">
+          <div
+            style={{ animationDelay: "30ms" }}
+            className="enway-stagger-delay p-4 rounded-xl bg-surface-2/80 border border-border animate-in fade-in slide-in-from-bottom-2 duration-200"
+          >
             <div className="flex items-center gap-1.5 text-fg font-bold text-xs mb-1.5">
               <Sparkles className="w-3.5 h-3.5 text-primary" />
               <span>考点精析与释义</span>
@@ -155,7 +158,10 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
             </p>
           </div>
 
-          <div className="p-3 bg-warning-soft/60 rounded-xl border border-warning/30">
+          <div
+            style={{ animationDelay: "60ms" }}
+            className="enway-stagger-delay p-3 bg-warning-soft/60 rounded-xl border border-warning/30 animate-in fade-in slide-in-from-bottom-2 duration-200"
+          >
             <div className="flex items-center gap-1.5 text-xs font-semibold text-fg mb-1.5">
               <Edit3 className="w-3.5 h-3.5 text-warning" />
               <span>个人做题笔记心得：</span>

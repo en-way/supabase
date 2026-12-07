@@ -7,7 +7,7 @@ import {
   getLastLocalUserId,
   setLastLocalUserId,
   isLoginSyncInProgress,
-} from "@/lib/storage";
+} from "@/lib/storage/local";
 import { Skeleton } from "@/components/ui/Feedback";
 import { getSafeRedirectTarget, normalizeRouteTrailingSlash } from "@/lib/safeUrl";
 

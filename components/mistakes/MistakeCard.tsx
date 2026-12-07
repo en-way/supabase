@@ -57,7 +57,7 @@ export const MistakeCard = memo(function MistakeCard({
       accent={item.isMastered ? "lime" : "coral"}
       style={{ "--i": Math.min(index, 12) } as CSSProperties}
       className={`p-5 sm:p-6 print-card space-y-4 ${
-        isExiting ? "row-exiting" : "stagger-item cv-auto"
+        isExiting ? "row-exiting" : "stagger-item cv-auto-lg"
       }`}
     >
       <div className="flex items-center justify-between flex-wrap gap-2">

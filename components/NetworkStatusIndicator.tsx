@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { WifiOff, Wifi, X } from "lucide-react";
+import { useMountTransition } from "@/components/motion/useMountTransition";
 
 const PROBE_TIMEOUT_MS = 4000;
 
@@ -140,12 +141,20 @@ export default function NetworkStatusIndicator() {
     };
   }, [triggerRestoredNotice, verifyReachability]);
 
-  if (!isOnline && !dismissed) {
+  const offlineTransition = useMountTransition(!isOnline && !dismissed, 180);
+  const restoredTransition = useMountTransition(showRestoredNotice, 180);
+
+  if (offlineTransition.mounted) {
     return (
       <div
         role="status"
         aria-live="polite"
-        className="fixed left-3 right-3 sm:left-4 sm:right-auto bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] sm:bottom-4 z-toast max-w-md no-print animate-in fade-in slide-in-from-bottom-3 duration-200"
+        data-exiting={offlineTransition.exiting ? "true" : undefined}
+        className={`fixed left-3 right-3 sm:left-4 sm:right-auto bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] sm:bottom-4 z-toast max-w-md no-print ${
+          offlineTransition.exiting
+            ? "animate-out fade-out slide-out-to-bottom-3 duration-180 pointer-events-none"
+            : "animate-in fade-in slide-in-from-bottom-3 duration-200"
+        }`}
       >
         <div className="px-3.5 py-2 bg-warning text-primary-fg shadow-pop rounded-full flex items-center gap-2 text-xs font-semibold border border-border">
           <WifiOff className="w-4 h-4 shrink-0" />
@@ -165,12 +174,17 @@ export default function NetworkStatusIndicator() {
     );
   }
 
-  if (showRestoredNotice) {
+  if (restoredTransition.mounted) {
     return (
       <div
         role="status"
         aria-live="polite"
-        className="fixed left-3 right-3 sm:left-4 sm:right-auto bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] sm:bottom-4 z-toast max-w-md no-print animate-in fade-in slide-in-from-bottom-3 duration-200"
+        data-exiting={restoredTransition.exiting ? "true" : undefined}
+        className={`fixed left-3 right-3 sm:left-4 sm:right-auto bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] sm:bottom-4 z-toast max-w-md no-print ${
+          restoredTransition.exiting
+            ? "animate-out fade-out slide-out-to-bottom-3 duration-180 pointer-events-none"
+            : "animate-in fade-in slide-in-from-bottom-3 duration-200"
+        }`}
       >
         <div className="px-3.5 py-2 bg-success text-primary-fg shadow-pop rounded-full flex items-center gap-2 text-xs font-semibold border border-border">
           <Wifi className="w-4 h-4 shrink-0" />

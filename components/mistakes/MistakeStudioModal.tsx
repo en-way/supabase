@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef, useMemo, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { normalizeOptions } from "@/lib/storage/local";
 import type { MistakeItem } from "@/types/storage";
@@ -8,6 +8,8 @@ import type { OnlineQuestionDetail } from "./types";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { useKeyboardGuard } from "@/hooks/useKeyboardGuard";
+import { useQuestionSwipe } from "@/hooks/useQuestionSwipe";
+import { useBackdropGuard } from "@/components/motion/useMountTransition";
 import { QuestionOptionList } from "@/components/reader/QuestionOptionList";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -30,6 +32,7 @@ export interface SideBySideState {
 
 interface MistakeStudioModalProps {
   item: SideBySideState;
+  exiting?: boolean;
   filteredMistakes: MistakeItem[];
   navTransition: { dir: "next" | "prev" | "none"; seq: number };
   retestAnswers: Record<string, string>;
@@ -43,6 +46,7 @@ interface MistakeStudioModalProps {
 
 export default function MistakeStudioModal({
   item,
+  exiting = false,
   filteredMistakes,
   navTransition,
   retestAnswers,
@@ -60,7 +64,28 @@ export default function MistakeStudioModal({
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useBodyScrollLock(true);
-  useFocusTrap(true, dialogRef);
+  useFocusTrap(!exiting, dialogRef);
+  const canDismissBackdrop = useBackdropGuard(!exiting);
+
+  const handleSwipePrev = useCallback(() => onNavigate("prev"), [onNavigate]);
+  const handleSwipeNext = useCallback(() => onNavigate("next"), [onNavigate]);
+
+  const {
+    swipeTargetRef,
+    handleSwipeTouchStart,
+    handleSwipeTouchMove,
+    handleSwipeTouchEnd,
+    handleSwipeTouchCancel,
+  } = useQuestionSwipe({
+    disabled:
+      exiting ||
+      filteredMistakes.length <= 1 ||
+      (Boolean(item.detail.passages?.content) && studioMobileTab !== "question"),
+    canGoPrev: filteredMistakes.length > 1,
+    canGoNext: filteredMistakes.length > 1,
+    onPrev: handleSwipePrev,
+    onNext: handleSwipeNext,
+  });
 
   const normalizedOptions = useMemo(
     () => normalizeOptions(item.detail.options || []),
@@ -115,15 +140,28 @@ export default function MistakeStudioModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-modal bg-overlay flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-150"
+      data-exiting={exiting ? "true" : undefined}
+      className={`fixed inset-0 z-modal flex items-center justify-center p-2 sm:p-4 ${
+        exiting ? "pointer-events-none" : ""
+      }`}
       role="dialog"
       aria-modal="true"
       aria-label="边看边写错题精研工作台"
     >
       <div
+        className={`fixed inset-0 bg-overlay transition-opacity duration-200 ${
+          exiting ? "opacity-0" : "opacity-100 animate-fade-only"
+        }`}
+        onClick={() => {
+          if (canDismissBackdrop()) onClose();
+        }}
+      />
+      <div
         ref={dialogRef}
         tabIndex={-1}
-        className="bg-surface w-full max-w-[96vw] xl:max-w-7xl h-[95dvh] rounded-3xl shadow-pop flex flex-col overflow-hidden border border-border focus:outline-none"
+        className={`relative z-modal bg-surface w-full max-w-[96vw] xl:max-w-7xl h-[95dvh] rounded-3xl shadow-pop flex flex-col overflow-hidden border border-border focus:outline-none ${
+          exiting ? "animate-modal-out" : "animate-modal-in"
+        }`}
       >
         <div className="px-4 sm:px-6 py-3.5 bg-surface-2 border-b border-border flex items-center justify-between shrink-0 gap-3">
           <div className="flex items-center gap-3 min-w-0">
@@ -354,15 +392,23 @@ export default function MistakeStudioModal({
             </div>
 
             <div
-              key={`${item.detail.id}-${navTransition.seq}-${studioMobileTab}`}
-              className={`flex-1 p-6 overflow-y-auto overscroll-contain space-y-6 ${
-                navTransition.dir === "next"
-                  ? "animate-q-slide-next"
-                  : navTransition.dir === "prev"
-                    ? "animate-q-slide-prev"
-                    : "animate-tab-fade-in"
-              }`}
+              ref={swipeTargetRef}
+              onTouchStart={handleSwipeTouchStart}
+              onTouchMove={handleSwipeTouchMove}
+              onTouchEnd={handleSwipeTouchEnd}
+              onTouchCancel={handleSwipeTouchCancel}
+              className="flex-1 overflow-y-auto overscroll-contain touch-pan-y overflow-x-clip"
             >
+              <div
+                key={`${item.detail.id}-${navTransition.seq}-${studioMobileTab}`}
+                className={`p-6 space-y-6 ${
+                  navTransition.dir === "next"
+                    ? "animate-q-slide-next"
+                    : navTransition.dir === "prev"
+                      ? "animate-q-slide-prev"
+                      : "animate-tab-fade-in"
+                }`}
+              >
               <h3 className="text-base sm:text-lg font-bold text-fg leading-relaxed font-reading">
                 {item.detail.stem}
               </h3>
@@ -378,7 +424,7 @@ export default function MistakeStudioModal({
               />
 
               {congratsId === item.detail.id && (
-                <div className="p-4 bg-success-soft border border-success/30 rounded-2xl flex items-center justify-between text-xs text-fg animate-in fade-in duration-150">
+                <div className="p-4 bg-success-soft border border-success/30 rounded-2xl flex items-center justify-between text-xs text-fg animate-in fade-in slide-in-from-bottom-2 duration-200">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5 text-success shrink-0" />
                     <span className="font-bold">
@@ -396,7 +442,7 @@ export default function MistakeStudioModal({
 
               {(Boolean(retestAnswers[item.detail.id]) ||
                 item.mistake.isMastered) && (
-                <div className="p-5 rounded-2xl bg-surface-2/80 border border-border text-xs space-y-2">
+                <div className="p-5 rounded-2xl bg-surface-2/80 border border-border text-xs space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-200">
                   <div className="flex items-center gap-2 font-bold text-primary">
                     <HelpCircle className="w-4 h-4" />
                     <span>
@@ -408,6 +454,7 @@ export default function MistakeStudioModal({
                   </p>
                 </div>
               )}
+              </div>
             </div>
           </div>
         </div>

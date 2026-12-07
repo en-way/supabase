@@ -1,4 +1,4 @@
-import { normalizeOptions } from "@/lib/storage";
+import { normalizeOptions } from "@/lib/storage/local";
 import type {
   CanonicalExamPayload,
   CanonicalPassagePayload,

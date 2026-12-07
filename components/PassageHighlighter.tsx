@@ -2,10 +2,11 @@
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { Highlighter, Trash2 } from "lucide-react";
+import { Highlighter, Trash2, X } from "lucide-react";
 import { cleanEnglishWord } from "@/lib/dictionary";
 import type { HighlightItem } from "@/types/storage";
 import { getPassageHighlights, savePassageHighlights } from "@/lib/storage/local";
+import { useMountTransition } from "@/components/motion/useMountTransition";
 
 export type { HighlightItem };
 export { getPassageHighlights, savePassageHighlights };
@@ -36,6 +37,104 @@ function isRangeInContainer(range: Range, container: HTMLDivElement | null): boo
 
 const HIGHLIGHT_ESCAPE_RE = /[.*+?^${}()|[\]\\]/g;
 
+interface HighlightSegment {
+  segText: string;
+  segLower: string;
+  originalText: string;
+  color: "yellow" | "green";
+  id: string;
+}
+
+interface PendingRemoveState {
+  text: string;
+  color: "yellow" | "green";
+  x: number;
+  y: number;
+  below: boolean;
+}
+
+interface HighlightedParagraphProps {
+  text: string;
+  segments: HighlightSegment[];
+  sig: string;
+  onMarkClick: (
+    e: React.MouseEvent<HTMLElement>,
+    originalText: string,
+    color: "yellow" | "green"
+  ) => void;
+}
+
+const HighlightedParagraph = React.memo(
+  function HighlightedParagraph({
+    text,
+    segments,
+    onMarkClick,
+  }: HighlightedParagraphProps) {
+    if (!text || segments.length === 0) {
+      return <>{text}</>;
+    }
+
+    const segmentByLower = new Map<string, HighlightSegment>();
+    const escapedTerms: string[] = [];
+    let totalPatternLen = 0;
+    for (const seg of segments) {
+      if (segmentByLower.has(seg.segLower)) continue;
+      const escaped = seg.segText.replace(HIGHLIGHT_ESCAPE_RE, "\\$&");
+      if (totalPatternLen + escaped.length + 1 > 6000) break;
+      totalPatternLen += escaped.length + 1;
+      escapedTerms.push(escaped);
+      segmentByLower.set(seg.segLower, seg);
+    }
+
+    if (escapedTerms.length === 0) {
+      return <>{text}</>;
+    }
+
+    let parts: string[];
+    try {
+      const pattern = new RegExp(`(${escapedTerms.join("|")})`, "gi");
+      parts = text.split(pattern);
+    } catch {
+      return <>{text}</>;
+    }
+
+    // Per-paragraph safety cap against pathological highlight payloads
+    if (parts.length > 401) {
+      return <>{text}</>;
+    }
+
+    return (
+      <>
+        {parts.map((part, idx) => {
+          if (idx % 2 === 1) {
+            const match = segmentByLower.get(part.toLowerCase());
+            if (match) {
+              const isYellow = match.color === "yellow";
+              return (
+                <mark
+                  key={idx}
+                  onClick={(e) => onMarkClick(e, match.originalText, match.color)}
+                  title="点击取消该处高亮"
+                  className={`cursor-pointer rounded-sm px-1 text-fg font-medium transition-opacity hover:opacity-80 ${
+                    isYellow ? "bg-hl-yellow" : "bg-hl-green"
+                  }`}
+                >
+                  {part}
+                </mark>
+              );
+            }
+          }
+          return <React.Fragment key={idx}>{part}</React.Fragment>;
+        })}
+      </>
+    );
+  },
+  (prev, next) =>
+    prev.text === next.text &&
+    prev.sig === next.sig &&
+    prev.onMarkClick === next.onMarkClick
+);
+
 function PassageHighlighterInner({
   passageId,
   content,
@@ -48,9 +147,11 @@ function PassageHighlighterInner({
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number; below: boolean } | null>(
     null
   );
+  const [pendingRemove, setPendingRemove] = useState<PendingRemoveState | null>(null);
   const [portalMounted, setPortalMounted] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const confirmPopoverRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rafRef = useRef<number | null>(null);
   const isPointerDownRef = useRef<boolean>(false);
@@ -73,6 +174,7 @@ function PassageHighlighterInner({
     setHighlights(getPassageHighlights(passageId));
     setTooltipPos(null);
     setSelectedText("");
+    setPendingRemove(null);
 
     const handleStorage = (e: StorageEvent) => {
       if (e.key === null || e.key === storageKey) {
@@ -296,6 +398,36 @@ function PassageHighlighterInner({
     };
   }, [tooltipPos]);
 
+  // Dismiss inline highlight-remove confirmation popover on outside tap, Esc, or scroll/resize
+  useEffect(() => {
+    if (!pendingRemove) return;
+    const handleOutside = (e: MouseEvent | TouchEvent) => {
+      const target = e.target as Node | null;
+      if (target && confirmPopoverRef.current?.contains(target)) return;
+      setPendingRemove(null);
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        setPendingRemove(null);
+      }
+    };
+    const handleDismissOnScroll = () => setPendingRemove(null);
+
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("touchstart", handleOutside, { passive: true });
+    document.addEventListener("keydown", handleKeyDown, true);
+    window.addEventListener("scroll", handleDismissOnScroll, { capture: true, passive: true });
+    window.addEventListener("resize", handleDismissOnScroll, { passive: true });
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("touchstart", handleOutside);
+      document.removeEventListener("keydown", handleKeyDown, true);
+      window.removeEventListener("scroll", handleDismissOnScroll, true);
+      window.removeEventListener("resize", handleDismissOnScroll);
+    };
+  }, [pendingRemove]);
+
   const addHighlight = (color: "yellow" | "green") => {
     if (!selectedText || !passageId) return;
 
@@ -331,11 +463,45 @@ function PassageHighlighterInner({
 
   const clearAllHighlights = useCallback(() => {
     setHighlights([]);
+    setPendingRemove(null);
     savePassageHighlights(passageId, []);
   }, [passageId]);
 
-  const renderedContent = useMemo(() => {
-    const validHighlights = highlights
+  const handleMarkClick = useCallback(
+    (
+      e: React.MouseEvent<HTMLElement>,
+      originalText: string,
+      color: "yellow" | "green"
+    ) => {
+      if (window.getSelection()?.toString().trim()) return;
+      e.stopPropagation();
+      const rect = e.currentTarget.getBoundingClientRect();
+      const viewportWidth = typeof window !== "undefined" ? window.innerWidth : 400;
+      const viewportHeight = typeof window !== "undefined" ? window.innerHeight : 700;
+      const halfWidth = Math.min(144, Math.floor((viewportWidth - 24) / 2));
+      const clampedX = Math.max(
+        halfWidth + 12,
+        Math.min(viewportWidth - halfWidth - 12, rect.left + rect.width / 2)
+      );
+      const below = rect.top < 88;
+      const y = below
+        ? Math.min(viewportHeight - 68, rect.bottom + 8)
+        : Math.max(52, rect.top - 8);
+
+      setTooltipPos(null);
+      setSelectedText("");
+      setPendingRemove({ text: originalText, color, x: clampedX, y, below });
+    },
+    []
+  );
+
+  const paragraphs = useMemo(() => {
+    const lines = content.split("\n");
+    return lines.map((text) => ({ text, lower: text.toLowerCase() }));
+  }, [content]);
+
+  const normalizedSegments = useMemo<HighlightSegment[]>(() => {
+    const valid = highlights
       .filter(
         (h) =>
           h &&
@@ -344,78 +510,148 @@ function PassageHighlighterInner({
           h.text.trim().length <= 300
       )
       .slice(0, 50);
-    if (validHighlights.length === 0) {
-      return content;
-    }
+    if (valid.length === 0) return [];
 
-    const sorted = [...validHighlights].sort((a, b) => b.text.length - a.text.length);
-    const highlightByLowerText = new Map<string, HighlightItem>();
-    const escapedTerms: string[] = [];
-    let totalPatternLen = 0;
-    for (const h of sorted) {
-      const escaped = h.text.replace(HIGHLIGHT_ESCAPE_RE, "\\$&");
-      if (totalPatternLen + escaped.length + 1 > 8000) break;
-      totalPatternLen += escaped.length + 1;
-      escapedTerms.push(escaped);
-      highlightByLowerText.set(h.text.toLowerCase(), h);
+    const segments: HighlightSegment[] = [];
+    for (const h of valid) {
+      const subParts = h.text.includes("\n")
+        ? h.text
+            .split("\n")
+            .map((s) => s.trim())
+            .filter((s) => s.length >= 2)
+        : [h.text];
+      for (const segText of subParts) {
+        segments.push({
+          segText,
+          segLower: segText.toLowerCase(),
+          originalText: h.text,
+          color: h.color,
+          id: h.id,
+        });
+      }
     }
-    if (escapedTerms.length === 0) {
-      return content;
-    }
+    segments.sort((a, b) => b.segText.length - a.segText.length);
+    return segments;
+  }, [highlights]);
 
-    let parts: string[];
-    try {
-      const pattern = new RegExp(`(${escapedTerms.join("|")})`, "gi");
-      parts = content.split(pattern);
-    } catch {
-      return content;
+  const paragraphRenderItems = useMemo(() => {
+    if (normalizedSegments.length === 0) {
+      return paragraphs.map((p) => ({
+        text: p.text,
+        segments: [] as HighlightSegment[],
+        sig: "",
+      }));
     }
-
-    // Safety cap: prevent adversarial / malformed 50-term highlight payloads from exploding >500 <mark> nodes
-    if (parts.length > 1001) {
-      return content;
-    }
-
-    return parts.map((part, idx) => {
-      if (idx % 2 === 1) {
-        const match = highlightByLowerText.get(part.toLowerCase());
-        if (match) {
-          const isYellow = match.color === "yellow";
-          return (
-            <mark
-              key={idx}
-              onClick={() => {
-                if (window.getSelection()?.toString().trim()) return;
-                if (window.confirm(`取消该处高亮标注？\n"${match.text}"`)) {
-                  removeHighlight(match.text);
-                }
-              }}
-              title="点击取消该处高亮"
-              className={`cursor-pointer rounded-sm px-1 text-fg font-medium transition-opacity hover:opacity-80 ${
-                isYellow ? "bg-hl-yellow" : "bg-hl-green"
-              }`}
-            >
-              {part}
-            </mark>
-          );
+    return paragraphs.map((p) => {
+      if (!p.text) {
+        return { text: p.text, segments: [] as HighlightSegment[], sig: "" };
+      }
+      const matched: HighlightSegment[] = [];
+      let sig = "";
+      for (const seg of normalizedSegments) {
+        if (p.lower.includes(seg.segLower)) {
+          matched.push(seg);
+          sig += `${seg.id}:${seg.color}:${seg.segText.length}|`;
         }
       }
-      return <React.Fragment key={idx}>{part}</React.Fragment>;
+      return { text: p.text, segments: matched, sig };
     });
-  }, [content, highlights, removeHighlight]);
+  }, [paragraphs, normalizedSegments]);
+
+  const lastTooltipPosRef = useRef<{ x: number; y: number; below: boolean } | null>(null);
+  if (tooltipPos && selectedText) {
+    lastTooltipPosRef.current = tooltipPos;
+  }
+  const activeTooltipPos = tooltipPos || lastTooltipPosRef.current;
+  const toolbarTransition = useMountTransition(
+    Boolean(portalMounted && tooltipPos && selectedText),
+    150
+  );
+
+  const lastPendingRemoveRef = useRef<PendingRemoveState | null>(null);
+  if (pendingRemove) {
+    lastPendingRemoveRef.current = pendingRemove;
+  }
+  const activePendingRemove = pendingRemove || lastPendingRemoveRef.current;
+  const confirmTransition = useMountTransition(
+    Boolean(portalMounted && pendingRemove),
+    150
+  );
+
+  const confirmRemoveNode =
+    portalMounted && confirmTransition.mounted && activePendingRemove
+      ? createPortal(
+          <div
+            ref={confirmPopoverRef}
+            role="dialog"
+            aria-label="取消高亮确认"
+            data-exiting={confirmTransition.exiting ? "true" : undefined}
+            style={{
+              position: "fixed",
+              left: `${activePendingRemove.x}px`,
+              top: `${activePendingRemove.y}px`,
+              transform: activePendingRemove.below
+                ? "translate3d(-50%, 0, 0)"
+                : "translate3d(-50%, -100%, 0)",
+            }}
+            className={`passage-highlighter-toolbar z-popover max-w-[min(288px,calc(100vw-24px))] bg-surface text-fg px-3 py-2 rounded-xl shadow-pop border border-border-strong flex items-center gap-2 text-xs ${
+              confirmTransition.exiting
+                ? "animate-out fade-out zoom-out-95 duration-150 pointer-events-none"
+                : "animate-in fade-in zoom-in-95 duration-150"
+            }`}
+            onMouseDown={(e) => e.preventDefault()}
+            onPointerDown={(e) => e.preventDefault()}
+          >
+            <span
+              className={`w-2 h-2 rounded-full shrink-0 ${
+                activePendingRemove.color === "yellow" ? "bg-warning" : "bg-primary"
+              }`}
+            />
+            <span className="truncate max-w-[110px] text-fg-muted font-medium">
+              &ldquo;{activePendingRemove.text}&rdquo;
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                removeHighlight(activePendingRemove.text);
+                setPendingRemove(null);
+              }}
+              className="px-2 py-1 rounded-md bg-danger text-primary-fg font-semibold text-[11px] shrink-0 hover:opacity-90 active:scale-95 transition-[transform,opacity]"
+            >
+              取消高亮
+            </button>
+            <button
+              type="button"
+              onClick={() => setPendingRemove(null)}
+              aria-label="保留高亮"
+              className="p-1 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-colors shrink-0"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>,
+          document.body
+        )
+      : null;
 
   const toolbarNode =
-    portalMounted && tooltipPos && selectedText
+    portalMounted && toolbarTransition.mounted && activeTooltipPos
       ? createPortal(
           <div
             data-enway-highlighter-toolbar="true"
+            data-exiting={toolbarTransition.exiting ? "true" : undefined}
             style={{
               position: "fixed",
-              left: `${tooltipPos.x}px`,
-              top: `${tooltipPos.y}px`,
-              transform: tooltipPos.below ? "translate(-50%, 0)" : "translate(-50%, -100%)",
+              left: `${activeTooltipPos.x}px`,
+              top: `${activeTooltipPos.y}px`,
+              transform: activeTooltipPos.below
+                ? "translate3d(-50%, 0, 0)"
+                : "translate3d(-50%, -100%, 0)",
             }}
-            className="passage-highlighter-toolbar z-popover bg-fg text-bg px-2 py-1 rounded-md shadow-pop border border-border-strong flex items-center gap-1.5 animate-in fade-in zoom-in-95 duration-100"
+            className={`passage-highlighter-toolbar z-popover bg-fg text-bg px-2 py-1 rounded-md shadow-pop border border-border-strong flex items-center gap-1.5 ${
+              toolbarTransition.exiting
+                ? "animate-out fade-out zoom-out-95 duration-150 pointer-events-none"
+                : "animate-in fade-in zoom-in-95 duration-150"
+            }`}
             onMouseDown={(e) => e.preventDefault()}
             onPointerDown={(e) => e.preventDefault()}
           >
@@ -446,6 +682,7 @@ function PassageHighlighterInner({
   return (
     <div className="relative">
       {toolbarNode}
+      {confirmRemoveNode}
 
       {highlights.length > 0 && (
         <div className="mb-3 px-3 py-1.5 rounded-md bg-surface-2 border border-border flex items-center justify-between text-xs text-fg-muted">
@@ -479,7 +716,17 @@ function PassageHighlighterInner({
             : ""
         }`}
       >
-        {renderedContent}
+        {paragraphRenderItems.map((para, pIdx) => (
+          <React.Fragment key={pIdx}>
+            <HighlightedParagraph
+              text={para.text}
+              segments={para.segments}
+              sig={para.sig}
+              onMarkClick={handleMarkClick}
+            />
+            {pIdx < paragraphRenderItems.length - 1 ? "\n" : null}
+          </React.Fragment>
+        ))}
       </div>
     </div>
   );

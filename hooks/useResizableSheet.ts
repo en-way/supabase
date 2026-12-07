@@ -124,7 +124,8 @@ export function useResizableSheet({
 
   const syncScrollPadding = useCallback((offsetY: number) => {
     if (scrollBodyRef.current) {
-      scrollBodyRef.current.style.paddingBottom = `${Math.max(16, Math.round(offsetY) + 16)}px`;
+      // Reserve extra 56px below text so the final lines clear both the counter-translated footer and floating back-to-top pill
+      scrollBodyRef.current.style.paddingBottom = `${Math.max(24, Math.round(offsetY) + 56)}px`;
     }
   }, []);
 

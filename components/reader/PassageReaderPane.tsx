@@ -237,7 +237,7 @@ export const PassageReaderPane = memo(function PassageReaderPane({
                                 id={`cloze-blank-${blankNum}`}
                                 onClick={() => onBlankClick(blankNum)}
                                 title={`点击定位作答第 ${blankNum} 题`}
-                                className={`inline-flex items-center justify-center font-mono font-bold mx-1 px-2 py-0.5 rounded-lg text-xs transition-[transform,background-color,border-color,color,box-shadow] duration-150 cursor-pointer select-none active:scale-95 ${
+                                className={`inline-flex items-center justify-center font-mono font-bold mx-1 px-2 py-0.5 rounded-lg text-xs transition-[transform,background-color,border-color,color] duration-150 cursor-pointer select-none active:scale-95 ${
                                   isSubmitted
                                     ? isCorrect
                                       ? "bg-success-soft text-success border border-success/50"

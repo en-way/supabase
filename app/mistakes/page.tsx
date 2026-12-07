@@ -29,6 +29,7 @@ import { EmptyState, Spinner } from "@/components/ui/Feedback";
 import { Select } from "@/components/ui/Field";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { useMountTransition } from "@/components/motion/useMountTransition";
 import {
   AlertCircle,
   CheckCircle2,
@@ -623,12 +624,29 @@ export default function MistakesPage() {
     filteredMistakes.length - displayedMistakes.length
   );
 
+  const lastToastRef = useRef<string | null>(null);
+  if (toastMsg) lastToastRef.current = toastMsg;
+  const toastTransition = useMountTransition(Boolean(toastMsg), 180);
+  const displayToastMsg = toastMsg || lastToastRef.current;
+
+  const lastStudioItemRef = useRef<SideBySideState | null>(null);
+  if (sideBySideItem) lastStudioItemRef.current = sideBySideItem;
+  const studioTransition = useMountTransition(Boolean(sideBySideItem), 180);
+  const activeStudioItem = sideBySideItem || lastStudioItemRef.current;
+
   return (
     <div className="space-y-6">
-      {toastMsg && (
-        <div className="fixed top-20 right-6 z-toast p-3.5 bg-fg text-bg rounded-2xl shadow-pop border border-border flex items-center gap-2.5 text-xs font-semibold animate-in fade-in slide-in-from-top-4 duration-200">
+      {toastTransition.mounted && displayToastMsg && (
+        <div
+          data-exiting={toastTransition.exiting ? "true" : undefined}
+          className={`fixed top-20 right-6 z-toast p-3.5 bg-fg text-bg rounded-2xl shadow-pop border border-border flex items-center gap-2.5 text-xs font-semibold ${
+            toastTransition.exiting
+              ? "animate-out fade-out slide-out-to-top-3 duration-180 pointer-events-none"
+              : "animate-in fade-in slide-in-from-top-3 duration-200"
+          }`}
+        >
           <Sparkles className="w-4 h-4 text-warning shrink-0" />
-          <span>{toastMsg}</span>
+          <span>{displayToastMsg}</span>
         </div>
       )}
 
@@ -806,9 +824,10 @@ export default function MistakesPage() {
         </>
       )}
 
-      {sideBySideItem && (
+      {studioTransition.mounted && activeStudioItem && (
         <MistakeStudioModal
-          item={sideBySideItem}
+          item={activeStudioItem}
+          exiting={studioTransition.exiting}
           filteredMistakes={filteredMistakes}
           navTransition={studioNavTransition}
           retestAnswers={retestAnswers}

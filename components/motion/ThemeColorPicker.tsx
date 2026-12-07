@@ -93,7 +93,7 @@ export function ThemeColorPicker({
             role="radio"
             aria-checked={isSelected}
             onClick={(e) => handleChoose(opt.id, e)}
-            className={`group flex items-center gap-2.5 p-2.5 rounded-lg border text-left transition-[transform,background-color,border-color,box-shadow] duration-200 ease-spring active:scale-[0.97] ${
+            className={`group flex items-center gap-2.5 p-2.5 rounded-lg border text-left transition-[transform,background-color,border-color] duration-150 ease-spring active:scale-[0.97] ${
               isSelected
                 ? "bg-primary-soft border-primary/50 shadow-1"
                 : "bg-surface border-border hover:border-primary/35 hover:bg-surface-2"

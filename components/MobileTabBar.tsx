@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { FileText, AlertCircle, Bookmark, User } from "lucide-react";
-import { getLocalState, subscribeLocalState, type LocalLearningState } from "@/lib/storage";
+import { getLocalState, subscribeLocalState } from "@/lib/storage/local";
+import type { LocalLearningState } from "@/types/storage";
 
 export default function MobileTabBar() {
   const pathname = usePathname();
@@ -77,7 +78,7 @@ export default function MobileTabBar() {
   return (
     <nav
       aria-label="移动端底部导航"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-nav min-h-[var(--bottom-nav-h)] bg-surface/95 backdrop-blur-sm border-t border-border px-3 pt-1.5 pb-[max(0.5rem,var(--safe-bottom))] shadow-pop transition-colors duration-200"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-nav min-h-[var(--bottom-nav-h)] bg-surface/96 border-t border-border px-3 pt-1.5 pb-[max(0.5rem,var(--safe-bottom))] shadow-pop transition-colors duration-200"
     >
       <div aria-hidden="true" className="absolute top-0 inset-x-0 h-[2px] bg-brand-wide opacity-60" />
       <div className="flex items-center justify-around max-w-md mx-auto">
@@ -92,8 +93,9 @@ export default function MobileTabBar() {
               }`}
             >
               <div
-                className={`relative px-3 py-1 rounded-full transition-[transform,background-color,box-shadow] duration-200 ease-spring ${
-                  item.isActive ? "bg-brand text-primary-fg shadow-brand scale-105" : ""
+                key={item.isActive ? `${item.href}-active` : item.href}
+                className={`relative px-3 py-1 rounded-full transition-[transform,background-color] duration-200 ease-spring ${
+                  item.isActive ? "bg-brand text-primary-fg shadow-brand scale-105 animate-pop" : ""
                 }`}
               >
                 <Icon className="w-4 h-4 sm:w-5 sm:h-5" />

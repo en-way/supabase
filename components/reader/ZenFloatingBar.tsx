@@ -32,7 +32,7 @@ export function ZenFloatingBar({
     <div
       className={`${
         sticky ? "sticky top-2 z-sticky " : ""
-      }bg-surface/95 backdrop-blur-md text-fg px-3 sm:px-4 py-2 rounded-2xl shadow-pop border border-border flex items-center justify-between gap-2 sm:gap-4 animate-in slide-in-from-top duration-200 no-print`}
+      }bg-surface/96 md:bg-surface/92 md:backdrop-blur-md text-fg px-3 sm:px-4 py-2 rounded-2xl shadow-pop border border-border flex items-center justify-between gap-2 sm:gap-4 animate-in slide-in-from-top duration-200 no-print`}
     >
       <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
         {mobileCompactText ? (

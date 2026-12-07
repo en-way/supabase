@@ -56,25 +56,31 @@ export function Button({
       const btn = e.currentTarget;
       const rect = btn.getBoundingClientRect();
       const sizePx = Math.max(rect.width, rect.height);
-      const span = document.createElement("span");
-      span.setAttribute("aria-hidden", "true");
-      span.className = "enway-ripple";
-      span.style.left = `${e.clientX - rect.left - sizePx / 2}px`;
-      span.style.top = `${e.clientY - rect.top - sizePx / 2}px`;
-      span.style.width = `${sizePx}px`;
-      span.style.height = `${sizePx}px`;
-      btn.appendChild(span);
+      const offsetX = e.clientX - rect.left - sizePx / 2;
+      const offsetY = e.clientY - rect.top - sizePx / 2;
 
-      let timerId: ReturnType<typeof setTimeout> | null = null;
-      const cleanup = () => {
-        if (timerId !== null) {
-          clearTimeout(timerId);
-          timerId = null;
-        }
-        if (span.parentNode) span.parentNode.removeChild(span);
-      };
-      span.addEventListener("animationend", cleanup, { once: true });
-      timerId = setTimeout(cleanup, 560);
+      window.requestAnimationFrame(() => {
+        if (!btn.isConnected) return;
+        const span = document.createElement("span");
+        span.setAttribute("aria-hidden", "true");
+        span.className = "enway-ripple";
+        span.style.left = `${offsetX}px`;
+        span.style.top = `${offsetY}px`;
+        span.style.width = `${sizePx}px`;
+        span.style.height = `${sizePx}px`;
+        btn.appendChild(span);
+
+        let timerId: ReturnType<typeof setTimeout> | null = null;
+        const cleanup = () => {
+          if (timerId !== null) {
+            clearTimeout(timerId);
+            timerId = null;
+          }
+          if (span.parentNode) span.parentNode.removeChild(span);
+        };
+        span.addEventListener("animationend", cleanup, { once: true });
+        timerId = setTimeout(cleanup, 460);
+      });
     },
     [disabled, loading, onPointerDown]
   );
@@ -84,7 +90,7 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       onPointerDown={handlePointerDown}
-      className={`relative overflow-hidden inline-flex items-center justify-center rounded-md font-semibold transition-[transform,opacity,background-color,border-color,box-shadow,color] duration-200 ease-spring active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`relative overflow-hidden inline-flex items-center justify-center rounded-md font-semibold transition-[transform,opacity,background-color,border-color,color] duration-200 ease-spring active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...props}
     >
       {loading && <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />}
@@ -110,7 +116,7 @@ export function IconButton({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center rounded-md transition-[transform,opacity,background-color,border-color,box-shadow,color] duration-200 ease-spring active:scale-[0.94] disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${iconSize} ${className}`}
+      className={`inline-flex items-center justify-center rounded-md transition-[transform,opacity,background-color,border-color,color] duration-200 ease-spring active:scale-[0.94] disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${iconSize} ${className}`}
       {...props}
     >
       {children}

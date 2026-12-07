@@ -1,7 +1,7 @@
 import React from "react";
 
 const BASE_FIELD_CLASS =
-  "rounded-md border border-border bg-surface text-fg placeholder:text-fg-subtle px-3 py-2 text-sm transition-[border-color,box-shadow,background-color] duration-200 ease-spring focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
+  "rounded-md border border-border bg-surface text-fg placeholder:text-fg-subtle px-3 py-2 text-sm transition-[border-color,background-color] duration-150 ease-spring focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   compact?: boolean;

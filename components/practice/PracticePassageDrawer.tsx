@@ -9,7 +9,10 @@ import { triggerHaptic } from "@/hooks/useReaderPrefs";
 import { useResizableSheet } from "@/hooks/useResizableSheet";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
-import { useMountTransition } from "@/components/motion/useMountTransition";
+import {
+  useMountTransition,
+  useBackdropGuard,
+} from "@/components/motion/useMountTransition";
 import PassageHighlighter from "@/components/PassageHighlighter";
 import { Button } from "@/components/ui/Button";
 import { BookOpen, Maximize2, Minimize2, ZoomIn, ZoomOut } from "lucide-react";
@@ -72,6 +75,7 @@ export function PracticePassageDrawer({
     220,
     skipExit
   );
+  const canDismissBackdrop = useBackdropGuard(open && Boolean(passage));
 
   useBodyScrollLock(mounted);
   useFocusTrap(open && Boolean(passage), panelRef);
@@ -111,7 +115,9 @@ export function PracticePassageDrawer({
       <div
         ref={backdropRef}
         className="fixed inset-0 bg-overlay"
-        onClick={onClose}
+        onClick={() => {
+          if (canDismissBackdrop()) onClose();
+        }}
       />
 
       {/* Fixed 92dvh shell driven 100% by GPU translate3d — zero CSS height reflow & zero release jump */}

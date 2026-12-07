@@ -183,7 +183,7 @@ export function AdminUsersTab({
           <div className="flex items-center bg-surface-2 p-1 rounded-xl text-xs font-medium">
             <button
               onClick={() => setUserSortOrder("active_desc")}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-[background-color,color,box-shadow] ${
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-[background-color,color] ${
                 userSortOrder === "active_desc"
                   ? "bg-surface text-fg shadow-xs"
                   : "text-fg-muted hover:text-fg"
@@ -193,7 +193,7 @@ export function AdminUsersTab({
             </button>
             <button
               onClick={() => setUserSortOrder("created_desc")}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-[background-color,color,box-shadow] ${
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-[background-color,color] ${
                 userSortOrder === "created_desc"
                   ? "bg-surface text-fg shadow-xs"
                   : "text-fg-muted hover:text-fg"

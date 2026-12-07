@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { getSafeAnnouncementHref } from "@/lib/safeUrl";
+import { useMountTransition } from "@/components/motion/useMountTransition";
 import type { AnnouncementType, SystemAnnouncementRow } from "@/types/user";
 import {
   Info,
@@ -129,7 +130,13 @@ export default function AnnouncementBanner({ externalData }: AnnouncementBannerP
     window.dispatchEvent(new CustomEvent("enway_announcement_dismissed"));
   };
 
-  if (!announcement || !announcement.enabled || isDismissed) {
+  const lastAnnouncementRef = useRef<AnnouncementData | null>(null);
+  if (announcement) lastAnnouncementRef.current = announcement;
+  const isVisible = Boolean(announcement && announcement.enabled && !isDismissed);
+  const { mounted, exiting } = useMountTransition(isVisible, 180);
+  const displayAnnouncement = announcement || lastAnnouncementRef.current;
+
+  if (!mounted || !displayAnnouncement) {
     return null;
   }
 
@@ -155,7 +162,7 @@ export default function AnnouncementBanner({ externalData }: AnnouncementBannerP
       btn: "bg-surface text-danger hover:opacity-95 shadow-1",
       closeBtn: "text-primary-fg/80 hover:text-primary-fg hover:bg-surface/15",
     },
-  }[announcement.type] || {
+  }[displayAnnouncement.type] || {
     wrapper: "bg-brand text-primary-fg border-b border-primary-fg/15",
     icon: <Info className="w-3.5 h-3.5 text-primary-fg shrink-0" />,
     text: "text-primary-fg",
@@ -163,12 +170,17 @@ export default function AnnouncementBanner({ externalData }: AnnouncementBannerP
     closeBtn: "text-primary-fg/80 hover:text-primary-fg hover:bg-surface/15",
   };
 
-  const safeLinkHref = getSafeAnnouncementHref(announcement.linkUrl);
+  const safeLinkHref = getSafeAnnouncementHref(displayAnnouncement.linkUrl);
   const isExternalLink = Boolean(safeLinkHref && /^https?:\/\//i.test(safeLinkHref));
 
   return (
     <div
-      className={`w-full text-xs animate-fade-down relative z-nav ${themeStyles.wrapper} no-print`}
+      data-exiting={exiting ? "true" : undefined}
+      className={`w-full text-xs relative z-nav ${themeStyles.wrapper} no-print ${
+        exiting
+          ? "animate-out fade-out slide-out-to-top-3 duration-180 pointer-events-none"
+          : "animate-fade-down"
+      }`}
       role="alert"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
@@ -176,10 +188,10 @@ export default function AnnouncementBanner({ externalData }: AnnouncementBannerP
           <div className="flex items-center shrink-0">{themeStyles.icon}</div>
 
           <p className={`font-semibold text-xs leading-relaxed truncate select-text ${themeStyles.text}`}>
-            {announcement.text}
+            {displayAnnouncement.text}
           </p>
 
-          {announcement.linkText && safeLinkHref && (
+          {displayAnnouncement.linkText && safeLinkHref && (
             <div className="shrink-0 ml-1">
               {isExternalLink ? (
                 <a
@@ -188,7 +200,7 @@ export default function AnnouncementBanner({ externalData }: AnnouncementBannerP
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-opacity ${themeStyles.btn}`}
                 >
-                  <span>{announcement.linkText}</span>
+                  <span>{displayAnnouncement.linkText}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               ) : (
@@ -196,7 +208,7 @@ export default function AnnouncementBanner({ externalData }: AnnouncementBannerP
                   href={safeLinkHref}
                   className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-opacity ${themeStyles.btn}`}
                 >
-                  <span>{announcement.linkText}</span>
+                  <span>{displayAnnouncement.linkText}</span>
                   <ChevronRight className="w-3 h-3" />
                 </Link>
               )}

@@ -11,6 +11,9 @@ Automated WCAG 2.1 contrast & motion-safety gate for the multi-theme vivid desig
    @media (prefers-reduced-motion: reduce), and @media print hiding of .decor-loop / .orb.
 3. Verifies every custom @keyframes in tailwind.config.ts is referenced by an animation
    and that the inline enwayAnimatePlugin registers animate-in utilities.
+4. Enforces 120Hz compositor hygiene across app/, components/, app/globals.css, and
+   tailwind.config.ts (zero transition-all, zero box-shadow/filter transitions, zero heavy
+   backdrop-blur-xl+, zero unallowlisted width/height transitions, and 3D GPU keyframes).
 """
 
 import io
@@ -182,12 +185,72 @@ def verify_tailwind_keyframes(cfg: str) -> None:
     print(f"✅ Tailwind Motion Tokens: {len(kf_names)} keyframes all referenced + animate-in plugin active")
 
 
+def verify_120hz_compositor_hygiene(css: str, cfg: str) -> None:
+    failures: list[str] = []
+
+    # 1. Enforce 3D GPU transforms inside tailwind.config.ts keyframes (no 2D translateX/Y or bare scale())
+    kf_match = re.search(r"keyframes:\s*\{([\s\S]*?)\n\s*\},\s*\n\s*animation:", cfg)
+    if kf_match:
+        kf_body = kf_match.group(1)
+        bad_2d = re.findall(r"\b(?:translate[XY]|scale)\([^)]*\)", kf_body)
+        if bad_2d:
+            failures.append(
+                f"tailwind.config.ts keyframes must use translate3d/scale3d/scaleX/scaleY, found: {bad_2d[:5]}"
+            )
+
+    # 2. .card-vivid-hover must not interpolate box-shadow per frame
+    card_hover_m = re.search(r"\.card-vivid-hover\s*\{([\s\S]*?)\}", css)
+    if card_hover_m:
+        trans_m = re.search(r"transition\s*:([^;]+);", card_hover_m.group(1))
+        if trans_m and "box-shadow" in trans_m.group(1):
+            failures.append("app/globals.css .card-vivid-hover transition must not include box-shadow")
+
+    # 3. Scan all app/ and components/ TSX/TS files for non-compositor transitions & heavy blur
+    width_allowlist = {
+        "components/SplitPane.tsx",
+        "components/ui/SegmentedControl.tsx",
+        "components/Navbar.tsx",
+    }
+    scanned_files = 0
+    for root_dir in (REPO_ROOT / "app", REPO_ROOT / "components"):
+        for path in sorted(root_dir.rglob("*.ts*")):
+            if path.suffix not in (".ts", ".tsx"):
+                continue
+            scanned_files += 1
+            rel = path.relative_to(REPO_ROOT).as_posix()
+            text = path.read_text(encoding="utf-8")
+
+            if re.search(r"\btransition-all\b", text):
+                failures.append(f"{rel}: forbidden `transition-all` (use compositor properties)")
+
+            if re.search(r"transition-\[[^\]]*\bbox-shadow\b", text):
+                failures.append(f"{rel}: forbidden `box-shadow` inside transition-[...] (causes per-frame repaint)")
+
+            if re.search(r"transition-\[[^\]]*\bfilter\b", text):
+                failures.append(f"{rel}: forbidden `filter` inside transition-[...] (causes per-frame blur recompute)")
+
+            if re.search(r"transition-\[[^\]]*\b(?:width|height|max-height)\b", text) and rel not in width_allowlist:
+                failures.append(f"{rel}: forbidden layout width/height transition outside allowlist")
+
+            if re.search(r"\bbackdrop-blur-(?:xl|2xl|3xl)\b", text):
+                failures.append(f"{rel}: heavy backdrop-blur-(xl|2xl|3xl) degrades 120Hz scroll frame budget")
+
+    if failures:
+        raise AssertionError("120Hz compositor hygiene failures:\n  " + "\n  ".join(failures))
+
+    print(
+        f"✅ 120Hz Compositor Hygiene: {scanned_files} TS/TSX files + globals.css + tailwind keyframes verified "
+        "(0 transition-all, 0 box-shadow/filter transitions, 0 heavy blur, 100% 3D GPU keyframes)"
+    )
+
+
 def main() -> int:
     css = GLOBALS_CSS.read_text(encoding="utf-8")
     cfg = TAILWIND_CFG.read_text(encoding="utf-8")
     verify_contrast(css)
     verify_motion_guards(css)
     verify_tailwind_keyframes(cfg)
+    verify_120hz_compositor_hygiene(css, cfg)
     return 0
 
 

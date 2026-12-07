@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { ShieldAlert, RotateCcw } from "lucide-react";
 import { SentinelAlertDetail, resetSentinelState } from "@/lib/quotaSentinel";
+import { useMountTransition } from "@/components/motion/useMountTransition";
 
 export default function SentinelAlertCapsule() {
   const [alert, setAlert] = useState<SentinelAlertDetail | null>(null);
@@ -40,14 +41,25 @@ export default function SentinelAlertCapsule() {
     return () => clearInterval(timer);
   }, [alert?.state]);
 
-  if (!alert || alert.state === "CLOSED" || countdown <= 0) {
+  const lastAlertRef = useRef<SentinelAlertDetail | null>(null);
+  if (alert) lastAlertRef.current = alert;
+  const visible = Boolean(alert && alert.state !== "CLOSED" && countdown > 0);
+  const { mounted, exiting } = useMountTransition(visible, 180);
+  const displayAlert = alert || lastAlertRef.current;
+
+  if (!mounted || !displayAlert) {
     return null;
   }
 
   return (
     <aside
       aria-live="polite"
-      className="fixed bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] md:bottom-5 right-4 sm:right-5 left-4 sm:left-auto z-toast sm:max-w-sm animate-in fade-in slide-in-from-bottom-5 duration-200 pointer-events-auto"
+      data-exiting={exiting ? "true" : undefined}
+      className={`fixed bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] md:bottom-5 right-4 sm:right-5 left-4 sm:left-auto z-toast sm:max-w-sm ${
+        exiting
+          ? "animate-out fade-out slide-out-to-bottom-4 duration-180 pointer-events-none"
+          : "animate-in fade-in slide-in-from-bottom-4 duration-200 pointer-events-auto"
+      }`}
     >
       <div className="bg-surface text-fg p-4 rounded-xl shadow-pop border border-warning/40 space-y-2.5">
         <div className="flex items-start justify-between gap-3">
@@ -71,7 +83,7 @@ export default function SentinelAlertCapsule() {
         </p>
 
         <div className="pt-2 flex items-center justify-between border-t border-border text-[10px] text-fg-subtle">
-          <span className="font-mono">峰值速率: {alert.currentWindowRps} req/s</span>
+          <span className="font-mono">峰值速率: {displayAlert.currentWindowRps} req/s</span>
           <button
             type="button"
             onClick={() => {

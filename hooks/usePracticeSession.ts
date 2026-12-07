@@ -187,7 +187,9 @@ export function usePracticeSession(examId: string | null) {
         window.getSelection()?.removeAllRanges();
       }
 
-      if (passageContainerRef.current) {
+      const prevPassageId = qs[cIdx]?.passage_id || "";
+      const nextPassageId = qs[safeIdx]?.passage_id || "";
+      if (passageContainerRef.current && prevPassageId !== nextPassageId) {
         passageContainerRef.current.scrollTo({ top: 0, behavior: "smooth" });
       }
     },

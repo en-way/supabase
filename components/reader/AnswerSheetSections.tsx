@@ -61,7 +61,7 @@ const AnswerSheetButton = memo(function AnswerSheetButton({
       onClick={() => onJump(overallIdx)}
       className={`${
         buttonSize === "drawer" ? "h-9 rounded-xl" : "py-1.5 rounded-lg"
-      } text-xs font-mono font-bold tabular-nums transition-[transform,background-color,border-color,color,box-shadow] duration-150 flex items-center justify-center ${btnStyle} ${focusRing}`}
+      } text-xs font-mono font-bold tabular-nums transition-[transform,background-color,border-color,color] duration-150 flex items-center justify-center active:scale-95 ${btnStyle} ${focusRing}`}
       title={`第 ${overallIdx + 1} 题 ${
         isAns
           ? showCorrectness

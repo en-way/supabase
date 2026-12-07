@@ -1,8 +1,6 @@
 import "./globals.css";
 import AuthGuard from "@/components/AuthGuard";
-import PresenceProvider from "@/components/PresenceProvider";
-import NetworkStatusIndicator from "@/components/NetworkStatusIndicator";
-import SentinelAlertCapsule from "@/components/SentinelAlertCapsule";
+import DeferredGlobalWidgets from "@/components/DeferredGlobalWidgets";
 import AppShell from "@/components/AppShell";
 
 import type { Metadata, Viewport } from "next";
@@ -59,12 +57,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-bg text-fg flex flex-col antialiased selection:bg-primary-soft selection:text-primary-soft-fg">
-        <NetworkStatusIndicator />
-        <SentinelAlertCapsule />
+        <DeferredGlobalWidgets />
         <AuthGuard>
-          <PresenceProvider>
-            <AppShell>{children}</AppShell>
-          </PresenceProvider>
+          <AppShell>{children}</AppShell>
         </AuthGuard>
       </body>
     </html>

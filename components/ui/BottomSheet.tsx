@@ -6,7 +6,10 @@ import { X } from "lucide-react";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useDrawerSwipe } from "@/hooks/useDrawerSwipe";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
-import { useMountTransition } from "@/components/motion/useMountTransition";
+import {
+  useMountTransition,
+  useBackdropGuard,
+} from "@/components/motion/useMountTransition";
 
 export interface BottomSheetProps {
   open: boolean;
@@ -47,6 +50,7 @@ export function BottomSheet({
   });
 
   const { mounted, exiting } = useMountTransition(open, 210, skipExit);
+  const canDismissBackdrop = useBackdropGuard(open);
   useBodyScrollLock(mounted && lockScroll);
   useFocusTrap(open, panelRef);
 
@@ -78,7 +82,9 @@ export function BottomSheet({
         className={`fixed inset-0 bg-overlay transition-opacity duration-200 ${
           exiting ? "opacity-0" : "opacity-100 animate-fade-only"
         }`}
-        onClick={onClose}
+        onClick={() => {
+          if (canDismissBackdrop()) onClose();
+        }}
       />
       <div
         ref={panelRef}

@@ -71,7 +71,7 @@ export const ExamQuestionCard = memo(function ExamQuestionCard({
     >
       <Card
         onClick={handleCardClick}
-        className={`p-5 sm:p-6 transition-[border-color,background-color,box-shadow] duration-150 print-card cursor-pointer ${
+        className={`p-5 sm:p-6 transition-[border-color,background-color] duration-150 print-card cursor-pointer ${
           isSubmitted
             ? isQCorrect
               ? "border-success/40 bg-success-soft/30"

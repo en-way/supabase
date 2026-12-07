@@ -572,7 +572,10 @@ export default function LoginPage() {
 
         {/* Right Form Panel */}
         <div className="p-7 sm:p-9 bg-surface flex flex-col justify-center">
-          <div className="mb-6">
+          <div
+            key={isRegister ? "register-head" : "login-head"}
+            className="mb-6 animate-tab-fade-in"
+          >
             <h2 className="text-xl font-extrabold text-fg tracking-tight">
               {isRegister ? "创建学员账号" : "欢迎回到 Enway"}
             </h2>
@@ -780,8 +783,8 @@ export default function LoginPage() {
             <div
               className={`p-3 rounded-xl text-xs flex flex-col gap-2 border ${
                 forgotNotice.type === "success"
-                  ? "bg-success-soft border-success/30 text-success"
-                  : "bg-danger-soft border-danger/30 text-danger"
+                  ? "bg-success-soft border-success/30 text-success animate-pop"
+                  : "bg-danger-soft border-danger/30 text-danger animate-shake"
               }`}
             >
               <div className="flex items-start gap-2">

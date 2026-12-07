@@ -21,7 +21,6 @@ import type { VocabItem } from "@/types/storage";
 import { getAudioUrls } from "@/lib/dictionary";
 import { downloadTextFile } from "@/lib/downloadText";
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
-import { AddVocabModal } from "@/components/vocabulary/AddVocabModal";
 import { VocabCard } from "@/components/vocabulary/VocabCard";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -57,6 +56,14 @@ const VocabFlashcardStudio = dynamic(
   }
 );
 
+const AddVocabModal = dynamic(
+  () =>
+    import("@/components/vocabulary/AddVocabModal").then(
+      (m) => m.AddVocabModal
+    ),
+  { ssr: false }
+);
+
 export default function VocabularyPage() {
   const [vocabList, setVocabList] = useState<VocabItem[]>([]);
   const [viewMode, setViewMode] = useState<"list" | "flashcard">("list");
@@ -66,6 +73,7 @@ export default function VocabularyPage() {
     "all" | "unmastered" | "mastered"
   >("all");
   const [showAddModal, setShowAddModal] = useState(false);
+  const [hasOpenedAddModal, setHasOpenedAddModal] = useState(false);
   const [hideListTranslation, setHideListTranslation] = useState(false);
   const [visibleCount, setVisibleCount] = useState(LIST_BATCH_SIZE);
   const [isPrinting, setIsPrinting] = useState(false);
@@ -103,6 +111,10 @@ export default function VocabularyPage() {
       window.removeEventListener("afterprint", handleAfterPrint);
     };
   }, []);
+
+  useEffect(() => {
+    if (showAddModal) setHasOpenedAddModal(true);
+  }, [showAddModal]);
 
   useEffect(() => {
     setVisibleCount(LIST_BATCH_SIZE);
@@ -474,10 +486,12 @@ export default function VocabularyPage() {
         </div>
       )}
 
-      <AddVocabModal
-        open={showAddModal}
-        onClose={() => setShowAddModal(false)}
-      />
+      {hasOpenedAddModal && (
+        <AddVocabModal
+          open={showAddModal}
+          onClose={() => setShowAddModal(false)}
+        />
+      )}
     </div>
   );
 }

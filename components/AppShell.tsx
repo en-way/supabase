@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useLayoutEffect } from "react";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
@@ -26,8 +26,36 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname === "/exam" || pathname === "/exam/" || pathname?.startsWith("/exam");
   const isPractice =
     pathname === "/practice" || pathname === "/practice/" || pathname?.startsWith("/practice");
+  const isMistakes =
+    pathname === "/mistakes" || pathname === "/mistakes/" || pathname?.startsWith("/mistakes");
+  const isVocabulary =
+    pathname === "/vocabulary" || pathname === "/vocabulary/" || pathname?.startsWith("/vocabulary");
   const isImmersive = Boolean(isLogin || isExam || isPractice);
   const enableDictionary = !isLogin && !isAdmin;
+  const isImmediateDictionaryRoute = Boolean(
+    isPractice || isExam || isMistakes || isVocabulary
+  );
+  const [idleDictionaryReady, setIdleDictionaryReady] = useState(false);
+
+  useEffect(() => {
+    if (!enableDictionary || isImmediateDictionaryRoute || idleDictionaryReady) return;
+    if (typeof window === "undefined") return;
+    type IdleWindow = Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout?: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const w = window as IdleWindow;
+    const activate = () => setIdleDictionaryReady(true);
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(activate, { timeout: 2500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = setTimeout(activate, 1500);
+    return () => clearTimeout(timer);
+  }, [enableDictionary, isImmediateDictionaryRoute, idleDictionaryReady]);
+
+  const shouldMountDictionary =
+    enableDictionary && (isImmediateDictionaryRoute || idleDictionaryReady);
 
   useEffect(() => {
     document.body.dataset.chrome = isImmersive ? "immersive" : "default";
@@ -70,7 +98,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <PageTransition immersive={isImmersive}>{children}</PageTransition>
       </main>
       <MobileTabBar />
-      {enableDictionary && <DictionaryPopover />}
+      {shouldMountDictionary && <DictionaryPopover />}
     </>
   );
 }

@@ -35,6 +35,7 @@ import {
 
 interface AdminExamEditModalProps {
   exam: ExamRecord | null;
+  exiting?: boolean;
   currentRole: UserRole | null;
   currentUserId?: string;
   onClose: () => void;
@@ -56,6 +57,7 @@ const DEFAULT_EDIT_FORM_DATA: EditExamFormData = {
 
 export function AdminExamEditModal({
   exam,
+  exiting = false,
   currentRole,
   currentUserId,
   onClose,
@@ -489,12 +491,24 @@ export function AdminExamEditModal({
 
   return (
     <div
-      className="fixed inset-0 z-modal bg-overlay backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+      data-exiting={exiting ? "true" : undefined}
+      className={`fixed inset-0 z-modal flex items-center justify-center p-3 sm:p-4 overflow-y-auto ${
+        exiting ? "pointer-events-none" : ""
+      }`}
       role="dialog"
       aria-modal="true"
       aria-label="编辑试卷材料与完整数据"
     >
-      <div className="bg-surface rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-pop border border-border animate-in fade-in zoom-in-95 duration-150 overflow-hidden">
+      <div
+        className={`fixed inset-0 bg-overlay transition-opacity duration-200 ${
+          exiting ? "opacity-0" : "opacity-100 animate-fade-only"
+        }`}
+      />
+      <div
+        className={`relative z-modal bg-surface rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-pop border border-border overflow-hidden ${
+          exiting ? "animate-modal-out" : "animate-modal-in"
+        }`}
+      >
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-border flex items-center justify-between shrink-0 bg-surface-2">
           <div className="flex items-center space-x-3 min-w-0">
@@ -586,7 +600,7 @@ export function AdminExamEditModal({
             <button
               type="button"
               onClick={() => setEditTab("form")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-[background-color,color,box-shadow] flex items-center space-x-1.5 ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-[background-color,color] flex items-center space-x-1.5 ${
                 editTab === "form"
                   ? "bg-primary text-primary-fg shadow-sm"
                   : "text-fg-muted hover:text-fg hover:bg-surface-2"
@@ -599,7 +613,7 @@ export function AdminExamEditModal({
             <button
               type="button"
               onClick={() => setEditTab("json")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-[background-color,color,box-shadow] flex items-center space-x-1.5 ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-[background-color,color] flex items-center space-x-1.5 ${
                 editTab === "json"
                   ? "bg-primary text-primary-fg shadow-sm"
                   : "text-fg-muted hover:text-fg hover:bg-surface-2"

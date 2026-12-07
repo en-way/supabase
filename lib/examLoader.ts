@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { getCircuitBreakerState } from "@/lib/quotaSentinel";
 import type {
   CategoryRecord,
   ExamDetailData,
@@ -100,6 +101,35 @@ let revalidateTimer: ReturnType<typeof setTimeout> | null = null;
 let pendingVersionCheck: Promise<boolean> | null = null;
 let pendingLobbyFetch: Promise<ExamLobbyData> | null = null;
 const pendingExamFetches = new Map<string, Promise<ExamDetailData | null>>();
+const prefetchedExamIds = new Set<string>();
+const MAX_CONCURRENT_PREFETCHES = 2;
+let activePrefetchCount = 0;
+
+interface NetworkInformationLike {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
+function canSpeculativelyPrefetch(): boolean {
+  if (typeof window === "undefined") return false;
+  if (typeof navigator !== "undefined") {
+    if (navigator.onLine === false) return false;
+    const conn = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
+    if (conn?.saveData) return false;
+    if (conn?.effectiveType === "2g" || conn?.effectiveType === "slow-2g") return false;
+  }
+  if (getCircuitBreakerState().state === "OPEN") return false;
+  return true;
+}
+
+/**
+ * Seeds Tier-1 lobby memory cache from build-time static props without overwriting fresher runtime data.
+ */
+export function seedLobbyMemoryCache(data: ExamLobbyData): void {
+  if (!lobbyMemoryCache && data.categories.length > 0 && data.exams.length > 0) {
+    lobbyMemoryCache = data;
+  }
+}
 
 function safeGetItem(key: string): string | null {
   try {
@@ -139,6 +169,7 @@ async function purgeExamCaches(): Promise<boolean> {
   pendingLobbyFetch = null;
   examDetailMemoryCache.clear();
   pendingExamFetches.clear();
+  prefetchedExamIds.clear();
   if (!hasCacheStorage) return false;
   try {
     return await caches.delete(CACHE_NAME);
@@ -205,9 +236,9 @@ export async function checkAndUpdateExamVersion(force = false): Promise<boolean>
   return pendingVersionCheck;
 }
 
-async function ensureExamVersionChecked(): Promise<void> {
+function triggerBackgroundVersionCheck(): void {
   if (typeof window === "undefined" || hasCheckedVersion) return;
-  await checkAndUpdateExamVersion().catch(() => {});
+  void checkAndUpdateExamVersion(false).catch(() => {});
 }
 
 // Background foreground wake-up listener for PWA and mobile tabs
@@ -276,11 +307,15 @@ export async function fetchExamLobbyData(): Promise<ExamLobbyData> {
     return pendingLobbyFetch;
   }
 
-  // Ensure version check settles once per session before reading CacheStorage
-  await ensureExamVersionChecked();
+  // Non-blocking background version check (SWR): never stall first paint on version.json RTT
+  triggerBackgroundVersionCheck();
 
-  // Tier 1a: Instant memory cache
+  // Tier 1a: Instant memory cache (including build-time seeded metadata)
   if (lobbyMemoryCache) {
+    if (!hasRevalidatedLobby) {
+      hasRevalidatedLobby = true;
+      revalidateLobbyInBackground();
+    }
     return lobbyMemoryCache;
   }
 
@@ -408,16 +443,16 @@ export async function fetchExamDetailWithFallback(examId: string): Promise<ExamD
 
   const staticUrl = `/data/exams/${encodeURIComponent(examId)}.json`;
 
+  // Non-blocking background version check (SWR): serve warm Tier 1/2 cache in 0ms
+  triggerBackgroundVersionCheck();
+
+  // Tier 1: Synchronous in-memory cache hit
+  const memHit = examDetailMemoryCache.get(examId);
+  if (memHit) {
+    return memHit;
+  }
+
   const task = (async (): Promise<ExamDetailData | null> => {
-    // Ensure version check settles once per session before reading CacheStorage
-    await ensureExamVersionChecked();
-
-    // Tier 1: In-memory cache hit
-    const memHit = examDetailMemoryCache.get(examId);
-    if (memHit) {
-      return memHit;
-    }
-
     const startEpoch = cacheEpoch;
 
     // Tier 2: Browser persistent CacheStorage
@@ -512,6 +547,72 @@ export async function fetchExamDetailWithFallback(examId: string): Promise<ExamD
       pendingExamFetches.delete(examId);
     }
   }
+}
+
+/**
+ * Low-priority intent prefetch for static exam JSON (Tier 2 CacheStorage -> Tier 3 Cloudflare Pages CDN ONLY).
+ * Strictly zero Supabase fallback, respects offline/saveData/2g/QuotaSentinel, deduplicated & concurrency-capped.
+ */
+export function prefetchExamDetail(examId: string): void {
+  if (!examId || !UUID_RE.test(examId)) return;
+  if (
+    examDetailMemoryCache.has(examId) ||
+    pendingExamFetches.has(examId) ||
+    prefetchedExamIds.has(examId)
+  ) {
+    return;
+  }
+  if (activePrefetchCount >= MAX_CONCURRENT_PREFETCHES) return;
+  if (!canSpeculativelyPrefetch()) return;
+
+  prefetchedExamIds.add(examId);
+  activePrefetchCount += 1;
+  const startEpoch = cacheEpoch;
+  const staticUrl = `/data/exams/${encodeURIComponent(examId)}.json`;
+
+  void (async () => {
+    try {
+      // 1. Warm Tier 1 memory from Tier 2 CacheStorage if already persisted
+      const cachedRes = await getCachedResponse(staticUrl);
+      if (cachedRes) {
+        const data: ExamDetailData = await cachedRes.json();
+        if (data && data.exam && Array.isArray(data.passages) && Array.isArray(data.questions)) {
+          data.fromStaticMirror = true;
+          if (startEpoch === cacheEpoch) {
+            putExamMemoryCache(examId, data);
+          }
+          return;
+        }
+      }
+
+      if (!canSpeculativelyPrefetch() || startEpoch !== cacheEpoch) return;
+
+      // 2. Low-priority static CDN fetch (never falls back to Supabase)
+      const fetchCacheMode: RequestCache = getCurrentExamVersion() ? "default" : "no-cache";
+      const res = await fetchWithTimeout(
+        withVersionQuery(staticUrl),
+        { cache: fetchCacheMode, priority: "low" } as RequestInit,
+        6000
+      );
+      if (startEpoch !== cacheEpoch || !isJsonResponse(res)) return;
+      const clone = res.clone();
+      const data: ExamDetailData = await res.json();
+      if (data && data.exam && Array.isArray(data.passages) && Array.isArray(data.questions)) {
+        data.fromStaticMirror = true;
+        if (startEpoch === cacheEpoch) {
+          void putCachedResponse(staticUrl, clone);
+          putExamMemoryCache(examId, data);
+        }
+      }
+    } catch {
+      // Speculative prefetch failure is completely silent; allow future retry on real navigation or hover
+      if (startEpoch === cacheEpoch) {
+        prefetchedExamIds.delete(examId);
+      }
+    } finally {
+      activePrefetchCount = Math.max(0, activePrefetchCount - 1);
+    }
+  })();
 }
 
 /**

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import {
   lookupWord,
   lookupWordAsync,
@@ -8,8 +8,9 @@ import {
   parseFormattedDefinition,
   DictEntry,
 } from "@/lib/dictionary";
-import { addVocab, getLocalState, subscribeLocalState } from "@/lib/storage";
+import { addVocab, getLocalState, subscribeLocalState } from "@/lib/storage/local";
 import { BottomSheet } from "@/components/ui/BottomSheet";
+import { useMountTransition } from "@/components/motion/useMountTransition";
 import {
   Volume2,
   Bookmark,
@@ -358,6 +359,8 @@ export default function DictionaryPopover() {
 
     const handleSelectionChange = () => {
       if (typeof window !== "undefined" && window.innerWidth < 640) {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed) return;
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
         timeoutRef.current = setTimeout(processSelection, 350);
       }
@@ -420,12 +423,24 @@ export default function DictionaryPopover() {
     setIsAdded(true);
   };
 
+  const parsedLines = useMemo(
+    () => (dictEntry?.definition ? parseFormattedDefinition(dictEntry.definition) : []),
+    [dictEntry?.definition]
+  );
+  const hasInlinePos = useMemo(
+    () => parsedLines.some((line) => Boolean(line.pos)),
+    [parsedLines]
+  );
+
   const lastWordRef = useRef(selectedWord);
   if (selectedWord) lastWordRef.current = selectedWord;
   const displayWord = selectedWord || lastWordRef.current;
 
-  // Keep mobile BottomSheet mounted while open -> false so its 210ms slide-down exit animation plays cleanly
-  if (!isMobile && (!isOpen || !selectedWord)) return null;
+  const desktopOpen = !isMobile && isOpen && Boolean(selectedWord);
+  const desktopTransition = useMountTransition(desktopOpen, 160);
+
+  // Keep mobile BottomSheet & desktop Popover mounted briefly during exit so animations complete cleanly
+  if (!isMobile && !desktopTransition.mounted) return null;
   if (isMobile && !isOpen && !displayWord) return null;
 
   const audioButtons = (
@@ -469,59 +484,51 @@ export default function DictionaryPopover() {
             <span>从边缘词库快速载入中...</span>
           </div>
         ) : (
-          (() => {
-            const parsedLines = dictEntry?.definition
-              ? parseFormattedDefinition(dictEntry.definition)
-              : [];
-            const hasInlinePos = parsedLines.some((line) => Boolean(line.pos));
-            return (
-              <>
-                <div className="space-y-1.5">
-                  {(dictEntry?.baseWord || (dictEntry?.pos && !hasInlinePos)) && (
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {dictEntry?.pos && !hasInlinePos && (
-                        <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-bold font-mono bg-surface-2 text-fg-muted border border-border shrink-0">
-                          {dictEntry.pos}
-                        </span>
-                      )}
-                      {dictEntry?.baseWord && (
-                        <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-bold font-mono bg-warning-soft text-warning border border-warning/20 shrink-0">
-                          原形: {dictEntry.baseWord}
-                        </span>
-                      )}
-                    </div>
+          <>
+            <div className="space-y-1.5">
+              {(dictEntry?.baseWord || (dictEntry?.pos && !hasInlinePos)) && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {dictEntry?.pos && !hasInlinePos && (
+                    <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-bold font-mono bg-surface-2 text-fg-muted border border-border shrink-0">
+                      {dictEntry.pos}
+                    </span>
                   )}
-
-                  {parsedLines.length > 0 ? (
-                    <div className="space-y-1.5 select-text">
-                      {parsedLines.map((line, idx) => (
-                        <div key={idx} className="flex items-start gap-2">
-                          {line.pos && (
-                            <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-bold font-mono bg-surface-2 text-primary border border-border shrink-0 mt-0.5">
-                              {line.pos}
-                            </span>
-                          )}
-                          <p className="text-fg font-semibold leading-relaxed flex-1 min-w-0">
-                            {line.meaning}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-fg-muted font-medium leading-relaxed select-text">
-                      暂未收录该词释义
-                    </p>
+                  {dictEntry?.baseWord && (
+                    <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-bold font-mono bg-warning-soft text-warning border border-warning/20 shrink-0">
+                      原形: {dictEntry.baseWord}
+                    </span>
                   )}
                 </div>
+              )}
 
-                {dictEntry?.enDefinition && (
-                  <p className="text-[11px] text-fg-muted italic leading-snug select-text line-clamp-2 pt-1 border-t border-border">
-                    &ldquo;{dictEntry.enDefinition}&rdquo;
-                  </p>
-                )}
-              </>
-            );
-          })()
+              {parsedLines.length > 0 ? (
+                <div className="space-y-1.5 select-text">
+                  {parsedLines.map((line, idx) => (
+                    <div key={idx} className="flex items-start gap-2">
+                      {line.pos && (
+                        <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-bold font-mono bg-surface-2 text-primary border border-border shrink-0 mt-0.5">
+                          {line.pos}
+                        </span>
+                      )}
+                      <p className="text-fg font-semibold leading-relaxed flex-1 min-w-0">
+                        {line.meaning}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-fg-muted font-medium leading-relaxed select-text">
+                  暂未收录该词释义
+                </p>
+              )}
+            </div>
+
+            {dictEntry?.enDefinition && (
+              <p className="text-[11px] text-fg-muted italic leading-snug select-text line-clamp-2 pt-1 border-t border-border">
+                &ldquo;{dictEntry.enDefinition}&rdquo;
+              </p>
+            )}
+          </>
         )}
       </div>
 
@@ -592,6 +599,7 @@ export default function DictionaryPopover() {
   return (
     <div
       ref={popoverRef}
+      data-exiting={desktopTransition.exiting ? "true" : undefined}
       style={{
         position: "fixed",
         left: `${position.x}px`,
@@ -599,8 +607,14 @@ export default function DictionaryPopover() {
           ? { bottom: `${position.y}px` }
           : { top: `${position.y}px` }),
       }}
-      className={`dictionary-popover-container z-popover w-[340px] bg-surface rounded-lg border border-border shadow-pop text-fg select-none text-left no-print animate-in fade-in zoom-in-95 duration-150 ${
-        position.isAbove ? "slide-in-from-bottom-2" : "slide-in-from-top-2"
+      className={`dictionary-popover-container z-popover w-[340px] bg-surface rounded-lg border border-border shadow-pop text-fg select-none text-left no-print ${
+        desktopTransition.exiting
+          ? `animate-out fade-out zoom-out-95 duration-150 pointer-events-none ${
+              position.isAbove ? "slide-out-to-bottom-2" : "slide-out-to-top-2"
+            }`
+          : `animate-in fade-in zoom-in-95 duration-150 ${
+              position.isAbove ? "slide-in-from-bottom-2" : "slide-in-from-top-2"
+            }`
       }`}
     >
       <div
@@ -618,7 +632,7 @@ export default function DictionaryPopover() {
       >
         <div className="flex items-center justify-between gap-2 border-b border-border pb-2.5">
           <div className="flex items-center gap-2 truncate">
-            <h4 className="text-base font-bold text-fg tracking-tight truncate">{selectedWord}</h4>
+            <h4 className="text-base font-bold text-fg tracking-tight truncate">{displayWord}</h4>
             {dictEntry?.phonetic && (
               <span className="text-xs text-primary-soft-fg font-mono font-medium bg-primary-soft border border-primary/20 px-1.5 py-0.5 rounded-sm">
                 {dictEntry.phonetic}

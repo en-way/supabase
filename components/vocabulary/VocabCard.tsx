@@ -93,25 +93,35 @@ export const VocabCard = memo(function VocabCard({
           </span>
         )}
 
-        <div
-          className={`mt-3 text-xs text-fg font-medium bg-surface-2/80 p-2.5 rounded-xl border border-border leading-relaxed transition-[filter,opacity,background-color] duration-200 space-y-1 ${
-            hideTranslation ? "blur-sm select-none print:filter-none" : ""
-          }`}
-        >
-          {lines.length === 0 ? (
-            <p>{item.translation}</p>
-          ) : (
-            lines.map((line, i) => (
-              <div key={i} className="flex items-start gap-1.5">
-                {line.pos && (
-                  <span className="px-1 py-0.5 rounded text-[10px] font-bold font-mono bg-surface text-primary border border-border shrink-0">
-                    {line.pos}
-                  </span>
-                )}
-                <span className="flex-1 min-w-0">{line.meaning}</span>
-              </div>
-            ))
-          )}
+        <div className="relative mt-3 text-xs text-fg font-medium bg-surface-2/80 p-2.5 rounded-xl border border-border leading-relaxed overflow-hidden">
+          <div
+            className={`space-y-1 transition-opacity duration-200 ${
+              hideTranslation ? "opacity-0 select-none print:opacity-100" : "opacity-100"
+            }`}
+          >
+            {lines.length === 0 ? (
+              <p>{item.translation}</p>
+            ) : (
+              lines.map((line, i) => (
+                <div key={i} className="flex items-start gap-1.5">
+                  {line.pos && (
+                    <span className="px-1 py-0.5 rounded text-[10px] font-bold font-mono bg-surface text-primary border border-border shrink-0">
+                      {line.pos}
+                    </span>
+                  )}
+                  <span className="flex-1 min-w-0">{line.meaning}</span>
+                </div>
+              ))
+            )}
+          </div>
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl bg-surface-2/95 text-[11px] font-semibold text-fg-subtle tracking-wide transition-opacity duration-200 print:hidden ${
+              hideTranslation ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            释义已遮挡 · 点击上方按钮显示
+          </div>
         </div>
 
         {item.context && (

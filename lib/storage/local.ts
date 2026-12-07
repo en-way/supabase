@@ -725,6 +725,32 @@ function readFreshBaseStateFromDisk(): LocalLearningState {
   }
 }
 
+/**
+ * Zero-clone read-only peek into cached base state for high-frequency debounced draft writes.
+ * Callers MUST NOT mutate the returned object.
+ */
+function peekCachedBaseState(): LocalLearningState | null {
+  if (typeof window === "undefined") return null;
+  if (cachedParsedState !== null) {
+    return cachedParsedState;
+  }
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      cachedRawStateString = null;
+      cachedParsedState = null;
+      return null;
+    }
+    const parsed = JSON.parse(raw);
+    const normalized = normalizeLearningState(parsed);
+    cachedRawStateString = raw;
+    cachedParsedState = normalized;
+    return normalized;
+  } catch {
+    return null;
+  }
+}
+
 function applyPendingDraftDeltas(state: LocalLearningState): void {
   if (pendingExamDrafts.size > 0) {
     if (!state.examDrafts || typeof state.examDrafts !== "object") state.examDrafts = {};
@@ -1186,14 +1212,14 @@ export function saveExamDraftDebounced(
   focusedIndex?: number
 ) {
   if (!isSafeMapKey(examId)) return;
-  const base = getLocalState();
+  const base = peekCachedBaseState();
   const entry = buildExamDraftEntry(
     examId,
     answers,
     remainingSeconds,
     focusedIndex,
-    pendingExamDrafts.get(examId) || getOwn(base.examDrafts, examId),
-    getOwn(base.tombstones?.examDrafts, examId)
+    pendingExamDrafts.get(examId) || getOwn(base?.examDrafts, examId),
+    getOwn(base?.tombstones?.examDrafts, examId)
   );
   pendingExamDrafts.set(examId, entry);
   scheduleDebouncedDraftFlush();
@@ -1268,14 +1294,14 @@ export function savePracticeDraftDebounced(
   stats?: { score?: number; correctCount?: number; totalQuestions?: number; answeredCount?: number }
 ) {
   if (!isSafeMapKey(examId)) return;
-  const base = getLocalState();
+  const base = peekCachedBaseState();
   const entry = buildPracticeDraftEntry(
     examId,
     answers,
     currentIndex,
     stats,
-    pendingPracticeDrafts.get(examId) || getOwn(base.practiceDrafts, examId),
-    getOwn(base.tombstones?.practiceDrafts, examId)
+    pendingPracticeDrafts.get(examId) || getOwn(base?.practiceDrafts, examId),
+    getOwn(base?.tombstones?.practiceDrafts, examId)
   );
   pendingPracticeDrafts.set(examId, entry);
   scheduleDebouncedDraftFlush();
