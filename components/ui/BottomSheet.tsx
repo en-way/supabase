@@ -51,7 +51,7 @@ export function BottomSheet({
 
   const { mounted, exiting } = useMountTransition(open, 210, skipExit);
   const canDismissBackdrop = useBackdropGuard(open);
-  useBodyScrollLock(mounted && lockScroll);
+  useBodyScrollLock(open && lockScroll);
   useFocusTrap(open, panelRef);
 
   useEffect(() => {
@@ -110,7 +110,7 @@ export function BottomSheet({
               type="button"
               onClick={onClose}
               aria-label="关闭"
-              className="p-1.5 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-[transform,background-color,color] duration-150 active:scale-90 shrink-0"
+              className="min-h-[36px] min-w-[36px] p-2 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-[transform,background-color,color] duration-150 active:scale-95 shrink-0 inline-flex items-center justify-center"
             >
               <X className="w-4 h-4" />
             </button>

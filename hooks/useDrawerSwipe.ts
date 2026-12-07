@@ -103,7 +103,7 @@ export function useDrawerSwipe(options: UseDrawerSwipeOptions = {}) {
 
   const handleDrawerTouchStart = useCallback((e: React.TouchEvent) => {
     if (isDismissingRef.current || e.touches.length !== 1) return;
-    if ((e.target as HTMLElement | null)?.closest("button, a, input, select, textarea")) {
+    if (e.target instanceof Element && e.target.closest("button, a, input, select, textarea")) {
       return;
     }
     if (resetTimerRef.current !== null) {

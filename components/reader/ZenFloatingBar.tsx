@@ -77,7 +77,7 @@ export function ZenFloatingBar({
             type="button"
             onClick={onOpenAnswerSheet}
             disabled={disableAnswerSheet}
-            className="px-2.5 py-1.5 rounded-xl bg-surface-2 hover:bg-border/60 text-fg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 shrink-0 whitespace-nowrap"
+            className="min-h-[36px] px-3 py-1.5 rounded-xl bg-surface-2 hover:bg-border/60 text-fg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 shrink-0 whitespace-nowrap"
             title="打开答题卡 (M)"
           >
             <ListOrdered className="w-3.5 h-3.5 text-primary shrink-0" />
@@ -87,7 +87,7 @@ export function ZenFloatingBar({
         <button
           type="button"
           onClick={onOpenShortcuts}
-          className="hidden lg:inline-flex p-1.5 rounded-xl bg-surface-2 hover:bg-border/60 text-fg-muted hover:text-fg text-xs transition-colors shrink-0"
+          className="hidden lg:inline-flex min-h-[36px] min-w-[36px] items-center justify-center p-2 rounded-xl bg-surface-2 hover:bg-border/60 text-fg-muted hover:text-fg text-xs transition-colors shrink-0"
           title="快捷键速查 (?)"
           aria-label="快捷键速查"
         >
@@ -96,7 +96,7 @@ export function ZenFloatingBar({
         <button
           type="button"
           onClick={onExitZen}
-          className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-primary text-primary-fg hover:opacity-95 text-xs font-bold inline-flex items-center gap-1 transition-opacity shrink-0 whitespace-nowrap"
+          className="min-h-[36px] px-3 py-1.5 rounded-xl bg-primary text-primary-fg hover:opacity-95 text-xs font-bold inline-flex items-center gap-1 transition-opacity shrink-0 whitespace-nowrap"
         >
           <Minimize2 className="w-3.5 h-3.5 shrink-0" />
           <span>

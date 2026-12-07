@@ -486,7 +486,7 @@ export default function VocabularyPage() {
         </div>
       )}
 
-      {hasOpenedAddModal && (
+      {(showAddModal || hasOpenedAddModal) && (
         <AddVocabModal
           open={showAddModal}
           onClose={() => setShowAddModal(false)}

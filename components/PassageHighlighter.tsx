@@ -598,7 +598,9 @@ function PassageHighlighterInner({
               confirmTransition.exiting ? "pointer-events-none" : ""
             }`}
             onMouseDown={(e) => e.preventDefault()}
-            onPointerDown={(e) => e.preventDefault()}
+            onPointerDown={(e) => {
+              if (e.pointerType === "mouse") e.preventDefault();
+            }}
           >
             <div
               className={`max-w-[min(288px,calc(100vw-24px))] bg-surface text-fg px-3 py-2 rounded-xl shadow-pop border border-border-strong flex items-center gap-2 text-xs ${
@@ -621,7 +623,7 @@ function PassageHighlighterInner({
                   removeHighlight(activePendingRemove.text);
                   setPendingRemove(null);
                 }}
-                className="px-2 py-1 rounded-md bg-danger text-primary-fg font-semibold text-[11px] shrink-0 hover:opacity-90 active:scale-95 transition-[transform,opacity]"
+                className="min-h-[34px] px-2.5 py-1.5 rounded-md bg-danger text-primary-fg font-semibold text-xs shrink-0 hover:opacity-90 active:scale-95 transition-[transform,opacity]"
               >
                 取消高亮
               </button>
@@ -629,7 +631,7 @@ function PassageHighlighterInner({
                 type="button"
                 onClick={() => setPendingRemove(null)}
                 aria-label="保留高亮"
-                className="p-1 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-colors shrink-0"
+                className="min-h-[34px] min-w-[34px] p-1.5 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-colors shrink-0 inline-flex items-center justify-center"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -657,10 +659,12 @@ function PassageHighlighterInner({
               toolbarTransition.exiting ? "pointer-events-none" : ""
             }`}
             onMouseDown={(e) => e.preventDefault()}
-            onPointerDown={(e) => e.preventDefault()}
+            onPointerDown={(e) => {
+              if (e.pointerType === "mouse") e.preventDefault();
+            }}
           >
             <div
-              className={`bg-fg text-bg px-2 py-1 rounded-md shadow-pop border border-border-strong flex items-center gap-1.5 ${
+              className={`bg-fg text-bg px-2 py-1.5 rounded-lg shadow-pop border border-border-strong flex items-center gap-1.5 ${
                 toolbarTransition.exiting
                   ? "animate-out fade-out zoom-out-95 duration-150"
                   : "animate-in fade-in zoom-in-95 duration-150"
@@ -670,7 +674,7 @@ function PassageHighlighterInner({
               <button
                 type="button"
                 onClick={() => addHighlight("yellow")}
-                className="px-2 py-1 rounded-sm bg-hl-yellow text-fg text-xs font-semibold flex items-center gap-1 transition-opacity hover:opacity-90"
+                className="min-h-[34px] px-2.5 py-1.5 rounded-md bg-hl-yellow text-fg text-xs font-semibold flex items-center gap-1 transition-opacity hover:opacity-90"
                 title="黄色标出线索句"
               >
                 <span className="w-2 h-2 rounded-full bg-warning inline-block" />
@@ -679,7 +683,7 @@ function PassageHighlighterInner({
               <button
                 type="button"
                 onClick={() => addHighlight("green")}
-                className="px-2 py-1 rounded-sm bg-hl-green text-fg text-xs font-semibold flex items-center gap-1 transition-opacity hover:opacity-90"
+                className="min-h-[34px] px-2.5 py-1.5 rounded-md bg-hl-green text-fg text-xs font-semibold flex items-center gap-1 transition-opacity hover:opacity-90"
                 title="绿色标出核心论点/词汇"
               >
                 <span className="w-2 h-2 rounded-full bg-primary inline-block" />

@@ -21,13 +21,13 @@ export interface UseQuestionSwipeOptions {
 }
 
 function isEditableOrScrollableHorizontal(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
+  if (!(target instanceof Element)) return false;
   if (
     target.closest("input, textarea, select, [contenteditable='true'], [data-no-swipe='true']")
   ) {
     return true;
   }
-  let node: HTMLElement | null = target;
+  let node: HTMLElement | null = target instanceof HTMLElement ? target : target.parentElement;
   let depth = 0;
   while (node && depth < 6) {
     if (node.scrollWidth - node.clientWidth > 8) {
@@ -66,6 +66,7 @@ export function useQuestionSwipe({
     prevT: number;
     axis: "none" | "x" | "y";
     lastDx: number;
+    startedOnButton: boolean;
   } | null>(null);
   const rafRef = useRef<number | null>(null);
   const postCommitRafRef = useRef<number | null>(null);
@@ -172,6 +173,9 @@ export function useQuestionSwipe({
       settleTimerRef.current = null;
     }
     const now = performance.now();
+    const startedOnButton = Boolean(
+      e.target instanceof Element && e.target.closest("button, a")
+    );
     startRef.current = {
       x: touch.clientX,
       y: touch.clientY,
@@ -181,6 +185,7 @@ export function useQuestionSwipe({
       prevT: now,
       axis: "none",
       lastDx: 0,
+      startedOnButton,
     };
   }, []);
 
@@ -212,11 +217,15 @@ export function useQuestionSwipe({
       const dy = touch.clientY - st.y;
 
       if (st.axis === "none") {
-        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-        if (Math.abs(dx) > Math.abs(dy) * 1.35) {
+        const minLockPx = st.startedOnButton ? 16 : 10;
+        const axisRatio = st.startedOnButton ? 1.55 : 1.35;
+        if (Math.abs(dx) < minLockPx && Math.abs(dy) < 10) return;
+        if (Math.abs(dx) >= minLockPx && Math.abs(dx) > Math.abs(dy) * axisRatio) {
           st.axis = "x";
-        } else {
+        } else if (Math.abs(dy) >= 10) {
           st.axis = "y";
+          return;
+        } else {
           return;
         }
       }

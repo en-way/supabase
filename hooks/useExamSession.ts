@@ -539,22 +539,46 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
 
   const scrollToQuestion = useCallback((qId?: string) => {
     if (!qId) return;
-    const el = questionRefs.current[qId];
-    if (!el) return;
+    const alignOnce = (behavior: ScrollBehavior) => {
+      const el = questionRefs.current[qId];
+      if (!el) return;
 
-    const container = questionListContainerRef.current;
-    if (container && container.scrollHeight > container.clientHeight + 8) {
-      const containerRect = container.getBoundingClientRect();
-      const elRect = el.getBoundingClientRect();
-      const targetTop =
-        container.scrollTop +
-        (elRect.top - containerRect.top) -
-        Math.max(12, (container.clientHeight - elRect.height) / 3);
-      container.scrollTo({ top: Math.max(0, targetTop), behavior: "auto" });
-      return;
+      const container = questionListContainerRef.current;
+      if (container && container.scrollHeight > container.clientHeight + 8) {
+        const containerRect = container.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        const targetTop =
+          container.scrollTop +
+          (elRect.top - containerRect.top) -
+          Math.max(12, (container.clientHeight - elRect.height) / 3);
+        container.scrollTo({ top: Math.max(0, targetTop), behavior: "auto" });
+        return;
+      }
+
+      el.scrollIntoView({ behavior, block: "start" });
+    };
+
+    alignOnce("auto");
+    // Second-pass settle after cv-auto cards materialize real heights along long jumps
+    if (typeof window !== "undefined") {
+      window.requestAnimationFrame(() => {
+        const el = questionRefs.current[qId];
+        if (!el) return;
+        const container = questionListContainerRef.current;
+        if (container && container.scrollHeight > container.clientHeight + 8) {
+          const cRect = container.getBoundingClientRect();
+          const eRect = el.getBoundingClientRect();
+          if (eRect.top < cRect.top || eRect.top > cRect.bottom - 64) {
+            alignOnce("auto");
+          }
+          return;
+        }
+        const rect = el.getBoundingClientRect();
+        if (rect.top < 72 || rect.top > window.innerHeight * 0.6) {
+          alignOnce("auto");
+        }
+      });
     }
-
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
   const handleSelectAnswer = useCallback(
@@ -803,12 +827,9 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
   };
 
   const scrollToFirstUnanswered = () => {
-    const targetQ = questions.find((q) => !answers[q.id]);
-    if (targetQ) {
-      const targetIdx = questions.findIndex((q) => q.id === targetQ.id);
-      if (targetIdx >= 0) setFocusedIndex(targetIdx);
-      scrollToQuestion(targetQ.id);
-      setShowMobileAnswerSheet(false);
+    const targetIdx = questions.findIndex((q) => !answers[q.id]);
+    if (targetIdx >= 0) {
+      jumpToQuestionIndex(targetIdx, showMobileAnswerSheet);
     }
   };
 

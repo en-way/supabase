@@ -80,7 +80,7 @@ export function AdminExamEditModal({
   const onNotifyRef = useRef(onNotify);
   onNotifyRef.current = onNotify;
 
-  useBodyScrollLock(Boolean(exam));
+  useBodyScrollLock(Boolean(exam) && !exiting);
 
   useEffect(() => {
     mountedRef.current = true;

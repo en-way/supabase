@@ -96,14 +96,17 @@ function PracticeContent() {
     if (showShortcutsModal) setHasOpenedShortcuts(true);
   }, [showShortcutsModal]);
 
-  // Idle-prewarm high-frequency dynamic drawer chunks once exam content is ready (zero DOM cost, 0ms first-click open)
+  const prewarmPassageDrawer = useCallback(() => {
+    void import("@/components/practice/PracticePassageDrawer").catch(() => {});
+  }, []);
+
+  // Fast idle-prewarm all dynamic drawers/modals once exam content is ready (zero DOM cost, instant first-tap)
   useEffect(() => {
     if (loading || questions.length === 0 || typeof window === "undefined") return;
     const prewarm = () => {
       void import("@/components/practice/PracticeAnswerSheetDrawer").catch(() => {});
-      if (window.innerWidth < 1024) {
-        void import("@/components/practice/PracticePassageDrawer").catch(() => {});
-      }
+      void import("@/components/practice/PracticePassageDrawer").catch(() => {});
+      void import("@/components/KeyboardShortcutsModal").catch(() => {});
     };
     type IdleWindow = Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout?: number }) => number;
@@ -111,10 +114,10 @@ function PracticeContent() {
     };
     const w = window as IdleWindow;
     if (typeof w.requestIdleCallback === "function") {
-      const id = w.requestIdleCallback(prewarm, { timeout: 2200 });
+      const id = w.requestIdleCallback(prewarm, { timeout: 350 });
       return () => w.cancelIdleCallback?.(id);
     }
-    const timer = setTimeout(prewarm, 1400);
+    const timer = setTimeout(prewarm, 250);
     return () => clearTimeout(timer);
   }, [loading, questions.length]);
 
@@ -286,6 +289,7 @@ function PracticeContent() {
               isFavorited={favoriteIds.has(currentQ.id)}
               noteValue={editingNotes[currentQ.id] || ""}
               onOpenPassageDrawer={handleOpenPassageDrawer}
+              onPrewarmPassageDrawer={prewarmPassageDrawer}
               onToggleFavorite={handleToggleFav}
               onSelectOption={handleCardSelectOption}
               onSaveNote={handleCardSaveNote}
@@ -427,7 +431,7 @@ function PracticeContent() {
         <div className="max-w-3xl mx-auto">{rightPane}</div>
       )}
 
-      {hasOpenedPassageSheet && (
+      {(showPassageSheet || hasOpenedPassageSheet) && (
         <PracticePassageDrawer
           open={showPassageSheet}
           onClose={() => setShowPassageSheet(false)}
@@ -439,7 +443,7 @@ function PracticeContent() {
         />
       )}
 
-      {hasOpenedAnswerSheet && (
+      {(showAnswerSheet || hasOpenedAnswerSheet) && (
         <PracticeAnswerSheetDrawer
           open={showAnswerSheet}
           onClose={() => setShowAnswerSheet(false)}
@@ -454,7 +458,7 @@ function PracticeContent() {
         />
       )}
 
-      {hasOpenedShortcuts && (
+      {(showShortcutsModal || hasOpenedShortcuts) && (
         <KeyboardShortcutsModal
           isOpen={showShortcutsModal}
           onClose={() => setShowShortcutsModal(false)}

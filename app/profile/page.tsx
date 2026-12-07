@@ -1380,7 +1380,10 @@ export default function ProfilePage() {
         )}
       </Card>
 
-      {hasOpenedProfileModals && (
+      {(confirmAction !== null ||
+        conflictCloudInfo !== null ||
+        showWipeModal ||
+        hasOpenedProfileModals) && (
         <ProfileModals
           confirmAction={confirmAction}
           onCloseConfirm={() => setConfirmAction(null)}

@@ -30,7 +30,7 @@ export function Modal({
 }: ModalProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
   const { mounted, exiting } = useMountTransition(open, 200);
-  useBodyScrollLock(mounted);
+  useBodyScrollLock(open);
   useFocusTrap(open, panelRef);
 
   useEffect(() => {
@@ -82,7 +82,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="关闭"
-                className="p-1.5 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-[transform,background-color,color] duration-150 active:scale-90"
+                className="min-h-[36px] min-w-[36px] p-2 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-[transform,background-color,color] duration-150 active:scale-95 inline-flex items-center justify-center shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>

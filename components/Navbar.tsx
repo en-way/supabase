@@ -711,6 +711,9 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => setShowLogoutModal(true)}
+                    onPointerEnter={() => {
+                      void import("@/components/NavbarOverlays").catch(() => {});
+                    }}
                     title="安全退出系统"
                     aria-label="安全退出系统"
                     className="p-2 text-fg-subtle hover:text-danger hover:bg-danger-soft rounded-full transition-colors"
@@ -723,8 +726,11 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setShowMobileUserMenu(true)}
+                  onTouchStart={() => {
+                    void import("@/components/NavbarOverlays").catch(() => {});
+                  }}
                   aria-label="打开账户菜单"
-                  className="md:hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-surface border border-border shadow-1 active:scale-[0.97] transition-transform"
+                  className="md:hidden min-h-[38px] flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-surface border border-border shadow-1 active:scale-[0.97] transition-transform"
                 >
                   <div className="w-5 h-5 rounded-full bg-primary text-primary-fg flex items-center justify-center text-[10px] font-bold">
                     {avatarInitial}
@@ -746,7 +752,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      {hasOpenedOverlays && (
+      {(showMobileUserMenu || showLogoutModal || hasOpenedOverlays) && (
         <NavbarOverlays
           showMobileUserMenu={showMobileUserMenu}
           onCloseMobileUserMenu={() => setShowMobileUserMenu(false)}

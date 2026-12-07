@@ -24,6 +24,7 @@ interface PracticeQuestionCardProps {
   isFavorited: boolean;
   noteValue: string;
   onOpenPassageDrawer: () => void;
+  onPrewarmPassageDrawer?: () => void;
   onToggleFavorite: () => void;
   onSelectOption: (key: string) => void;
   onSaveNote: (noteText: string) => void;
@@ -37,6 +38,7 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
   isFavorited,
   noteValue,
   onOpenPassageDrawer,
+  onPrewarmPassageDrawer,
   onToggleFavorite,
   onSelectOption,
   onSaveNote,
@@ -79,8 +81,11 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
           {hasPassage && (
             <button
               type="button"
+              data-no-swipe="true"
               onClick={onOpenPassageDrawer}
-              className="lg:hidden px-2.5 py-1.5 rounded-lg bg-primary-soft text-primary border border-primary/25 text-xs font-bold inline-flex items-center gap-1 active:scale-95 whitespace-nowrap shrink-0"
+              onTouchStart={onPrewarmPassageDrawer}
+              onPointerEnter={onPrewarmPassageDrawer}
+              className="lg:hidden min-h-[38px] px-3 py-2 rounded-lg bg-primary-soft text-primary border border-primary/25 text-xs font-bold inline-flex items-center gap-1.5 active:scale-[0.97] transition-transform whitespace-nowrap shrink-0"
               title="在当前页面升起材料抽屉速查线索句"
             >
               <BookOpen className="w-3.5 h-3.5 shrink-0" />
@@ -90,9 +95,10 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
 
           <button
             type="button"
+            data-no-swipe="true"
             onClick={onToggleFavorite}
             title="收藏本题 (快捷键 F)"
-            className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
+            className={`min-h-[38px] sm:min-h-[34px] px-3 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
               isFavorited
                 ? "bg-warning-soft border-warning/40 text-warning font-semibold"
                 : "bg-surface border-border text-fg-muted hover:text-fg"

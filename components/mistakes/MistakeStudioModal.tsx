@@ -63,7 +63,7 @@ export default function MistakeStudioModal({
   );
   const dialogRef = useRef<HTMLDivElement>(null);
 
-  useBodyScrollLock(true);
+  useBodyScrollLock(!exiting);
   useFocusTrap(!exiting, dialogRef);
   const canDismissBackdrop = useBackdropGuard(!exiting);
 

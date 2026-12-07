@@ -107,13 +107,14 @@ export const ExamQuestionCard = memo(function ExamQuestionCard({
           {q.passage_id && hasPassages && !isSubmitted && (
             <button
               type="button"
+              data-no-swipe="true"
               onClick={(e) => {
                 e.stopPropagation();
                 if (q.passage_id) onInspectPassage(q.passage_id);
               }}
-              className="lg:hidden text-[11px] font-semibold text-primary bg-primary-soft border border-primary/25 px-2 py-0.5 rounded-md flex items-center gap-1 active:scale-95"
+              className="lg:hidden min-h-[36px] text-xs font-semibold text-primary bg-primary-soft border border-primary/25 px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 active:scale-[0.97] transition-transform shrink-0 whitespace-nowrap"
             >
-              <BookOpen className="w-3 h-3" />
+              <BookOpen className="w-3.5 h-3.5 shrink-0" />
               <span>查阅篇章</span>
             </button>
           )}

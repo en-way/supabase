@@ -51,7 +51,7 @@ export function ExamSubmitReviewSheet({
   });
   const { mounted, exiting } = useMountTransition(open, 210, skipExit);
   const canDismissBackdrop = useBackdropGuard(open);
-  useBodyScrollLock(mounted);
+  useBodyScrollLock(open);
   useFocusTrap(open, panelRef);
 
   if (!mounted || typeof document === "undefined") return null;
@@ -100,7 +100,7 @@ export function ExamSubmitReviewSheet({
               type="button"
               onClick={onClose}
               aria-label="关闭弹窗"
-              className="p-1.5 rounded-full bg-surface-2 text-fg-muted hover:text-fg transition-colors"
+              className="min-h-[36px] min-w-[36px] p-2 rounded-full bg-surface-2 text-fg-muted hover:text-fg transition-colors inline-flex items-center justify-center"
             >
               <X className="w-4 h-4" />
             </button>

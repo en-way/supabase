@@ -153,7 +153,7 @@ export const PassageReaderPane = memo(function PassageReaderPane({
           <button
             type="button"
             onClick={() => onUpdateFontSize((prev) => Math.max(13, prev - 1))}
-            className="p-1.5 border border-border bg-surface rounded-md hover:bg-surface-2 text-fg-muted hover:text-fg transition-colors"
+            className="min-h-[36px] min-w-[36px] sm:min-h-[32px] sm:min-w-[32px] p-1.5 border border-border bg-surface rounded-md hover:bg-surface-2 text-fg-muted hover:text-fg transition-colors inline-flex items-center justify-center"
             title="缩小字号"
             aria-label="缩小字号"
           >
@@ -165,7 +165,7 @@ export const PassageReaderPane = memo(function PassageReaderPane({
           <button
             type="button"
             onClick={() => onUpdateFontSize((prev) => Math.min(22, prev + 1))}
-            className="p-1.5 border border-border bg-surface rounded-md hover:bg-surface-2 text-fg-muted hover:text-fg transition-colors"
+            className="min-h-[36px] min-w-[36px] sm:min-h-[32px] sm:min-w-[32px] p-1.5 border border-border bg-surface rounded-md hover:bg-surface-2 text-fg-muted hover:text-fg transition-colors inline-flex items-center justify-center"
             title="放大字号"
             aria-label="放大字号"
           >
@@ -174,7 +174,7 @@ export const PassageReaderPane = memo(function PassageReaderPane({
           <button
             type="button"
             onClick={onCycleLineHeight}
-            className="ml-0.5 px-2 py-1 border border-border bg-surface rounded-md hover:bg-surface-2 text-fg-muted hover:text-fg font-mono text-[11px] inline-flex items-center gap-1 transition-colors"
+            className="ml-0.5 min-h-[36px] sm:min-h-[32px] px-2.5 py-1 border border-border bg-surface rounded-md hover:bg-surface-2 text-fg-muted hover:text-fg font-mono text-[11px] inline-flex items-center gap-1 transition-colors"
             title="切换行距（1.65 / 1.8 / 2.0）"
             aria-label="切换阅读行距"
           >
@@ -280,7 +280,7 @@ export const PassageReaderPane = memo(function PassageReaderPane({
         <button
           type="button"
           onClick={onReturnToQuestions}
-          className="px-4 py-1.5 rounded-xl bg-primary text-primary-fg text-xs font-bold shadow-1 flex items-center gap-1.5 active:scale-95"
+          className="min-h-[40px] px-4 py-2 rounded-xl bg-primary text-primary-fg text-xs font-bold shadow-1 flex items-center gap-1.5 active:scale-[0.98] transition-transform"
         >
           <span>{returnLabel}</span>
           <FileText className="w-3.5 h-3.5" />

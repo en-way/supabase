@@ -513,7 +513,7 @@ export function useResizableSheet({
   const handleTouchStart = useCallback(
     (e: React.TouchEvent<HTMLDivElement>) => {
       if (e.touches.length !== 1) return;
-      if ((e.target as HTMLElement | null)?.closest("button, a, input")) return;
+      if (e.target instanceof Element && e.target.closest("button, a, input")) return;
       startDrag(e.touches[0].clientY, false);
     },
     [startDrag]
@@ -571,7 +571,7 @@ export function useResizableSheet({
   const handleMouseDown = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (e.button !== 0) return;
-      if ((e.target as HTMLElement | null)?.closest("button, a, input")) return;
+      if (e.target instanceof Element && e.target.closest("button, a, input")) return;
       e.preventDefault();
       if (mouseCleanupRef.current) {
         mouseCleanupRef.current();

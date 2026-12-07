@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getActiveMotionLevel } from "@/lib/motionPref";
 
-export function useBackdropGuard(open: boolean, guardMs = 260): () => boolean {
+export function useBackdropGuard(open: boolean, guardMs = 180): () => boolean {
   const openedAtRef = useRef(0);
 
   useEffect(() => {

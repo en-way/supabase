@@ -258,6 +258,21 @@ def verify_120hz_compositor_hygiene(css: str, cfg: str) -> None:
                         failures.append(
                             f"{rel}: inline translate3d(-50%) collides with animate-in/animate-out on same element"
                         )
+                if "onPointerDown={(e) => e.preventDefault()}" in text:
+                    failures.append(
+                        f"{rel}: unconditional onPointerDown preventDefault swallows mobile touch clicks"
+                    )
+
+            # Prevent drawer/modal scroll lock staying locked during exit transition (blocks jump-to-question)
+            if rel in {
+                "components/exam/ExamAnswerSheetDrawer.tsx",
+                "components/exam/ExamSubmitReviewSheet.tsx",
+                "components/practice/PracticeAnswerSheetDrawer.tsx",
+                "components/practice/PracticePassageDrawer.tsx",
+            } and "useBodyScrollLock(mounted)" in text:
+                failures.append(
+                    f"{rel}: useBodyScrollLock(mounted) keeps body locked during exit and blocks scroll-to-question"
+                )
 
     if failures:
         raise AssertionError("120Hz compositor hygiene failures:\n  " + "\n  ".join(failures))

@@ -420,13 +420,14 @@ export default function VocabFlashcardStudio({
                       </h2>
                       <button
                         type="button"
+                        data-no-swipe="true"
                         onClick={(e) => {
                           e.stopPropagation();
                           onPlayAudio(currentCard.word);
                         }}
                         title="发音 (按 P)"
                         aria-label="播放单词发音"
-                        className="p-2.5 rounded-2xl bg-surface-2 hover:bg-border/60 text-fg transition-colors active:scale-95 border border-border shrink-0"
+                        className="min-h-[40px] min-w-[40px] p-2.5 rounded-2xl bg-surface-2 hover:bg-border/60 text-fg transition-colors active:scale-95 border border-border shrink-0 inline-flex items-center justify-center"
                       >
                         <Volume2 className="w-5 h-5" />
                       </button>
@@ -459,13 +460,14 @@ export default function VocabFlashcardStudio({
                   </div>
                   <button
                     type="button"
+                    data-no-swipe="true"
                     onClick={(e) => {
                       e.stopPropagation();
                       onDelete(currentCard.word);
                     }}
                     title="从生词本删除"
                     aria-label="从生词本删除"
-                    className="p-1 text-fg-subtle hover:text-danger rounded-lg transition-colors"
+                    className="min-h-[36px] min-w-[36px] p-2 text-fg-subtle hover:text-danger rounded-lg transition-colors inline-flex items-center justify-center"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -484,12 +486,13 @@ export default function VocabFlashcardStudio({
                       )}
                       <button
                         type="button"
+                        data-no-swipe="true"
                         onClick={(e) => {
                           e.stopPropagation();
                           onPlayAudio(currentCard.word);
                         }}
                         aria-label="播放单词发音"
-                        className="p-1 text-fg-muted hover:text-primary"
+                        className="min-h-[36px] min-w-[36px] p-1.5 text-fg-muted hover:text-primary rounded-lg inline-flex items-center justify-center"
                       >
                         <Volume2 className="w-4 h-4" />
                       </button>
@@ -537,11 +540,12 @@ export default function VocabFlashcardStudio({
                 <div className="pt-2 border-t border-border flex items-center justify-between gap-3 shrink-0">
                   <button
                     type="button"
+                    data-no-swipe="true"
                     onClick={(e) => {
                       e.stopPropagation();
                       handleCardMasteryVote(false);
                     }}
-                    className="flex-1 py-2.5 px-4 rounded-2xl border border-warning/40 bg-warning-soft hover:opacity-90 text-warning font-bold text-xs flex items-center justify-center gap-1.5 transition-opacity active:scale-[0.98]"
+                    className="flex-1 min-h-[42px] py-2.5 px-4 rounded-2xl border border-warning/40 bg-warning-soft hover:opacity-90 text-warning font-bold text-xs flex items-center justify-center gap-1.5 transition-opacity active:scale-[0.98]"
                   >
                     <X className="w-4 h-4" />
                     <span>
@@ -554,11 +558,12 @@ export default function VocabFlashcardStudio({
 
                   <button
                     type="button"
+                    data-no-swipe="true"
                     onClick={(e) => {
                       e.stopPropagation();
                       handleCardMasteryVote(true);
                     }}
-                    className="flex-1 py-2.5 px-4 rounded-2xl border border-success/40 bg-success-soft hover:opacity-90 text-success font-bold text-xs flex items-center justify-center gap-1.5 transition-opacity active:scale-[0.98]"
+                    className="flex-1 min-h-[42px] py-2.5 px-4 rounded-2xl border border-success/40 bg-success-soft hover:opacity-90 text-success font-bold text-xs flex items-center justify-center gap-1.5 transition-opacity active:scale-[0.98]"
                   >
                     <Check className="w-4 h-4" />
                     <span>

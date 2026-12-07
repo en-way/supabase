@@ -18,7 +18,7 @@ export default function KeyboardShortcutsModal({
 }: KeyboardShortcutsModalProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
   const { mounted, exiting } = useMountTransition(isOpen, 200);
-  useBodyScrollLock(mounted);
+  useBodyScrollLock(isOpen);
   useFocusTrap(isOpen, panelRef);
 
   useEffect(() => {
@@ -107,7 +107,7 @@ export default function KeyboardShortcutsModal({
             type="button"
             onClick={onClose}
             aria-label="关闭快捷键速查"
-            className="p-1.5 rounded-full bg-surface-2 text-fg-muted hover:text-fg transition-colors"
+            className="min-h-[36px] min-w-[36px] p-2 rounded-full bg-surface-2 text-fg-muted hover:text-fg transition-colors inline-flex items-center justify-center shrink-0"
           >
             <X className="w-4 h-4" />
           </button>

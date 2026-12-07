@@ -77,7 +77,7 @@ export function PracticePassageDrawer({
   );
   const canDismissBackdrop = useBackdropGuard(open && Boolean(passage));
 
-  useBodyScrollLock(mounted);
+  useBodyScrollLock(open && Boolean(passage));
   useFocusTrap(open && Boolean(passage), panelRef);
 
   useEffect(() => {
@@ -153,7 +153,7 @@ export function PracticePassageDrawer({
               <button
                 type="button"
                 onClick={toggleExpand}
-                className="p-1.5 rounded-lg text-fg-muted hover:text-primary hover:bg-surface-2 transition-colors active:scale-90"
+                className="min-h-[36px] min-w-[36px] p-2 rounded-lg text-fg-muted hover:text-primary hover:bg-surface-2 transition-colors active:scale-95 inline-flex items-center justify-center"
                 aria-label={isExpanded ? "恢复半屏高度" : "展开至大屏高度"}
                 title={isExpanded ? "恢复半屏高度" : "展开至大屏高度"}
               >
@@ -166,7 +166,7 @@ export function PracticePassageDrawer({
               <button
                 type="button"
                 onClick={() => onUpdateFontSize((p) => Math.max(13, p - 1))}
-                className="p-1.5 rounded-lg text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors active:scale-90"
+                className="min-h-[36px] min-w-[36px] p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors active:scale-95 inline-flex items-center justify-center"
                 aria-label="缩小字号"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
@@ -177,7 +177,7 @@ export function PracticePassageDrawer({
               <button
                 type="button"
                 onClick={() => onUpdateFontSize((p) => Math.min(22, p + 1))}
-                className="p-1.5 rounded-lg text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors active:scale-90"
+                className="min-h-[36px] min-w-[36px] p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors active:scale-95 inline-flex items-center justify-center"
                 aria-label="放大字号"
               >
                 <ZoomIn className="w-3.5 h-3.5" />

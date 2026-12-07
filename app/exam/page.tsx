@@ -133,12 +133,20 @@ function ExamContent() {
     if (showShortcutsModal) setHasOpenedShortcuts(true);
   }, [showShortcutsModal]);
 
-  // Idle-prewarm high-frequency dynamic drawer chunks once exam paper is ready (zero DOM cost, 0ms first-click open)
+  const prewarmAnswerSheet = useCallback(() => {
+    void import("@/components/exam/ExamAnswerSheetDrawer").catch(() => {});
+  }, []);
+  const prewarmSubmitSheet = useCallback(() => {
+    void import("@/components/exam/ExamSubmitReviewSheet").catch(() => {});
+  }, []);
+
+  // Fast idle-prewarm all dynamic drawers/modals once exam paper is ready (zero DOM cost, instant first-tap)
   useEffect(() => {
     if (loading || !exam || isPrintMode || typeof window === "undefined") return;
     const prewarm = () => {
       void import("@/components/exam/ExamAnswerSheetDrawer").catch(() => {});
       void import("@/components/exam/ExamSubmitReviewSheet").catch(() => {});
+      void import("@/components/KeyboardShortcutsModal").catch(() => {});
     };
     type IdleWindow = Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout?: number }) => number;
@@ -146,10 +154,10 @@ function ExamContent() {
     };
     const w = window as IdleWindow;
     if (typeof w.requestIdleCallback === "function") {
-      const id = w.requestIdleCallback(prewarm, { timeout: 2200 });
+      const id = w.requestIdleCallback(prewarm, { timeout: 350 });
       return () => w.cancelIdleCallback?.(id);
     }
-    const timer = setTimeout(prewarm, 1400);
+    const timer = setTimeout(prewarm, 250);
     return () => clearTimeout(timer);
   }, [loading, exam, isPrintMode]);
 
@@ -513,6 +521,8 @@ function ExamContent() {
                 variant="secondary"
                 size="sm"
                 onClick={() => setShowMobileAnswerSheet(true)}
+                onTouchStart={prewarmAnswerSheet}
+                onPointerEnter={prewarmAnswerSheet}
                 disabled={isTimeUp}
               >
                 <ListOrdered className="w-4 h-4 text-primary" />
@@ -538,6 +548,8 @@ function ExamContent() {
                 <Button
                   size="sm"
                   onClick={() => handleSubmit(false)}
+                  onTouchStart={prewarmSubmitSheet}
+                  onPointerEnter={prewarmSubmitSheet}
                   disabled={isTimeUp}
                 >
                   <Send className="w-3.5 h-3.5" />
@@ -549,7 +561,7 @@ function ExamContent() {
         </>
       )}
 
-      {hasOpenedMobileSheet && (
+      {(showMobileAnswerSheet || hasOpenedMobileSheet) && (
         <ExamAnswerSheetDrawer
           open={showMobileAnswerSheet}
           onClose={() => setShowMobileAnswerSheet(false)}
@@ -568,7 +580,7 @@ function ExamContent() {
         />
       )}
 
-      {hasOpenedSubmitSheet && (
+      {(showSubmitReviewSheet || hasOpenedSubmitSheet) && (
         <ExamSubmitReviewSheet
           open={showSubmitReviewSheet}
           onClose={() => setShowSubmitReviewSheet(false)}
@@ -583,7 +595,7 @@ function ExamContent() {
         />
       )}
 
-      {hasOpenedShortcuts && (
+      {(showShortcutsModal || hasOpenedShortcuts) && (
         <KeyboardShortcutsModal
           isOpen={showShortcutsModal}
           onClose={() => setShowShortcutsModal(false)}

@@ -9,15 +9,15 @@ export type ButtonSize = "sm" | "md";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand text-primary-fg shadow-brand hover:shadow-brand-lg hover:-translate-y-0.5 border border-transparent btn-sheen",
+    "bg-brand text-primary-fg shadow-brand hover:shadow-brand-lg hover:brightness-[1.03] border border-transparent btn-sheen",
   accent:
-    "bg-warm text-primary-fg shadow-coral hover:-translate-y-0.5 border border-transparent btn-sheen",
+    "bg-warm text-primary-fg shadow-coral hover:brightness-[1.03] border border-transparent btn-sheen",
   secondary:
     "bg-surface text-fg border border-border hover:bg-surface-2 hover:border-primary/40 shadow-1",
   ghost:
     "bg-transparent text-fg-muted border border-transparent hover:bg-primary-soft/60 hover:text-primary",
   danger:
-    "bg-danger text-primary-fg hover:opacity-95 border border-transparent shadow-coral hover:-translate-y-0.5",
+    "bg-danger text-primary-fg hover:opacity-95 border border-transparent shadow-coral",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -90,7 +90,7 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       onPointerDown={handlePointerDown}
-      className={`relative overflow-hidden inline-flex items-center justify-center rounded-md font-semibold transition-[transform,opacity,background-color,border-color,color] duration-200 ease-spring active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`relative overflow-hidden inline-flex items-center justify-center rounded-md font-semibold transition-[transform,opacity,background-color,border-color,color] duration-150 ease-spring active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...props}
     >
       {loading && <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />}
@@ -116,7 +116,7 @@ export function IconButton({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center rounded-md transition-[transform,opacity,background-color,border-color,color] duration-200 ease-spring active:scale-[0.94] disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${iconSize} ${className}`}
+      className={`inline-flex items-center justify-center rounded-md transition-[transform,opacity,background-color,border-color,color] duration-150 ease-spring active:scale-[0.95] disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${iconSize} ${className}`}
       {...props}
     >
       {children}
