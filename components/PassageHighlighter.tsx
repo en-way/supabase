@@ -565,7 +565,7 @@ function PassageHighlighterInner({
   const activeTooltipPos = tooltipPos || lastTooltipPosRef.current;
   const toolbarTransition = useMountTransition(
     Boolean(portalMounted && tooltipPos && selectedText),
-    150
+    160
   );
 
   const lastPendingRemoveRef = useRef<PendingRemoveState | null>(null);
@@ -575,7 +575,7 @@ function PassageHighlighterInner({
   const activePendingRemove = pendingRemove || lastPendingRemoveRef.current;
   const confirmTransition = useMountTransition(
     Boolean(portalMounted && pendingRemove),
-    150
+    160
   );
 
   const confirmRemoveNode =
@@ -594,40 +594,46 @@ function PassageHighlighterInner({
                 ? "translate3d(-50%, 0, 0)"
                 : "translate3d(-50%, -100%, 0)",
             }}
-            className={`passage-highlighter-toolbar z-popover max-w-[min(288px,calc(100vw-24px))] bg-surface text-fg px-3 py-2 rounded-xl shadow-pop border border-border-strong flex items-center gap-2 text-xs ${
-              confirmTransition.exiting
-                ? "animate-out fade-out zoom-out-95 duration-150 pointer-events-none"
-                : "animate-in fade-in zoom-in-95 duration-150"
+            className={`passage-highlighter-toolbar z-popover ${
+              confirmTransition.exiting ? "pointer-events-none" : ""
             }`}
             onMouseDown={(e) => e.preventDefault()}
             onPointerDown={(e) => e.preventDefault()}
           >
-            <span
-              className={`w-2 h-2 rounded-full shrink-0 ${
-                activePendingRemove.color === "yellow" ? "bg-warning" : "bg-primary"
+            <div
+              className={`max-w-[min(288px,calc(100vw-24px))] bg-surface text-fg px-3 py-2 rounded-xl shadow-pop border border-border-strong flex items-center gap-2 text-xs ${
+                confirmTransition.exiting
+                  ? "animate-out fade-out zoom-out-95 duration-150"
+                  : "animate-in fade-in zoom-in-95 duration-150"
               }`}
-            />
-            <span className="truncate max-w-[110px] text-fg-muted font-medium">
-              &ldquo;{activePendingRemove.text}&rdquo;
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                removeHighlight(activePendingRemove.text);
-                setPendingRemove(null);
-              }}
-              className="px-2 py-1 rounded-md bg-danger text-primary-fg font-semibold text-[11px] shrink-0 hover:opacity-90 active:scale-95 transition-[transform,opacity]"
             >
-              取消高亮
-            </button>
-            <button
-              type="button"
-              onClick={() => setPendingRemove(null)}
-              aria-label="保留高亮"
-              className="p-1 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-colors shrink-0"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
+              <span
+                className={`w-2 h-2 rounded-full shrink-0 ${
+                  activePendingRemove.color === "yellow" ? "bg-warning" : "bg-primary"
+                }`}
+              />
+              <span className="truncate max-w-[110px] text-fg-muted font-medium">
+                &ldquo;{activePendingRemove.text}&rdquo;
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  removeHighlight(activePendingRemove.text);
+                  setPendingRemove(null);
+                }}
+                className="px-2 py-1 rounded-md bg-danger text-primary-fg font-semibold text-[11px] shrink-0 hover:opacity-90 active:scale-95 transition-[transform,opacity]"
+              >
+                取消高亮
+              </button>
+              <button
+                type="button"
+                onClick={() => setPendingRemove(null)}
+                aria-label="保留高亮"
+                className="p-1 rounded-md text-fg-subtle hover:text-fg hover:bg-surface-2 transition-colors shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>,
           document.body
         )
@@ -647,33 +653,39 @@ function PassageHighlighterInner({
                 ? "translate3d(-50%, 0, 0)"
                 : "translate3d(-50%, -100%, 0)",
             }}
-            className={`passage-highlighter-toolbar z-popover bg-fg text-bg px-2 py-1 rounded-md shadow-pop border border-border-strong flex items-center gap-1.5 ${
-              toolbarTransition.exiting
-                ? "animate-out fade-out zoom-out-95 duration-150 pointer-events-none"
-                : "animate-in fade-in zoom-in-95 duration-150"
+            className={`passage-highlighter-toolbar z-popover ${
+              toolbarTransition.exiting ? "pointer-events-none" : ""
             }`}
             onMouseDown={(e) => e.preventDefault()}
             onPointerDown={(e) => e.preventDefault()}
           >
-            <span className="text-[10px] opacity-75 font-medium pl-1">高亮:</span>
-            <button
-              type="button"
-              onClick={() => addHighlight("yellow")}
-              className="px-2 py-1 rounded-sm bg-hl-yellow text-fg text-xs font-semibold flex items-center gap-1 transition-opacity hover:opacity-90"
-              title="黄色标出线索句"
+            <div
+              className={`bg-fg text-bg px-2 py-1 rounded-md shadow-pop border border-border-strong flex items-center gap-1.5 ${
+                toolbarTransition.exiting
+                  ? "animate-out fade-out zoom-out-95 duration-150"
+                  : "animate-in fade-in zoom-in-95 duration-150"
+              }`}
             >
-              <span className="w-2 h-2 rounded-full bg-warning inline-block" />
-              <span>线索</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => addHighlight("green")}
-              className="px-2 py-1 rounded-sm bg-hl-green text-fg text-xs font-semibold flex items-center gap-1 transition-opacity hover:opacity-90"
-              title="绿色标出核心论点/词汇"
-            >
-              <span className="w-2 h-2 rounded-full bg-primary inline-block" />
-              <span>重点</span>
-            </button>
+              <span className="text-[10px] opacity-75 font-medium pl-1">高亮:</span>
+              <button
+                type="button"
+                onClick={() => addHighlight("yellow")}
+                className="px-2 py-1 rounded-sm bg-hl-yellow text-fg text-xs font-semibold flex items-center gap-1 transition-opacity hover:opacity-90"
+                title="黄色标出线索句"
+              >
+                <span className="w-2 h-2 rounded-full bg-warning inline-block" />
+                <span>线索</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => addHighlight("green")}
+                className="px-2 py-1 rounded-sm bg-hl-green text-fg text-xs font-semibold flex items-center gap-1 transition-opacity hover:opacity-90"
+                title="绿色标出核心论点/词汇"
+              >
+                <span className="w-2 h-2 rounded-full bg-primary inline-block" />
+                <span>重点</span>
+              </button>
+            </div>
           </div>,
           document.body
         )

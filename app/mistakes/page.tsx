@@ -626,7 +626,7 @@ export default function MistakesPage() {
 
   const lastToastRef = useRef<string | null>(null);
   if (toastMsg) lastToastRef.current = toastMsg;
-  const toastTransition = useMountTransition(Boolean(toastMsg), 180);
+  const toastTransition = useMountTransition(Boolean(toastMsg), 190);
   const displayToastMsg = toastMsg || lastToastRef.current;
 
   const lastStudioItemRef = useRef<SideBySideState | null>(null);

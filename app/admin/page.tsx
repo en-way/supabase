@@ -657,7 +657,7 @@ export default function AdminPage() {
 
   const lastNoticeRef = useRef<AdminNotice | null>(null);
   if (notice) lastNoticeRef.current = notice;
-  const noticeTransition = useMountTransition(Boolean(notice), 180);
+  const noticeTransition = useMountTransition(Boolean(notice), 190);
   const displayNotice = notice || lastNoticeRef.current;
 
   const lastEditingExamRef = useRef<ExamRecord | null>(null);

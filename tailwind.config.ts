@@ -25,18 +25,22 @@ const enwayAnimatePlugin = plugin(({ addUtilities, addBase }) => {
           "translate3d(var(--enway-exit-translate-x, 0), var(--enway-exit-translate-y, 0), 0) scale3d(var(--enway-exit-scale, 1), var(--enway-exit-scale, 1), 1)",
       },
     },
+    ".duration-150": { "--enway-anim-duration": "150ms" },
+    ".duration-180": { "--enway-anim-duration": "180ms" },
+    ".duration-200": { "--enway-anim-duration": "200ms" },
+    ".duration-250": { "--enway-anim-duration": "250ms" },
   });
 
   addUtilities({
     ".animate-in": {
       animationName: "enway-enter",
-      animationDuration: "240ms",
+      animationDuration: "var(--enway-anim-duration, 240ms)",
       animationTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
       animationFillMode: "backwards",
     },
     ".animate-out": {
       animationName: "enway-exit",
-      animationDuration: "180ms",
+      animationDuration: "var(--enway-anim-duration, 180ms)",
       animationTimingFunction: "cubic-bezier(0.4, 0, 1, 1)",
       animationFillMode: "both",
     },
@@ -176,6 +180,10 @@ const config: Config = {
         popover: "70",
         toast: "80",
         blocking: "90",
+      },
+      transitionDuration: {
+        180: "180ms",
+        250: "250ms",
       },
       transitionTimingFunction: {
         spring: "cubic-bezier(0.16, 1, 0.3, 1)",

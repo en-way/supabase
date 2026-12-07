@@ -2,7 +2,12 @@
 
 import { useState, useEffect, useRef } from "react";
 import { ShieldAlert, RotateCcw } from "lucide-react";
-import { SentinelAlertDetail, resetSentinelState } from "@/lib/quotaSentinel";
+import {
+  SentinelAlertDetail,
+  getCircuitBreakerState,
+  getSentinelStats,
+  resetSentinelState,
+} from "@/lib/quotaSentinel";
 import { useMountTransition } from "@/components/motion/useMountTransition";
 
 export default function SentinelAlertCapsule() {
@@ -18,6 +23,19 @@ export default function SentinelAlertCapsule() {
       setAlert(detail);
       setCountdown(detail.remainingCooldownSeconds);
     };
+
+    // Synchronously hydrate active circuit-breaker state on mount (zero replay race on slow networks / cross-tab)
+    const initial = getCircuitBreakerState();
+    if (initial.state !== "CLOSED" && initial.remainingCooldown > 0) {
+      expiresAtRef.current = Date.now() + initial.remainingCooldown * 1000;
+      setAlert({
+        state: initial.state,
+        remainingCooldownSeconds: initial.remainingCooldown,
+        currentWindowRps: initial.recentRps,
+        stats: getSentinelStats(),
+      });
+      setCountdown(initial.remainingCooldown);
+    }
 
     window.addEventListener("enway_sentinel_alert", handleAlert);
     return () => {
@@ -44,7 +62,7 @@ export default function SentinelAlertCapsule() {
   const lastAlertRef = useRef<SentinelAlertDetail | null>(null);
   if (alert) lastAlertRef.current = alert;
   const visible = Boolean(alert && alert.state !== "CLOSED" && countdown > 0);
-  const { mounted, exiting } = useMountTransition(visible, 180);
+  const { mounted, exiting } = useMountTransition(visible, 190);
   const displayAlert = alert || lastAlertRef.current;
 
   if (!mounted || !displayAlert) {

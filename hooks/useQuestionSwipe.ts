@@ -3,10 +3,15 @@
 import { useCallback, useEffect, useRef } from "react";
 import type React from "react";
 import { getActiveMotionLevel } from "@/lib/motionPref";
-import { hasActiveModalOrPopover } from "@/hooks/useKeyboardGuard";
+import {
+  hasActiveDictionaryPopover,
+  hasActiveModalOrPopover,
+} from "@/hooks/useKeyboardGuard";
 
 export interface UseQuestionSwipeOptions {
   disabled?: boolean;
+  /** Allow horizontal swipe inside a role="dialog" modal while still yielding to DictionaryPopover. */
+  allowWhenModalOpen?: boolean;
   canGoPrev: boolean;
   canGoNext: boolean;
   onPrev: () => void;
@@ -43,6 +48,7 @@ function isEditableOrScrollableHorizontal(target: EventTarget | null): boolean {
  */
 export function useQuestionSwipe({
   disabled = false,
+  allowWhenModalOpen = false,
   canGoPrev,
   canGoNext,
   onPrev,
@@ -64,9 +70,34 @@ export function useQuestionSwipe({
   const rafRef = useRef<number | null>(null);
   const postCommitRafRef = useRef<number | null>(null);
   const settleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastHorizontalSwipeAtRef = useRef<number>(0);
 
-  const stateRef = useRef({ disabled, canGoPrev, canGoNext, onPrev, onNext });
-  stateRef.current = { disabled, canGoPrev, canGoNext, onPrev, onNext };
+  const stateRef = useRef({
+    disabled,
+    allowWhenModalOpen,
+    canGoPrev,
+    canGoNext,
+    onPrev,
+    onNext,
+  });
+  stateRef.current = {
+    disabled,
+    allowWhenModalOpen,
+    canGoPrev,
+    canGoNext,
+    onPrev,
+    onNext,
+  };
+
+  const isOverlayBlocking = () =>
+    stateRef.current.allowWhenModalOpen
+      ? hasActiveDictionaryPopover()
+      : hasActiveModalOrPopover();
+
+  const shouldSuppressClick = useCallback(() => {
+    const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+    return now - lastHorizontalSwipeAtRef.current < 120;
+  }, []);
 
   const clearInlineTransform = useCallback(() => {
     const el = swipeTargetRef.current;
@@ -116,7 +147,7 @@ export function useQuestionSwipe({
   }, []);
 
   const handleSwipeTouchStart = useCallback((e: React.TouchEvent) => {
-    if (stateRef.current.disabled || e.touches.length !== 1 || hasActiveModalOrPopover()) {
+    if (stateRef.current.disabled || e.touches.length !== 1 || isOverlayBlocking()) {
       startRef.current = null;
       return;
     }
@@ -229,7 +260,9 @@ export function useQuestionSwipe({
       if (!st || st.axis !== "x") {
         return;
       }
-      if (stateRef.current.disabled || hasActiveModalOrPopover()) {
+      lastHorizontalSwipeAtRef.current =
+        typeof performance !== "undefined" ? performance.now() : Date.now();
+      if (stateRef.current.disabled || isOverlayBlocking()) {
         snapBack();
         return;
       }
@@ -277,12 +310,15 @@ export function useQuestionSwipe({
       rafRef.current = null;
     }
     if (hadAxisX) {
+      lastHorizontalSwipeAtRef.current =
+        typeof performance !== "undefined" ? performance.now() : Date.now();
       snapBack();
     }
   }, [snapBack]);
 
   return {
     swipeTargetRef,
+    shouldSuppressClick,
     handleSwipeTouchStart,
     handleSwipeTouchMove,
     handleSwipeTouchEnd,

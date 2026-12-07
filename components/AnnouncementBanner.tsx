@@ -133,7 +133,7 @@ export default function AnnouncementBanner({ externalData }: AnnouncementBannerP
   const lastAnnouncementRef = useRef<AnnouncementData | null>(null);
   if (announcement) lastAnnouncementRef.current = announcement;
   const isVisible = Boolean(announcement && announcement.enabled && !isDismissed);
-  const { mounted, exiting } = useMountTransition(isVisible, 180);
+  const { mounted, exiting } = useMountTransition(isVisible, 190);
   const displayAnnouncement = announcement || lastAnnouncementRef.current;
 
   if (!mounted || !displayAnnouncement) {

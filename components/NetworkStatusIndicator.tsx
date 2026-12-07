@@ -141,8 +141,8 @@ export default function NetworkStatusIndicator() {
     };
   }, [triggerRestoredNotice, verifyReachability]);
 
-  const offlineTransition = useMountTransition(!isOnline && !dismissed, 180);
-  const restoredTransition = useMountTransition(showRestoredNotice, 180);
+  const offlineTransition = useMountTransition(!isOnline && !dismissed, 190);
+  const restoredTransition = useMountTransition(showRestoredNotice, 190);
 
   if (offlineTransition.mounted) {
     return (

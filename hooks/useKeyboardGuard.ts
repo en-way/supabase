@@ -21,13 +21,23 @@ export function isEditableKeyboardEvent(e: KeyboardEvent): boolean {
 }
 
 /**
+ * Detects whether any active (non-exiting) floating dictionary popover is open in the DOM.
+ */
+export function hasActiveDictionaryPopover(): boolean {
+  if (typeof document === "undefined") return false;
+  return Boolean(
+    document.querySelector('.dictionary-popover-container:not([data-exiting="true"])')
+  );
+}
+
+/**
  * Detects whether any active (non-exiting) modal/popover dialog or floating dictionary popover is open in the DOM.
  */
 export function hasActiveModalOrPopover(): boolean {
   if (typeof document === "undefined") return false;
   return Boolean(
     document.querySelector(
-      '[role="dialog"]:not([data-exiting="true"]), .dictionary-popover-container'
+      '[role="dialog"]:not([data-exiting="true"]), .dictionary-popover-container:not([data-exiting="true"])'
     )
   );
 }

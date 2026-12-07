@@ -24,8 +24,9 @@ export function ProgressBar({
   shimmer = true,
   className = "",
 }: ProgressBarProps) {
-  const safeMax = max > 0 ? max : 100;
-  const pct = Math.max(0, Math.min(100, (value / safeMax) * 100));
+  const safeMax = Number.isFinite(max) && max > 0 ? max : 100;
+  const safeVal = Number.isFinite(value) ? value : 0;
+  const pct = Math.max(0, Math.min(100, (safeVal / safeMax) * 100));
   const scaleX = pct / 100;
 
   return (

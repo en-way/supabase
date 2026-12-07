@@ -161,7 +161,7 @@ export default function ProfilePage() {
     text: string;
   } | null>(null);
   if (toast) lastToastRef.current = toast;
-  const toastTransition = useMountTransition(Boolean(toast), 180);
+  const toastTransition = useMountTransition(Boolean(toast), 190);
   const displayToast = toast || lastToastRef.current;
 
   const isSyncBusy = uploading || downloading || reconciling;

@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import type { SentinelAlertDetail } from "@/lib/quotaSentinel";
+import { getCircuitBreakerState } from "@/lib/quotaSentinel";
 
 const NetworkStatusIndicator = dynamic(
   () => import("@/components/NetworkStatusIndicator"),
@@ -27,18 +27,20 @@ export default function DeferredGlobalWidgets() {
 
   const [idleReady, setIdleReady] = useState(false);
   const [sentinelNeeded, setSentinelNeeded] = useState(false);
-  const pendingSentinelEventRef = useRef<SentinelAlertDetail | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // Capture any early quota-sentinel alert fired before idle mount so zero alerts are ever missed
-    const onEarlySentinelAlert = (e: Event) => {
-      const detail = (e as CustomEvent<SentinelAlertDetail>).detail;
-      if (detail) {
-        pendingSentinelEventRef.current = detail;
-        setSentinelNeeded(true);
-      }
+    // Wake SentinelAlertCapsule immediately if a circuit breaker is already active or trips before idle mount.
+    // SentinelAlertCapsule hydrates the live state from getCircuitBreakerState() on mount (zero replay race).
+    const initialCircuit = getCircuitBreakerState();
+    if (initialCircuit.state !== "CLOSED" && initialCircuit.remainingCooldown > 0) {
+      setSentinelNeeded(true);
+    }
+
+    const onEarlySentinelAlert = () => {
+      setSentinelNeeded(true);
+      window.removeEventListener("enway_sentinel_alert", onEarlySentinelAlert);
     };
     window.addEventListener("enway_sentinel_alert", onEarlySentinelAlert);
 
@@ -63,22 +65,6 @@ export default function DeferredGlobalWidgets() {
       if (timerId !== null) clearTimeout(timerId);
     };
   }, []);
-
-  // Re-dispatch early sentinel alert once SentinelAlertCapsule mounts
-  useEffect(() => {
-    if (!sentinelNeeded && !idleReady) return;
-    const queued = pendingSentinelEventRef.current;
-    if (!queued) return;
-    const timer = setTimeout(() => {
-      if (pendingSentinelEventRef.current === queued) {
-        pendingSentinelEventRef.current = null;
-        window.dispatchEvent(
-          new CustomEvent("enway_sentinel_alert", { detail: queued })
-        );
-      }
-    }, 120);
-    return () => clearTimeout(timer);
-  }, [sentinelNeeded, idleReady]);
 
   return (
     <>

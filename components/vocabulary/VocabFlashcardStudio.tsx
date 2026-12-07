@@ -224,6 +224,7 @@ export default function VocabFlashcardStudio({
 
   const {
     swipeTargetRef,
+    shouldSuppressClick,
     handleSwipeTouchStart,
     handleSwipeTouchMove,
     handleSwipeTouchEnd,
@@ -390,7 +391,10 @@ export default function VocabFlashcardStudio({
               }`}
             >
               <div
-                onClick={() => setIsFlipped(!isFlipped)}
+                onClick={() => {
+                  if (shouldSuppressClick()) return;
+                  setIsFlipped(!isFlipped);
+                }}
                 className={`relative w-full h-full duration-[380ms] ease-spring transform-style-3d transition-transform will-change-transform cursor-pointer ${
                   isFlipped ? "rotate-y-180" : ""
                 }`}

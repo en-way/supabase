@@ -205,7 +205,19 @@ def verify_120hz_compositor_hygiene(css: str, cfg: str) -> None:
         if trans_m and "box-shadow" in trans_m.group(1):
             failures.append("app/globals.css .card-vivid-hover transition must not include box-shadow")
 
-    # 3. Scan all app/ and components/ TSX/TS files for non-compositor transitions & heavy blur
+    # 2b. Verify animate-in/animate-out duration variable coupling in tailwind.config.ts
+    for token in (
+        'var(--enway-anim-duration',
+        '".duration-150"',
+        '".duration-180"',
+        '".duration-200"',
+        '".duration-250"',
+    ):
+        if token not in cfg:
+            failures.append(f"tailwind.config.ts missing animation-duration token: {token}")
+
+    # 3. Scan all app/ and components/ TSX/TS files for non-compositor transitions, heavy blur & dead durations
+    valid_durations = {"0", "75", "100", "150", "180", "200", "250", "300", "500", "700", "1000"}
     width_allowlist = {
         "components/SplitPane.tsx",
         "components/ui/SegmentedControl.tsx",
@@ -235,12 +247,24 @@ def verify_120hz_compositor_hygiene(css: str, cfg: str) -> None:
             if re.search(r"\bbackdrop-blur-(?:xl|2xl|3xl)\b", text):
                 failures.append(f"{rel}: heavy backdrop-blur-(xl|2xl|3xl) degrades 120Hz scroll frame budget")
 
+            for dur_m in re.finditer(r"(?<![-\w])duration-(\d+)(?![-\w])", text):
+                if dur_m.group(1) not in valid_durations:
+                    failures.append(f"{rel}: undefined Tailwind duration-{dur_m.group(1)} class")
+
+            # Prevent inline translate3d(-50%...) colliding with animate-in/animate-out on the same element
+            if rel == "components/PassageHighlighter.tsx":
+                for tag_m in re.finditer(r"<div\b[^>]*translate3d\(-50%[^>]*>", text):
+                    if "animate-in" in tag_m.group(0) or "animate-out" in tag_m.group(0):
+                        failures.append(
+                            f"{rel}: inline translate3d(-50%) collides with animate-in/animate-out on same element"
+                        )
+
     if failures:
         raise AssertionError("120Hz compositor hygiene failures:\n  " + "\n  ".join(failures))
 
     print(
         f"✅ 120Hz Compositor Hygiene: {scanned_files} TS/TSX files + globals.css + tailwind keyframes verified "
-        "(0 transition-all, 0 box-shadow/filter transitions, 0 heavy blur, 100% 3D GPU keyframes)"
+        "(0 transition-all, 0 box-shadow/filter transitions, 0 heavy blur, 0 dead duration-*, 100% 3D GPU keyframes)"
     )
 
 

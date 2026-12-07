@@ -81,6 +81,7 @@ export default function MistakeStudioModal({
       exiting ||
       filteredMistakes.length <= 1 ||
       (Boolean(item.detail.passages?.content) && studioMobileTab !== "question"),
+    allowWhenModalOpen: true,
     canGoPrev: filteredMistakes.length > 1,
     canGoNext: filteredMistakes.length > 1,
     onPrev: handleSwipePrev,
