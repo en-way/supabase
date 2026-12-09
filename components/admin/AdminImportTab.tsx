@@ -167,13 +167,20 @@ export function AdminImportTab({
             if (q.explanation !== undefined && q.explanation !== null && typeof q.explanation !== "string") {
               throw new Error(`第 ${i + 1} 篇第 ${qIdx + 1} 题 explanation 必须为字符串`);
             }
+            const pts =
+              q.points !== undefined && q.points !== null ? Number(q.points) : 2.0;
+            if (!Number.isFinite(pts) || pts <= 0 || pts > 100) {
+              throw new Error(
+                `第 ${i + 1} 篇第 ${qIdx + 1} 题分值 points 必须为 0 至 100 之间的有效正数`
+              );
+            }
             return {
               q_type: typeof q.q_type === "string" && q.q_type.trim() ? q.q_type.trim() : "reading_item",
               stem: q.stem.trim(),
               options: q.options,
               correct_answer: q.correct_answer.trim(),
               explanation: typeof q.explanation === "string" && q.explanation.trim() ? q.explanation : "暂无详细解析",
-              points: q.points !== undefined && q.points !== null ? Number(q.points) : 2.0,
+              points: pts,
               sort_order: qIdx + 1,
             };
           }),

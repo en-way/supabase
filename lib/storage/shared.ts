@@ -122,5 +122,9 @@ export function cloneLearningState(state: LocalLearningState): LocalLearningStat
       // Fallback below
     }
   }
-  return JSON.parse(JSON.stringify(state)) as LocalLearningState;
+  try {
+    return JSON.parse(JSON.stringify(state)) as LocalLearningState;
+  } catch {
+    return { ...state };
+  }
 }

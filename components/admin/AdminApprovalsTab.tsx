@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import {
   AlertTriangle,
@@ -92,8 +92,16 @@ export function AdminApprovalsTab({
   const [submittingReject, setSubmittingReject] = useState(false);
 
   const [withdrawingId, setWithdrawingId] = useState<string | null>(null);
+  const mountedRef = useRef(true);
   const approveModalSeqRef = useRef(0);
   const bundleLoadSeqRef = useRef(0);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const loadBundleForExam = async (examId: string, force = false): Promise<ExamEditBundle | null> => {
     if (!force && bundleByExamId[examId]) {
@@ -106,14 +114,17 @@ export function AdminApprovalsTab({
         p_exam_id: examId,
       });
       if (error) throw error;
+      if (!mountedRef.current) return null;
       const bundle = data as ExamEditBundle;
       setBundleByExamId((prev) => ({ ...prev, [examId]: bundle }));
       return bundle;
     } catch (err: unknown) {
-      onNotify("error", `拉取线上原卷对比数据失败: ${getAdminErrorMessage(err, "未知错误")}`);
+      if (mountedRef.current) {
+        onNotify("error", `拉取线上原卷对比数据失败: ${getAdminErrorMessage(err, "未知错误")}`);
+      }
       return null;
     } finally {
-      if (reqSeq === bundleLoadSeqRef.current) {
+      if (mountedRef.current && reqSeq === bundleLoadSeqRef.current) {
         setLoadingBundleId(null);
       }
     }
@@ -136,13 +147,14 @@ export function AdminApprovalsTab({
     setForceOverwrite(false);
     setApproveSnapshots([]);
     await loadBundleForExam(req.exam_id, true);
+    if (!mountedRef.current) return;
     try {
       const { data } = await supabase
         .from("exam_snapshots")
         .select("*")
         .eq("exam_id", req.exam_id)
         .order("slot_no", { ascending: true });
-      if (data && seq === approveModalSeqRef.current) {
+      if (mountedRef.current && data && seq === approveModalSeqRef.current) {
         setApproveSnapshots(data as ExamSnapshotRecord[]);
       }
     } catch {}
@@ -186,18 +198,22 @@ export function AdminApprovalsTab({
           `已批准修改提案并写入主表（保留原 UUID）${syncHint}`
         );
       }
-      setApprovingReq(null);
-      setExpandedRequestId(null);
-      setBundleByExamId((prev) => {
-        const next = { ...prev };
-        delete next[approvingReq.exam_id];
-        return next;
-      });
+      if (mountedRef.current) {
+        setApprovingReq(null);
+        setExpandedRequestId(null);
+        setBundleByExamId((prev) => {
+          const next = { ...prev };
+          delete next[approvingReq.exam_id];
+          return next;
+        });
+      }
       onReloadAll();
     } catch (err: unknown) {
       onNotify("error", `批准失败: ${getAdminErrorMessage(err, "未知错误")}`);
     } finally {
-      setSubmittingApprove(false);
+      if (mountedRef.current) {
+        setSubmittingApprove(false);
+      }
     }
   };
 
@@ -211,12 +227,16 @@ export function AdminApprovalsTab({
       });
       if (error) throw error;
       onNotify("success", "已驳回该真题修改提案");
-      setRejectingReq(null);
+      if (mountedRef.current) {
+        setRejectingReq(null);
+      }
       onReloadAll();
     } catch (err: unknown) {
       onNotify("error", `驳回失败: ${getAdminErrorMessage(err, "未知错误")}`);
     } finally {
-      setSubmittingReject(false);
+      if (mountedRef.current) {
+        setSubmittingReject(false);
+      }
     }
   };
 
@@ -241,7 +261,9 @@ export function AdminApprovalsTab({
     } catch (err: unknown) {
       onNotify("error", `撤回失败: ${getAdminErrorMessage(err, "未知错误")}`);
     } finally {
-      setWithdrawingId(null);
+      if (mountedRef.current) {
+        setWithdrawingId(null);
+      }
     }
   };
 

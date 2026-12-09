@@ -102,7 +102,7 @@ export default function MistakesPage() {
   const mountedRef = useRef(true);
   const fetchSeqRef = useRef(0);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const rowExitTimersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+  const rowExitTimersRef = useRef<Map<ReturnType<typeof setTimeout>, () => void>>(new Map());
 
   const showToast = useCallback((msg: string) => {
     if (!mountedRef.current) return;
@@ -320,7 +320,12 @@ export default function MistakesPage() {
         clearTimeout(toastTimerRef.current);
         toastTimerRef.current = null;
       }
-      exitTimers.forEach((t) => clearTimeout(t));
+      exitTimers.forEach((flushAction, t) => {
+        clearTimeout(t);
+        try {
+          flushAction();
+        } catch {}
+      });
       exitTimers.clear();
     };
   }, [loadLocalMistakes, fetchOnlineQuestionDetails]);
@@ -379,9 +384,12 @@ export default function MistakesPage() {
       next.add(qId);
       return next;
     });
+    const runAction = () => {
+      action();
+    };
     const timer = setTimeout(() => {
       rowExitTimersRef.current.delete(timer);
-      action();
+      runAction();
       if (mountedRef.current) {
         setExitingIds((prev) => {
           if (!prev.has(qId)) return prev;
@@ -391,7 +399,7 @@ export default function MistakesPage() {
         });
       }
     }, 280);
-    rowExitTimersRef.current.add(timer);
+    rowExitTimersRef.current.set(timer, runAction);
   }, []);
 
   const handleToggle = useCallback(

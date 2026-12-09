@@ -145,7 +145,7 @@ export function AdminUsersTab({
               <button
                 onClick={onRefreshSnapshot}
                 disabled={isRefreshingSnapshot}
-                className="inline-flex items-center space-x-1 text-[10px] font-bold text-indigo-600 hover:text-indigo-700 transition-colors"
+                className="inline-flex items-center space-x-1 text-[10px] font-bold text-primary hover:text-primary-hover transition-colors"
               >
                 <RefreshCw className={`w-3 h-3 ${isRefreshingSnapshot ? "animate-spin" : ""}`} />
                 <span>{isRefreshingSnapshot ? "更新中..." : "重新聚合生成云端快照"}</span>

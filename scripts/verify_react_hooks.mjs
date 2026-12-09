@@ -2,11 +2,13 @@
 /**
  * scripts/verify_react_hooks.mjs
  *
- * Zero-dependency TypeScript AST static gate enforcing React Rules of Hooks across
+ * Zero-dependency TypeScript AST static gate enforcing frontend stability invariants across
  * app/, components/, and hooks/:
  *   1. No hook (`use*`) called after any top-level early `return` inside a component or custom hook.
  *   2. No hook (`use*`) called conditionally inside `if`, loops, `switch`, ternary branches,
  *      or short-circuit right-hand expressions (`&&`, `||`, `??`).
+ *   3. No uncaught `localStorage` or `sessionStorage` access outside a `try` block
+ *      (protects Safari private mode / restricted WebView / QuotaExceededError).
  */
 
 import fs from "node:fs";
@@ -21,6 +23,135 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 const SCAN_DIRS = ["app", "components", "hooks"];
 const HOOK_RE = /^use[A-Z0-9_]/;
 const COMPONENT_OR_HOOK_RE = /^(?:[A-Z]|use[A-Z0-9_])/;
+const STORAGE_GLOBALS = new Set(["localStorage", "sessionStorage"]);
+const GLOBAL_RECEIVERS = new Set(["window", "globalThis", "self"]);
+const SYNC_CALLBACK_METHODS = new Set([
+  "forEach",
+  "map",
+  "filter",
+  "some",
+  "every",
+  "find",
+  "findIndex",
+  "reduce",
+  "reduceRight",
+  "flatMap",
+  "sort",
+]);
+
+function isSyncCallbackArgument(fnNode) {
+  const parent = fnNode.parent;
+  if (
+    parent &&
+    ts.isCallExpression(parent) &&
+    ts.isPropertyAccessExpression(parent.expression) &&
+    SYNC_CALLBACK_METHODS.has(parent.expression.name.text)
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function getStorageGlobalName(expr) {
+  if (ts.isIdentifier(expr) && STORAGE_GLOBALS.has(expr.text)) {
+    return expr.text;
+  }
+  if (
+    ts.isPropertyAccessExpression(expr) &&
+    ts.isIdentifier(expr.expression) &&
+    GLOBAL_RECEIVERS.has(expr.expression.text) &&
+    STORAGE_GLOBALS.has(expr.name.text)
+  ) {
+    return `${expr.expression.text}.${expr.name.text}`;
+  }
+  return null;
+}
+
+function auditStorageAccess(sourceFile, relPath, storageViolations) {
+  const scan = (node, inTryBlock) => {
+    // Nested function bodies execute later and are NOT protected by an enclosing try block,
+    // except synchronous collection callbacks (e.g. `.forEach(...)`) running inline inside `try`.
+    if (
+      ts.isFunctionDeclaration(node) ||
+      ts.isFunctionExpression(node) ||
+      ts.isArrowFunction(node) ||
+      ts.isMethodDeclaration(node)
+    ) {
+      if (node.body) {
+        const inheritTry = inTryBlock && isSyncCallbackArgument(node);
+        scan(node.body, inheritTry);
+      }
+      return;
+    }
+
+    if (ts.isTryStatement(node)) {
+      scan(node.tryBlock, true);
+      if (node.catchClause) scan(node.catchClause, inTryBlock);
+      if (node.finallyBlock) scan(node.finallyBlock, inTryBlock);
+      return;
+    }
+
+    // `typeof localStorage !== "undefined"` never throws
+    if (ts.isTypeOfExpression(node)) {
+      return;
+    }
+
+    if (ts.isPropertyAccessExpression(node)) {
+      const storageTarget = getStorageGlobalName(node.expression);
+      if (storageTarget) {
+        if (!inTryBlock) {
+          const { line } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+          storageViolations.push(
+            `${relPath}:${line + 1} — uncaught ${storageTarget}.${node.name.text} access outside try/catch`
+          );
+        }
+        return;
+      }
+
+      // Direct read of `window.localStorage` / `globalThis.sessionStorage` (e.g. assigning to a variable)
+      const directStorage = getStorageGlobalName(node);
+      if (directStorage) {
+        if (!inTryBlock) {
+          const { line } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+          storageViolations.push(
+            `${relPath}:${line + 1} — uncaught ${directStorage} access outside try/catch`
+          );
+        }
+        return;
+      }
+    }
+
+    if (ts.isElementAccessExpression(node)) {
+      const storageTarget = getStorageGlobalName(node.expression);
+      if (storageTarget) {
+        if (!inTryBlock) {
+          const { line } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+          storageViolations.push(
+            `${relPath}:${line + 1} — uncaught ${storageTarget}[...] access outside try/catch`
+          );
+        }
+        scan(node.argumentExpression, inTryBlock);
+        return;
+      }
+    }
+
+    if (ts.isCallExpression(node)) {
+      for (const arg of node.arguments) {
+        const storageArg = getStorageGlobalName(arg);
+        if (storageArg && !inTryBlock) {
+          const { line } = sourceFile.getLineAndCharacterOfPosition(arg.getStart(sourceFile));
+          storageViolations.push(
+            `${relPath}:${line + 1} — uncaught ${storageArg} passed to call outside try/catch`
+          );
+        }
+      }
+    }
+
+    ts.forEachChild(node, (child) => scan(child, inTryBlock));
+  };
+
+  scan(sourceFile, false);
+}
 
 function walkFiles(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
@@ -182,6 +313,7 @@ function auditFunctionBody(fnNode, sourceFile, relPath, violations) {
 }
 
 const violations = [];
+const storageViolations = [];
 let scannedFiles = 0;
 
 for (const dirName of SCAN_DIRS) {
@@ -212,17 +344,26 @@ for (const dirName of SCAN_DIRS) {
       ts.forEachChild(node, visit);
     };
     visit(sf);
+    auditStorageAccess(sf, relPath, storageViolations);
   }
 }
 
-if (violations.length > 0) {
-  console.error("❌ React Rules-of-Hooks violations detected:");
-  for (const v of violations) {
-    console.error(`  - ${v}`);
+if (violations.length > 0 || storageViolations.length > 0) {
+  if (violations.length > 0) {
+    console.error("❌ React Rules-of-Hooks violations detected:");
+    for (const v of violations) {
+      console.error(`  - ${v}`);
+    }
+  }
+  if (storageViolations.length > 0) {
+    console.error("❌ Uncaught Web Storage (localStorage/sessionStorage) accesses detected:");
+    for (const v of storageViolations) {
+      console.error(`  - ${v}`);
+    }
   }
   process.exit(1);
 }
 
 console.log(
-  `✅ React Rules-of-Hooks AST Gate: ${scannedFiles} TS/TSX files verified (0 hooks after early return, 0 conditional/loop hooks)`
+  `✅ React Hooks & Safe Storage AST Gate: ${scannedFiles} TS/TSX files verified (0 hook order violations, 0 uncaught localStorage/sessionStorage accesses)`
 );

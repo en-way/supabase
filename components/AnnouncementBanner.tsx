@@ -52,7 +52,10 @@ export default function AnnouncementBanner({ externalData }: AnnouncementBannerP
 
       setAnnouncement(item);
 
-      const dismissedTs = localStorage.getItem(STORAGE_KEY);
+      let dismissedTs: string | null = null;
+      try {
+        dismissedTs = localStorage.getItem(STORAGE_KEY);
+      } catch {}
       if (dismissedTs && dismissedTs === item.updatedAt) {
         setIsDismissed(true);
       } else {

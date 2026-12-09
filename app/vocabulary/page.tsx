@@ -78,9 +78,10 @@ export default function VocabularyPage() {
   const [visibleCount, setVisibleCount] = useState(LIST_BATCH_SIZE);
   const [isPrinting, setIsPrinting] = useState(false);
 
+  const mountedRef = useRef(true);
   const activeAudioRef = useRef<HTMLAudioElement | null>(null);
   const [exitingWords, setExitingWords] = useState<Set<string>>(() => new Set());
-  const wordExitTimersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+  const wordExitTimersRef = useRef<Map<ReturnType<typeof setTimeout>, () => void>>(new Map());
 
   const loadVocab = useCallback(() => {
     const state = getLocalState();
@@ -90,10 +91,12 @@ export default function VocabularyPage() {
   useEffect(() => {
     loadVocab();
     if (typeof window !== "undefined") {
-      const savedMode = localStorage.getItem("enway_vocab_view_mode");
-      if (savedMode === "list" || savedMode === "flashcard") {
-        setViewMode(savedMode);
-      }
+      try {
+        const savedMode = localStorage.getItem("enway_vocab_view_mode");
+        if (savedMode === "list" || savedMode === "flashcard") {
+          setViewMode(savedMode);
+        }
+      } catch {}
     }
     const unsubscribe = subscribeLocalState((state) => {
       setVocabList(state.vocabulary || []);
@@ -121,14 +124,22 @@ export default function VocabularyPage() {
   }, [masteryFilter, deferredSearchTerm]);
 
   useEffect(() => {
+    mountedRef.current = true;
     const timers = wordExitTimersRef.current;
     return () => {
+      mountedRef.current = false;
       if (activeAudioRef.current) {
         try {
           activeAudioRef.current.pause();
         } catch {}
       }
-      timers.forEach((t) => clearTimeout(t));
+      // Flush pending destructive/mutation actions synchronously on unmount so fast route changes never drop user edits
+      timers.forEach((flushAction, t) => {
+        clearTimeout(t);
+        try {
+          flushAction();
+        } catch {}
+      });
       timers.clear();
     };
   }, []);
@@ -195,14 +206,16 @@ export default function VocabularyPage() {
     const timer = setTimeout(() => {
       wordExitTimersRef.current.delete(timer);
       action();
-      setExitingWords((prev) => {
-        if (!prev.has(word)) return prev;
-        const next = new Set(prev);
-        next.delete(word);
-        return next;
-      });
+      if (mountedRef.current) {
+        setExitingWords((prev) => {
+          if (!prev.has(word)) return prev;
+          const next = new Set(prev);
+          next.delete(word);
+          return next;
+        });
+      }
     }, 240);
-    wordExitTimersRef.current.add(timer);
+    wordExitTimersRef.current.set(timer, action);
   }, []);
 
   const handleDelete = useCallback(

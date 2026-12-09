@@ -55,6 +55,11 @@ export function AdminSettingsTab({
   sentinelStatus,
   onResetSentinel,
 }: AdminSettingsTabProps) {
+  const safeLimit =
+    Number.isFinite(settings.maxStudentsLimit) && settings.maxStudentsLimit > 0
+      ? settings.maxStudentsLimit
+      : 0;
+
   return (
     <div className="space-y-6 max-w-3xl">
       {/* Card 0: Exam Quota Watermark & Health Panel */}
@@ -90,10 +95,10 @@ export function AdminSettingsTab({
               className={`px-2.5 py-1 rounded-xl text-xs font-bold border flex items-center space-x-1.5 ${
                 sentinelStatus.state === "OPEN"
                   ? "bg-danger-soft text-danger border-danger/30"
-                  : "bg-primary-soft text-indigo-700 border-primary/30"
+                  : "bg-primary-soft text-primary border-primary/30"
               }`}
             >
-              <Shield className="w-3.5 h-3.5 text-indigo-500" />
+              <Shield className="w-3.5 h-3.5 text-primary" />
               <span>
                 {sentinelStatus.state === "OPEN"
                   ? `哨兵熔断中 (${sentinelStatus.remainingCooldown}s)`
@@ -108,21 +113,21 @@ export function AdminSettingsTab({
           <div className="flex items-center justify-between text-xs">
             <div className="flex items-center space-x-2">
               <span className="font-bold text-fg">当前已注册学员配额占用</span>
-              {settings.maxStudentsLimit === 0 ? (
+              {safeLimit === 0 ? (
                 <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-success-soft text-success">
                   无限准入模式 (不设上限)
                 </span>
               ) : (
                 <span
                   className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
-                    totalUsersCount / settings.maxStudentsLimit >= 0.95
-                      ? "bg-rose-100 text-rose-700"
-                      : totalUsersCount / settings.maxStudentsLimit >= 0.75
-                      ? "bg-amber-100 text-amber-700"
-                      : "bg-emerald-100 text-emerald-700"
+                    totalUsersCount / safeLimit >= 0.95
+                      ? "bg-danger-soft text-danger"
+                      : totalUsersCount / safeLimit >= 0.75
+                      ? "bg-warning-soft text-warning"
+                      : "bg-success-soft text-success"
                   }`}
                 >
-                  占用率 {Math.min(100, Math.round((totalUsersCount / settings.maxStudentsLimit) * 100))}%
+                  占用率 {Math.min(100, Math.round((totalUsersCount / safeLimit) * 100))}%
                 </span>
               )}
             </div>
@@ -131,7 +136,7 @@ export function AdminSettingsTab({
               <span className="font-bold text-fg">{totalUsersCount}</span>
               <span className="text-fg-subtle">
                 {" "}
-                / {settings.maxStudentsLimit === 0 ? "∞ 无限制" : `${settings.maxStudentsLimit} 人`}
+                / {safeLimit === 0 ? "∞ 无限制" : `${safeLimit} 人`}
               </span>
             </div>
           </div>
@@ -140,19 +145,19 @@ export function AdminSettingsTab({
           <div className="w-full h-3 bg-surface-2 rounded-full overflow-hidden p-0.5 border border-border">
             <div
               className={`h-full w-full rounded-full origin-left transition-transform duration-300 ease-spring ${
-                settings.maxStudentsLimit === 0
+                safeLimit === 0
                   ? "bg-gradient-to-r from-emerald-500 to-teal-400"
-                  : totalUsersCount / settings.maxStudentsLimit >= 0.95
+                  : totalUsersCount / safeLimit >= 0.95
                   ? "bg-gradient-to-r from-amber-500 to-rose-500"
-                  : totalUsersCount / settings.maxStudentsLimit >= 0.75
+                  : totalUsersCount / safeLimit >= 0.75
                   ? "bg-gradient-to-r from-blue-500 to-amber-500"
                   : "bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400"
               }`}
               style={{
                 transform: `scaleX(${
-                  settings.maxStudentsLimit === 0
+                  safeLimit === 0
                     ? 1
-                    : Math.min(1, Math.max(0.03, totalUsersCount / settings.maxStudentsLimit))
+                    : Math.min(1, Math.max(0.03, totalUsersCount / safeLimit))
                 })`,
               }}
             />
@@ -161,11 +166,11 @@ export function AdminSettingsTab({
           <div className="flex items-center justify-between text-[11px] text-fg-subtle pt-0.5">
             <span>0 人</span>
             <span>
-              {settings.maxStudentsLimit === 0
+              {safeLimit === 0
                 ? "全站开放注册中，当前共有 " + totalUsersCount + " 位注册学员"
-                : `安全剩余名额: ${Math.max(0, settings.maxStudentsLimit - totalUsersCount)} 人`}
+                : `安全剩余名额: ${Math.max(0, safeLimit - totalUsersCount)} 人`}
             </span>
-            <span>{settings.maxStudentsLimit === 0 ? "无限" : `${settings.maxStudentsLimit} 人`}</span>
+            <span>{safeLimit === 0 ? "无限" : `${safeLimit} 人`}</span>
           </div>
         </div>
       </div>
@@ -325,7 +330,7 @@ export function AdminSettingsTab({
               type="button"
               onClick={onClearAnnouncement}
               disabled={isSavingAnnouncement || (!announcementSettings.text && !announcementSettings.enabled)}
-              className="px-4 py-2.5 bg-danger-soft hover:bg-rose-100 disabled:opacity-40 disabled:cursor-not-allowed text-danger border border-danger/30 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-[background-color,opacity]"
+              className="px-4 py-2.5 bg-danger-soft hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-danger border border-danger/30 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-[background-color,opacity]"
               title="一键清空文案并关闭全站公告"
             >
               <Trash2 className="w-4 h-4" />
@@ -338,7 +343,7 @@ export function AdminSettingsTab({
               className={`px-6 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 transition-[background-color,color,opacity] ${
                 isAnnouncementClean
                   ? "bg-surface-2 text-fg-subtle cursor-not-allowed border border-border"
-                  : "bg-primary hover:opacity-95 text-primary-fg shadow-md shadow-indigo-200"
+                  : "bg-primary hover:opacity-95 text-primary-fg shadow-brand"
               }`}
               title={isAnnouncementClean ? "当前公告文案与配置已与云端一致，无需重复提交" : "保存并全站发布公告"}
             >
@@ -377,7 +382,12 @@ export function AdminSettingsTab({
               type="number"
               min={0}
               value={settings.maxStudentsLimit}
-              onChange={(e) => onChangeSettings({ ...settings, maxStudentsLimit: parseInt(e.target.value, 10) || 0 })}
+              onChange={(e) =>
+                onChangeSettings({
+                  ...settings,
+                  maxStudentsLimit: Math.max(0, parseInt(e.target.value, 10) || 0),
+                })
+              }
               className="w-full px-4 py-2.5 bg-surface-2 border border-border text-fg rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
             <p className="text-[11px] text-fg-subtle mt-1">
@@ -407,7 +417,7 @@ export function AdminSettingsTab({
               className={`px-6 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 transition-colors ${
                 isSettingsClean
                   ? "bg-surface-2 text-fg-subtle cursor-not-allowed border border-border"
-                  : "bg-primary hover:opacity-95 text-primary-fg shadow-md shadow-indigo-200"
+                  : "bg-primary hover:opacity-95 text-primary-fg shadow-brand"
               }`}
               title={isSettingsClean ? "当前人数上限与注册开关与云端完全一致，无需重复保存" : "保存系统配置"}
             >
@@ -444,8 +454,8 @@ export function AdminSettingsTab({
               <span
                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                   sentinelStatus.state === "OPEN"
-                    ? "bg-rose-100 text-rose-700 border border-danger/30 animate-pulse"
-                    : "bg-emerald-100 text-emerald-700 border border-success/30"
+                    ? "bg-danger-soft text-danger border border-danger/30 animate-pulse"
+                    : "bg-success-soft text-success border border-success/30"
                 }`}
               >
                 {sentinelStatus.state === "OPEN"
