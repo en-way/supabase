@@ -628,6 +628,24 @@ export default function AdminPage() {
     }
   };
 
+  const lastNoticeRef = useRef<AdminNotice | null>(null);
+  if (notice) lastNoticeRef.current = notice;
+  const noticeTransition = useMountTransition(Boolean(notice), 190);
+  const displayNotice = notice || lastNoticeRef.current;
+
+  const lastEditingExamRef = useRef<ExamRecord | null>(null);
+  if (editingExam) lastEditingExamRef.current = editingExam;
+  const editModalTransition = useMountTransition(Boolean(editingExam), 180);
+  const activeEditingExam = editingExam || lastEditingExamRef.current;
+
+  const lastSnapshotExamRef = useRef<ExamRecord | null>(null);
+  if (snapshotExam) lastSnapshotExamRef.current = snapshotExam;
+  const snapshotModalTransition = useMountTransition(
+    Boolean(currentRole === "super_admin" && snapshotExam),
+    180
+  );
+  const activeSnapshotExam = snapshotExam || lastSnapshotExamRef.current;
+
   if (currentRole === null) {
     return (
       <div className="py-20 text-center">
@@ -654,24 +672,6 @@ export default function AdminPage() {
       </div>
     );
   }
-
-  const lastNoticeRef = useRef<AdminNotice | null>(null);
-  if (notice) lastNoticeRef.current = notice;
-  const noticeTransition = useMountTransition(Boolean(notice), 190);
-  const displayNotice = notice || lastNoticeRef.current;
-
-  const lastEditingExamRef = useRef<ExamRecord | null>(null);
-  if (editingExam) lastEditingExamRef.current = editingExam;
-  const editModalTransition = useMountTransition(Boolean(editingExam), 180);
-  const activeEditingExam = editingExam || lastEditingExamRef.current;
-
-  const lastSnapshotExamRef = useRef<ExamRecord | null>(null);
-  if (snapshotExam) lastSnapshotExamRef.current = snapshotExam;
-  const snapshotModalTransition = useMountTransition(
-    Boolean(currentRole === "super_admin" && snapshotExam),
-    180
-  );
-  const activeSnapshotExam = snapshotExam || lastSnapshotExamRef.current;
 
   const isSuperAdmin = currentRole === "super_admin";
   const pendingEditRequestsCount = editRequests.filter((r) => r.status === "pending").length;
