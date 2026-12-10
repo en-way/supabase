@@ -212,6 +212,7 @@ export interface CloudBackupInfo {
   updatedAt?: string;
   version?: number;
   dataHash?: string;
+  driftToken?: string;
   error?: string;
 }
 
@@ -219,6 +220,7 @@ export interface UploadBackupOptions {
   force?: boolean;
   onConflict?: "prompt" | "merge" | "overwrite";
   expectedCloudHash?: string;
+  ackDriftToken?: string;
 }
 
 export interface DownloadBackupOptions {

@@ -100,6 +100,11 @@ export default function NetworkStatusIndicator() {
     }
 
     const handleOnline = () => {
+      probeSeqRef.current += 1;
+      if (activeAbortRef.current) {
+        activeAbortRef.current.abort();
+        activeAbortRef.current = null;
+      }
       if (!isOnlineRef.current) {
         isOnlineRef.current = true;
         setIsOnline(true);

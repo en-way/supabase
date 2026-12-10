@@ -200,7 +200,7 @@ export function normalizeLearningState(parsed: unknown): LocalLearningState {
         continue;
       }
       const cleanWord = item.word.trim().toLowerCase().slice(0, MAX_VOCAB_WORD_LEN);
-      if (!cleanWord || FORBIDDEN_OBJECT_KEYS.has(cleanWord)) continue;
+      if (!cleanWord || cleanWord === "__proto__") continue;
       const normalized: VocabItem = {
         word: cleanWord,
         phonetic: typeof item.phonetic === "string" ? item.phonetic.slice(0, 128) : undefined,
@@ -525,7 +525,18 @@ export function savePassageHighlights(passageId: string, items: HighlightItem[])
   }
   try {
     const prevItems = getPassageHighlights(passageId);
-    const sanitized = sanitizeHighlightItems(items);
+    const currentState = getLocalState();
+    const highlightTombstones = currentState.tombstones?.highlights;
+    const sanitized = sanitizeHighlightItems(items).map((h) => {
+      if (!highlightTombstones) return h;
+      const tombIso = getOwn(highlightTombstones, makeHighlightTombstoneKey(passageId, h.text));
+      if (!tombIso) return h;
+      const tombMs = parseIsoMsSafe(tombIso);
+      if (tombMs > 0 && h.createdAt <= tombMs) {
+        return { ...h, createdAt: tombMs + 1 };
+      }
+      return h;
+    });
     const key = `${HIGHLIGHTS_STORAGE_PREFIX}${passageId}`;
     if (sanitized.length === 0) {
       localStorage.removeItem(key);
@@ -539,7 +550,7 @@ export function savePassageHighlights(passageId: string, items: HighlightItem[])
       (h) => !nextLowerSet.has(h.text.trim().toLowerCase())
     );
     if (removedItems.length > 0) {
-      const state = getLocalState();
+      const state = currentState;
       for (const removed of removedItems) {
         const key = makeHighlightTombstoneKey(passageId, removed.text);
         setStateTombstone(

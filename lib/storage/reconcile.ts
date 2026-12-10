@@ -328,7 +328,7 @@ export async function reconcileLearningState(
     // 9. If modified, persist to local storage and throttle silent cloud writeback (max once per hour)
     if (hasChanges) {
       saveLocalState(workingState);
-      bumpLocalSyncEpoch(false);
+      bumpLocalSyncEpoch(true);
       if (!isLoginSyncInProgress()) {
         try {
           const now = Date.now();

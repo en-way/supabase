@@ -361,20 +361,28 @@ function PassageHighlighterInner({
   }, []);
 
   // Attach global scroll/resize listeners ONLY while highlight toolbar is open (avoids 6x idle capture listeners)
+  const hasTooltip = Boolean(tooltipPos);
   useEffect(() => {
-    if (!tooltipPos) return;
+    if (!hasTooltip) return;
+    let scrollRafId: number | null = null;
     const handleScrollOrResize = () => {
-      if (rafRef.current !== null) return;
-      rafRef.current = window.requestAnimationFrame(() => {
-        rafRef.current = null;
+      if (scrollRafId !== null) return;
+      scrollRafId = window.requestAnimationFrame(() => {
+        scrollRafId = null;
         const selection = window.getSelection();
         if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
           setTooltipPos(null);
+          setSelectedText("");
           return;
         }
         const rect = selection.getRangeAt(0).getBoundingClientRect();
-        if (rect.width === 0 && rect.height === 0) {
+        if (
+          (rect.width === 0 && rect.height === 0) ||
+          rect.bottom < 0 ||
+          rect.top > window.innerHeight
+        ) {
           setTooltipPos(null);
+          setSelectedText("");
           return;
         }
         const isMobile = window.innerWidth < 640;
@@ -382,7 +390,7 @@ function PassageHighlighterInner({
         const below = isMobile ? rect.top < 140 : rect.top < 72;
         const clampedY = isMobile
           ? below
-            ? rect.bottom + 44
+            ? Math.min(window.innerHeight - 52, rect.bottom + 44)
             : Math.max(56, rect.top - 12)
           : below
             ? Math.min(window.innerHeight - 52, rect.bottom + 10)
@@ -393,10 +401,14 @@ function PassageHighlighterInner({
     window.addEventListener("scroll", handleScrollOrResize, { capture: true, passive: true });
     window.addEventListener("resize", handleScrollOrResize, { passive: true });
     return () => {
+      if (scrollRafId !== null) {
+        window.cancelAnimationFrame(scrollRafId);
+        scrollRafId = null;
+      }
       window.removeEventListener("scroll", handleScrollOrResize, true);
       window.removeEventListener("resize", handleScrollOrResize);
     };
-  }, [tooltipPos]);
+  }, [hasTooltip]);
 
   // Dismiss inline highlight-remove confirmation popover on outside tap, Esc, or scroll/resize
   useEffect(() => {
@@ -440,10 +452,10 @@ function PassageHighlighterInner({
         color,
         createdAt: Date.now(),
       },
-    ].slice(-50);
+    ];
 
-    setHighlights(next);
     savePassageHighlights(passageId, next);
+    setHighlights(getPassageHighlights(passageId));
 
     window.getSelection()?.removeAllRanges();
     setTooltipPos(null);

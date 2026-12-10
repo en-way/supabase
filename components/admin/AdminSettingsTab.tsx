@@ -66,7 +66,7 @@ export function AdminSettingsTab({
       <div className="bg-surface rounded-3xl border border-border p-6 sm:p-8 space-y-5 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-primary-soft text-primary flex items-center justify-center font-bold shadow-xs">
+            <div className="w-10 h-10 rounded-2xl bg-primary-soft text-primary flex items-center justify-center font-bold shadow-1">
               <Activity className="w-5 h-5" />
             </div>
             <div>
@@ -179,7 +179,7 @@ export function AdminSettingsTab({
       <div className="bg-surface rounded-3xl border border-border p-6 sm:p-8 space-y-6 shadow-sm">
         <div className="flex items-center justify-between border-b border-border pb-4">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-primary-soft text-primary flex items-center justify-center font-bold shadow-xs">
+            <div className="w-10 h-10 rounded-2xl bg-primary-soft text-primary flex items-center justify-center font-bold shadow-1">
               <Megaphone className="w-5 h-5" />
             </div>
             <div>
@@ -211,7 +211,7 @@ export function AdminSettingsTab({
                 onClick={() => onChangeAnnouncement({ ...announcementSettings, type: "info" })}
                 className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-[background-color,border-color,color] ${
                   announcementSettings.type === "info"
-                    ? "bg-info-soft border-info/30 text-info ring-2 ring-blue-400/20 shadow-xs"
+                    ? "bg-info-soft border-info/30 text-info ring-2 ring-blue-400/20 shadow-1"
                     : "bg-surface-2 border-border text-fg-muted hover:bg-surface-2"
                 }`}
               >
@@ -224,7 +224,7 @@ export function AdminSettingsTab({
                 onClick={() => onChangeAnnouncement({ ...announcementSettings, type: "warning" })}
                 className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-[background-color,border-color,color] ${
                   announcementSettings.type === "warning"
-                    ? "bg-warning-soft border-amber-500 text-warning ring-2 ring-amber-400/20 shadow-xs"
+                    ? "bg-warning-soft border-amber-500 text-warning ring-2 ring-amber-400/20 shadow-1"
                     : "bg-surface-2 border-border text-fg-muted hover:bg-surface-2"
                 }`}
               >
@@ -237,7 +237,7 @@ export function AdminSettingsTab({
                 onClick={() => onChangeAnnouncement({ ...announcementSettings, type: "alert" })}
                 className={`p-3 rounded-2xl border text-xs font-bold flex items-center justify-center space-x-2 transition-[background-color,border-color,color] ${
                   announcementSettings.type === "alert"
-                    ? "bg-danger-soft border-rose-500 text-danger ring-2 ring-rose-400/20 shadow-xs"
+                    ? "bg-danger-soft border-rose-500 text-danger ring-2 ring-rose-400/20 shadow-1"
                     : "bg-surface-2 border-border text-fg-muted hover:bg-surface-2"
                 }`}
               >

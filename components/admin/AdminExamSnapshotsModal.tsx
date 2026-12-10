@@ -113,7 +113,9 @@ export function AdminExamSnapshotsModal({
       setSnapshots((snapRes.data as ExamSnapshotRecord[] | null) || []);
     } catch (err: unknown) {
       if (mountedRef.current && seq === seqRef.current) {
-        onNotifyRef.current("error", `加载存档失败: ${getAdminErrorMessage(err, "未知错误")}`);
+        const msg = `加载存档失败: ${getAdminErrorMessage(err, "未知错误")}`;
+        setModalError(msg);
+        onNotifyRef.current("error", msg);
       }
     } finally {
       if (mountedRef.current && seq === seqRef.current) {
@@ -122,8 +124,13 @@ export function AdminExamSnapshotsModal({
     }
   }, []);
 
+  const [modalError, setModalError] = useState<string | null>(null);
+
   useEffect(() => {
     if (!exam) return;
+    setBundle(null);
+    setSnapshots([]);
+    setModalError(null);
     setSaveTargetSlot(null);
     setSaveNote("");
     setDiffSlot(null);
@@ -166,7 +173,9 @@ export function AdminExamSnapshotsModal({
       setSaveNote("");
       await loadData(exam.id);
     } catch (err: unknown) {
-      onNotify("error", `存档失败: ${getAdminErrorMessage(err, "未知错误")}`);
+      const msg = `存档失败: ${getAdminErrorMessage(err, "未知错误")}`;
+      setModalError(msg);
+      onNotify("error", msg);
     } finally {
       setSavingSlot(false);
     }
@@ -187,7 +196,9 @@ export function AdminExamSnapshotsModal({
       onNotify("success", `已清空槽位 ${slotNo}`);
       await loadData(exam.id);
     } catch (err: unknown) {
-      onNotify("error", `清空槽位失败: ${getAdminErrorMessage(err, "未知错误")}`);
+      const msg = `清空槽位失败: ${getAdminErrorMessage(err, "未知错误")}`;
+      setModalError(msg);
+      onNotify("error", msg);
     } finally {
       setDeletingSlot(null);
     }
@@ -239,7 +250,15 @@ export function AdminExamSnapshotsModal({
       await loadData(exam.id);
       onRestored();
     } catch (err: unknown) {
-      onNotify("error", `回滚失败: ${getAdminErrorMessage(err, "未知错误")}`);
+      const rawMsg = getAdminErrorMessage(err, "未知错误");
+      const msg = `回滚失败: ${rawMsg}`;
+      setModalError(msg);
+      onNotify("error", msg);
+      if (/CONFLICT|STALE_SNAPSHOT|已被更新|已变化|并发/i.test(rawMsg)) {
+        setRestoreTargetSlot(null);
+        setRestoreBackupSlot("");
+        void loadData(exam.id);
+      }
     } finally {
       setRestoring(false);
     }
@@ -298,6 +317,22 @@ export function AdminExamSnapshotsModal({
 
         {/* Body */}
         <div className="p-5 flex-1 overflow-y-auto overscroll-contain space-y-5">
+          {modalError && (
+            <div
+              role="alert"
+              className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs font-medium flex items-center justify-between gap-2"
+            >
+              <span className="break-words">{modalError}</span>
+              <button
+                type="button"
+                onClick={() => setModalError(null)}
+                aria-label="关闭错误提示"
+                className="p-1 rounded-md opacity-75 hover:opacity-100 shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
           {loading ? (
             <div className="py-16 flex flex-col items-center justify-center gap-3 text-fg-subtle">
               <Loader2 className="w-7 h-7 animate-spin text-primary" />

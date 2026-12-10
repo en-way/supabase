@@ -610,13 +610,15 @@ export default function LoginPage() {
             />
             <button
               type="button"
+              disabled={loading}
               onClick={() => {
+                if (!isRegister || loading) return;
                 setIsRegister(false);
                 setErrorMsg("");
                 setCaptchaToken(null);
                 setTurnstileResetSeq((s) => s + 1);
               }}
-              className={`relative z-10 py-2 text-xs font-semibold rounded-lg transition-colors duration-200 ${
+              className={`relative z-10 py-2 text-xs font-semibold rounded-lg transition-colors duration-200 disabled:cursor-not-allowed ${
                 !isRegister ? "text-primary-fg" : "text-fg-muted hover:text-fg"
               }`}
             >
@@ -624,14 +626,15 @@ export default function LoginPage() {
             </button>
             <button
               type="button"
-              disabled={Boolean(isRegistrationBlocked)}
+              disabled={loading || Boolean(isRegistrationBlocked)}
               onClick={() => {
+                if (isRegister || loading || isRegistrationBlocked) return;
                 setIsRegister(true);
                 setErrorMsg("");
                 setCaptchaToken(null);
                 setTurnstileResetSeq((s) => s + 1);
               }}
-              className={`relative z-10 py-2 text-xs font-semibold rounded-lg transition-colors duration-200 ${
+              className={`relative z-10 py-2 text-xs font-semibold rounded-lg transition-colors duration-200 disabled:cursor-not-allowed ${
                 isRegister
                   ? "text-primary-fg"
                   : isRegistrationBlocked

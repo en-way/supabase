@@ -141,22 +141,22 @@ function runSerializedSyncOp(
   }
 
   const runPromise = syncMutexTail.then(async () => {
-    return withCrossTabSyncLock(
-      async () => {
-        try {
+    try {
+      return await withCrossTabSyncLock(
+        async () => {
           return await executor();
-        } finally {
-          if (kind === "download" && activeDownloadPromise === runPromise) {
-            activeDownloadKey = null;
-            activeDownloadPromise = null;
-          }
-        }
-      },
-      () => ({
-        success: false,
-        error: "另一标签页正在同步云端存档，请稍候几秒再试",
-      })
-    );
+        },
+        () => ({
+          success: false,
+          error: "另一标签页正在同步云端存档，请稍候几秒再试",
+        })
+      );
+    } finally {
+      if (kind === "download" && activeDownloadPromise === runPromise) {
+        activeDownloadKey = null;
+        activeDownloadPromise = null;
+      }
+    }
   });
 
   if (kind === "download") {
@@ -577,7 +577,7 @@ function applyCloudBackupDataV2ToLocal(data: CloudBackupDataV2): {
     }
     return { ok: false, degraded: stateRes.degraded };
   }
-  bumpLocalSyncEpoch(false);
+  bumpLocalSyncEpoch(true);
   return stateRes;
 }
 
@@ -736,6 +736,7 @@ function buildCloudInfoFromRpcConflict(res: {
   current_version?: number;
   updated_at?: string;
   summary?: unknown;
+  drift_token?: string | null;
 }): CloudBackupInfo {
   const summary = sanitizeCloudBackupSummary(res.summary);
   const schemaVersion = summary?.schemaVersion;
@@ -748,6 +749,8 @@ function buildCloudInfoFromRpcConflict(res: {
     version: typeof res.current_version === "number" ? res.current_version : undefined,
     dataHash:
       (typeof res.current_hash === "string" && res.current_hash) || summary?.dataHash,
+    driftToken:
+      typeof res.drift_token === "string" && res.drift_token ? res.drift_token : undefined,
   };
 }
 
@@ -757,9 +760,10 @@ export async function uploadBackupToCloud(
   const force = Boolean(options?.force);
   const onConflict = options?.onConflict ?? "merge";
   const expectedCloudHash = options?.expectedCloudHash;
+  const ackDriftToken = options?.ackDriftToken;
   const opKey = `upload:${force ? "1" : "0"}:${onConflict}`;
   return runSerializedSyncOp("upload", opKey, () =>
-    executeUploadBackupToCloud({ force, onConflict, expectedCloudHash })
+    executeUploadBackupToCloud({ force, onConflict, expectedCloudHash, ackDriftToken })
   );
 }
 
@@ -890,7 +894,7 @@ async function executeUploadBackupToCloud(
         }
         return null;
       }
-      if (downloaded.legacyV1) {
+      if (downloaded.legacyV1 || (downloaded.notFound && !remoteExpectedHash)) {
         return null;
       }
       return {
@@ -907,7 +911,7 @@ async function executeUploadBackupToCloud(
     // Step 1: Acquire server-side CAS upload lease BEFORE touching Storage
     let leaseToken: string | null = null;
     let leaseAcquiredAt = 0;
-    let ackDriftToken: string | null = null;
+    let ackDriftToken: string | null = options?.ackDriftToken ?? null;
     let conflictMergeCount = 0;
 
     for (let prepAttempt = 0; prepAttempt < 5; prepAttempt++) {

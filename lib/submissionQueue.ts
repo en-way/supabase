@@ -245,8 +245,14 @@ export async function flushSubmissionQueue(): Promise<{
         continue;
       }
 
+      if (isLoginSyncInProgress()) {
+        // Defer active-user tasks while login sync is running instead of dropping them
+        task.nextRetryAt = Date.now() + 5000;
+        updatedById.set(task.id, task);
+        continue;
+      }
+
       if (
-        isLoginSyncInProgress() ||
         (lastLocalUid && lastLocalUid !== sessionUserId) ||
         task.userId !== sessionUserId
       ) {

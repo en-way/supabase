@@ -78,17 +78,38 @@ export default function PresenceProvider({ children = null }: { children?: React
       }
 
       // 门禁 D：仅在已登录且拥有有效 Session 时才发起轻量打点
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session?.user || !isMounted) return;
-
+      let didWriteThrottle = false;
       try {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        if (!session?.user || !isMounted) return;
+
         // 先行占位写入，彻底阻断其他标签页并发同时发起请求
         markActivityTouched();
+        didWriteThrottle = true;
         if (isMounted) setLastTouch(now);
 
-        await supabase.rpc("touch_user_activity");
-      } catch (e) {
-        // 后台打点异常不阻断业务
+        const { error } = await supabase.rpc("touch_user_activity");
+        if (error) {
+          try {
+            if (lastGlobalTouch > 0) {
+              localStorage.setItem(PRESENCE_STORAGE_KEY, String(lastGlobalTouch));
+            } else {
+              localStorage.removeItem(PRESENCE_STORAGE_KEY);
+            }
+          } catch {}
+        }
+      } catch {
+        if (didWriteThrottle) {
+          try {
+            if (lastGlobalTouch > 0) {
+              localStorage.setItem(PRESENCE_STORAGE_KEY, String(lastGlobalTouch));
+            } else {
+              localStorage.removeItem(PRESENCE_STORAGE_KEY);
+            }
+          } catch {}
+        }
       }
     }
 
@@ -102,9 +123,10 @@ export default function PresenceProvider({ children = null }: { children?: React
       touchActivity();
     }, HEARTBEAT_INTERVAL_MS);
 
-    // 页面切回前台时，若已满 20 分钟才触发一次
+    // 页面切回前台时刷新活跃时间戳，若距上次打点已满节流窗口则立即触发一次
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") {
+        lastUserActionRef.current = Date.now();
         touchActivity();
       }
     };

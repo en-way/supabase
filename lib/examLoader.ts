@@ -159,22 +159,28 @@ function withVersionQuery(url: string): string {
 }
 
 async function purgeExamCaches(): Promise<boolean> {
-  cacheEpoch += 1;
-  if (revalidateTimer !== null) {
-    clearTimeout(revalidateTimer);
-    revalidateTimer = null;
-  }
-  lobbyMemoryCache = null;
-  hasRevalidatedLobby = false;
-  pendingLobbyFetch = null;
-  examDetailMemoryCache.clear();
-  pendingExamFetches.clear();
-  prefetchedExamIds.clear();
+  const clearInMemory = () => {
+    cacheEpoch += 1;
+    if (revalidateTimer !== null) {
+      clearTimeout(revalidateTimer);
+      revalidateTimer = null;
+    }
+    lobbyMemoryCache = null;
+    hasRevalidatedLobby = false;
+    pendingLobbyFetch = null;
+    examDetailMemoryCache.clear();
+    pendingExamFetches.clear();
+    prefetchedExamIds.clear();
+  };
+
+  clearInMemory();
   if (!hasCacheStorage) return false;
   try {
     return await caches.delete(CACHE_NAME);
   } catch {
     return false;
+  } finally {
+    clearInMemory();
   }
 }
 

@@ -68,3 +68,6 @@ scripts/*.json
 
 # Tracked core utility exceptions matching prefix rules above
 !scripts/audit_design_tokens.py
+!public/apple-touch-icon.png
+!public/icon-192.png
+!public/icon-512.png

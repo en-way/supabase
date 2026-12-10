@@ -135,7 +135,10 @@ export default function AdminPage() {
   const [passwordRequests, setPasswordRequests] = useState<PasswordResetRequestRecord[]>([]);
   const [loadingPwdRequests, setLoadingPwdRequests] = useState(false);
   const [reviewNotes, setReviewNotes] = useState<Record<string, string>>({});
-  const [processingRequestId, setProcessingRequestId] = useState<string | null>(null);
+  const [processingRequestIds, setProcessingRequestIds] = useState<Set<string>>(() => new Set());
+  const processingRequestIdsRef = useRef<Set<string>>(new Set());
+  const [roleLoadError, setRoleLoadError] = useState<string | null>(null);
+  const [roleCheckNonce, setRoleCheckNonce] = useState(0);
   const pendingPasswordRequests = passwordRequests.filter((r) => r.status === "pending");
 
   const [notice, setNotice] = useState<AdminNotice | null>(null);
@@ -224,7 +227,7 @@ export default function AdminPage() {
     const { data } = await supabase
       .from("exams")
       .select(
-        "id, category_id, title, year, exam_type, duration_minutes, total_score, pass_score, is_published, approval_status, created_at, questions(count), passages(count)"
+        "id, category_id, title, year, exam_type, duration_minutes, total_score, pass_score, is_published, approval_status, created_at, created_by, questions(count), passages(count)"
       )
       .order("created_at", { ascending: false });
     if (data && mountedRef.current) {
@@ -300,6 +303,24 @@ export default function AdminPage() {
     if (typeof studentsRes.count === "number") setTotalStudentsCount(studentsRes.count);
   }, []);
 
+  const handleSearchUsers = useCallback(async (rawTerm: string): Promise<UserProfile[] | null> => {
+    const cleaned = rawTerm.trim().replace(/[%_,()]/g, "");
+    if (!cleaned) return null;
+    try {
+      const pattern = `%${cleaned}%`;
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("id, username, nickname, role, last_active_at, created_at")
+        .or(`username.ilike.${pattern},nickname.ilike.${pattern}`)
+        .order("last_active_at", { ascending: false, nullsFirst: false })
+        .limit(50);
+      if (error) return null;
+      return (data as UserProfile[] | null) || [];
+    } catch {
+      return null;
+    }
+  }, []);
+
   const loadPasswordRequests = useCallback(async () => {
     setLoadingPwdRequests(true);
     try {
@@ -357,46 +378,58 @@ export default function AdminPage() {
 
   useEffect(() => {
     mountedRef.current = true;
+    setRoleLoadError(null);
 
     async function checkRole() {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      const user = session?.user || null;
-      if (!user) {
-        router.replace("/login/");
-        return;
-      }
-      if (!mountedRef.current) return;
-      setCurrentUser(user);
-
-      const { data } = await supabase
-        .from("profiles")
-        .select("role")
-        .eq("id", user.id)
-        .single();
-      if (!mountedRef.current) return;
-
-      const profileRole = (data as { role?: UserRole } | null)?.role;
-      if (profileRole === "super_admin" || profileRole === "admin") {
-        setCurrentRole(profileRole);
-        if (profileRole === "super_admin") {
-          await Promise.all([
-            loadExams(),
-            loadEditRequests(),
-            loadUsers(),
-            loadSettings(),
-            loadPasswordRequests(),
-          ]);
-        } else {
-          await Promise.all([loadExams(), loadEditRequests()]);
+      try {
+        const {
+          data: { session },
+          error: sessionErr,
+        } = await supabase.auth.getSession();
+        if (sessionErr) throw sessionErr;
+        const user = session?.user || null;
+        if (!user) {
+          router.replace("/login/");
+          return;
         }
-      } else {
-        setCurrentRole("student");
+        if (!mountedRef.current) return;
+        setCurrentUser(user);
+
+        const { data, error: profileErr } = await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", user.id)
+          .maybeSingle();
+        if (!mountedRef.current) return;
+        if (profileErr) {
+          throw profileErr;
+        }
+
+        const profileRole = (data as { role?: UserRole } | null)?.role;
+        if (profileRole === "super_admin" || profileRole === "admin") {
+          setCurrentRole(profileRole);
+          if (profileRole === "super_admin") {
+            await Promise.all([
+              loadExams(),
+              loadEditRequests(),
+              loadUsers(),
+              loadSettings(),
+              loadPasswordRequests(),
+            ]);
+          } else {
+            await Promise.all([loadExams(), loadEditRequests()]);
+          }
+        } else {
+          setCurrentRole("student");
+        }
+      } catch (err: unknown) {
+        if (mountedRef.current) {
+          setRoleLoadError(getAdminErrorMessage(err, "网络波动，校验管理权限失败，请重试"));
+        }
       }
     }
 
-    checkRole();
+    void checkRole();
     return () => {
       mountedRef.current = false;
       if (noticeTimerRef.current) {
@@ -404,7 +437,7 @@ export default function AdminPage() {
         noticeTimerRef.current = null;
       }
     };
-  }, [router, loadExams, loadEditRequests, loadUsers, loadSettings, loadPasswordRequests]);
+  }, [router, roleCheckNonce, loadExams, loadEditRequests, loadUsers, loadSettings, loadPasswordRequests]);
 
   // Load pre-rendered analytics snapshot from Storage Bucket (0 DB CPU) for Super Admin
   useEffect(() => {
@@ -513,9 +546,13 @@ export default function AdminPage() {
     approve: boolean,
     verificationCode?: string
   ): Promise<PasswordReviewOutcome> => {
+    if (processingRequestIdsRef.current.has(requestId)) {
+      return { success: false, message: "该审批请求正在处理中，请稍候" };
+    }
     const defaultNote = approve ? "超级管理员审批通过" : "管理员驳回申请";
     const note = reviewNotes[requestId]?.trim() || defaultNote;
-    setProcessingRequestId(requestId);
+    processingRequestIdsRef.current.add(requestId);
+    setProcessingRequestIds(new Set(processingRequestIdsRef.current));
     try {
       const { data, error } = await supabase.rpc("super_admin_review_password_reset", {
         request_id: requestId,
@@ -541,7 +578,10 @@ export default function AdminPage() {
       showNotification("error", msg);
       return { success: false, message: msg };
     } finally {
-      setProcessingRequestId(null);
+      processingRequestIdsRef.current.delete(requestId);
+      if (mountedRef.current) {
+        setProcessingRequestIds(new Set(processingRequestIdsRef.current));
+      }
     }
   };
 
@@ -646,6 +686,33 @@ export default function AdminPage() {
   );
   const activeSnapshotExam = snapshotExam || lastSnapshotExamRef.current;
 
+  if (roleLoadError && currentRole === null) {
+    return (
+      <div className="max-w-md mx-auto py-16 text-center bg-surface rounded-2xl border border-border shadow-1 p-8">
+        <div className="w-12 h-12 rounded-xl bg-warning-soft border border-warning/30 flex items-center justify-center mx-auto mb-3.5">
+          <AlertCircle className="w-6 h-6 text-warning" />
+        </div>
+        <h2 className="text-base font-bold text-fg mb-1.5">权限校验暂时失败</h2>
+        <p className="text-xs text-fg-muted mb-6">{roleLoadError}</p>
+        <div className="flex items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => setRoleCheckNonce((n) => n + 1)}
+            className="px-4 py-2 bg-primary text-primary-fg hover:opacity-95 rounded-xl text-xs font-bold transition-opacity shadow-1"
+          >
+            重新校验权限
+          </button>
+          <Link
+            href="/"
+            className="px-4 py-2 bg-surface-2 text-fg hover:opacity-95 rounded-xl text-xs font-bold border border-border transition-opacity"
+          >
+            返回大厅
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   if (currentRole === null) {
     return (
       <div className="py-20 text-center">
@@ -679,11 +746,13 @@ export default function AdminPage() {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-150">
-      {/* Notice Banner */}
+      {/* Floating Notice Toast (z-toast > z-modal so modal errors remain visible) */}
       {noticeTransition.mounted && displayNotice && (
         <div
+          role="status"
+          aria-live="polite"
           data-exiting={noticeTransition.exiting ? "true" : undefined}
-          className={`p-3.5 rounded-xl border text-xs font-medium flex flex-wrap items-center justify-between gap-3 ${
+          className={`fixed top-[calc(var(--nav-h)+0.75rem)] left-1/2 -translate-x-1/2 z-toast w-[calc(100%-2rem)] max-w-2xl p-3.5 rounded-xl border shadow-pop text-xs font-medium flex flex-wrap items-center justify-between gap-3 ${
             noticeTransition.exiting
               ? "animate-out fade-out slide-out-to-top-2 duration-180 pointer-events-none"
               : "animate-in fade-in slide-in-from-top-2 duration-200"
@@ -860,6 +929,7 @@ export default function AdminPage() {
         <AdminExamsTab
           exams={exams}
           isSuperAdmin={isSuperAdmin}
+          currentUserId={currentUser?.id}
           isSyncingCloudflare={isSyncingCloudflare}
           onManualSync={isSuperAdmin ? handleManualCloudflareSync : undefined}
           onOpenEdit={(exam) => setEditingExam(exam)}
@@ -896,7 +966,7 @@ export default function AdminPage() {
           passwordRequests={passwordRequests}
           loadingPwdRequests={loadingPwdRequests}
           reviewNotes={reviewNotes}
-          processingRequestId={processingRequestId}
+          processingRequestIds={processingRequestIds}
           onRefresh={loadPasswordRequests}
           onChangeReviewNote={(requestId, note) =>
             setReviewNotes((prev) => ({ ...prev, [requestId]: note }))
@@ -927,12 +997,13 @@ export default function AdminPage() {
           onRefreshSnapshot={handleRefreshSnapshot}
           onOpenPwdApprovals={() => setActiveTab("pwdApprovals")}
           onSetRole={handleSetRole}
+          onSearchUsers={handleSearchUsers}
         />
       )}
 
       {isSuperAdmin && activeTab === "settings" && (
         <AdminSettingsTab
-          totalUsersCount={totalUsersCount || userList.length}
+          totalUsersCount={totalStudentsCount}
           settings={settings}
           isSettingsClean={isSettingsClean}
           isSavingSettings={isSavingSettings}

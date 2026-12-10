@@ -11,7 +11,7 @@ interface AdminPasswordApprovalsTabProps {
   passwordRequests: PasswordResetRequestRecord[];
   loadingPwdRequests: boolean;
   reviewNotes: Record<string, string>;
-  processingRequestId: string | null;
+  processingRequestIds: Set<string>;
   onRefresh: () => void;
   onChangeReviewNote: (requestId: string, note: string) => void;
   onReviewPassword: (
@@ -25,7 +25,7 @@ export function AdminPasswordApprovalsTab({
   passwordRequests,
   loadingPwdRequests,
   reviewNotes,
-  processingRequestId,
+  processingRequestIds,
   onRefresh,
   onChangeReviewNote,
   onReviewPassword,
@@ -48,7 +48,7 @@ export function AdminPasswordApprovalsTab({
   };
 
   const closeBlindVerifyModal = () => {
-    if (activeBlindReq && processingRequestId === activeBlindReq.id) return;
+    if (activeBlindReq && processingRequestIds.has(activeBlindReq.id)) return;
     setBlindModalReqId(null);
     setCodeInput("");
     setModalError(null);
@@ -129,7 +129,7 @@ export function AdminPasswordApprovalsTab({
         ) : (
           <div className="grid gap-3.5">
             {pendingPasswordRequests.map((req) => {
-              const isProcessing = processingRequestId === req.id;
+              const isProcessing = processingRequestIds.has(req.id);
               const isUnauth = req.request_source !== "authenticated";
               const attemptsUsed = req.verify_attempts ?? 0;
               const maxAttempts = req.max_verify_attempts ?? 5;
@@ -396,7 +396,7 @@ export function AdminPasswordApprovalsTab({
                 variant="secondary"
                 size="sm"
                 onClick={closeBlindVerifyModal}
-                disabled={processingRequestId === activeBlindReq.id}
+                disabled={processingRequestIds.has(activeBlindReq.id)}
               >
                 取消
               </Button>
@@ -404,11 +404,11 @@ export function AdminPasswordApprovalsTab({
                 type="submit"
                 size="sm"
                 disabled={
-                  processingRequestId === activeBlindReq.id ||
+                  processingRequestIds.has(activeBlindReq.id) ||
                   codeInput.trim().length !== 6
                 }
               >
-                {processingRequestId === activeBlindReq.id
+                {processingRequestIds.has(activeBlindReq.id)
                   ? "核验中..."
                   : "核验并批准生效"}
               </Button>

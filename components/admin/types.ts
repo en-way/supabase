@@ -209,7 +209,7 @@ export function isUserOnline(
 ): boolean {
   if (!u?.last_active_at) return false;
   const diff = Date.now() - new Date(u.last_active_at).getTime();
-  return diff >= 0 && diff <= 20 * 60 * 1000;
+  return Number.isFinite(diff) && diff >= -5 * 60 * 1000 && diff <= 20 * 60 * 1000;
 }
 
 export function formatRelativeTime(isoString?: string | null): string {

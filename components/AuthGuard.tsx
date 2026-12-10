@@ -37,10 +37,12 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!loginSyncing) return;
-    const timer = setTimeout(() => {
-      setLoginSyncing(isLoginSyncInProgress());
-    }, 30_500);
-    return () => clearTimeout(timer);
+    const timer = setInterval(() => {
+      if (!isLoginSyncInProgress()) {
+        setLoginSyncing(false);
+      }
+    }, 2_000);
+    return () => clearInterval(timer);
   }, [loginSyncing]);
 
   // 1. Single-mount auth state initialization & listener (0 network churn on route changes)
@@ -88,6 +90,19 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
     if (isAuthenticated === null) return;
 
     if (!isAuthenticated && !isLoginPage) {
+      let wasExplicitLogout = false;
+      try {
+        if (sessionStorage.getItem("enway_explicit_logout") === "1") {
+          sessionStorage.removeItem("enway_explicit_logout");
+          wasExplicitLogout = true;
+        }
+      } catch {}
+
+      if (wasExplicitLogout) {
+        router.replace("/login/");
+        return;
+      }
+
       const currentPath =
         typeof window !== "undefined" ? window.location.pathname : pathname;
       const currentSearch =

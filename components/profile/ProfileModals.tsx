@@ -199,10 +199,12 @@ export function ProfileModals({
               disabled={isSyncBusy}
               onClick={() => {
                 const expectedHash = conflictCloudInfo?.dataHash;
+                const driftToken = conflictCloudInfo?.driftToken;
                 onCloseConflict();
                 onExecuteUpload({
                   onConflict: "overwrite",
                   expectedCloudHash: expectedHash,
+                  ackDriftToken: driftToken,
                 });
               }}
             >

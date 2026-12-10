@@ -93,13 +93,15 @@ export function AdminExamEditModal({
     is_published: boolean;
     approval_status: string;
   } | null>(null);
+  const [modalError, setModalError] = useState<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const isProposalMode = Boolean(
     exam &&
       currentRole !== "super_admin" &&
       (loadedBundleMeta
-        ? loadedBundleMeta.approval_status === "approved" || loadedBundleMeta.is_published
-        : exam.approval_status === "approved" || exam.is_published)
+        ? loadedBundleMeta.approval_status === "approved" && loadedBundleMeta.is_published
+        : exam.approval_status === "approved" && Boolean(exam.is_published))
   );
 
   const applyPayloadToEditors = (targetExamId: string, payload: CanonicalExamPayload) => {
@@ -141,10 +143,25 @@ export function AdminExamEditModal({
     setEditLoading(true);
     setEditTab("form");
     setJsonSyntaxError(null);
+    setModalError(null);
+    setLoadFailed(false);
     setBaseHash("");
     setChangeSummary("");
     setExistingPendingReq(null);
     setLoadedBundleMeta(null);
+    setCanonicalPassages([]);
+    setEditJsonText("");
+    setEditFormData({
+      id: targetExam.id,
+      title: "",
+      category_id: targetExam.category_id || "ky1",
+      year: targetExam.year || 2024,
+      exam_type: targetExam.exam_type || "real",
+      duration_minutes: targetExam.duration_minutes || 75,
+      total_score: targetExam.total_score || 60,
+      pass_score: targetExam.pass_score ?? 36,
+      passages: [],
+    });
 
     async function loadDetail() {
       try {
@@ -168,7 +185,8 @@ export function AdminExamEditModal({
         if (
           currentRole !== "super_admin" &&
           currentUserId &&
-          (bundle.approval_status === "approved" || bundle.is_published)
+          bundle.approval_status === "approved" &&
+          Boolean(bundle.is_published)
         ) {
           const { data: pendingRow } = await supabase
             .from("exam_edit_requests")
@@ -186,10 +204,10 @@ export function AdminExamEditModal({
         }
       } catch (err: unknown) {
         if (mountedRef.current && seq === editLoadSeqRef.current) {
-          onNotifyRef.current(
-            "error",
-            `获取试卷材料失败: ${getAdminErrorMessage(err, "未知错误")}`
-          );
+          const msg = `获取试卷材料失败: ${getAdminErrorMessage(err, "未知错误")}`;
+          setLoadFailed(true);
+          setModalError(msg);
+          onNotifyRef.current("error", msg);
         }
       } finally {
         if (mountedRef.current && seq === editLoadSeqRef.current) {
@@ -203,31 +221,37 @@ export function AdminExamEditModal({
 
   if (!exam) return null;
 
+  const reportModalError = (msg: string) => {
+    setModalError(msg);
+    onNotify("error", msg);
+  };
+
   const validateFormBasics = (): { durationNum: number; totalScoreNum: number; passScoreNum: number } | null => {
     const yearNum = Number(editFormData.year);
     const durationNum = Number(editFormData.duration_minutes);
     const totalScoreNum = Number(editFormData.total_score);
     const passScoreNum = Number(editFormData.pass_score);
     if (!editFormData.title.trim() || editFormData.title.trim().length > 300) {
-      onNotify("error", "试卷标题长度须在 1 至 300 字符之间");
+      reportModalError("试卷标题长度须在 1 至 300 字符之间");
       return null;
     }
     if (!Number.isInteger(yearNum) || yearNum < 1900 || yearNum > 2100) {
-      onNotify("error", "试卷年份必须为 1900 至 2100 的整数");
+      reportModalError("试卷年份必须为 1900 至 2100 的整数");
       return null;
     }
     if (!Number.isFinite(durationNum) || durationNum <= 0 || durationNum > 600) {
-      onNotify("error", "考试时长必须在 1 至 600 分钟之间");
+      reportModalError("考试时长必须在 1 至 600 分钟之间");
       return null;
     }
     if (!Number.isFinite(totalScoreNum) || totalScoreNum <= 0 || totalScoreNum > 999.99) {
-      onNotify("error", "试卷满分必须在 0 至 999.99 分之间");
+      reportModalError("试卷满分必须在 0 至 999.99 分之间");
       return null;
     }
     if (!Number.isFinite(passScoreNum) || passScoreNum < 0 || passScoreNum > totalScoreNum) {
-      onNotify("error", "及格线必须在 0 至总分之间");
+      reportModalError("及格线必须在 0 至总分之间");
       return null;
     }
+    setModalError(null);
     return { durationNum, totalScoreNum, passScoreNum };
   };
 
@@ -406,6 +430,7 @@ export function AdminExamEditModal({
     if (!fullPayload) return;
 
     setIsSavingEdit(true);
+    setModalError(null);
     try {
       if (isProposalMode) {
         await submitProposalPayload(fullPayload);
@@ -422,7 +447,7 @@ export function AdminExamEditModal({
       onClose();
       onSaved();
     } catch (err: unknown) {
-      onNotify("error", `保存失败: ${getAdminErrorMessage(err, "未知错误")}`);
+      reportModalError(`保存失败: ${getAdminErrorMessage(err, "未知错误")}`);
     } finally {
       setIsSavingEdit(false);
     }
@@ -431,6 +456,7 @@ export function AdminExamEditModal({
   const handleSaveJsonEdit = async () => {
     setIsSavingEdit(true);
     setJsonSyntaxError(null);
+    setModalError(null);
 
     try {
       const normalizedPayload = parseCanonicalPayloadFromJson();
@@ -458,9 +484,36 @@ export function AdminExamEditModal({
       onClose();
       onSaved();
     } catch (err: unknown) {
-      onNotify("error", getAdminErrorMessage(err, "保存失败"));
+      const msg = getAdminErrorMessage(err, "保存失败");
+      setJsonSyntaxError(msg);
+      reportModalError(msg);
     } finally {
       setIsSavingEdit(false);
+    }
+  };
+
+  const handleSwitchTab = (targetTab: "form" | "json") => {
+    if (targetTab === editTab) return;
+    if (targetTab === "json") {
+      const payloadFromForm = buildCanonicalPayloadFromForm();
+      if (!payloadFromForm) return;
+      setCanonicalPassages(payloadFromForm.passages);
+      setEditJsonText(JSON.stringify({ id: exam.id, ...payloadFromForm }, null, 2));
+      setJsonSyntaxError(null);
+      setModalError(null);
+      setEditTab("json");
+    } else {
+      try {
+        const parsed = parseCanonicalPayloadFromJson();
+        applyPayloadToEditors(exam.id, parsed);
+        setJsonSyntaxError(null);
+        setModalError(null);
+        setEditTab("form");
+      } catch (err: unknown) {
+        const msg = `JSON 存在语法或字段错误，修正后方可切回表单：${getAdminErrorMessage(err, "格式错误")}`;
+        setJsonSyntaxError(msg);
+        setModalError(msg);
+      }
     }
   };
 
@@ -594,13 +647,32 @@ export function AdminExamEditModal({
           </div>
         )}
 
+        {/* Inline Modal Error Banner */}
+        {modalError && (
+          <div
+            role="alert"
+            className="px-5 py-2.5 bg-danger-soft border-b border-danger/30 text-danger text-xs font-medium flex items-center justify-between gap-2 shrink-0"
+          >
+            <span className="break-words">{modalError}</span>
+            <button
+              type="button"
+              onClick={() => setModalError(null)}
+              aria-label="关闭错误提示"
+              className="p-1 rounded-md opacity-75 hover:opacity-100 shrink-0"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
         {/* Sub-Header Tabs */}
         <div className="flex items-center justify-between px-5 pt-3 pb-2 border-b border-border shrink-0 bg-surface">
           <div className="flex items-center space-x-2">
             <button
               type="button"
-              onClick={() => setEditTab("form")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-[background-color,color] flex items-center space-x-1.5 ${
+              disabled={editLoading || loadFailed}
+              onClick={() => handleSwitchTab("form")}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-[background-color,color] flex items-center space-x-1.5 disabled:opacity-50 ${
                 editTab === "form"
                   ? "bg-primary text-primary-fg shadow-sm"
                   : "text-fg-muted hover:text-fg hover:bg-surface-2"
@@ -612,8 +684,9 @@ export function AdminExamEditModal({
 
             <button
               type="button"
-              onClick={() => setEditTab("json")}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-[background-color,color] flex items-center space-x-1.5 ${
+              disabled={editLoading || loadFailed}
+              onClick={() => handleSwitchTab("json")}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-[background-color,color] flex items-center space-x-1.5 disabled:opacity-50 ${
                 editTab === "json"
                   ? "bg-primary text-primary-fg shadow-sm"
                   : "text-fg-muted hover:text-fg hover:bg-surface-2"
@@ -865,7 +938,7 @@ export function AdminExamEditModal({
               <button
                 type="button"
                 onClick={handleSaveFormEdit}
-                disabled={isSavingEdit || editLoading || !editFormData.title.trim()}
+                disabled={isSavingEdit || editLoading || loadFailed || !editFormData.title.trim()}
                 className="px-5 py-2.5 text-xs font-bold bg-primary hover:opacity-95 text-primary-fg rounded-xl shadow-sm flex items-center space-x-1.5 transition-colors disabled:opacity-50"
               >
                 {isSavingEdit ? (
@@ -885,7 +958,7 @@ export function AdminExamEditModal({
               <button
                 type="button"
                 onClick={handleSaveJsonEdit}
-                disabled={isSavingEdit || editLoading || !editJsonText.trim()}
+                disabled={isSavingEdit || editLoading || loadFailed || !editJsonText.trim()}
                 className="px-5 py-2.5 text-xs font-bold bg-primary hover:opacity-95 text-primary-fg rounded-xl shadow-sm flex items-center space-x-1.5 transition-colors disabled:opacity-50"
               >
                 {isSavingEdit ? (

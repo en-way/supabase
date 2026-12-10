@@ -92,11 +92,14 @@ export default function DictionaryPopover() {
 
   const stopActiveAudio = useCallback(() => {
     if (currentAudioRef.current) {
-      try {
-        currentAudioRef.current.pause();
-        currentAudioRef.current.currentTime = 0;
-      } catch {}
+      const prev = currentAudioRef.current;
       currentAudioRef.current = null;
+      prev.onended = null;
+      prev.onerror = null;
+      try {
+        prev.pause();
+        prev.currentTime = 0;
+      } catch {}
     }
     setPlayingType(null);
   }, []);
@@ -216,6 +219,7 @@ export default function DictionaryPopover() {
   const triggerWordLookup = useCallback(
     async (clean: string, rect: DOMRect | null, context: string, range: Range | null) => {
       if (!clean) return;
+      stopActiveAudio();
 
       setSelectedWord(clean);
       setContextSentence(context);
@@ -265,7 +269,7 @@ export default function DictionaryPopover() {
         }
       }
     },
-    []
+    [stopActiveAudio]
   );
 
   // Selection & Double-click / Touch listener
@@ -383,30 +387,30 @@ export default function DictionaryPopover() {
     const url = type === "uk" ? dictEntry?.ukAudioUrl : dictEntry?.usAudioUrl;
     if (!url) return;
 
-    if (currentAudioRef.current) {
-      currentAudioRef.current.pause();
-      currentAudioRef.current = null;
-    }
+    stopActiveAudio();
 
     setPlayingType(type);
     try {
       const audio = new Audio(url);
       currentAudioRef.current = audio;
       audio.onended = () => {
-        setPlayingType(null);
+        if (currentAudioRef.current !== audio) return;
         currentAudioRef.current = null;
+        setPlayingType(null);
       };
       audio.onerror = () => {
-        setPlayingType(null);
+        if (currentAudioRef.current !== audio) return;
         currentAudioRef.current = null;
+        setPlayingType(null);
       };
       audio.play().catch(() => {
-        setPlayingType(null);
+        if (currentAudioRef.current !== audio) return;
         currentAudioRef.current = null;
+        setPlayingType(null);
       });
     } catch {
-      setPlayingType(null);
       currentAudioRef.current = null;
+      setPlayingType(null);
     }
   };
 

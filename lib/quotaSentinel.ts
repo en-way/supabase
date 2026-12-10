@@ -187,9 +187,16 @@ function syncCircuitFromStorage(now: number) {
         halfOpenProbeInFlight = false;
         scheduleHalfOpenTransition(clampedExpires - now);
       }
-    } else if ((!raw || rawExpires === 0) && circuitState === "OPEN" && cooldownExpiresAt > now) {
+    } else if ((!raw || rawExpires === 0) && circuitState !== "CLOSED") {
       circuitState = "CLOSED";
       cooldownExpiresAt = 0;
+      halfOpenProbeInFlight = false;
+      if (cooldownTimer) {
+        clearTimeout(cooldownTimer);
+        cooldownTimer = null;
+      }
+    } else if (circuitState === "OPEN" && now >= cooldownExpiresAt) {
+      circuitState = "HALF_OPEN";
       halfOpenProbeInFlight = false;
       if (cooldownTimer) {
         clearTimeout(cooldownTimer);

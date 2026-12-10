@@ -43,8 +43,9 @@ export default function SentinelAlertCapsule() {
     };
   }, []);
 
+  const isCounting = alert?.state === "OPEN" && countdown > 0;
   useEffect(() => {
-    if (alert?.state !== "OPEN") {
+    if (!isCounting) {
       return;
     }
 
@@ -57,7 +58,7 @@ export default function SentinelAlertCapsule() {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [alert?.state]);
+  }, [isCounting]);
 
   const lastAlertRef = useRef<SentinelAlertDetail | null>(null);
   if (alert) lastAlertRef.current = alert;

@@ -128,6 +128,7 @@ export function usePracticeSession(examId: string | null) {
     examId,
     exam,
     editingNotes,
+    favoriteIds,
     isOverlayOpen: showAnswerSheet || showPassageSheet || showShortcutsModal,
   });
   practiceStateRef.current = {
@@ -137,6 +138,7 @@ export function usePracticeSession(examId: string | null) {
     examId,
     exam,
     editingNotes,
+    favoriteIds,
     isOverlayOpen: showAnswerSheet || showPassageSheet || showShortcutsModal,
   };
 
@@ -308,28 +310,33 @@ export function usePracticeSession(examId: string | null) {
 
   const handleSaveNote = useCallback(
     (noteText: string, explicitQuestionId?: string) => {
-      const { questions: qs, currentIndex: cIdx } = practiceStateRef.current;
+      const { questions: qs, currentIndex: cIdx, favoriteIds: curFavs, exam: curExam } =
+        practiceStateRef.current;
       const q = explicitQuestionId
         ? qs.find((item) => item.id === explicitQuestionId)
         : qs[cIdx];
       const targetId = explicitQuestionId || q?.id;
       if (!targetId) return;
       setEditingNotes((prev) => ({ ...prev, [targetId]: noteText }));
-      // Auto-favorite when writing a non-empty note on an unfavorited question so note persists in V2 backup (P3-2)
-      setFavoriteIds((prev) => {
-        if (noteText.trim() && !prev.has(targetId)) {
-          toggleFavorite({
-            questionId: targetId,
-            examId: practiceStateRef.current.exam?.id || "",
-            note: noteText,
-          });
+      // Auto-favorite when writing a non-empty note on an unfavorited question (executed outside setState updater for StrictMode safety)
+      if (noteText.trim() && !curFavs.has(targetId)) {
+        toggleFavorite({
+          questionId: targetId,
+          examId: curExam?.id || "",
+          note: noteText,
+        });
+        const nextFavs = new Set(curFavs);
+        nextFavs.add(targetId);
+        practiceStateRef.current.favoriteIds = nextFavs;
+        setFavoriteIds((prev) => {
+          if (prev.has(targetId)) return prev;
           const next = new Set(prev);
           next.add(targetId);
           return next;
-        }
+        });
+      } else {
         updateFavoriteNote(targetId, noteText);
-        return prev;
-      });
+      }
     },
     []
   );

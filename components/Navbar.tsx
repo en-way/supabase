@@ -136,13 +136,15 @@ export default function Navbar() {
       }
 
       try {
-        const { data } = await supabase
+        const { data, error } = await supabase
           .from("system_settings")
           .select(
             "announcement_enabled, announcement_text, announcement_type, announcement_link_text, announcement_link_url, announcement_updated_at"
           )
           .eq("id", 1)
           .maybeSingle();
+
+        if (error) return;
 
         if (typeof window !== "undefined") {
           try {
@@ -198,13 +200,16 @@ export default function Navbar() {
             } catch {}
           }
 
-          const { data } = await supabase
+          const { data, error: profileError } = await supabase
             .from("profiles")
             .select("id, username, nickname, role")
             .eq("id", currentUser.id)
             .maybeSingle();
 
           if (!isMounted) return;
+          if (profileError) {
+            return;
+          }
           if (data) {
             const profileRow = data as UserProfile;
             setProfile(profileRow);
@@ -224,14 +229,6 @@ export default function Navbar() {
               role: "student",
             };
             setProfile(fallbackProfile);
-            if (typeof window !== "undefined") {
-              try {
-                sessionStorage.setItem(
-                  profileCacheKey,
-                  JSON.stringify({ data: fallbackProfile, timestamp: Date.now() })
-                );
-              } catch {}
-            }
           }
         } else {
           setProfile(null);
@@ -309,6 +306,49 @@ export default function Navbar() {
       .catch(() => {});
   };
 
+  const purgeResidualAuthTokens = (): boolean => {
+    let purgedAny = false;
+    try {
+      const keys = Object.keys(localStorage);
+      for (const k of keys) {
+        if (/^sb-.*-auth-token(?:-code-verifier)?$/.test(k)) {
+          localStorage.removeItem(k);
+          purgedAny = true;
+        }
+      }
+    } catch {}
+    return purgedAny;
+  };
+
+  const performForcedSignOutAndRedirect = async () => {
+    try {
+      sessionStorage.setItem("enway_explicit_logout", "1");
+    } catch {}
+    let signOutFailed = false;
+    try {
+      const { error } = await runWithHighPriority(() => supabase.auth.signOut());
+      if (error) {
+        signOutFailed = true;
+        const { error: localErr } = await supabase.auth.signOut({ scope: "local" });
+        if (!localErr) signOutFailed = false;
+      }
+    } catch {
+      signOutFailed = true;
+      try {
+        const { error: localErr } = await supabase.auth.signOut({ scope: "local" });
+        if (!localErr) signOutFailed = false;
+      } catch {}
+    }
+
+    const purgedResidual = purgeResidualAuthTokens();
+    setShowLogoutModal(false);
+    if (signOutFailed || purgedResidual) {
+      window.location.replace("/login/");
+    } else {
+      router.replace("/login/");
+    }
+  };
+
   const handleConfirmLogout = async (backupFirst: boolean) => {
     if (isLoggingOutRef.current) return;
     isLoggingOutRef.current = true;
@@ -331,15 +371,7 @@ export default function Navbar() {
       }
       // Always wipe local session artifacts immediately after optional backup so closing the tab during signOut never leaves user data on shared devices
       cleanupLocalSessionData();
-      try {
-        await supabase.auth.signOut();
-      } catch {
-        try {
-          await supabase.auth.signOut({ scope: "local" });
-        } catch {}
-      }
-      setShowLogoutModal(false);
-      router.push("/login");
+      await performForcedSignOutAndRedirect();
     } catch (err: unknown) {
       console.error("Logout error", err);
       const errMessage = err instanceof Error ? err.message : "网络异常";
@@ -350,11 +382,7 @@ export default function Navbar() {
         return;
       }
       cleanupLocalSessionData();
-      try {
-        await supabase.auth.signOut({ scope: "local" });
-      } catch {}
-      setShowLogoutModal(false);
-      router.push("/login");
+      await performForcedSignOutAndRedirect();
     } finally {
       isLoggingOutRef.current = false;
       setIsLoggingOut(false);

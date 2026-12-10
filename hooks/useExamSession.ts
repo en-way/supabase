@@ -81,6 +81,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
   const [showSubmitReviewSheet, setShowSubmitReviewSheet] = useState<boolean>(false);
   const [isZenMode, setIsZenMode] = useState<boolean>(false);
   const [showShortcutsModal, setShowShortcutsModal] = useState<boolean>(false);
+  const [timerEpoch, setTimerEpoch] = useState<number>(0);
 
   const hasAutoPrintedRef = useRef<string | null>(null);
   const questionRefs = useRef<Record<string, HTMLDivElement | null>>({});
@@ -334,7 +335,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
 
   // 1. Countdown timer with 0–12s Uniform Jitter + immediate Time-Up lock state
   useEffect(() => {
-    if (loading || isSubmitted || isPrintMode) return;
+    if (loading || isSubmitted || isPrintMode || !exam) return;
 
     const triggerTimeUpAutoSubmit = () => {
       latestRef.current.remainingSeconds = 0;
@@ -400,7 +401,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
         jumpScrollTimerRef.current = null;
       }
     };
-  }, [loading, isSubmitted, isPrintMode]);
+  }, [loading, isSubmitted, isPrintMode, examId, exam, timerEpoch]);
 
   // 2. Cross-tab cloud restore / local clear protection (P1-6):
   // Reload exam draft/result immediately when syncEpoch advances so 5s autosave never clobbers restored data.
@@ -424,13 +425,18 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
           typeof freshDraft.remainingSeconds === "number"
             ? Math.min(defaultDuration, Math.max(0, Math.floor(freshDraft.remainingSeconds)))
             : defaultDuration;
+        isSubmittingRef.current = false;
         latestRef.current.answers = freshDraft.answers || {};
+        latestRef.current.remainingSeconds = restoredSec;
+        latestRef.current.isTimeUp = restoredSec <= 0;
         setHasActiveDraft(true);
         setAnswers(freshDraft.answers || {});
         setRemainingSeconds(restoredSec);
         setIsTimeUp(restoredSec <= 0);
         setIsSubmitted(false);
+        setReportOnlyMode(false);
         setResult(null);
+        setTimerEpoch((e) => e + 1);
         if (
           typeof freshDraft.focusedIndex === "number" &&
           freshDraft.focusedIndex >= 0 &&
@@ -455,14 +461,19 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
         setIsTimeUp(false);
         setRemainingSeconds(0);
       } else {
+        isSubmittingRef.current = false;
         latestRef.current.answers = {};
+        latestRef.current.remainingSeconds = defaultDuration;
+        latestRef.current.isTimeUp = false;
         setHasActiveDraft(false);
         setAnswers({});
         setResult(null);
         setIsSubmitted(false);
+        setReportOnlyMode(false);
         setIsTimeUp(false);
         setFocusedIndex(0);
         setRemainingSeconds(defaultDuration);
+        setTimerEpoch((e) => e + 1);
       }
     };
 

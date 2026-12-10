@@ -153,6 +153,7 @@ export default function ProfilePage() {
   const snapshotDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const snapshotSeqRef = useRef(0);
   const loadSeqRef = useRef(0);
+  const cloudInfoSeqRef = useRef(0);
   const opInFlightRef = useRef(false);
   const lastFocusRefreshRef = useRef(0);
   const lastToastRef = useRef<{
@@ -258,8 +259,9 @@ export default function ProfilePage() {
       setProfile(null);
     }
     await refreshLocalSnapshot();
+    const cloudSeq = ++cloudInfoSeqRef.current;
     const cInfo = await fetchCloudBackupInfo();
-    if (mountedRef.current && seq === loadSeqRef.current) {
+    if (mountedRef.current && cloudSeq === cloudInfoSeqRef.current) {
       setCloudInfo(cInfo);
     }
   }, [loadPasswordResetRequest, refreshLocalSnapshot]);
@@ -311,9 +313,9 @@ export default function ProfilePage() {
       const now = Date.now();
       if (now - lastFocusRefreshRef.current < 10_000) return;
       lastFocusRefreshRef.current = now;
-      const seq = ++loadSeqRef.current;
+      const cloudSeq = ++cloudInfoSeqRef.current;
       void fetchCloudBackupInfo().then((cInfo) => {
-        if (mountedRef.current && seq === loadSeqRef.current) {
+        if (mountedRef.current && cloudSeq === cloudInfoSeqRef.current) {
           setCloudInfo(cInfo);
         }
       });
@@ -613,9 +615,9 @@ export default function ProfilePage() {
         setLastReconcileTimestamp(user.id, Date.now());
       }
       await refreshLocalSnapshot();
-      const seq = ++loadSeqRef.current;
+      const cloudSeq = ++cloudInfoSeqRef.current;
       const cInfo = await fetchCloudBackupInfo();
-      if (mountedRef.current && seq === loadSeqRef.current) setCloudInfo(cInfo);
+      if (mountedRef.current && cloudSeq === cloudInfoSeqRef.current) setCloudInfo(cInfo);
       if (!recon.completed) {
         showSyncFeedback(
           "error",

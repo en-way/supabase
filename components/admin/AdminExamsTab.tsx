@@ -4,6 +4,7 @@ import type { ExamRecord } from "@/types/exam";
 interface AdminExamsTabProps {
   exams: ExamRecord[];
   isSuperAdmin: boolean;
+  currentUserId?: string;
   isSyncingCloudflare?: boolean;
   onManualSync?: () => void;
   onOpenEdit: (exam: ExamRecord) => void;
@@ -16,6 +17,7 @@ interface AdminExamsTabProps {
 export function AdminExamsTab({
   exams,
   isSuperAdmin,
+  currentUserId,
   isSyncingCloudflare = false,
   onManualSync,
   onOpenEdit,
@@ -24,6 +26,35 @@ export function AdminExamsTab({
   onDeleteExam,
   onSwitchToImport,
 }: AdminExamsTabProps) {
+  const getEditCapability = (e: ExamRecord) => {
+    if (isSuperAdmin) {
+      return { canEdit: true, isProposalEdit: false, disabledReason: "" };
+    }
+    if (e.approval_status === "approved" && Boolean(e.is_published)) {
+      return { canEdit: true, isProposalEdit: true, disabledReason: "" };
+    }
+    if (
+      !e.is_published &&
+      (e.approval_status === "pending_upload" || e.approval_status === "rejected")
+    ) {
+      if (!e.created_by || !currentUserId || e.created_by === currentUserId) {
+        return { canEdit: true, isProposalEdit: false, disabledReason: "" };
+      }
+      return {
+        canEdit: false,
+        isProposalEdit: false,
+        disabledReason: "仅创建者或超级管理员可编辑该草稿",
+      };
+    }
+    return {
+      canEdit: false,
+      isProposalEdit: false,
+      disabledReason:
+        e.approval_status === "pending_delete"
+          ? "试卷处于待删除审批状态，暂不可编辑"
+          : "已下架隐藏的已审核试卷仅超级管理员可编辑",
+    };
+  };
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -114,21 +145,25 @@ export function AdminExamsTab({
                     </td>
                     <td className="p-4 text-right space-x-2 whitespace-nowrap">
                       {(() => {
-                        const isProposalEdit =
-                          !isSuperAdmin && (e.approval_status === "approved" || Boolean(e.is_published));
+                        const { canEdit, isProposalEdit, disabledReason } = getEditCapability(e);
                         return (
                           <button
                             type="button"
-                            onClick={() => onOpenEdit(e)}
+                            disabled={!canEdit}
+                            onClick={() => canEdit && onOpenEdit(e)}
                             title={
-                              isProposalEdit
-                                ? "编辑已发布真题并提交超管审批"
-                                : "修改材料、题目与完整 JSON 文件"
+                              !canEdit
+                                ? disabledReason
+                                : isProposalEdit
+                                  ? "编辑已发布真题并提交超管审批"
+                                  : "修改材料、题目与完整 JSON 文件"
                             }
-                            className="inline-flex items-center space-x-1 px-2.5 py-1 text-xs font-semibold text-primary bg-primary-soft hover:opacity-90 rounded-lg border border-primary/30 transition-colors"
+                            className="inline-flex items-center space-x-1 px-2.5 py-1 text-xs font-semibold text-primary bg-primary-soft hover:opacity-90 disabled:opacity-45 disabled:cursor-not-allowed rounded-lg border border-primary/30 transition-colors"
                           >
                             <FileEdit className="w-3.5 h-3.5" />
-                            <span>{isProposalEdit ? "提审修改" : "修改材料/JSON"}</span>
+                            <span>
+                              {!canEdit ? "暂不可编辑" : isProposalEdit ? "提审修改" : "修改材料/JSON"}
+                            </span>
                           </button>
                         );
                       })()}
@@ -226,16 +261,19 @@ export function AdminExamsTab({
 
                   <div className="flex items-center gap-2 pt-1 border-t border-border">
                     {(() => {
-                      const isProposalEdit =
-                        !isSuperAdmin && (e.approval_status === "approved" || Boolean(e.is_published));
+                      const { canEdit, isProposalEdit, disabledReason } = getEditCapability(e);
                       return (
                         <button
                           type="button"
-                          onClick={() => onOpenEdit(e)}
-                          className="flex-1 py-1.5 px-2.5 text-xs font-semibold text-primary bg-primary-soft hover:opacity-90 rounded-lg border border-primary/30 flex items-center justify-center space-x-1 transition-colors"
+                          disabled={!canEdit}
+                          title={!canEdit ? disabledReason : undefined}
+                          onClick={() => canEdit && onOpenEdit(e)}
+                          className="flex-1 py-1.5 px-2.5 text-xs font-semibold text-primary bg-primary-soft hover:opacity-90 disabled:opacity-45 disabled:cursor-not-allowed rounded-lg border border-primary/30 flex items-center justify-center space-x-1 transition-colors"
                         >
                           <FileEdit className="w-3.5 h-3.5" />
-                          <span>{isProposalEdit ? "提审修改" : "修改JSON"}</span>
+                          <span>
+                            {!canEdit ? "暂不可编辑" : isProposalEdit ? "提审修改" : "修改JSON"}
+                          </span>
                         </button>
                       );
                     })()}
