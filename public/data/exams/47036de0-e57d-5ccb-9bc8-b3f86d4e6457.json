@@ -7,21 +7,7 @@
     "exam_type": "real",
     "duration_minutes": 75,
     "total_score": 50,
-    "pass_score": 30,
-    "is_published": true,
-    "created_at": "2026-10-02T14:12:25.356941+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 40
-      }
-    ],
-    "passages": [
-      {
-        "count": 5
-      }
-    ]
+    "pass_score": 30
   },
   "passages": [
     {
@@ -32,6 +18,7 @@
       "title": "Section I: Use of English",
       "content": "Many theories concerning the causes of juvenile delinquency focus either on the individual or on society as the major influence. Theories [1] on the individual suggest that children engage in criminal behavior [2] they were not sufficiently penalized for previous misdeeds or that they have learned criminal behavior through [3] with others. Theories focusing on the role of society suggest that children commit crimes in [4] to their failure to rise above their socioeconomic status, [5] as a rejection of middle-class values.\n\nMost theories of juvenile delinquency have focused on children from disadvantaged families, [6] the fact that children from wealthy homes also commit crimes. The latter may commit crimes [7] lack of adequate parental control. All theories, however, are tentative and are [8] to criticism.\n\nChanges in the social structure may indirectly [9] juvenile crime rates. For example, changes in the economy that [10] to fewer job opportunities for youth and rising unemployment [11] make gainful employment increasingly difficult to obtain. The resulting discontent may in [12] lead more youths into criminal behavior.\n\nFamilies have also [13] changes these years. More families consist of one-parent households or two working parents; [14], children are likely to have less supervision at home [15] was common in the traditional family [16]. This lack of parental supervision is thought to be an influence on juvenile crime rates. Other [17] causes of offensive acts include frustration or failure in school, the increased [18] of drugs and alcohol, and the growing [19] of child abuse and child neglect. All these conditions tend to increase the probability of a child committing a criminal act, [20] a direct cause-and-effect relationship has not yet been established.",
       "sort_order": 1,
+      "passage_type": "cloze",
       "type": "cloze",
       "passage_number": 1
     },
@@ -43,6 +30,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "Hunting for a job late last year, lawyer Gant Redmon stumbled across CareerBuilder, a job database on the Internet. He searched it with no success but was attracted by the site's \"personal search agent\". It's an interactive feature that lets visitors key in job criteria such as location, title, and salary, then E-mails them when a matching position is posted in the database. Redmon chose the keywords legal, intellectual property, and Washington, D.C. Three weeks later, he got his first notification of an opening. \"I struck gold,\" says Redmon, who E-mailed his resume to the employer and won a position as in-house counsel for a company.\n\nWith thousands of career-related sites on the Internet, finding promising openings can be time-consuming and inefficient. Search agents reduce the need for repeated visits to the databases. But although a search agent worked for Redmon, career experts see drawbacks. Narrowing your criteria, for example, may work against you: \"Every time you answer a question you eliminate a possibility,\" says one expert.\n\nFor any job search, you should start with a narrow concept—what you think you want to do—then broaden it. \"None of these programs do that,\" says another expert. \"There's no career counseling implicit in all of this.\" Instead, the best strategy is to use the agent as a kind of tip service to keep abreast of jobs in a particular database; when you get E-mail, consider it a reminder to check the database again. \"I would not rely on agents for finding everything that is added to a database that might interest me,\" says the author of a job-searching guide.\n\nSome sites design their agents to tempt job hunters to return. When CareerSite's agent offers each job hunter only three job options through its E-mail service, for example, it includes only three potential jobs—those it considers the best matches. There may be more matches in the database; job hunters will have to visit the site again to find them—and they do. \"On the day after we send our messages, we see a sharp increase in our traffic,\" says Seth Peets, vice president of marketing for CareerSite.\n\nEven those who aren't hunting for jobs may find search agents worthwhile. Some use them to keep a close watch on the demand for their line of work or gather information on compensation to arm themselves when negotiating for a raise. Although happily employed, Redmon maintains his agent at CareerBuilder. \"You always keep your eyes open,\" he says. Working with a personal search agent means having another set of eyes looking out for you.",
       "sort_order": 2,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 1
     },
@@ -54,6 +42,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "Over the past century, all kinds of unfairness and discrimination have been condemned or made illegal. But one insidious form continues to thrive: alphabetism. This, for those as yet unaware of such a disadvantage, refers to discrimination against those whose surnames begin with a letter in the lower half of the alphabet.\n\nIt has long been known that a taxi firm called AAAA cars has a big advantage over Zodiac cars when customers thumb through their phone directories. Less well known is the advantage that Adam Abbott has in life over Zoe Zysman. English names are fairly evenly spread between the halves of the alphabet. Yet a suspiciously large number of top people have surnames beginning with letters between A and G.\n\nThus the American president and vice-president have surnames starting with B and C respectively, and 26 of George Bush's predecessors (including his father) had surnames in the first half of the alphabet against just 16 in the second half. Even more striking, six of the seven heads of government of the G7 rich countries are alphabetically advantaged (Berlusconi, Blair, Bush, Chirac, Chrétien and Koizumi). The world's three top central bankers (Greenspan, Duisenberg and Hayami) are all close to the top of the alphabet, even if one of them really uses Japanese characters. As are the world's five richest men (Gates, Buffett, Allen, Ellison and Albrecht).\n\nCan this merely be coincidence? One theory, dreamt up in all the spare time enjoyed by the alphabetically disadvantaged, is that the rot sets in early. At the start of the first year in infant school, teachers seat pupils alphabetically from the front, to make it easier to remember their names. So short-sighted Zysman junior gets stuck in the back row, and is rarely asked the improving questions posed by those insensitive teachers. At the time the alphabetically disadvantaged may think they have had a lucky escape. Yet the result may be worse qualifications, because they get less individual attention, as well as less confidence in speaking publicly.\n\nThe humiliation continues. At university graduation ceremonies, the ABCs proudly get their awards first; by the time they reach the Zysmans most people are literally having a ZZZ. Shortlists for job interviews, election ballot papers, lists of conference speakers and attendees: all tend to be drawn up alphabetically, and their recipients lose interest as they plough through them.",
       "sort_order": 3,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 2
     },
@@ -65,6 +54,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "When it comes to the slowing economy, Ellen Spero isn't biting her nails just yet—but she isn't polishing as many nails as she'd like to, either. Most of her clients spend $12 to $50 weekly, but last month two longtime customers suddenly stopped showing up. Spero blames the softening economy. \"I'm a good economic indicator,\" she says. \"I provide a service that people wouldn't mind doing without when they're concerned about saving some dollars.\" So Spero is downscaling, shopping at middle-brow Dillard's department store near her suburban Cleveland home, instead of Neiman Marcus. \"I don't know if other clients are going to abandon me, too,\" she says.\n\nEven before Alan Greenspan's admission that America's red-hot economy is cooling, lots of working folks had already seen signs of the slowdown themselves. From car dealerships to Gap outlets, sales have been lagging for months as shoppers temper their spending. For retailers, who last year had to turn away customers for lack of supply of products as varied as faux fur and Playstation 2 consoles, the cautious approach is coming at a crucial time. Already, serious truss manufacturers and other industrial suppliers are beginning to cut back. But don't sound any alarms just yet. Consumers seem only mildly concerned, not panicked, and many say they remain optimistic about America's long-term prospects, even as they do some modest belt-tightening.\n\nConsumers say they're not in despair because, despite the dreadful headlines, their own fortunes still feel pretty good. Home prices are holding steady in most regions. In Manhattan, \"there's a new gold rush happening in the $4 million to $10 million range, predominantly fed by Wall Street bonuses,\" says broker Barbara Corcoran. In San Francisco, prices are still rising even as frenzied overbidding quiets. \"Instead of 20 to 30 offers, now maybe you only get two or three,\" says one local broker. And most folks still feel pretty comfortable about their ability to find and keep a job.\n\nMany folks see silver linings to this slowdown. Potential home buyers would cheer for lower interest rates. Employers wouldn't mind a little fewer bubbles in the job market. Many consumers seem to have been influenced by stock-market swings, which investors now view as a necessary ingredient to a sustained boom. Diners might see an upside, too. Getting a table at Manhattan's hot new Alain Ducasse restaurant used to be impossible. Not anymore. For that, Greenspan & Co. may still be worth toasting.",
       "sort_order": 4,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 3
     },
@@ -76,6 +66,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "Americans today don't place a very high value on intellect. Our heroes are athletes, entertainers, and entrepreneurs, not scholars. Even our schools are where we send our children to get a practical education—not to pursue knowledge for the sake of knowledge. Symptoms of pervasive anti-intellectualism in our schools aren't difficult to find.\n\n\"We have a tradition in America that practical is more important than intellectual,\" says education writer Diane Ravitch. \"Schools could be a counterbalance.\" Ravitch's latest book, Left Back: A Century of Failed School Reforms, traces the roots of anti-intellectualism in our schools, concluding they are anything but a counterbalance to the American distaste for intellectual pursuits.\n\nBut they could and should be. Encouraging kids to reject the life of the mind leaves them vulnerable to exploitation and control. Without the ability to think critically, to defend their ideas and understand the ideas of others, they cannot fully participate in our democracy. Continuing along this path, says writer Earl Shorris, \"We will become a second-rate country. We will have a less civil society.\"\n\n\"Historically, America's schools have tended to reflect other values of American culture,\" says historian and professor Richard Hofstadter in Anti-Intellectualism in American Life, a Pulitzer-Prize winning book on the roots of anti-intellectualism in US politics, religion, and education. From the beginning of our history, says Hofstadter, our democratic and populist urges have driven us to reject anything that smells of elitism. Practicality, common sense, and native intelligence have been considered more noble qualities than anything you could learn from a book.\n\nRalph Waldo Emerson and other Transcendentalist philosophers thought schooling and rigorous book learning put unnatural restraints on children: \"We are shut up in schools and college recitation rooms for 10 or 15 years and come out at last with a bellyful of words and do not know a thing.\" Mark Twain's The Adventures of Huckleberry Finn exemplified American anti-intellectualism. Its hero avoids being civilized—going to school and learning to read—so he can preserve his innate goodness.\n\nIntellect, according to Hofstadter, is different from native intelligence, a quality we reluctantly admire. Intellect is the critical, creative, and contemplative side of the mind. Intelligence seeks to grasp, manipulate, re-order, and adjust, while intellect examines, ponders, wonders, theorizes, criticizes and imagines.\n\nSchool remains a place where intellect is mistrusted. Hofstadter says our country's educational system is in the grip of people who \"joyfully and militantly proclaim their hostility to intellect and their eagerness to identify with children who show the least intellectual promise.\"",
       "sort_order": 5,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 4
     }
@@ -91,26 +82,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "acting",
+          "value": "A",
           "content": "acting"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "relying",
+          "value": "B",
           "content": "relying"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "centering",
+          "value": "C",
           "content": "centering"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "commenting",
+          "value": "D",
           "content": "commenting"
         }
       ],
@@ -120,6 +111,7 @@
       "sort_order": 1,
       "answer": "C",
       "question_number": 1,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -132,26 +124,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "before",
+          "value": "A",
           "content": "before"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "unless",
+          "value": "B",
           "content": "unless"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "until",
+          "value": "C",
           "content": "until"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "because",
+          "value": "D",
           "content": "because"
         }
       ],
@@ -161,6 +153,7 @@
       "sort_order": 2,
       "answer": "D",
       "question_number": 2,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -173,26 +166,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "interaction",
+          "value": "A",
           "content": "interaction"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "assimilation",
+          "value": "B",
           "content": "assimilation"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "cooperation",
+          "value": "C",
           "content": "cooperation"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "consultation",
+          "value": "D",
           "content": "consultation"
         }
       ],
@@ -202,6 +195,7 @@
       "sort_order": 3,
       "answer": "A",
       "question_number": 3,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -214,26 +208,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "in return",
+          "value": "A",
           "content": "in return"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "in reply",
+          "value": "B",
           "content": "in reply"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "in reference",
+          "value": "C",
           "content": "in reference"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "in response",
+          "value": "D",
           "content": "in response"
         }
       ],
@@ -243,6 +237,7 @@
       "sort_order": 4,
       "answer": "D",
       "question_number": 4,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -255,26 +250,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "or",
+          "value": "A",
           "content": "or"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "but rather",
+          "value": "B",
           "content": "but rather"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "but",
+          "value": "C",
           "content": "but"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "or else",
+          "value": "D",
           "content": "or else"
         }
       ],
@@ -284,6 +279,7 @@
       "sort_order": 5,
       "answer": "A",
       "question_number": 5,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -296,26 +292,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "considering",
+          "value": "A",
           "content": "considering"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "ignoring",
+          "value": "B",
           "content": "ignoring"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "highlighting",
+          "value": "C",
           "content": "highlighting"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "discarding",
+          "value": "D",
           "content": "discarding"
         }
       ],
@@ -325,6 +321,7 @@
       "sort_order": 6,
       "answer": "B",
       "question_number": 6,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -337,26 +334,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "on",
+          "value": "A",
           "content": "on"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "in",
+          "value": "B",
           "content": "in"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "for",
+          "value": "C",
           "content": "for"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "with",
+          "value": "D",
           "content": "with"
         }
       ],
@@ -366,6 +363,7 @@
       "sort_order": 7,
       "answer": "C",
       "question_number": 7,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -378,26 +376,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "immune",
+          "value": "A",
           "content": "immune"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "resistant",
+          "value": "B",
           "content": "resistant"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "sensitive",
+          "value": "C",
           "content": "sensitive"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "subject",
+          "value": "D",
           "content": "subject"
         }
       ],
@@ -407,6 +405,7 @@
       "sort_order": 8,
       "answer": "D",
       "question_number": 8,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -419,26 +418,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "affect",
+          "value": "A",
           "content": "affect"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "reduce",
+          "value": "B",
           "content": "reduce"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "check",
+          "value": "C",
           "content": "check"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "reflect",
+          "value": "D",
           "content": "reflect"
         }
       ],
@@ -448,6 +447,7 @@
       "sort_order": 9,
       "answer": "A",
       "question_number": 9,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -460,26 +460,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "point",
+          "value": "A",
           "content": "point"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "lead",
+          "value": "B",
           "content": "lead"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "come",
+          "value": "C",
           "content": "come"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "amount",
+          "value": "D",
           "content": "amount"
         }
       ],
@@ -489,6 +489,7 @@
       "sort_order": 10,
       "answer": "B",
       "question_number": 10,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -501,26 +502,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "in general",
+          "value": "A",
           "content": "in general"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "on average",
+          "value": "B",
           "content": "on average"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "by contrast",
+          "value": "C",
           "content": "by contrast"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "at length",
+          "value": "D",
           "content": "at length"
         }
       ],
@@ -530,6 +531,7 @@
       "sort_order": 11,
       "answer": "A",
       "question_number": 11,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -542,26 +544,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "in case",
+          "value": "A",
           "content": "in case"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "in short",
+          "value": "B",
           "content": "in short"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "in turn",
+          "value": "C",
           "content": "in turn"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "in essence",
+          "value": "D",
           "content": "in essence"
         }
       ],
@@ -571,6 +573,7 @@
       "sort_order": 12,
       "answer": "C",
       "question_number": 12,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -583,26 +586,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "survived",
+          "value": "A",
           "content": "survived"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "noticed",
+          "value": "B",
           "content": "noticed"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "undertaken",
+          "value": "C",
           "content": "undertaken"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "experienced",
+          "value": "D",
           "content": "experienced"
         }
       ],
@@ -612,6 +615,7 @@
       "sort_order": 13,
       "answer": "D",
       "question_number": 13,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -624,26 +628,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "contrarily",
+          "value": "A",
           "content": "contrarily"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "consequently",
+          "value": "B",
           "content": "consequently"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "similarly",
+          "value": "C",
           "content": "similarly"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "simultaneously",
+          "value": "D",
           "content": "simultaneously"
         }
       ],
@@ -653,6 +657,7 @@
       "sort_order": 14,
       "answer": "B",
       "question_number": 14,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -665,26 +670,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "than",
+          "value": "A",
           "content": "than"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "that",
+          "value": "B",
           "content": "that"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "which",
+          "value": "C",
           "content": "which"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "as",
+          "value": "D",
           "content": "as"
         }
       ],
@@ -694,6 +699,7 @@
       "sort_order": 15,
       "answer": "A",
       "question_number": 15,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -706,26 +712,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "system",
+          "value": "A",
           "content": "system"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "structure",
+          "value": "B",
           "content": "structure"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "concept",
+          "value": "C",
           "content": "concept"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "heritage",
+          "value": "D",
           "content": "heritage"
         }
       ],
@@ -735,6 +741,7 @@
       "sort_order": 16,
       "answer": "B",
       "question_number": 16,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -747,26 +754,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "assessable",
+          "value": "A",
           "content": "assessable"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "identifiable",
+          "value": "B",
           "content": "identifiable"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "negligible",
+          "value": "C",
           "content": "negligible"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "incredible",
+          "value": "D",
           "content": "incredible"
         }
       ],
@@ -776,6 +783,7 @@
       "sort_order": 17,
       "answer": "B",
       "question_number": 17,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -788,26 +796,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "expense",
+          "value": "A",
           "content": "expense"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "restriction",
+          "value": "B",
           "content": "restriction"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "allocation",
+          "value": "C",
           "content": "allocation"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "availability",
+          "value": "D",
           "content": "availability"
         }
       ],
@@ -817,6 +825,7 @@
       "sort_order": 18,
       "answer": "D",
       "question_number": 18,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -829,26 +838,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "incidence",
+          "value": "A",
           "content": "incidence"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "awareness",
+          "value": "B",
           "content": "awareness"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "exposure",
+          "value": "C",
           "content": "exposure"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "popularity",
+          "value": "D",
           "content": "popularity"
         }
       ],
@@ -858,6 +867,7 @@
       "sort_order": 19,
       "answer": "A",
       "question_number": 19,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -870,26 +880,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "provided",
+          "value": "A",
           "content": "provided"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "since",
+          "value": "B",
           "content": "since"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "although",
+          "value": "C",
           "content": "although"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "supposing",
+          "value": "D",
           "content": "supposing"
         }
       ],
@@ -899,6 +909,7 @@
       "sort_order": 20,
       "answer": "C",
       "question_number": 20,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -911,26 +922,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "By searching openings in a job database.",
+          "value": "A",
           "content": "By searching openings in a job database."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "By posting a matching position in a database.",
+          "value": "B",
           "content": "By posting a matching position in a database."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "By using a special service of a database.",
+          "value": "C",
           "content": "By using a special service of a database."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "By E-mailing his resume to a database.",
+          "value": "D",
           "content": "By E-mailing his resume to a database."
         }
       ],
@@ -940,6 +951,7 @@
       "sort_order": 21,
       "answer": "C",
       "question_number": 21,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -952,26 +964,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Lack of counseling.",
+          "value": "A",
           "content": "Lack of counseling."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Limited number of visits.",
+          "value": "B",
           "content": "Limited number of visits."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Lower efficiency.",
+          "value": "C",
           "content": "Lower efficiency."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Fewer successful matches.",
+          "value": "D",
           "content": "Fewer successful matches."
         }
       ],
@@ -981,6 +993,7 @@
       "sort_order": 22,
       "answer": "A",
       "question_number": 22,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -993,26 +1006,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "advisory.",
+          "value": "A",
           "content": "advisory."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "compensation.",
+          "value": "B",
           "content": "compensation."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "interaction.",
+          "value": "C",
           "content": "interaction."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "reminder.",
+          "value": "D",
           "content": "reminder."
         }
       ],
@@ -1022,6 +1035,7 @@
       "sort_order": 23,
       "answer": "D",
       "question_number": 23,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1034,26 +1048,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "To focus on better job matches.",
+          "value": "A",
           "content": "To focus on better job matches."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "To attract more returning visits.",
+          "value": "B",
           "content": "To attract more returning visits."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "To reserve space for more messages.",
+          "value": "C",
           "content": "To reserve space for more messages."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "To increase the rate of success.",
+          "value": "D",
           "content": "To increase the rate of success."
         }
       ],
@@ -1063,6 +1077,7 @@
       "sort_order": 24,
       "answer": "B",
       "question_number": 24,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1075,26 +1090,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Personal search agents are indispensable to job-hunters.",
+          "value": "A",
           "content": "Personal search agents are indispensable to job-hunters."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Some sites keep E-mailing job seekers to trace their demands.",
+          "value": "B",
           "content": "Some sites keep E-mailing job seekers to trace their demands."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Personal search agents are also helpful to those already employed.",
+          "value": "C",
           "content": "Personal search agents are also helpful to those already employed."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Some agents stop sending information to people once they are employed.",
+          "value": "D",
           "content": "Some agents stop sending information to people once they are employed."
         }
       ],
@@ -1104,6 +1119,7 @@
       "sort_order": 25,
       "answer": "C",
       "question_number": 25,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1116,26 +1132,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "A kind of overlooked inequality.",
+          "value": "A",
           "content": "A kind of overlooked inequality."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "A type of conspicuous bias.",
+          "value": "B",
           "content": "A type of conspicuous bias."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "A type of personal prejudice.",
+          "value": "C",
           "content": "A type of personal prejudice."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "A kind of brand discrimination.",
+          "value": "D",
           "content": "A kind of brand discrimination."
         }
       ],
@@ -1145,6 +1161,7 @@
       "sort_order": 26,
       "answer": "A",
       "question_number": 26,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1157,26 +1174,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "In both East and West, names are essential to success.",
+          "value": "A",
           "content": "In both East and West, names are essential to success."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "The alphabet is to blame for the failure of Zoe Zysman.",
+          "value": "B",
           "content": "The alphabet is to blame for the failure of Zoe Zysman."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Customers often pay a lot of attention to companies' names.",
+          "value": "C",
           "content": "Customers often pay a lot of attention to companies' names."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Some form of discrimination is too subtle to recognize.",
+          "value": "D",
           "content": "Some form of discrimination is too subtle to recognize."
         }
       ],
@@ -1186,6 +1203,7 @@
       "sort_order": 27,
       "answer": "D",
       "question_number": 27,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1198,26 +1216,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "questions are often put to the more intelligent students.",
+          "value": "A",
           "content": "questions are often put to the more intelligent students."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "alphabetically disadvantaged students often escape from class.",
+          "value": "B",
           "content": "alphabetically disadvantaged students often escape from class."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "teachers should pay attention to all of their students.",
+          "value": "C",
           "content": "teachers should pay attention to all of their students."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "students should be seated according to their eyesight.",
+          "value": "D",
           "content": "students should be seated according to their eyesight."
         }
       ],
@@ -1227,6 +1245,7 @@
       "sort_order": 28,
       "answer": "C",
       "question_number": 28,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1239,26 +1258,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "They are getting impatient.",
+          "value": "A",
           "content": "They are getting impatient."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "They are noisily dozing off.",
+          "value": "B",
           "content": "They are noisily dozing off."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "They are feeling humiliated.",
+          "value": "C",
           "content": "They are feeling humiliated."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "They are busy with word puzzles.",
+          "value": "D",
           "content": "They are busy with word puzzles."
         }
       ],
@@ -1268,6 +1287,7 @@
       "sort_order": 29,
       "answer": "B",
       "question_number": 29,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1280,26 +1300,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "People with surnames beginning with N to Z are often ill-treated.",
+          "value": "A",
           "content": "People with surnames beginning with N to Z are often ill-treated."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "VIPs in the Western world gain a great deal from alphabetism.",
+          "value": "B",
           "content": "VIPs in the Western world gain a great deal from alphabetism."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "The campaign to eliminate alphabetism still has a long way to go.",
+          "value": "C",
           "content": "The campaign to eliminate alphabetism still has a long way to go."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Putting things alphabetically may lead to unintentional bias.",
+          "value": "D",
           "content": "Putting things alphabetically may lead to unintentional bias."
         }
       ],
@@ -1309,6 +1329,7 @@
       "sort_order": 30,
       "answer": "D",
       "question_number": 30,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1321,26 +1342,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Spero can hardly maintain her business.",
+          "value": "A",
           "content": "Spero can hardly maintain her business."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Spero is too much engaged in her work.",
+          "value": "B",
           "content": "Spero is too much engaged in her work."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Spero has grown out of her bad habit.",
+          "value": "C",
           "content": "Spero has grown out of her bad habit."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Spero is not in a desperate situation.",
+          "value": "D",
           "content": "Spero is not in a desperate situation."
         }
       ],
@@ -1350,6 +1371,7 @@
       "sort_order": 31,
       "answer": "D",
       "question_number": 31,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1362,26 +1384,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Optimistic.",
+          "value": "A",
           "content": "Optimistic."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Confused.",
+          "value": "B",
           "content": "Confused."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Carefree.",
+          "value": "C",
           "content": "Carefree."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Panicked.",
+          "value": "D",
           "content": "Panicked."
         }
       ],
@@ -1391,6 +1413,7 @@
       "sort_order": 32,
       "answer": "A",
       "question_number": 32,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1403,26 +1426,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "gold market.",
+          "value": "A",
           "content": "gold market."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "real estate.",
+          "value": "B",
           "content": "real estate."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "stock exchange.",
+          "value": "C",
           "content": "stock exchange."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "venture investment.",
+          "value": "D",
           "content": "venture investment."
         }
       ],
@@ -1432,6 +1455,7 @@
       "sort_order": 33,
       "answer": "B",
       "question_number": 33,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1444,26 +1468,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "They would benefit in certain ways.",
+          "value": "A",
           "content": "They would benefit in certain ways."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "The stock market shows signs of recovery.",
+          "value": "B",
           "content": "The stock market shows signs of recovery."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Such a slowdown usually precedes a boom.",
+          "value": "C",
           "content": "Such a slowdown usually precedes a boom."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The purchasing power would be enhanced.",
+          "value": "D",
           "content": "The purchasing power would be enhanced."
         }
       ],
@@ -1473,6 +1497,7 @@
       "sort_order": 34,
       "answer": "A",
       "question_number": 34,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1485,26 +1510,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "A new boom, on the horizon.",
+          "value": "A",
           "content": "A new boom, on the horizon."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Tighten the belt, the single remedy.",
+          "value": "B",
           "content": "Tighten the belt, the single remedy."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Caution all right, panic not.",
+          "value": "C",
           "content": "Caution all right, panic not."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The more ventures, the more chances.",
+          "value": "D",
           "content": "The more ventures, the more chances."
         }
       ],
@@ -1514,6 +1539,7 @@
       "sort_order": 35,
       "answer": "C",
       "question_number": 35,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1526,26 +1552,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The habit of thinking independently.",
+          "value": "A",
           "content": "The habit of thinking independently."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Profound knowledge of the world.",
+          "value": "B",
           "content": "Profound knowledge of the world."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Practical abilities for future career.",
+          "value": "C",
           "content": "Practical abilities for future career."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The confidence in intellectual pursuits.",
+          "value": "D",
           "content": "The confidence in intellectual pursuits."
         }
       ],
@@ -1555,6 +1581,7 @@
       "sort_order": 36,
       "answer": "C",
       "question_number": 36,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1567,26 +1594,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "undervaluing intellect.",
+          "value": "A",
           "content": "undervaluing intellect."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "favoring intellectualism.",
+          "value": "B",
           "content": "favoring intellectualism."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "supporting school reform.",
+          "value": "C",
           "content": "supporting school reform."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "suppressing native intelligence.",
+          "value": "D",
           "content": "suppressing native intelligence."
         }
       ],
@@ -1596,6 +1623,7 @@
       "sort_order": 37,
       "answer": "A",
       "question_number": 37,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1608,26 +1636,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "identical.",
+          "value": "A",
           "content": "identical."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "similar.",
+          "value": "B",
           "content": "similar."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "complementary.",
+          "value": "C",
           "content": "complementary."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "opposite.",
+          "value": "D",
           "content": "opposite."
         }
       ],
@@ -1637,6 +1665,7 @@
       "sort_order": 38,
       "answer": "D",
       "question_number": 38,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1649,26 +1678,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "a pioneer of education reform.",
+          "value": "A",
           "content": "a pioneer of education reform."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "an opponent of intellectualism.",
+          "value": "B",
           "content": "an opponent of intellectualism."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "a scholar in favor of intellect.",
+          "value": "C",
           "content": "a scholar in favor of intellect."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "an advocate of regular schooling.",
+          "value": "D",
           "content": "an advocate of regular schooling."
         }
       ],
@@ -1678,6 +1707,7 @@
       "sort_order": 39,
       "answer": "B",
       "question_number": 39,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1690,26 +1720,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "It is second to intelligence.",
+          "value": "A",
           "content": "It is second to intelligence."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It evolves from common sense.",
+          "value": "B",
           "content": "It evolves from common sense."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "It is to be pursued.",
+          "value": "C",
           "content": "It is to be pursued."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "It underlies power.",
+          "value": "D",
           "content": "It underlies power."
         }
       ],
@@ -1719,8 +1749,8 @@
       "sort_order": 40,
       "answer": "C",
       "question_number": 40,
+      "question_type": "multiple_choice",
       "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:36.117Z"
+  ]
 }

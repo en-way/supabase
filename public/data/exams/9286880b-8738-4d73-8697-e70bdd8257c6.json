@@ -6,22 +6,8 @@
     "year": 2024,
     "exam_type": "real",
     "duration_minutes": 75,
-    "total_score": 60.0,
-    "pass_score": 36.0,
-    "is_published": true,
-    "created_at": "2026-09-19T16:09:01.089647+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "total_score": 60,
+    "pass_score": 36
   },
   "passages": [
     {
@@ -44,7 +30,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "In her new book Cogs and Monsters: What Economics Is, and What It Should Be, Diane Coyle, an economist at Cambridge University, argues that the digital economy requires new ways of thinking about progress. “Whatever we mean by the economy growing, by things getting better, the gains will have to be more evenly shared than in the recent past,” she writes. “An economy of tech millionaires or billionaires and gig workers, with middle-income jobs undercut by automation, will not be politically sustainable.”\n\nImproving living standards and increasing prosperity for more people will require greater use of digital technologies to boost productivity in various sectors, including health care and construction, says Coyle. But people can’t be expected to embrace the changes if they’re not seeing the benefits—if they’re just seeing good jobs being destroyed.\n\nIn a recent interview, Coyle said she fears that tech’s inequality problem could be a roadblock to deploying AI. “We’re talking about disruption,” she says. “These are transformative technologies that change the ways we spend our time every day, that change business models that succeed.” To make such “tremendous changes,” she adds, you need social buy-in.\n\nInstead, says Coyle, resentment is simmering among many as the benefits are perceived to go to elites in a handful of prosperous cities.\n\nAccording to the Brookings Institution, a short list of eight American cities that included San Francisco, San Jose, Boston, and Seattle had roughly 38% of all tech jobs by 2019. New AI technologies are particularly concentrated: Brookings’s Mark Muro and Sifan Liu estimate that just 15 cities account for two-thirds of the AI assets and capabilities in the United States.\n\nThe dominance of a few cities in the invention and commercialization of AI means that geographical disparities in wealth will continue to soar. Not only will this foster political and social unrest, but it could, as Coyle suggests, hold back the sorts of AI technologies needed for regional economies to grow.\n\nPart of the solution could lie in somehow loosening the stranglehold that Big Tech has on defining the AI agenda. That will likely take increased federal funding for research independent of the tech giants.\n\nA more immediate response is to broaden our digital imaginations to conceive of AI technologies that don’t simply replace jobs but expand opportunities in the sectors that different parts of the country care most about, like health care, education, and manufacturing.",
       "sort_order": 2,
-      "passage_type": null,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 1
     },
@@ -56,7 +42,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "The UK is facing a future construction crisis because of a failure to plant trees to produce wood, Confor has warned. The forestry and wood trade body has called for urgent action to reduce the country’s reliance on timber imports and provide a stable supply of wood for future generations. Currently only 20 per cent of the UK’s wood requirement is home-grown while it remains the second-largest net importer of timber in the world.\n\nComing at a time of fresh incentives from the UK government for landowners to grow more trees, the trade body says these don’t go far enough and fail to promote the benefits of planting them to boost timber supplies. “Not only are we facing a carbon crisis now, but we will also be facing a future construction crisis because of a failure to plant trees to produce wood,” said Stuart Goodall, chief executive of Confor. “For decades we have not taken responsibility for investing in our domestic wood supply, leaving us exposed to fluctuating prices and fighting for future supplies of wood as global demand rises and our own supplies fall.”\n\nThe UK has ideal conditions for growing wood to build low-carbon homes and is a global leader in certifying that its forests are sustainably managed, Confor says. While around three quarters of Scottish homes are built from Scottish timber, the use of home-grown wood in England is only around 25 per cent. The causes of the UK’s current position are complex and range from outdated perceptions of productive forestry to the decimation of trees by grey squirrels. It also encompasses significant hesitation on behalf of farmers and other landowners to invest in longer-term planting projects.\n\nWhile productive tree planting can deliver real financial benefits to rural economies and contribute to the UK’s net-zero strategy, the focus of government support continues to be on food production and the rewilding and planting of native woodland solely for biodiversity. Goodall added: “While food production and biodiversity health are clearly of critical importance, we need our land to also provide secure supplies of wood for construction, manufacturing and contribute to net zero.”\n\n“While the UK government has stated its ambition for more tree planting, there has been little action on the ground. Confor is now calling for much greater impetus behind those aspirations to ensure we have enough wood to meet increasing demand.”",
       "sort_order": 3,
-      "passage_type": null,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 2
     },
@@ -68,7 +54,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "One of the biggest challenges in keeping unsafe aging drivers off the road is convincing them that it’s time to turn over the keys. “It’s a complete life-changer” when someone stops—or is forced to stop—driving, said former risk manager Anne M. Menke.\n\n“The American Medical Association advises physicians that ‘in situations where clear evidence of substantial driving impairment implies a strong threat to patient and public safety, and where the physician’s advice to discontinue driving privileges is ignored, it is desirable and ethical to notify the Department of Motor Vehicles,’” Menke wrote. “Some states require physicians to report, others allow but do not mandate reports, while a few consider a report a breach of confidentiality. There could be liability and penalties if a physician does not act in accordance with state laws on reporting and confidentiality,” she counseled.\n\nPart of the problem in keeping older drivers safe is that the difficulties are addressed piecemeal by different professions with different focuses, including gerontologists, highway administration officials, automotive engineers and others, said gerontologist Elizabeth Dugan. “There’s not a National Institute of Older Driver Studies,” she said. “We need better evidence on what makes drivers unsafe” and what can help, said Dugan.\n\nOne thing that does seem to work is requiring drivers to report in person for license renewal. Mandatory in-person renewal was associated with a 31 percent reduction in fatal crashes involving drivers 85 or older, according to one study. Passing vision tests also produced a similar decline in fatal crashes for those drivers, although there appeared to be no benefit from combining the two.\n\nMany older drivers don’t see eye doctors or can’t afford to. Primary care providers have their hands full and may not be able to follow through with patients who have trouble driving because they can’t turn their heads or remember where they are going—or have gotten shorter and haven’t changed their seat settings sufficiently to reach car pedals easily.\n\nAs long as there are other cars on the roads, self-driving cars won’t solve the problems of crashes, said Dugan. Avoiding dangers posed by all those human drivers would require too many algorithms, she said. But we need to do more to improve safety, said Dugan. “If we’re going to have 100-year lives, we need cars that a 90-year-old can drive comfortably.”",
       "sort_order": 4,
-      "passage_type": null,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 3
     },
@@ -80,7 +66,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "If you look at the apps on your phone, chances are you have at least one related to your health—and probably several. Whether it is a mental health app, a fitness tracker, a connected health device or something else, many of us are taking advantage of this technology to keep better track of our health in some shape or form. Recent research from the Organization for the Review of Care and Health Applications found that 350,000 health apps were available on the market, 90,000 of which launched in 2020 alone.\n\nWhile these apps have a great deal to offer, it is not always clear how the personal information we input is collected, safeguarded and shared online. Existing health privacy law, such as the Health Insurance Portability and Accountability Act, is primarily focused on the way hospitals, doctors’ offices, clinics and insurance companies store health records online. The health information these apps and health data tracking wearables are collecting typically does not receive the same legal protections.\n\nWithout additional protections in place, companies may share (and potentially monetize) personal health information in a way consumers may not have authorized or anticipated. In 2021, Flo Health faced a Federal Trade Commission (FTC) investigation. The FTC alleged in a complaint that “despite express privacy claims, the company took control of users’ sensitive fertility data and shared it with third parties.” Flo Health and the FTC settled the matter with a Consent Order requiring the company to get app users’ express affirmative consent before sharing their health information as well as to instruct the third parties to delete the data they had obtained.\n\nSection 5 of the FTC Act empowers the FTC to initiate enforcement action against unfair or deceptive acts, meaning the FTC can only act after the fact if a company’s privacy practices are misleading or cause unjustified consumer harm. While the FTC is doing what it can to ensure apps are keeping their promises to consumers around the handling of their sensitive health information, the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is.\n\nAs to the prospects for federal legislation, commentators suggest that comprehensive federal privacy legislation seems unlikely in the short term. States have begun implementing their own solutions to shore up protections for consumer-generated health data. California has been at the forefront of state privacy efforts with the California Consumer Privacy Act of 2018. Virginia, Colorado and Utah have also recently passed state consumer data privacy legislation.",
       "sort_order": 5,
-      "passage_type": null,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 4
     },
@@ -92,7 +78,7 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "How Colleges Weigh Applicants’ Extracurricular Activities\n\nHigh school students eager to stand out in the college application process often participate in a litany of extracurricular activities hoping to bolster their chances of admission to a selective undergraduate institution.\n\nHowever, college admissions experts say that the quality of a college hopeful’s extracurricular activities matters more than the number of activities he or she participates in.\n\nSue Rexford, the director of college guidance at the Charles E. Smith Jewish Day School, says it is not necessary for a student filling out the Common Application to list 10 activities in the application.\n\n“No college will expect that a student has a huge laundry list of extracurriculars that they have been passionately involved in each for an extended period of time,” Rexford wrote in an email.\n\nExperts say it is tougher to distinguish oneself in a school-affiliated extracurricular activity that is common among high school students than it is to stand out while doing an uncommon activity.\n\n“The competition to stand out and make an impact is going to be much stiffer, and so if they’re going to do a popular activity, I’d say, be the best at it,” says Sara Harberson, a college admissions consultant.\n\nHigh school students who have an impressive personal project they are working on independently often impress colleges, experts say.\n\n“For example, a student with an interest in entrepreneurship could demonstrate skill and potential by starting a profitable small business,” Olivia Valdes, the founder of Zen Admissions consulting firm, wrote in an email.\n\nJoseph Adegboyega-Edun, a Maryland high school guidance counselor, says unconventional extracurricular activities can help students impress college admissions offices, assuming they demonstrated serious commitment. “Again, since one of the big questions high school seniors must consider is ‘What makes you unique?,’ having an uncommon extracurricular activity vs. a conventional one is an advantage,” he wrote in an email.\n\nExperts say demonstrating talent in at least one extracurricular activity can help in the college admissions process, especially at top-tier undergraduate institutions.\n\n“Distinguishing yourself in one focused type of extracurricular activity can be a positive in the admissions process, especially for highly selective institutions, where having top grades and test scores is not enough,” Katie Kelley, admissions counselor at IvyWise admissions consultancy, wrote in an email. “Students need to have that quality or hook that will appeal to admissions officers and allow them to visualize how the student might come and enrich their campus community.”\n\nExtracurricular activities related to the college major declared on a college application are beneficial, experts suggest. “If you already know your major, having an extracurricular that fits into that major can be a big plus,” says Mayghin Levine, the manager of educational opportunities with The Cabbage Patch Settlement House, a Louisville, Kentucky, nonprofit community center.\n\nHigh school students who have had a strong positive influence on their community through an extracurricular activity may impress a college and win a scholarship, says Erica Gwyn, a former math and science magnet program assistant at a public high school who is now executive director of the Kaleidoscope Careers Academy in Atlanta, a nonprofit organization.",
       "sort_order": 6,
-      "passage_type": null,
+      "passage_type": "reading_part_b",
       "type": "reading_part_b",
       "passage_number": 5
     }
@@ -108,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "because",
+          "value": "A",
           "content": "because"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "unless",
+          "value": "B",
           "content": "unless"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "whereas",
+          "value": "C",
           "content": "whereas"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "until",
+          "value": "D",
           "content": "until"
         }
       ],
@@ -137,6 +123,7 @@
       "sort_order": 1,
       "answer": "C",
       "question_number": 1,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -149,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "contrast",
+          "value": "A",
           "content": "contrast"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "balance",
+          "value": "B",
           "content": "balance"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "link",
+          "value": "C",
           "content": "link"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "gap",
+          "value": "D",
           "content": "gap"
         }
       ],
@@ -178,6 +165,7 @@
       "sort_order": 2,
       "answer": "B",
       "question_number": 2,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -190,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "seeing",
+          "value": "A",
           "content": "seeing"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "pleasing",
+          "value": "B",
           "content": "pleasing"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "judging",
+          "value": "C",
           "content": "judging"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "teaching",
+          "value": "D",
           "content": "teaching"
         }
       ],
@@ -219,6 +207,7 @@
       "sort_order": 3,
       "answer": "A",
       "question_number": 3,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -231,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "misguided",
+          "value": "A",
           "content": "misguided"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "surprised",
+          "value": "B",
           "content": "surprised"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "spoiled",
+          "value": "C",
           "content": "spoiled"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "disconnected",
+          "value": "D",
           "content": "disconnected"
         }
       ],
@@ -260,6 +249,7 @@
       "sort_order": 4,
       "answer": "D",
       "question_number": 4,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -272,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "contribute to",
+          "value": "A",
           "content": "contribute to"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "rely on",
+          "value": "B",
           "content": "rely on"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "interfere with",
+          "value": "C",
           "content": "interfere with"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "go against",
+          "value": "D",
           "content": "go against"
         }
       ],
@@ -301,6 +291,7 @@
       "sort_order": 5,
       "answer": "A",
       "question_number": 5,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -313,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "in fact",
+          "value": "A",
           "content": "in fact"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "of course",
+          "value": "B",
           "content": "of course"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "for example",
+          "value": "C",
           "content": "for example"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "on average",
+          "value": "D",
           "content": "on average"
         }
       ],
@@ -342,6 +333,7 @@
       "sort_order": 6,
       "answer": "C",
       "question_number": 6,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -354,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "cutting back",
+          "value": "A",
           "content": "cutting back"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "missing out",
+          "value": "B",
           "content": "missing out"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "breaking in",
+          "value": "C",
           "content": "breaking in"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "looking down",
+          "value": "D",
           "content": "looking down"
         }
       ],
@@ -383,6 +375,7 @@
       "sort_order": 7,
       "answer": "B",
       "question_number": 7,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -395,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "shorten",
+          "value": "A",
           "content": "shorten"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "trigger",
+          "value": "B",
           "content": "trigger"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "follow",
+          "value": "C",
           "content": "follow"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "interrupt",
+          "value": "D",
           "content": "interrupt"
         }
       ],
@@ -424,6 +417,7 @@
       "sort_order": 8,
       "answer": "B",
       "question_number": 8,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -436,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "assess",
+          "value": "A",
           "content": "assess"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "interpret",
+          "value": "B",
           "content": "interpret"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "provide",
+          "value": "C",
           "content": "provide"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "regain",
+          "value": "D",
           "content": "regain"
         }
       ],
@@ -465,6 +459,7 @@
       "sort_order": 9,
       "answer": "D",
       "question_number": 9,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -477,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "at first",
+          "value": "A",
           "content": "at first"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "in turn",
+          "value": "B",
           "content": "in turn"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "on time",
+          "value": "C",
           "content": "on time"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "by chance",
+          "value": "D",
           "content": "by chance"
         }
       ],
@@ -506,6 +501,7 @@
       "sort_order": 10,
       "answer": "A",
       "question_number": 10,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -518,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "far-sighted",
+          "value": "A",
           "content": "far-sighted"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "strong-willed",
+          "value": "B",
           "content": "strong-willed"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "kind-hearted",
+          "value": "C",
           "content": "kind-hearted"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "like-minded",
+          "value": "D",
           "content": "like-minded"
         }
       ],
@@ -547,6 +543,7 @@
       "sort_order": 11,
       "answer": "D",
       "question_number": 11,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -559,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "try",
+          "value": "A",
           "content": "try"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "promote",
+          "value": "B",
           "content": "promote"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "watch",
+          "value": "C",
           "content": "watch"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "describe",
+          "value": "D",
           "content": "describe"
         }
       ],
@@ -588,6 +585,7 @@
       "sort_order": 12,
       "answer": "A",
       "question_number": 12,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -600,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "test",
+          "value": "A",
           "content": "test"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "share",
+          "value": "B",
           "content": "share"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "accept",
+          "value": "C",
           "content": "accept"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "revise",
+          "value": "D",
           "content": "revise"
         }
       ],
@@ -629,6 +627,7 @@
       "sort_order": 13,
       "answer": "B",
       "question_number": 13,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -641,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "already",
+          "value": "A",
           "content": "already"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "thus",
+          "value": "B",
           "content": "thus"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "also",
+          "value": "C",
           "content": "also"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "only",
+          "value": "D",
           "content": "only"
         }
       ],
@@ -670,6 +669,7 @@
       "sort_order": 14,
       "answer": "C",
       "question_number": 14,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -682,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "list",
+          "value": "A",
           "content": "list"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "order",
+          "value": "B",
           "content": "order"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "space",
+          "value": "C",
           "content": "space"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "boundary",
+          "value": "D",
           "content": "boundary"
         }
       ],
@@ -711,6 +711,7 @@
       "sort_order": 15,
       "answer": "C",
       "question_number": 15,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -723,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "fatigue",
+          "value": "A",
           "content": "fatigue"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "criticism",
+          "value": "B",
           "content": "criticism"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "injustice",
+          "value": "C",
           "content": "injustice"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "dilemma",
+          "value": "D",
           "content": "dilemma"
         }
       ],
@@ -752,6 +753,7 @@
       "sort_order": 16,
       "answer": "A",
       "question_number": 16,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -764,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "sources",
+          "value": "A",
           "content": "sources"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "standards",
+          "value": "B",
           "content": "standards"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "signs",
+          "value": "C",
           "content": "signs"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "scores",
+          "value": "D",
           "content": "scores"
         }
       ],
@@ -793,6 +795,7 @@
       "sort_order": 17,
       "answer": "C",
       "question_number": 17,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -805,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "take over",
+          "value": "A",
           "content": "take over"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "wipe off",
+          "value": "B",
           "content": "wipe off"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "add up",
+          "value": "C",
           "content": "add up"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "mark out",
+          "value": "D",
           "content": "mark out"
         }
       ],
@@ -834,6 +837,7 @@
       "sort_order": 18,
       "answer": "D",
       "question_number": 18,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -846,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "ungrateful",
+          "value": "A",
           "content": "ungrateful"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "unavailable",
+          "value": "B",
           "content": "unavailable"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "responsible",
+          "value": "C",
           "content": "responsible"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "regretful",
+          "value": "D",
           "content": "regretful"
         }
       ],
@@ -875,6 +879,7 @@
       "sort_order": 19,
       "answer": "B",
       "question_number": 19,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -887,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "react",
+          "value": "A",
           "content": "react"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "repeat",
+          "value": "B",
           "content": "repeat"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "return",
+          "value": "C",
           "content": "return"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "rest",
+          "value": "D",
           "content": "rest"
         }
       ],
@@ -916,6 +921,7 @@
       "sort_order": 20,
       "answer": "D",
       "question_number": 20,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -928,36 +934,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "give rise to innovations.",
+          "value": "A",
           "content": "give rise to innovations."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "diversify career choices.",
+          "value": "B",
           "content": "diversify career choices."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "benefit people equally.",
+          "value": "C",
           "content": "benefit people equally."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "be promoted forcefully.",
+          "value": "D",
           "content": "be promoted forcefully."
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］细节事实题（著作主旨与分配正义定位）。\n［精准定位］根据题干关键词 Coyle argues in her new book 与 economic growth 定位至第一段。作者援引剑桥经济学家 Diane Coyle 的新书观点指出：若想避免政治秩序分崩离析，经济增长的成果必须比近年来更公平地分享给大众（the gains will have to be more evenly shared than in the recent past）。选项［C］benefit people equally 精准同义改写 more evenly shared，故正确。\n［错项排除］［A］催生创新、［B］使职业选择多元化及［D］强力推动经济增速均将“成果分配更加均衡”的政治经济警告偷换为创新手段或单纯总量扩张，偏离首段关切。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 21,
       "answer": "C",
       "question_number": 21,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ac02e0dc-a4bc-4152-a0ff-7a20caf65d51",
@@ -969,36 +976,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "bring about instant prosperity.",
+          "value": "A",
           "content": "bring about instant prosperity."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "reduce people’s workload.",
+          "value": "B",
           "content": "reduce people’s workload."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "raise overall work efficiency.",
+          "value": "C",
           "content": "raise overall work efficiency."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "enhance cross-sector cooperation.",
+          "value": "D",
           "content": "enhance cross-sector cooperation."
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］细节理解题（Paragraph 2 措施定位）。\n［精准定位］根据题干关键词 Paragraph 2 与 digital technologies 定位至第二段。首句指出：Coyle 认为提升大众生活水平与富足度需要更广泛地运用数字技术，以提高各经济领域的生产效率（to boost productivity in various sectors），从而遏制不平等扩大。选项［C］raise overall work efficiency 是对 boost productivity in various sectors 的标准同义转述，故正确。\n［错项排除］［A］带来瞬间繁荣过度夸大（原文用 improving 并强调需长期配套变革）；［B］减轻工作量将“提高生产率”误读为让人少干活；［D］加强跨行业协作在第二段未有论述。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 22,
       "answer": "C",
       "question_number": 22,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "abcc3be5-af70-488a-bd36-85bc95f974d6",
@@ -1010,36 +1018,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "They may affect work-life balance.",
+          "value": "A",
           "content": "They may affect work-life balance."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "They may be impractical to deploy.",
+          "value": "B",
           "content": "They may be impractical to deploy."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "They may incur huge expenditure.",
+          "value": "C",
           "content": "They may incur huge expenditure."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "They may be unwelcome to the public.",
+          "value": "D",
           "content": "They may be unwelcome to the public."
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］人物态度与担忧定位题。\n［精准定位］根据题干询问 Coyle 对变革性技术的担忧，定位至第三、四段。第三段指出若想让人们接受颠覆性变化，社会认同（social buy-in）至关重要；第四段紧接转折指出许多人心头怨气正在暗涌（resentment is simmering among many），并进一步补充人们担忧好工作被摧毁、自己反而受害。这些均说明她担心变革性技术得不到公众欢迎甚至遭遇抵制，故［D］They may be unwelcome to the public 正确。\n［错项排除］［A］影响工作生活平衡与［C］产生巨额财政开支在两段均未涉及；［B］部署不切实际偷换了民众情感排斥与技术落地可行性的概念。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 23,
       "answer": "D",
       "question_number": 23,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "be966a0a-864b-476d-bbcb-e7bc14ab5be6",
@@ -1051,36 +1060,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the uneven distribution of AI technologies in the US.",
+          "value": "A",
           "content": "the uneven distribution of AI technologies in the US."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the disappointing prospect of tech jobs in the US.",
+          "value": "B",
           "content": "the disappointing prospect of tech jobs in the US."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the fast progress of US regional economies.",
+          "value": "C",
           "content": "the fast progress of US regional economies."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the increasing significance of US AI assets.",
+          "value": "D",
           "content": "the increasing significance of US AI assets."
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］例证目的题（例证结构前后关联定位）。\n［精准定位］根据题干关键词 Several American cities 定位至第五、六段。第五段列举旧金山、圣何塞、波士顿和西雅图等 8 座城市吸纳了全美约 38% 的科技岗位，而仅 15 座城市就占据了全美三分之二的人工智能资产与能力（two-thirds of the AI assets and capabilities in the United States）；第六段首句立即点破该例证的核心论证意图：少数城市的垄断主导地位意味着财富的地域失衡（geographical disparities in wealth）将继续加剧。可见举例意在凸显 AI 技术在美国地理分布上的高度不均，故［A］the uneven distribution of AI technologies in the US 正确。\n［错项排除］［B］对美国科技就业前景感到失望与文本呼吁重塑应用方向相悖；［C］区域经济快速发展及［D］AI 资产日益重要均把少数城市的极端集中误当作全美普遍态势或重点偏离。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 24,
       "answer": "A",
       "question_number": 24,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c793ae56-01db-4395-9fe6-bd0bf582fdb5",
@@ -1092,36 +1102,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "raising funds to start new AI projects.",
+          "value": "A",
           "content": "raising funds to start new AI projects."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "encouraging collaboration in AI research.",
+          "value": "B",
           "content": "encouraging collaboration in AI research."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "guarding against the side effects of AI.",
+          "value": "C",
           "content": "guarding against the side effects of AI."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "redefining the role of AI technologies.",
+          "value": "D",
           "content": "redefining the role of AI technologies."
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］作者观点与建议定位题（末段收束定位）。\n［精准定位］根据题干关键词 Coyle's concern 与 author suggests 定位至文章最后一段。作者借对“只关心替代人工而漠视分配公平”的反思指出：我们需要拓宽数字想象力（broaden our digital imaginations），重新构想那些不只是淘汰岗位的 AI 技术，让它们在全国各地最关切的领域（如医疗、教育和制造业）扩展新机遇（expand opportunities）。这实质是主张重新界定人工智能技术的社会功能定位，故［D］redefining the role of AI technologies 正确。\n［错项排除］［A］筹资开启新项目与［B］鼓励 AI 科研合作在末段均无着落；［C］防范 AI 副作用泛泛而谈，未能切中作者提倡“赋能扩展机会而非单一替代人工”的建设性转折主旨。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 25,
       "answer": "D",
       "question_number": 25,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "2d33cb5f-44ad-49c8-adbd-0415bf5e7533",
@@ -1133,36 +1144,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "increase its domestic wood supply.",
+          "value": "A",
           "content": "increase its domestic wood supply."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "reduce its demand for timber.",
+          "value": "B",
           "content": "reduce its demand for timber."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "lower its wood production costs.",
+          "value": "C",
           "content": "lower its wood production costs."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "lift its control on timber imports.",
+          "value": "D",
           "content": "lift its control on timber imports."
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］细节事实题（首段核心问题定位）。\n［精准定位］根据题干关键词 Paragraph 1 与 UK needs to 定位至第一段。英国木材行业协会 Confor 呼吁采取紧急行动减少对进口木材的依赖（reduce the country's reliance on timber imports）并提供稳定供应，因目前建筑用材仅 20% 为本国自产（home-grown），英国沦为全球第二大木材净进口国。由此清晰可知英国急需增加国内木材供应，故［A］increase its domestic wood supply 正确。\n［错项排除］［B］削减木材需求与建筑环保减碳急需大批用材的现实相反；［C］降低生产成本及［D］解除进口管制在首段均无提及（文中反而是担忧过度依赖进口）。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 26,
       "answer": "A",
       "question_number": 26,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "792efb26-f6fa-47fd-8e69-0cf872b187d4",
@@ -1174,36 +1186,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "can hardly address a construction crisis.",
+          "value": "A",
           "content": "can hardly address a construction crisis."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "are believed to come at a wrong time.",
+          "value": "B",
           "content": "are believed to come at a wrong time."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "seem to be misleading for landowners.",
+          "value": "C",
           "content": "seem to be misleading for landowners."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "will be too costly to put into practice.",
+          "value": "D",
           "content": "will be too costly to put into practice."
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］观点细节题（行业机构对现行政策的评估）。\n［精准定位］根据题干关键词 Confor 与 fresh incentives 定位至第二段首句。在提及英国政府最新推出的鼓励土地所有者多种树的激励举措（fresh incentives from the UK government for landowners to grow more trees）后，Confor 负责人直言“但这些举措远远不够（don't go far enough），未能有效倡导植树造林提升木材供给的益处”，而前段首句已警示英国正因缺林少木面临未来建筑危机（a future construction crisis）。可见这些新激励远远不足以化解建筑危机，故［A］can hardly address a construction crisis 正确。\n［错项排除］［B］时机不当将政策力度不足错改成了时间节点错误；［C］误导土地所有者在第二段并未指明；［D］推行成本高昂在后文未曾讨论。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 27,
       "answer": "A",
       "question_number": 27,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "d3869fce-aed1-45da-ae3c-cbdd04ca57dc",
@@ -1215,36 +1228,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the government’s inaction on timber imports.",
+          "value": "A",
           "content": "the government’s inaction on timber imports."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "inadequate investment in growing wood.",
+          "value": "B",
           "content": "inadequate investment in growing wood."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the competition among timber traders at home.",
+          "value": "C",
           "content": "the competition among timber traders at home."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "wood producers’ motive to maximise profits.",
+          "value": "D",
           "content": "wood producers’ motive to maximise profits."
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］因果细节题（历史成因追踪定位）。\n［精准定位］根据题干关键词 exposure to fluctuating wood prices 定位至第二段末句。Confor 负责人指出：几十年来我们始终未担负起投资本土木材供应的责任（have not taken responsibility for investing in our domestic wood supply），致使国家轻易暴露在动荡的国际市场价格与供应链断裂风险之下。选项［B］inadequate investment in growing wood（对林木种植投资不足）精准对应原文未投资本土供材的历史短板，故正确。\n［错项排除］［A］对木材进口的无所作为将缺口根源“本土缺投资”偷换为“政府不管进口”；［C］国内木材贸易商竞争及［D］逐利动机均属无中生有。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 28,
       "answer": "B",
       "question_number": 28,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e06ca123-fecb-49dc-8ccd-b09af39bd4d1",
@@ -1256,36 +1270,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Excessive timber consumption in construction.",
+          "value": "A",
           "content": "Excessive timber consumption in construction."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Unfavourable conditions for growing wood.",
+          "value": "B",
           "content": "Unfavourable conditions for growing wood."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Outdated technologies of the wood industry.",
+          "value": "C",
           "content": "Outdated technologies of the wood industry."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Farmers’ unwillingness to plant trees.",
+          "value": "D",
           "content": "Farmers’ unwillingness to plant trees."
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］细节理解题（行业供应链障碍定位）。\n［精准定位］根据题干询问英国木材短缺的成因，定位至第三段末句。该段分析缺木的多重原因，包括对生产力林业的陈旧认知（outdated perceptions of productive forestry）、灰松鼠对树木的啃食破坏（decimation of trees by grey squirrels），以及农民与土地所有者对投资长期植树项目的顾虑重重、犹豫不决（significant hesitation on behalf of farmers and other landowners to invest in longer-term planting projects）。选项［D］Farmers' unwillingness to plant trees 准确提炼这一主观畏难障碍，故正确。\n［错项排除］［A］建筑业木材消耗过量与第三段以本土木材建造低碳住宅的倡导方向冲突；［B］自然种植条件不利与英国拥有宜林的理想条件（第三段首句明确指出 The UK has ideal conditions for growing wood，仅第二段指出是人为投资失责所致）不符；［C］木材行业技术过时偷换了原文对生产性林业的“陈旧观念（outdated perceptions of productive forestry）”，文中并未指称行业技术本身落伍。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 29,
       "answer": "D",
       "question_number": 29,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8a505c51-ded2-4ec8-b4f3-36dbdb649100",
@@ -1297,36 +1312,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Subsidise the building of low-carbon homes.",
+          "value": "A",
           "content": "Subsidise the building of low-carbon homes."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Pay greater attention to boosting rural economies.",
+          "value": "B",
           "content": "Pay greater attention to boosting rural economies."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Provide more support for productive tree planting.",
+          "value": "C",
           "content": "Provide more support for productive tree planting."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Give priority to pursuing its net-zero strategy.",
+          "value": "D",
           "content": "Give priority to pursuing its net-zero strategy."
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］人物观点题（对策诉求总结定位）。\n［精准定位］根据题干人名 Goodall 定位至第四、五段。Goodall 在第四段批判政府现行扶持只聚焦于粮食生产和专为生物多样性服务的野生原始林，而忽略了具有生产力的商业林业（productive forestry）；第五段他紧接着强调必须借助合理政策推动更多生产性树木的栽种（greater impetus behind those aspirations），为建筑与制造业提供稳固资源。可见他认为英国政府应加大对生产性植树的扶持，故［C］Provide more support for productive tree planting 正确。\n［错项排除］［A］直接补贴低碳建房及［B］重在促进乡村经济虽有附带词根联系（如 rural economies），但并非 Goodall 向政府提出的核心林政呼吁；［D］将净零排放置于最优先偏离其强调具体产木政策的重心。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 30,
       "answer": "C",
       "question_number": 30,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "03ad2225-8fd9-4a38-8916-5200e6f08ee3",
@@ -1338,36 +1354,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "is a new safety measure.",
+          "value": "A",
           "content": "is a new safety measure."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "has become a disputed issue.",
+          "value": "B",
           "content": "has become a disputed issue."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "can be a tough task to complete.",
+          "value": "C",
           "content": "can be a tough task to complete."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "will be beneficial to their health.",
+          "value": "D",
           "content": "will be beneficial to their health."
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］细节事实题（首段核心难点定位）。\n［精准定位］根据题干关键词 Paragraph 1 与 unsafe aging drivers off the road 定位至第一段首句。文中开篇明义：让高龄不安全驾驶者停止开车（keeping unsafe aging drivers off the road）面临的最大挑战之一（One of the biggest challenges），就是说服他们接受是时候交出车钥匙了——而对许多人来说这形同丧失独立生活能力。biggest challenges 直接对应选项［C］can be a tough task to complete（是一项难以完成的棘手任务），故正确。\n［错项排除］［A］称其为新安全举措与“长期以来都是棘手挑战”及后文多年争议不符；［B］成为争议话题在首段未强调（首段聚焦说服老人本身的心理困难而非政策争论）；［D］有益健康同样未在首段阐述。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 31,
       "answer": "C",
       "question_number": 31,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "d3fe41b0-90aa-4d54-8025-447b4ec9c27b",
@@ -1379,36 +1396,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "has won support from drivers.",
+          "value": "A",
           "content": "has won support from drivers."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "is generally considered unrealistic.",
+          "value": "B",
           "content": "is generally considered unrealistic."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "is widely dismissed as unnecessary.",
+          "value": "C",
           "content": "is widely dismissed as unnecessary."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "has met with different responses.",
+          "value": "D",
           "content": "has met with different responses."
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］细节事实题（各州对行业建议的态度对比）。\n［精准定位］根据题干关键词 American Medical Association's advice 定位至第二段。文中指出美国医学会虽建议医生一旦认为某患者不再适宜驾车即应予以报告（Some states require physicians to report, others allow but do not mandate reports），但各州立法却五花八门：有的州强制规定医生汇报，有的允许但不强求，少数州甚至视之为违反医患保密原则的侵权行为。显然该建议在各地遭遇截然不同的反应，故［D］has met with different responses 正确。\n［错项排除］［A］赢得驾驶员普遍支持在文中无据（连医生和州立法都意见不一）；［B］普遍被视为不现实及［C］被广泛斥为多余皆过度概括（实际上不少州已采用并强行要求上报）。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 32,
       "answer": "D",
       "question_number": 32,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "fc3fbf0e-6117-4aee-8cbb-092d0d88025a",
@@ -1420,36 +1438,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "have brought about big changes.",
+          "value": "A",
           "content": "have brought about big changes."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "need to be well coordinated.",
+          "value": "B",
           "content": "need to be well coordinated."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "have gained public recognition.",
+          "value": "C",
           "content": "have gained public recognition."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "call for relevant legal support.",
+          "value": "D",
           "content": "call for relevant legal support."
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］观点推断题（问题症结概括定位）。\n［精准定位］根据题干人名 Dugan 与关键词 older drivers safe 定位至第三段。专家 Elizabeth Dugan 抱怨道，当下老年人行车安全难题只是由各个专注点不同的行业分支“零敲碎打（addressed piecemeal）”地各自应付——“我们甚至没有一个全国老年驾驶研究机构”；她指出我们需要从全局顶层加以统筹改进。由此推断有关安全措施亟待良好协调与整合，故［B］need to be well coordinated 正确。\n［错项排除］［A］带来了巨大变化与现状停滞破碎相反；［C］已获得公众认可及［D］急需专门法律支持均脱离她批评“各行其是、缺乏顶层研究统筹机构”的核心论点。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 33,
       "answer": "B",
       "question_number": 33,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c315adab-23fe-468c-bab0-ed1beb286dfe",
@@ -1461,36 +1480,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "stick with bad driving habits.",
+          "value": "A",
           "content": "stick with bad driving habits."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "have a weakened memory.",
+          "value": "B",
           "content": "have a weakened memory."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "suffer from chronic pains.",
+          "value": "C",
           "content": "suffer from chronic pains."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "neglect car maintenance.",
+          "value": "D",
           "content": "neglect car maintenance."
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］因果细节题（驾驶困难生理原因定位）。\n［精准定位］根据题干提问部分老人驾车困难的原因，定位至第五段。该段第二句直接道出常见诱因：一些老年人在驾车时感到吃力，是因为他们无法灵活转头，或是不记得自己正要开往哪里（can't turn their heads or remember where they are going），或是身高变矮却尚未相应充分调好座椅位置以致难以轻松踩到踏板（haven't changed their seat settings sufficiently to reach car pedals easily）。其中“记不起目的地”正体现记忆力衰退，故［B］have a weakened memory 正确。\n［错项排除］［A］固守坏驾驶习惯、［C］忍受慢性疼痛以及［D］忽视汽车日常保养在原文第五段生理与认知退化说明中均无根据。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 34,
       "answer": "B",
       "question_number": 34,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "b397b333-c481-4dac-92eb-1bca747664c8",
@@ -1502,36 +1522,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "upgrading self-driving vehicles.",
+          "value": "A",
           "content": "upgrading self-driving vehicles."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "developing senior-friendly cars.",
+          "value": "B",
           "content": "developing senior-friendly cars."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "renovating transport facilities.",
+          "value": "C",
           "content": "renovating transport facilities."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "adjusting the age limit for drivers.",
+          "value": "D",
           "content": "adjusting the age limit for drivers."
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］人物观点题（末段未来汽车设计方案定位）。\n［精准定位］根据题干人名 Dugan 与 solution to the problems of crashes 定位至文章最后一段。谈及如何减少涉及老龄司机的恶性碰撞事故，Dugan 直言：我们必须着眼于设计制造适应寿命延长时代的交通工具——“既然人能活到百岁，我们就需要打造出 90 岁老人都能自如舒适驾驶的汽车（cars that a 90-year-old can drive comfortably）”。选项［B］developing senior-friendly cars 准确转述，故正确。\n［错项排除］［A］单纯升级完全自动驾驶车偏离原文“让 90 岁老人亲手舒适安全驾车”的设计理念；［C］翻新交通基础设施及［D］调整司机法定驾龄上限在末段均未主张。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 35,
       "answer": "B",
       "question_number": 35,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "95927e72-8402-401b-a421-742ace2834e7",
@@ -1543,36 +1564,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the prevalence of health apps",
+          "value": "A",
           "content": "the prevalence of health apps"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the public concern over health",
+          "value": "B",
           "content": "the public concern over health"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the popularity of smartphones",
+          "value": "C",
           "content": "the popularity of smartphones"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the advancement of technology",
+          "value": "D",
           "content": "the advancement of technology"
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］例证目的题（数据支撑现象定位）。\n［精准定位］根据题干关键词 research findings 与 Paragraph 1 定位至第一段。文章首句即指出手机里往往装着不止一款健康类 APP，随即通过调研机构数据（市面上已有 35 万款健康应用，仅 2020 年一年就上线了 9 万款）予以量化夯实。引用庞大增长数据意在生动展示如今健康类 APP 的极度普及与盛行，故［A］the prevalence of health apps 正确。\n［错项排除］［B］公众对健康的高度担忧及［C］智能手机本身的普及率均偏离例证主体“健康应用程序的数量爆炸与普及”；［D］泛言科技进步同样不如［A］紧扣全篇聚焦的健康应用监管主题。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 36,
       "answer": "A",
       "question_number": 36,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "343ab23e-8c1b-4c16-86b7-9f0779f89a07",
@@ -1584,36 +1606,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Its coverage needs to be extended.",
+          "value": "A",
           "content": "Its coverage needs to be extended."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Its enforcement needs strengthening.",
+          "value": "B",
           "content": "Its enforcement needs strengthening."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "It has discouraged medical misconduct.",
+          "value": "C",
           "content": "It has discouraged medical misconduct."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "It has disappointed insurance companies.",
+          "value": "D",
           "content": "It has disappointed insurance companies."
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］推理判断题（现行医疗隐私法规漏洞定位）。\n［精准定位］根据题干询问作者对现有健康隐私法律的暗示，定位至第二段。该段指出如《健康保险流通与责任法案》（Health Insurance Portability and Accountability Act）等现行健康隐私法主要关注医院、医生诊室、诊所及保险公司在线存储医疗记录的方式，但这些新兴健康 APP 与科技公司所采集的海量个人健康数据却通常无法享受到同等的法律保护（typically does not receive the same legal protections）。由此合理推出，现有健康隐私法案覆盖面过窄，亟待扩展完善以涵盖新应用，故［A］Its coverage needs to be extended 正确。\n［错项排除］［B］执法力度需加强将“法律压根没覆盖管辖新应用”曲解为原有条文执行不力；［C］遏制了医疗不当行为及［D］令保险公司失望均无正文依据。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 37,
       "answer": "A",
       "question_number": 37,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f5a84c6d-eee2-49fc-b758-a44b88c415a6",
@@ -1625,36 +1648,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "seek the approval of the FTC",
+          "value": "A",
           "content": "seek the approval of the FTC"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "find qualified third parties",
+          "value": "B",
           "content": "find qualified third parties"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "remove irrelevant personal data",
+          "value": "C",
           "content": "remove irrelevant personal data"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "obtain their explicit permission",
+          "value": "D",
           "content": "obtain their explicit permission"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］细节事实题（典型判例监管要求定位）。\n［精准定位］根据题干关键词 Flo Health 与 sharing its users' health information 定位至第三段末句。在联邦贸易委员会（FTC）针对健康应用公司 Flo Health 未经授权掌控并向第三方共享用户敏感生育健康数据（sensitive fertility data）的执法和解中，FTC 强制要求该公司在今后分享任何用户健康信息前，必须事先取得用户的“明示肯定同意（get app users' express affirmative consent）”。选项［D］obtain their explicit permission（获取明确许可）精准对应，故正确。\n［错项排除］［A］须先获得 FTC 逐案审批将原本“须征得用户本人明确同意”的主体错换成监管机构；［B］寻找合资格第三方及［C］清除无关个人资料均违背法律强调的授权前置原则。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 38,
       "answer": "D",
       "question_number": 38,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "00f70977-5d9b-463f-859e-0951733a72aa",
@@ -1666,36 +1690,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The complexity of health information.",
+          "value": "A",
           "content": "The complexity of health information."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "The rapid increase in new health apps.",
+          "value": "B",
           "content": "The rapid increase in new health apps."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "The subtle deceptiveness of health apps.",
+          "value": "C",
           "content": "The subtle deceptiveness of health apps."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The difficulty in assessing consumer harm.",
+          "value": "D",
           "content": "The difficulty in assessing consumer harm."
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］细节理解题（监管机构现实困境定位）。\n［精准定位］根据题干询问 FTC 当前面临的挑战，定位至第四段末句。文中首先指出《联邦贸易委员会法》第 5 条授权 FTC 对不公平或欺骗性行为（unfair or deceptive acts）发起执法行动，随后紧接着强调：但这些健康 APP 铺天盖地涌向市场的惊人速度本身，便足见这一监管挑战是何等巨大（the rate at which these health apps are hitting the market demonstrates just how immense of a challenge this is）。选项［B］The rapid increase in new health apps 直接照应前句新应用飙升速度，故正确。\n［错项排除］［A］健康信息本身的复杂性、［C］应用的隐蔽欺诈性与［D］难以量化消费者损害虽可能属实务难点，但本段末句指出的具体巨量挑战明确定格于“高速涌入市场的新应用浪潮”。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 39,
       "answer": "B",
       "question_number": 39,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "7ae2c79d-927d-4ca5-816e-0d09b7c46037",
@@ -1707,36 +1732,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "has been embraced by health app developers",
+          "value": "A",
           "content": "has been embraced by health app developers"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "has been a focus of federal policy-making",
+          "value": "B",
           "content": "has been a focus of federal policy-making"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "has encountered opposition in California",
+          "value": "C",
           "content": "has encountered opposition in California"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "has gained legislative support in some states",
+          "value": "D",
           "content": "has gained legislative support in some states"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］段落推断题（地方立法推进概括）。\n［精准定位］根据题干关键词 last paragraph 与 health data protection 定位至末段。文中指出加州率先通过消费者隐私法案等立法保障本州居民信息安全，而弗吉尼亚、科罗拉多和犹他等州也已接连效仿跟进出台隐私法律。这说明个人健康信息与数据隐私保护已率先在多州赢得明确立法支持，故［D］has gained legislative support in some states 正确。\n［错项排除］［A］已受到 APP 开发者普遍拥护违背文中开发者常暗自违约牟利的现象；［B］已成为联邦层面的立法核心恰与前文缺乏联邦层面涵盖 APP 的法律现实矛盾；［C］在加州遭遇强烈阻力与“加州领衔出台隐私保护法”正好相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 40,
       "answer": "D",
       "question_number": 40,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "b66143eb-0b9c-459f-9ecc-4a52bbebc68a",
@@ -1748,54 +1774,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Students who stand out in a specific extracurricular activity will be favored by top-tier institutions.",
+          "value": "A",
           "content": "Students who stand out in a specific extracurricular activity will be favored by top-tier institutions."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Students whose extracurricular activity has benefited their community are likely to win a scholarship.",
+          "value": "B",
           "content": "Students whose extracurricular activity has benefited their community are likely to win a scholarship."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Undertaking too many extracurricular activities will hardly be seen as a plus by colleges.",
+          "value": "C",
           "content": "Undertaking too many extracurricular activities will hardly be seen as a plus by colleges."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "A student who exhibits abilities in doing business can impress colleges.",
+          "value": "D",
           "content": "A student who exhibits abilities in doing business can impress colleges."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "High school students participating in a popular activity should excel in it.",
+          "value": "E",
           "content": "High school students participating in a popular activity should excel in it."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Engaging in uncommon activities can demonstrate students’ determination and dedication.",
+          "value": "F",
           "content": "Engaging in uncommon activities can demonstrate students’ determination and dedication."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "It is advisable for students to choose an extracurricular activity that is related to their future study at college.",
+          "value": "G",
           "content": "It is advisable for students to choose an extracurricular activity that is related to their future study at college."
         }
       ],
       "correct_answer": "C",
       "explanation": "［定位/考点］人名观点匹配（Sue Rexford）。\n［解题思路］定位至原文第三、四段。查尔斯·E·史密斯犹太走读中学的大学升学指导主任 Sue Rexford 明确指出，学生在填写通用申请（Common Application）时完全不必凑齐一长串 10 项课外活动；没有任何一所大学会期待看到学生列出一份冗长而泛泛的课外活动清单（No college will expect that a student has a huge laundry list of extracurriculars），质量远胜于堆积数量。选项［C］Undertaking too many extracurricular activities will hardly be seen as a plus by colleges 精准匹配，故正确。\n［错项排除］不可误选只提“聚焦深耕单一领域助申名校”的［A］（属 Katie Kelley 观点）或提倡围绕未来专业选题的［G］（属 Mayghin Levine 观点）。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 41,
       "answer": "C",
       "question_number": 41,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "64876c61-512e-4bb7-8af0-404d7b491693",
@@ -1807,54 +1834,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Students who stand out in a specific extracurricular activity will be favored by top-tier institutions.",
+          "value": "A",
           "content": "Students who stand out in a specific extracurricular activity will be favored by top-tier institutions."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Students whose extracurricular activity has benefited their community are likely to win a scholarship.",
+          "value": "B",
           "content": "Students whose extracurricular activity has benefited their community are likely to win a scholarship."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Undertaking too many extracurricular activities will hardly be seen as a plus by colleges.",
+          "value": "C",
           "content": "Undertaking too many extracurricular activities will hardly be seen as a plus by colleges."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "A student who exhibits abilities in doing business can impress colleges.",
+          "value": "D",
           "content": "A student who exhibits abilities in doing business can impress colleges."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "High school students participating in a popular activity should excel in it.",
+          "value": "E",
           "content": "High school students participating in a popular activity should excel in it."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Engaging in uncommon activities can demonstrate students’ determination and dedication.",
+          "value": "F",
           "content": "Engaging in uncommon activities can demonstrate students’ determination and dedication."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "It is advisable for students to choose an extracurricular activity that is related to their future study at college.",
+          "value": "G",
           "content": "It is advisable for students to choose an extracurricular activity that is related to their future study at college."
         }
       ],
       "correct_answer": "E",
       "explanation": "［定位/考点］人名观点匹配（Sara Harberson）。\n［解题思路］定位至原文第六段。大学升学顾问 Sara Harberson 分析热门课外活动与冷门活动之别：大众常见活动竞争极其惨烈、要想在其中产生影响力难度大得多，“因此如果学生执意要做一项大众热门活动，我建议他们务必做到出类拔萃、名列前茅（be the best at it）”。选项［E］High school students participating in a popular activity should excel in it（参加热门活动的高中生应当力争出类拔萃）严丝合缝，故正确。\n［错项排除］注意区分第八段提及创立小企业的 Olivia Valdes（对应［D］）及第九段专讲冷门活动体现决心的 Joseph Adegboyega-Edun（对应［F］），均非 Harberson 针对“热门活动”的策略。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 42,
       "answer": "E",
       "question_number": 42,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "25804586-0772-4936-bf3a-5236e5a6f888",
@@ -1866,54 +1894,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Students who stand out in a specific extracurricular activity will be favored by top-tier institutions.",
+          "value": "A",
           "content": "Students who stand out in a specific extracurricular activity will be favored by top-tier institutions."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Students whose extracurricular activity has benefited their community are likely to win a scholarship.",
+          "value": "B",
           "content": "Students whose extracurricular activity has benefited their community are likely to win a scholarship."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Undertaking too many extracurricular activities will hardly be seen as a plus by colleges.",
+          "value": "C",
           "content": "Undertaking too many extracurricular activities will hardly be seen as a plus by colleges."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "A student who exhibits abilities in doing business can impress colleges.",
+          "value": "D",
           "content": "A student who exhibits abilities in doing business can impress colleges."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "High school students participating in a popular activity should excel in it.",
+          "value": "E",
           "content": "High school students participating in a popular activity should excel in it."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Engaging in uncommon activities can demonstrate students’ determination and dedication.",
+          "value": "F",
           "content": "Engaging in uncommon activities can demonstrate students’ determination and dedication."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "It is advisable for students to choose an extracurricular activity that is related to their future study at college.",
+          "value": "G",
           "content": "It is advisable for students to choose an extracurricular activity that is related to their future study at college."
         }
       ],
       "correct_answer": "A",
       "explanation": "［定位/考点］人名观点匹配（Katie Kelley）。\n［解题思路］定位至原文第十、十一段。招生咨询机构 IvyWise 的咨询师 Katie Kelley 强调，在某一种高度聚焦的特定课外活动中脱颖而出（Distinguishing yourself in one focused type of extracurricular activity）对于大学申请——尤其是竞争白热化的顶尖名校（highly selective institutions）而言——是极为显著的加分项，因为单凭满分成绩与标化考分已远远不够。选项［A］Students who stand out in a specific extracurricular activity will be favored by top-tier institutions 完美匹配，故正确。\n［错项排除］［A］强调“高选拔度顶尖高校青睐专注某一领域的突出表现”，区别于［E］单就“大众常见项目本身做到最好”的表述。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 43,
       "answer": "A",
       "question_number": 43,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f4cce0d4-970c-4cc8-9d44-ee352985fe96",
@@ -1925,54 +1954,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Students who stand out in a specific extracurricular activity will be favored by top-tier institutions.",
+          "value": "A",
           "content": "Students who stand out in a specific extracurricular activity will be favored by top-tier institutions."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Students whose extracurricular activity has benefited their community are likely to win a scholarship.",
+          "value": "B",
           "content": "Students whose extracurricular activity has benefited their community are likely to win a scholarship."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Undertaking too many extracurricular activities will hardly be seen as a plus by colleges.",
+          "value": "C",
           "content": "Undertaking too many extracurricular activities will hardly be seen as a plus by colleges."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "A student who exhibits abilities in doing business can impress colleges.",
+          "value": "D",
           "content": "A student who exhibits abilities in doing business can impress colleges."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "High school students participating in a popular activity should excel in it.",
+          "value": "E",
           "content": "High school students participating in a popular activity should excel in it."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Engaging in uncommon activities can demonstrate students’ determination and dedication.",
+          "value": "F",
           "content": "Engaging in uncommon activities can demonstrate students’ determination and dedication."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "It is advisable for students to choose an extracurricular activity that is related to their future study at college.",
+          "value": "G",
           "content": "It is advisable for students to choose an extracurricular activity that is related to their future study at college."
         }
       ],
       "correct_answer": "G",
       "explanation": "［定位/考点］人名观点匹配（Mayghin Levine）。\n［解题思路］定位至原文第十二段。肯塔基州路易斯维尔非营利社区中心主管 Mayghin Levine 建议道，那些与申请表上所填报大学专业方向契合的课外活动尤为加分——“如果心里已经有了明确的未来专业，拥有一段与该专业紧密贴合的课外活动经历将会是一大优势（having an extracurricular that fits into that major can be a big plus）”。选项［G］It is advisable for students to choose an extracurricular activity that is related to their future study at college 准确转述，故正确。\n［错项排除］注意区分 Levine 谈“与大学拟修专业匹配（major / future study at college）”和下文 Gwyn 谈“回馈当地社区赢取奖学金”。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 44,
       "answer": "G",
       "question_number": 44,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "427db2a0-5821-4cac-8443-9eef48d1177b",
@@ -1984,55 +2014,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Students who stand out in a specific extracurricular activity will be favored by top-tier institutions.",
+          "value": "A",
           "content": "Students who stand out in a specific extracurricular activity will be favored by top-tier institutions."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Students whose extracurricular activity has benefited their community are likely to win a scholarship.",
+          "value": "B",
           "content": "Students whose extracurricular activity has benefited their community are likely to win a scholarship."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Undertaking too many extracurricular activities will hardly be seen as a plus by colleges.",
+          "value": "C",
           "content": "Undertaking too many extracurricular activities will hardly be seen as a plus by colleges."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "A student who exhibits abilities in doing business can impress colleges.",
+          "value": "D",
           "content": "A student who exhibits abilities in doing business can impress colleges."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "High school students participating in a popular activity should excel in it.",
+          "value": "E",
           "content": "High school students participating in a popular activity should excel in it."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Engaging in uncommon activities can demonstrate students’ determination and dedication.",
+          "value": "F",
           "content": "Engaging in uncommon activities can demonstrate students’ determination and dedication."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "It is advisable for students to choose an extracurricular activity that is related to their future study at college.",
+          "value": "G",
           "content": "It is advisable for students to choose an extracurricular activity that is related to their future study at college."
         }
       ],
       "correct_answer": "B",
       "explanation": "［定位/考点］人名观点匹配（Erica Gwyn）。\n［解题思路］定位至原文末段（第十三段）。亚特兰大非营利机构执行主任 Erica Gwyn 指出，通过课外活动对自身所在社区产生显著正面影响的高中生（had a strong positive influence on their community），极易打动高校招生官并进而赢得奖学金（impress a college and win a scholarship）。选项［B］Students whose extracurricular activity has benefited their community are likely to win a scholarship 直接对应句意，故正确。\n［错项排除］原文共有两位来自非营利组织的发言人，切记区分第十二段侧重“专业吻合”的 Levine 与末段紧扣“造福社区+奖学金”的 Gwyn。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 45,
       "answer": "B",
       "question_number": 45,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:12.615Z"
+  ]
 }

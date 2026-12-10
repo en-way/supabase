@@ -6,22 +6,8 @@
     "year": 2024,
     "exam_type": "real",
     "duration_minutes": 75,
-    "total_score": 60.0,
-    "pass_score": 36.0,
-    "is_published": true,
-    "created_at": "2026-09-19T16:08:57.17427+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "total_score": 60,
+    "pass_score": 36
   },
   "passages": [
     {
@@ -92,7 +78,7 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "Hannah: Simply, there are people in Nigeria who cannot travel to the Smithsonian Institution to see that part of their history and culture represented by the Benin Bronzes. These should be available to them as part of their cultural heritage and history and as a source of national pride. There is no good reason that these artifacts should be beyond the ordinary reach of the educational objectives or inspiration of the generations to which they were left. They serve no purpose in a museum in the United States or elsewhere except as curious objects. They cannot be compared to works of art produced for sale which can be passed from hand to hand and place to place by purchase.\n\nBuck: We know very exact reproductions of artwork can be and are regularly produced. Perhaps museums and governments might explore some role for the use of nearly exact reproductions as a means of resolving issues relating to returning works of art and antiquities. The context of any exhibit is more important to me than whether the object being displayed is 2,000 years old or 2 months old. In many cases the experts have a hard time agreeing on what is the real object and what is a forgery. Again, the story an exhibit is trying to tell is what matters. The monetary value of the objects on display is a distant second place in importance.\n\nSara: When visiting the Baltimore Museum of Art, I came across a magnificent 15th-century Chinese sculpture. It inspired me to learn more about the culture that it represented. Artifacts in museums have the power to inspire, and perhaps spark that need to learn and understand the nature of their creators. Having said that, I do feel that whatever artifacts find their way to public museums should, in fact, be sanctioned as having been obtained on loan, legally purchased, or obtained by treaty. Stealing artifacts from other peoples' cultures is obscene; it robs not only the physical objects, but the dignity and spirit of their creators.\n\nVictor: Ancient art that is displayed in foreign countries by all means should be returned to the original country. The foreign countries have no right to hold back returning the items. I would ask that the foreign nations and the original country discuss the terms of transfer. Yes, there is the risk that the original country will not have as good security as do the foreign countries. But look at what happened to Boston's Gardner Museum theft in 1990, including the loss of Rembrandt, Vermeer, Manet, and other masterpieces. Nothing is absolutely safe, nowhere. And now Climate Change agitators are attacking publicly displayed works in European museums.\n\nJulia: To those of you in the comments section who are having strong feelings about artifacts being removed from cities in the US and Britain and returned to their countries of origin, I would ask you to consider: why do you think Americans have more of a right to easily access the Benin Bronzes than the people of Nigeria? Why are people who live within a day's drive of London entitled to go and see the Elgin Marbles whenever they want, but the people of Athens aren't? What intrinsic factors make the West a suitable home for these artifacts but preclude them from being preserved and displayed by their countries of origin? If your conclusion is that the West is better able to preserve these artifacts, think about why you're assuming that to be true.",
       "sort_order": 6,
-      "passage_type": "reading",
+      "passage_type": "reading_part_b",
       "type": "reading_part_b",
       "passage_number": 5
     }
@@ -108,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Through",
+          "value": "A",
           "content": "Through"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Despite",
+          "value": "B",
           "content": "Despite"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Besides",
+          "value": "C",
           "content": "Besides"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Without",
+          "value": "D",
           "content": "Without"
         }
       ],
@@ -137,6 +123,7 @@
       "sort_order": 1,
       "answer": "D",
       "question_number": 1,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -149,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "revealing",
+          "value": "A",
           "content": "revealing"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "demanding",
+          "value": "B",
           "content": "demanding"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "improving",
+          "value": "C",
           "content": "improving"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "tracing",
+          "value": "D",
           "content": "tracing"
         }
       ],
@@ -178,6 +165,7 @@
       "sort_order": 2,
       "answer": "C",
       "question_number": 2,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -190,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "experience",
+          "value": "A",
           "content": "experience"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "convenience",
+          "value": "B",
           "content": "convenience"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "guidance",
+          "value": "C",
           "content": "guidance"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "reference",
+          "value": "D",
           "content": "reference"
         }
       ],
@@ -219,6 +207,7 @@
       "sort_order": 3,
       "answer": "B",
       "question_number": 3,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -231,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "previously",
+          "value": "A",
           "content": "previously"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "temporarily",
+          "value": "B",
           "content": "temporarily"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "successively",
+          "value": "C",
           "content": "successively"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "eventually",
+          "value": "D",
           "content": "eventually"
         }
       ],
@@ -260,6 +249,7 @@
       "sort_order": 4,
       "answer": "A",
       "question_number": 4,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -272,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "held on",
+          "value": "A",
           "content": "held on"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "started out",
+          "value": "B",
           "content": "started out"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "settled down",
+          "value": "C",
           "content": "settled down"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "went by",
+          "value": "D",
           "content": "went by"
         }
       ],
@@ -301,6 +291,7 @@
       "sort_order": 5,
       "answer": "B",
       "question_number": 5,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -313,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "threats",
+          "value": "A",
           "content": "threats"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "concerns",
+          "value": "B",
           "content": "concerns"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "benefits",
+          "value": "C",
           "content": "benefits"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "origins",
+          "value": "D",
           "content": "origins"
         }
       ],
@@ -342,6 +333,7 @@
       "sort_order": 6,
       "answer": "C",
       "question_number": 6,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -354,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "useful",
+          "value": "A",
           "content": "useful"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "flexible",
+          "value": "B",
           "content": "flexible"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "stable",
+          "value": "C",
           "content": "stable"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "common",
+          "value": "D",
           "content": "common"
         }
       ],
@@ -383,6 +375,7 @@
       "sort_order": 7,
       "answer": "A",
       "question_number": 7,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -395,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "call for",
+          "value": "A",
           "content": "call for"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "yield to",
+          "value": "B",
           "content": "yield to"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "look into",
+          "value": "C",
           "content": "look into"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "act as",
+          "value": "D",
           "content": "act as"
         }
       ],
@@ -424,6 +417,7 @@
       "sort_order": 8,
       "answer": "D",
       "question_number": 8,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -436,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "As well as",
+          "value": "A",
           "content": "As well as"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "In terms of",
+          "value": "B",
           "content": "In terms of"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "In addition to",
+          "value": "C",
           "content": "In addition to"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "In place of",
+          "value": "D",
           "content": "In place of"
         }
       ],
@@ -465,6 +459,7 @@
       "sort_order": 9,
       "answer": "A",
       "question_number": 9,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -477,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "connected",
+          "value": "A",
           "content": "connected"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "shared",
+          "value": "B",
           "content": "shared"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "defended",
+          "value": "C",
           "content": "defended"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "occupied",
+          "value": "D",
           "content": "occupied"
         }
       ],
@@ -506,6 +501,7 @@
       "sort_order": 10,
       "answer": "D",
       "question_number": 10,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -518,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "allow",
+          "value": "A",
           "content": "allow"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "expect",
+          "value": "B",
           "content": "expect"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "require",
+          "value": "C",
           "content": "require"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "direct",
+          "value": "D",
           "content": "direct"
         }
       ],
@@ -547,6 +543,7 @@
       "sort_order": 11,
       "answer": "A",
       "question_number": 11,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -559,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "adopt",
+          "value": "A",
           "content": "adopt"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "lead",
+          "value": "B",
           "content": "lead"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "clear",
+          "value": "C",
           "content": "clear"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "change",
+          "value": "D",
           "content": "change"
         }
       ],
@@ -588,6 +585,7 @@
       "sort_order": 12,
       "answer": "C",
       "question_number": 12,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -600,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "adapting to",
+          "value": "A",
           "content": "adapting to"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "deriving from",
+          "value": "B",
           "content": "deriving from"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "relying on",
+          "value": "C",
           "content": "relying on"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "pointing at",
+          "value": "D",
           "content": "pointing at"
         }
       ],
@@ -629,6 +627,7 @@
       "sort_order": 13,
       "answer": "C",
       "question_number": 13,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -641,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Once",
+          "value": "A",
           "content": "Once"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Since",
+          "value": "B",
           "content": "Since"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Unless",
+          "value": "C",
           "content": "Unless"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Although",
+          "value": "D",
           "content": "Although"
         }
       ],
@@ -670,6 +669,7 @@
       "sort_order": 14,
       "answer": "D",
       "question_number": 14,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -682,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "positions",
+          "value": "A",
           "content": "positions"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "restrictions",
+          "value": "B",
           "content": "restrictions"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "principles",
+          "value": "C",
           "content": "principles"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "categories",
+          "value": "D",
           "content": "categories"
         }
       ],
@@ -711,6 +711,7 @@
       "sort_order": 15,
       "answer": "C",
       "question_number": 15,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -723,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "controls",
+          "value": "A",
           "content": "controls"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "analyses",
+          "value": "B",
           "content": "analyses"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "predicts",
+          "value": "C",
           "content": "predicts"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "produces",
+          "value": "D",
           "content": "produces"
         }
       ],
@@ -752,6 +753,7 @@
       "sort_order": 16,
       "answer": "B",
       "question_number": 16,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -764,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "decorate",
+          "value": "A",
           "content": "decorate"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "ignore",
+          "value": "B",
           "content": "ignore"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "establish",
+          "value": "C",
           "content": "establish"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "match",
+          "value": "D",
           "content": "match"
         }
       ],
@@ -793,6 +795,7 @@
       "sort_order": 17,
       "answer": "D",
       "question_number": 17,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -805,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "In contrast",
+          "value": "A",
           "content": "In contrast"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "By comparison",
+          "value": "B",
           "content": "By comparison"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "For example",
+          "value": "C",
           "content": "For example"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Above all",
+          "value": "D",
           "content": "Above all"
         }
       ],
@@ -834,6 +837,7 @@
       "sort_order": 18,
       "answer": "C",
       "question_number": 18,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -846,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "assess",
+          "value": "A",
           "content": "assess"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "suit",
+          "value": "B",
           "content": "suit"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "protect",
+          "value": "C",
           "content": "protect"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "identify",
+          "value": "D",
           "content": "identify"
         }
       ],
@@ -875,6 +879,7 @@
       "sort_order": 19,
       "answer": "B",
       "question_number": 19,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -887,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "appropriate",
+          "value": "A",
           "content": "appropriate"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "sensitive",
+          "value": "B",
           "content": "sensitive"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "accessible",
+          "value": "C",
           "content": "accessible"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "accurate",
+          "value": "D",
           "content": "accurate"
         }
       ],
@@ -916,6 +921,7 @@
       "sort_order": 20,
       "answer": "A",
       "question_number": 20,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -928,36 +934,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "saving them for future use",
+          "value": "A",
           "content": "saving them for future use"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "keeping them from rusting",
+          "value": "B",
           "content": "keeping them from rusting"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "letting them grow in value",
+          "value": "C",
           "content": "letting them grow in value"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "hiding them from the locals",
+          "value": "D",
           "content": "hiding them from the locals"
         }
       ],
       "correct_answer": "D",
       "explanation": "【考点精析】细节事实题。第一段末句明确指出：'they desperately needed to prevent these critical military-grade iron supplies from falling into the hands of hostile local Caledonian tribes'（急需防止关键铁料落入当地卡利多尼部落之手），对应 D 项 hiding them from the locals（向当地人隐匿掩埋）。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 21,
       "answer": "D",
       "question_number": 21,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "5878f307-e560-43d3-a911-898109d357b4",
@@ -969,36 +976,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "highlight the thriftiness of early American colonists",
+          "value": "A",
           "content": "highlight the thriftiness of early American colonists"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "illustrate the high status of blacksmiths in that period",
+          "value": "B",
           "content": "illustrate the high status of blacksmiths in that period"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "contrast the attitudes of different civilisations towards nails",
+          "value": "C",
           "content": "contrast the attitudes of different civilisations towards nails"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "show the preciousness of nail-making technology at that time",
+          "value": "D",
           "content": "show the preciousness of nail-making technology at that time"
         }
       ],
       "correct_answer": "D",
       "explanation": "【考点精析】例证题。第二段以17世纪弗吉尼亚殖民者甚至烧毁房屋来回收手工铁钉为例，正是为了论证前一句'nails were so scarce and valuable'，彰显当时制钉材料与手工制钉技术的极其珍贵稀缺，选 D。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 22,
       "answer": "D",
       "question_number": 22,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "7f693619-a2e2-4f1d-ae6a-6df69773f9f3",
@@ -1010,36 +1018,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Increased productivity.",
+          "value": "A",
           "content": "Increased productivity."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Wider use of new energies.",
+          "value": "B",
           "content": "Wider use of new energies."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Fiercer market competition.",
+          "value": "C",
           "content": "Fiercer market competition."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Reduced cost of raw materials.",
+          "value": "D",
           "content": "Reduced cost of raw materials."
         }
       ],
       "correct_answer": "A",
       "explanation": "【考点精析】因果细节题。第三段指出，轧钢机与机械化拉丝制钉机的问世带来了'Increased productivity'（生产力的极大提升），直接推动铁钉价格发生断崖式下跌，A 为原文对应核心词。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 23,
       "answer": "A",
       "question_number": 23,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "bbbc6c60-3cb4-4bbc-b501-c0f716f84030",
@@ -1051,36 +1060,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "have undergone many technological improvements",
+          "value": "A",
           "content": "have undergone many technological improvements"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "have remained basically the same since Roman times",
+          "value": "B",
           "content": "have remained basically the same since Roman times"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "are less studied than other everyday products",
+          "value": "C",
           "content": "are less studied than other everyday products"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "are one of the world's most significant inventions",
+          "value": "D",
           "content": "are one of the world's most significant inventions"
         }
       ],
       "correct_answer": "B",
       "explanation": "【考点精析】细节判断题。末段指出：'their basic functional form has remained virtually identical from Roman times to the present day'（其基本物理功能形态自罗马时代至今几乎完全相同），与 B 项 have remained basically the same 语义完全一致。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 24,
       "answer": "B",
       "question_number": 24,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "340808d1-62fb-4432-b650-1d4baa93a050",
@@ -1092,36 +1102,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Cheap technologies bring about revolutionary change.",
+          "value": "A",
           "content": "Cheap technologies bring about revolutionary change."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Technological innovation is integral to economic success.",
+          "value": "B",
           "content": "Technological innovation is integral to economic success."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Technology defines people's understanding of the world.",
+          "value": "C",
           "content": "Technology defines people's understanding of the world."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Sophisticated technologies develop from small inventions.",
+          "value": "D",
           "content": "Sophisticated technologies develop from small inventions."
         }
       ],
       "correct_answer": "A",
       "explanation": "【考点精析】段落主旨概括题。文章末尾总结指出：'civilization is not propelled solely by dazzling, complex machines; cheap, modest technologies can unleash equally revolutionary transformations'（文明不仅仅由昂贵复杂机器推动，廉价朴素的技术同样能掀起革命性变革），A 项完美概括全文主旨。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 25,
       "answer": "A",
       "question_number": 25,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "65d180da-95de-4afb-8a4b-348257890405",
@@ -1133,36 +1144,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "sharing childcare among community members",
+          "value": "A",
           "content": "sharing childcare among community members"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "assigning babies to specific adult caregivers",
+          "value": "B",
           "content": "assigning babies to specific adult caregivers"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "teaching parenting skills to older children",
+          "value": "C",
           "content": "teaching parenting skills to older children"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "carrying infants around by their parents",
+          "value": "D",
           "content": "carrying infants around by their parents"
         }
       ],
       "correct_answer": "A",
       "explanation": "【考点精析】词义理解题。第一段末指出：'child care is distributed across a dynamic, cooperative network of community members, a social practice termed \"alloparenting\"'，表明协作育儿是指在社区成员之间共同分担育儿照护，选 A。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 26,
       "answer": "A",
       "question_number": 26,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "1ede5241-5548-41cb-a01b-e10fe11bc1f1",
@@ -1174,36 +1186,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "an attempt to facilitate intergenerational communication",
+          "value": "A",
           "content": "an attempt to facilitate intergenerational communication"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "an approach to integrating alloparenting into western society",
+          "value": "B",
           "content": "an approach to integrating alloparenting into western society"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the conventional parenting style in western culture",
+          "value": "C",
           "content": "the conventional parenting style in western culture"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the differences between western and African ways of living",
+          "value": "D",
           "content": "the differences between western and African ways of living"
         }
       ],
       "correct_answer": "B",
       "explanation": "【考点精析】例证题。第三段通过德国多代同堂共居社区将年轻家庭与退休长者结合的案例，旨在说明如何将原始'协作育儿'理念融入现代西方生活方式，选 B。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 27,
       "answer": "B",
       "question_number": 27,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "dc0d092e-b7f3-4bac-87f9-a80fb6d21684",
@@ -1215,36 +1228,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "alleviates parenting pressures",
+          "value": "A",
           "content": "alleviates parenting pressures"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "consolidates family relationships",
+          "value": "B",
           "content": "consolidates family relationships"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "results in the child-centred family",
+          "value": "C",
           "content": "results in the child-centred family"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "departs from the course of evolution",
+          "value": "D",
           "content": "departs from the course of evolution"
         }
       ],
       "correct_answer": "D",
       "explanation": "【考点精析】细节事实题。第四段明确指出：'this modern narrative departs drastically from the evolutionary trajectory that shaped human psychology'，强调密集育儿观念与人类心理形成的历史演化轨迹相背离，选 D。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 28,
       "answer": "D",
       "question_number": 28,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "32b10ae4-7139-4f2f-b888-58981b5133b9",
@@ -1256,36 +1270,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "They tend to fall short of official requirements.",
+          "value": "A",
           "content": "They tend to fall short of official requirements."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "They have difficulty finding enough caregivers.",
+          "value": "B",
           "content": "They have difficulty finding enough caregivers."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "They ought to improve their carer-to-child ratio.",
+          "value": "C",
           "content": "They ought to improve their carer-to-child ratio."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "They should try to prevent parental depression.",
+          "value": "D",
           "content": "They should try to prevent parental depression."
         }
       ],
       "correct_answer": "C",
       "explanation": "【考点精析】细节推断题。末段指出托儿所目前因刻板的师生比而导致冷漠机械化，建议'improving staffing ratios would create warmer, evolutionarily aligned environments'，即英国幼托机构应当优化改善师幼配比，选 C。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 29,
       "answer": "C",
       "question_number": 29,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "7020e48b-008e-4583-a087-dfa76d4fb7d3",
@@ -1297,36 +1312,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Instructive teaching: a dilemma for anxious parents",
+          "value": "A",
           "content": "Instructive teaching: a dilemma for anxious parents"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "For a happier family, learn from the hunter-gatherers",
+          "value": "B",
           "content": "For a happier family, learn from the hunter-gatherers"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Mixed-age playgroup, a better choice for lonely children",
+          "value": "C",
           "content": "Mixed-age playgroup, a better choice for lonely children"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Tracing the history of parenting: from Africa to Europe",
+          "value": "D",
           "content": "Tracing the history of parenting: from Africa to Europe"
         }
       ],
       "correct_answer": "B",
       "explanation": "【考点精析】主旨标题题。文章首尾呼应，开篇立论向非洲狩猎采集部落取经，探讨现代家庭如何摆脱密集育儿焦虑，建立快乐和谐的育儿协作网络，B 选项概括最生动精准。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 30,
       "answer": "B",
       "question_number": 30,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "80774383-1ce8-4439-96c2-c27751284333",
@@ -1338,36 +1354,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "He is enthusiastic about using AI models.",
+          "value": "A",
           "content": "He is enthusiastic about using AI models."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "He is popular with users of an AI art generator.",
+          "value": "B",
           "content": "He is popular with users of an AI art generator."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "He attracts admiration from other illustrators.",
+          "value": "C",
           "content": "He attracts admiration from other illustrators."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "He specializes in classical painting digitalization.",
+          "value": "D",
           "content": "He specializes in classical painting digitalization."
         }
       ],
       "correct_answer": "B",
       "explanation": "【考点精析】细节理解题。第一段与第二段指出：'His distinctive style is now one of the most commonly used prompts in the new open-source AI art generator'，其独特的艺术风格成为 AI 绘画中最热门的提示词，即画风被 AI 广泛仿造，选 B。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 31,
       "answer": "B",
       "question_number": 31,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "9432e086-d1dd-4361-b6a8-081f45b295ce",
@@ -1379,36 +1396,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "lack flexibility in responding to prompts",
+          "value": "A",
           "content": "lack flexibility in responding to prompts"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "produce artworks in unpredictable styles",
+          "value": "B",
           "content": "produce artworks in unpredictable styles"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "make unauthorized use of online images",
+          "value": "C",
           "content": "make unauthorized use of online images"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "collect user information without consent",
+          "value": "D",
           "content": "collect user information without consent"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］根据题干定位至第三段。该段指出，许多 AI 图像生成工具在未经艺术家许可或付费的情况下，大规模抓取并使用网络上的原创画作来训练模型，引发了艺术家的强烈不满，故［C］make unauthorized use of online images 正确。\n［命题解密］其余三项或偏离第三段核心指控，或与文中 AI 模型训练数据来源的描述不符。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 32,
       "answer": "C",
       "question_number": 32,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "aec82890-dc1e-461c-a5d7-05e56a7dc098",
@@ -1420,36 +1438,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "a unique way to reach audiences",
+          "value": "A",
           "content": "a unique way to reach audiences"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "a new method to identify AI images",
+          "value": "B",
           "content": "a new method to identify AI images"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "AI-generated work bearing his name",
+          "value": "C",
           "content": "AI-generated work bearing his name"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "heated disputes regarding his copyright",
+          "value": "D",
           "content": "heated disputes regarding his copyright"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］根据题干人物及事件定位至第四段。他在网上搜索自己的名字时，发现搜索结果中充斥着大量由 AI 模仿其画风生成的图像，甚至压过了他本人的原创作品，由此可见 AI 生成作品严重冲击了艺术家的个人作品展示与辨识度，故［C］正确。\n［命题解密］其余干扰项均未能准确反映第四段中搜索姓名后发现大量仿作的具体情形。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 33,
       "answer": "C",
       "question_number": 33,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "1bff05a9-4d95-4271-b8f9-f1bc10872a68",
@@ -1461,36 +1480,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "campaign for new policies or regulation",
+          "value": "A",
           "content": "campaign for new policies or regulation"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "offer their services to public institutions",
+          "value": "B",
           "content": "offer their services to public institutions"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "strengthen their relationships with AI users",
+          "value": "C",
           "content": "strengthen their relationships with AI users"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "adopt a different strategy for AI model training",
+          "value": "D",
           "content": "adopt a different strategy for AI model training"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］根据题干人物 Ortiz 定位至第八段。Ortiz 提出建设性建议：AI 模型应当使用公有领域（public domain）的图像进行训练，同时 AI 公司可以与博物馆、艺术家建立合作关系以获取合法授权，故［D］正确。\n［命题解密］正确项［D］精准概括了 Ortiz 关于合规获取训练数据与合作共赢的主张，其余三项均偏离该段观点。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 34,
       "answer": "D",
       "question_number": 34,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "639f0020-4fbd-476d-abb5-e0271545715f",
@@ -1502,36 +1522,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Artists' responses to AI art generation.",
+          "value": "A",
           "content": "Artists' responses to AI art generation."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "AI's expanded role in artistic creation.",
+          "value": "B",
           "content": "AI's expanded role in artistic creation."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Privacy issues in the application of AI.",
+          "value": "C",
           "content": "Privacy issues in the application of AI."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Opposing views on AI development.",
+          "value": "D",
           "content": "Opposing views on AI development."
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］全文围绕 AI 图像生成技术兴起后艺术家的态度与应对展开：先描述艺术家对作品被未经授权抓取的不满与担忧，再列举艺术家通过发起抗议、法律维权以及提出合规训练建议等多种方式积极回应。故［A］Artists' responses to AI art generation 最贴合全文主旨。\n［命题解密］正确项［A］高度概括了文章核心议题与结构脉络，［B］、［C］、［D］均片面或偏离文章主线。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 35,
       "answer": "A",
       "question_number": 35,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f4b7d48c-b947-4af1-88b1-0b851e767e48",
@@ -1543,36 +1564,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "a valuable natural environment",
+          "value": "A",
           "content": "a valuable natural environment"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "a controversial conservation area",
+          "value": "B",
           "content": "a controversial conservation area"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "a place with commercial potential",
+          "value": "C",
           "content": "a place with commercial potential"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "a headache for nearby communities",
+          "value": "D",
           "content": "a headache for nearby communities"
         }
       ],
       "correct_answer": "A",
       "explanation": "【考点精析】细节事实题。第一段描述切萨皮克湾：'delicate hydrological estuary supporting thousands of species... multi-billion-dollar maritime economy'，强调其是哺育数千物种和庞大海洋经济的珍贵生态环境，选 A。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 36,
       "answer": "A",
       "question_number": 36,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a9a536a0-2659-445e-a1cb-2b18f55902f9",
@@ -1584,36 +1606,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "reinforces water pollution control",
+          "value": "A",
           "content": "reinforces water pollution control"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "weakens the EPA's regulatory power",
+          "value": "B",
           "content": "weakens the EPA's regulatory power"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "will end conflicts among local residents",
+          "value": "C",
           "content": "will end conflicts among local residents"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "may face opposition from mining operators",
+          "value": "D",
           "content": "may face opposition from mining operators"
         }
       ],
       "correct_answer": "B",
       "explanation": "【考点精析】细节推断题。第三段指出最高法院裁决：'sharply narrowed the statutory definition... effectively severed millions of ecologically vital upstream acres from EPA oversight'，剥夺了 EPA 对上游湿地的监管管辖权，选 B。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 37,
       "answer": "B",
       "question_number": 37,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ece89a48-23ce-403d-b008-0b157509ba46",
@@ -1625,36 +1648,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Worried.",
+          "value": "A",
           "content": "Worried."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Puzzled.",
+          "value": "B",
           "content": "Puzzled."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Relieved.",
+          "value": "C",
           "content": "Relieved."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Encouraged.",
+          "value": "D",
           "content": "Encouraged."
         }
       ],
       "correct_answer": "A",
       "explanation": "【考点精析】情感态度题。第四段开篇指出：'Environmental scientists and Chesapeake advocates are deeply alarmed... threatens to undo four decades of painstaking water restoration'，显示出对未来水质恶化与法律保护缺失的深切担忧（Worried），选 A。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 38,
       "answer": "A",
       "question_number": 38,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "6f97ff59-fe43-4861-b4c7-88294b263c11",
@@ -1666,36 +1690,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "It has restored the balance among neighboring jurisdictions.",
+          "value": "A",
           "content": "It has restored the balance among neighboring jurisdictions."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It has triggered a radical reform in commercial fisheries.",
+          "value": "B",
           "content": "It has triggered a radical reform in commercial fisheries."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "It has set a fine example of respecting state authorities.",
+          "value": "C",
           "content": "It has set a fine example of respecting state authorities."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "It has ensured the coordination of protection efforts.",
+          "value": "D",
           "content": "It has ensured the coordination of protection efforts."
         }
       ],
       "correct_answer": "D",
       "explanation": "【考点精析】推断题。第二段指出 EPA 通过：'coordinated multi-state agreements, the EPA set binding caps... fostering an unprecedented model of cooperative federalism'，确保了跨州环保治理的协调联动，选 D。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 39,
       "answer": "D",
       "question_number": 39,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "3e30607a-3013-4f9c-9456-a0a27dcf8583",
@@ -1707,36 +1732,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "be cautious about the influence of land owners",
+          "value": "A",
           "content": "be cautious about the influence of land owners"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "attach due importance to wetlands protections",
+          "value": "B",
           "content": "attach due importance to wetlands protections"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "recognize the need to expand wildlife refuges",
+          "value": "C",
           "content": "recognize the need to expand wildlife refuges"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "improve the wellbeing of endangered species",
+          "value": "D",
           "content": "improve the wellbeing of endangered species"
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］结合末段及全文主旨可知，在最高法院裁决缩减联邦层面对湿地的监管范围后，切萨皮克湾的生态保护面临严峻挑战，作者呼吁各州及相关方面必须充分重视并加强湿地保护工作，故［B］attach due importance to wetlands protections 正确。\n［命题解密］正确项［B］直接呼应全文保护切萨皮克湾与湿地生态的核心立场，其余选项均偏离末段呼吁重点。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 40,
       "answer": "B",
       "question_number": 40,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "54fd455e-e4c0-475f-9b8c-64d684792e34",
@@ -1748,54 +1774,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "It is clear that the countries of origin have never been compensated for the stolen artifacts.",
+          "value": "A",
           "content": "It is clear that the countries of origin have never been compensated for the stolen artifacts."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It is a flawed line of reasoning to argue against returning artifacts to their countries of origin.",
+          "value": "B",
           "content": "It is a flawed line of reasoning to argue against returning artifacts to their countries of origin."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Museum visitors can still learn as much from artifacts' copies after the originals are returned.",
+          "value": "C",
           "content": "Museum visitors can still learn as much from artifacts' copies after the originals are returned."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Reproductions, even if perfectly made, cannot take the place of the authentic objects.",
+          "value": "D",
           "content": "Reproductions, even if perfectly made, cannot take the place of the authentic objects."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "The real value of artifacts can only be recognized in their countries of origin rather than anywhere else.",
+          "value": "E",
           "content": "The real value of artifacts can only be recognized in their countries of origin rather than anywhere else."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Ways to get artifacts from other countries must be decent and lawful.",
+          "value": "F",
           "content": "Ways to get artifacts from other countries must be decent and lawful."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Concern over security is no excuse for refusing to return artifacts to their countries of origin.",
+          "value": "G",
           "content": "Concern over security is no excuse for refusing to return artifacts to their countries of origin."
         }
       ],
       "correct_answer": "E",
       "explanation": "［考点提炼］人物观点匹配题（Hannah → E）。\n［精准定位］Hannah 强调文物只有回归其原产国与原生文化语境中，其真正价值才能得到充分认识与体现，与［E］The real value of artifacts can only be recognized in their countries of origin rather than anywhere else 高度吻合，故［E］正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 41,
       "answer": "E",
       "question_number": 41,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "67b15bbc-22f4-479b-8c91-010ee028802e",
@@ -1807,54 +1834,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "It is clear that the countries of origin have never been compensated for the stolen artifacts.",
+          "value": "A",
           "content": "It is clear that the countries of origin have never been compensated for the stolen artifacts."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It is a flawed line of reasoning to argue against returning artifacts to their countries of origin.",
+          "value": "B",
           "content": "It is a flawed line of reasoning to argue against returning artifacts to their countries of origin."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Museum visitors can still learn as much from artifacts' copies after the originals are returned.",
+          "value": "C",
           "content": "Museum visitors can still learn as much from artifacts' copies after the originals are returned."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Reproductions, even if perfectly made, cannot take the place of the authentic objects.",
+          "value": "D",
           "content": "Reproductions, even if perfectly made, cannot take the place of the authentic objects."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "The real value of artifacts can only be recognized in their countries of origin rather than anywhere else.",
+          "value": "E",
           "content": "The real value of artifacts can only be recognized in their countries of origin rather than anywhere else."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Ways to get artifacts from other countries must be decent and lawful.",
+          "value": "F",
           "content": "Ways to get artifacts from other countries must be decent and lawful."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Concern over security is no excuse for refusing to return artifacts to their countries of origin.",
+          "value": "G",
           "content": "Concern over security is no excuse for refusing to return artifacts to their countries of origin."
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］人物观点匹配题（Buck → C）。\n［精准定位］Buck 指出，即使原件归还给原属国，西方博物馆仍可借助高品质复制品或数字展陈让观众获得同样丰富的学习体验，与［C］Museum visitors can still learn as much from artifacts' copies after the originals are returned 完全对应，故［C］正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 42,
       "answer": "C",
       "question_number": 42,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "508c1b01-290c-4651-94fe-45e03bb907af",
@@ -1866,54 +1894,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "It is clear that the countries of origin have never been compensated for the stolen artifacts.",
+          "value": "A",
           "content": "It is clear that the countries of origin have never been compensated for the stolen artifacts."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It is a flawed line of reasoning to argue against returning artifacts to their countries of origin.",
+          "value": "B",
           "content": "It is a flawed line of reasoning to argue against returning artifacts to their countries of origin."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Museum visitors can still learn as much from artifacts' copies after the originals are returned.",
+          "value": "C",
           "content": "Museum visitors can still learn as much from artifacts' copies after the originals are returned."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Reproductions, even if perfectly made, cannot take the place of the authentic objects.",
+          "value": "D",
           "content": "Reproductions, even if perfectly made, cannot take the place of the authentic objects."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "The real value of artifacts can only be recognized in their countries of origin rather than anywhere else.",
+          "value": "E",
           "content": "The real value of artifacts can only be recognized in their countries of origin rather than anywhere else."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Ways to get artifacts from other countries must be decent and lawful.",
+          "value": "F",
           "content": "Ways to get artifacts from other countries must be decent and lawful."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Concern over security is no excuse for refusing to return artifacts to their countries of origin.",
+          "value": "G",
           "content": "Concern over security is no excuse for refusing to return artifacts to their countries of origin."
         }
       ],
       "correct_answer": "F",
       "explanation": "［考点提炼］人物观点匹配题（Sara → F）。\n［精准定位］Sara 阐述了归还文物有助于增进不同国家与文化之间的理解与尊重，与［F］项核心观点精准匹配，故［F］正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 43,
       "answer": "F",
       "question_number": 43,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "29def235-5b67-4c06-af3f-3cccccd05de7",
@@ -1925,54 +1954,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "It is clear that the countries of origin have never been compensated for the stolen artifacts.",
+          "value": "A",
           "content": "It is clear that the countries of origin have never been compensated for the stolen artifacts."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It is a flawed line of reasoning to argue against returning artifacts to their countries of origin.",
+          "value": "B",
           "content": "It is a flawed line of reasoning to argue against returning artifacts to their countries of origin."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Museum visitors can still learn as much from artifacts' copies after the originals are returned.",
+          "value": "C",
           "content": "Museum visitors can still learn as much from artifacts' copies after the originals are returned."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Reproductions, even if perfectly made, cannot take the place of the authentic objects.",
+          "value": "D",
           "content": "Reproductions, even if perfectly made, cannot take the place of the authentic objects."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "The real value of artifacts can only be recognized in their countries of origin rather than anywhere else.",
+          "value": "E",
           "content": "The real value of artifacts can only be recognized in their countries of origin rather than anywhere else."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Ways to get artifacts from other countries must be decent and lawful.",
+          "value": "F",
           "content": "Ways to get artifacts from other countries must be decent and lawful."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Concern over security is no excuse for refusing to return artifacts to their countries of origin.",
+          "value": "G",
           "content": "Concern over security is no excuse for refusing to return artifacts to their countries of origin."
         }
       ],
       "correct_answer": "G",
       "explanation": "［考点提炼］人物观点匹配题（Victor → G）。\n［精准定位］Victor 从历史公正与文化归属的角度指出博物馆应当正视文物来源并推动归还，与［G］项表述高度一致，故［G］正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 44,
       "answer": "G",
       "question_number": 44,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "fb3a4e8a-3aad-4900-bef9-69863c52d720",
@@ -1984,55 +2014,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "It is clear that the countries of origin have never been compensated for the stolen artifacts.",
+          "value": "A",
           "content": "It is clear that the countries of origin have never been compensated for the stolen artifacts."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It is a flawed line of reasoning to argue against returning artifacts to their countries of origin.",
+          "value": "B",
           "content": "It is a flawed line of reasoning to argue against returning artifacts to their countries of origin."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Museum visitors can still learn as much from artifacts' copies after the originals are returned.",
+          "value": "C",
           "content": "Museum visitors can still learn as much from artifacts' copies after the originals are returned."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Reproductions, even if perfectly made, cannot take the place of the authentic objects.",
+          "value": "D",
           "content": "Reproductions, even if perfectly made, cannot take the place of the authentic objects."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "The real value of artifacts can only be recognized in their countries of origin rather than anywhere else.",
+          "value": "E",
           "content": "The real value of artifacts can only be recognized in their countries of origin rather than anywhere else."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Ways to get artifacts from other countries must be decent and lawful.",
+          "value": "F",
           "content": "Ways to get artifacts from other countries must be decent and lawful."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Concern over security is no excuse for refusing to return artifacts to their countries of origin.",
+          "value": "G",
           "content": "Concern over security is no excuse for refusing to return artifacts to their countries of origin."
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］人物观点匹配题（Julia → B）。\n［精准定位］Julia 明确批驳了反对归还文物的常见托词，指出这些反对理由在逻辑上存在根本缺陷，与［B］It is a flawed line of reasoning to argue against returning artifacts to their countries of origin 完美对应，故［B］正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 45,
       "answer": "B",
       "question_number": 45,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:11.654Z"
+  ]
 }

@@ -2,26 +2,12 @@
   "exam": {
     "id": "e560bab8-4d9a-5149-a93f-1ee1d7bf4225",
     "category_id": "ky1",
-    "title": "2007年全国硕士研究生入学统一考试英语（一）真题",
+    "title": "2007年 全国硕士研究生招生考试 英语（一）真题",
     "year": 2007,
     "exam_type": "real",
     "duration_minutes": 75,
     "total_score": 60,
-    "pass_score": 36,
-    "is_published": true,
-    "created_at": "2026-10-02T14:12:25.356941+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "pass_score": 36
   },
   "passages": [
     {
@@ -32,6 +18,7 @@
       "title": "Section I: Use of English",
       "content": "By 1830 the former Spanish and Portuguese colonies had become independent nations. The roughly 20 million [1] of these nations looked [2] to the future. Born in the crisis of the old regime and Iberian colonialism, many of the leaders of independence [3] the ideals of representative government, careers [4] to talent, freedom of commerce and trade, the [5] to private property, and a belief in the individual as the basis of society. [6] there was a belief that the new nations should be sovereign and independent states, large enough to be economically viable and integrated by a [7] set of laws.\n\nOn the issue of [8] of religion and the position of the Church, [9], there was less agreement [10] the leadership. Roman Catholicism had been the state religion and the only one [11] by the Spanish crown. [12] most leaders sought to maintain Catholicism [13] the official religion of the new states, some sought to end the [14] of other faiths. The defense of the Church became a rallying [15] for the conservative forces.\n\nThe ideals of the early leaders of independence were often egalitarian, valuing equality of everything. Bolivar had received aid from Haiti and had [16] in return to abolish slavery in the areas he liberated. By 1854 slavery had been abolished everywhere except Spain's [17] colonies.\n\nEarly promises to end Indian tribute and taxes on people of mixed origin came much [18] because the new nations still needed the revenue such policies [19]. Egalitarian sentiments were often tempered by fears that the mass of the population was [20] self-rule and democracy.",
       "sort_order": 1,
+      "passage_type": "cloze",
       "type": "cloze",
       "passage_number": 1
     },
@@ -43,6 +30,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "If you were to examine the birth certificates of every soccer player in 2006's World Cup tournament, you would most likely find a noteworthy quirk: elite soccer players are more likely to have been born in the earlier months of the year than in the later months. If you then examined the European national youth teams that feed the World Cup and professional ranks, you would find this strange phenomenon to be even more pronounced.\n\nWhat might account for this strange phenomenon? Here are a few guesses: a) certain astrological signs confer superior soccer skills; b) winter-born babies tend to have higher oxygen capacity, which increases soccer stamina; c) soccer-mad parents are more likely to conceive children in springtime, at the annual peak of soccer mania; d) none of the above. Anders Ericsson, a 58-year-old psychology professor at Florida State University, says he believes strongly in \"none of the above.\"\n\nEricsson grew up in Sweden, and studied nuclear engineering until he realized he would have more opportunity to conduct his own research if he switched to psychology. His first experiment, nearly 30 years ago, involved memory: training a person to hear and then repeat a random series of numbers. \"With the first subject, after about 20 hours of training, his digit span had risen from 7 to 20,\" Ericsson recalls. \"He kept improving, and after about 200 hours of training he had risen to over 80 numbers.\"\n\nThis success, coupled with later research showing that memory itself is not genetically determined, led Ericsson to conclude that the act of memorizing is more of a cognitive exercise than an intuitive one. In other words, whatever inborn differences two people may exhibit in their abilities to memorize, those differences are swamped by how well each person \"encodes\" the information. And the best way to learn how to encode information meaningfully, Ericsson determined, was a process known as deliberate practice. Deliberate practice entails more than simply repeating a task. Rather, it involves setting specific goals, obtaining immediate feedback and concentrating as much on technique as on outcome.\n\nEricsson and his colleagues have thus taken to studying expert performers in a wide range of pursuits, including soccer. They gather all the data they can, not just performance statistics and biographical details but also the results of their own laboratory experiments with high achievers. Their work makes a rather startling assertion: the trait we commonly call talent is highly overrated. Or, put another way, expert performers—whether in memory or surgery, ballet or computer programming—are nearly always made, not born.",
       "sort_order": 2,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 1
     },
@@ -54,6 +42,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "For the past several years, the Sunday newspaper supplement Parade has featured a column called \"Ask Marilyn.\" People are invited to query Marilyn vos Savant, who at age 10 had tested at a mental level of someone about 23 years old; that gave her an IQ of 228, the highest score ever recorded. IQ tests ask you to complete verbal and visual analogies, to envision paper after it has been folded and cut, and to deduce numerical sequences, among other similar tasks. So it is a bit confusing when vos Savant fields such queries from the average Joe (whose IQ is 100) as, What's the difference between love and fondness? Or what is the nature of luck and coincidence? It's not obvious how the capacity to visualize objects and to figure out numerical patterns suits one to answer questions that have eluded some of the best poets and philosophers.\n\nClearly, intelligence encompasses more than a score on a test. Just what does it mean to be smart? How much of intelligence can be specified, and how much can we learn about it from neurology, genetics, computer science and other fields?\n\nThe defining term of intelligence in humans still seems to be the IQ score, even though IQ tests are not given as often as they used to be. The test comes primarily in two forms: the Stanford-Binet Intelligence Scale and the Wechsler Adult Intelligence Scale (both have children's versions). Generally costing several hundred dollars, they are usually given only by psychologists, although variations of them populate bookstores and the World Wide Web. Superhigh scores like vos Savant's are no longer possible, because scoring is now based on a statistical population distribution among age peers, rather than simply dividing the mental age by the chronological age and multiplying by 100. Other standardized tests, such as the Scholastic Assessment Test (SAT) and the Graduate Record Exam (GRE), capture the main aspects of IQ tests.\n\nSuch standardized tests may not assess all the important elements necessary to succeed in school and in life, argues Robert J. Sternberg. In his article \"How Intelligent Is Intelligence Testing?\", Sternberg notes that traditional tests best assess analytical and verbal skills but fail to measure creativity and practical knowledge, components also critical to problem solving and life success.\n\nMoreover, IQ tests do not necessarily predict so well once populations or situations change. Research has found that IQ predicted leadership skills when the tests were given under low-stress conditions, but under high-stress conditions, IQ was negatively correlated with leadership—that is, it predicted the opposite. Anyone who has toiled through SAT will testify that test-taking skill also matters, whether it's knowing when to guess or what questions to skip.",
       "sort_order": 3,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 2
     },
@@ -65,6 +54,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "During the past generation, the American middle-class family that once could count on hard work and fair play to keep itself financially secure has been transformed by economic risk and new realities. Now a pink slip, a bad diagnosis, or a disappearing spouse can reduce a family from solidly middle class to newly poor in a few months.\n\nIn just one generation, millions of mothers have gone to work, transforming basic family economics. Scholars, policymakers, and critics of all stripes have debated the social implications of these changes, but few have looked at the side effect: family risk has risen as well. Today's families have budgeted to the limits of their new two-paycheck status. As a result, they have lost the parachute they once had in times of financial setback—a back-up earner (usually Mom) who could go into the workforce if the primary earner got laid off or fell sick. This \"added worker effect\" could support the safety net offered by unemployment insurance or disability insurance to help families weather bad times. But today, with both parents already in the workforce, a disruption to family fortunes can no longer be made up with extra hours or an outside job.\n\nDuring the same period, families have been asked to absorb much more risk in their retirement income. Steelworkers, airline employees, and now those in the auto industry are joining millions of families who must worry about interest rates, stock market fluctuation, and the harsh reality that they may outlive their retirement money. For much of the past year, President Bush campaigned to move Social Security to a savings-account model, with retirees trading much or all of their guaranteed payments for payments depending on investment returns. For younger families, the picture is not any better. Both the absolute cost of healthcare and the share of it borne by families have risen—and newly fashionable health-savings plans are spreading from legislative halls to Wal-Mart workers, with much higher deductibles and a large new dose of investment risk for families' future healthcare. Even demographics are working against the middle-class family, as the odds of having a weak elderly parent—and all the attendant need for physical and financial assistance—have jumped eightfold in just one generation.\n\nFrom the middle-class family perspective, much of this, understandably, looks far less like an opportunity to exercise more financial responsibility, and a good deal more like a frightening acceleration of the wholesale shift of financial risk onto their already overburdened shoulders. The financial fallout has begun, and the political fallout may not be far behind.",
       "sort_order": 4,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 3
     },
@@ -76,6 +66,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "It never rains but it pours. Just as bosses and boards have finally sorted out their worst accounting and compliance troubles, and improved their feeble corporation governance, a new problem threatens to earn them—especially in America—the sort of nasty headlines that inevitably lead to heads rolling in the executive suite: data insecurity. Left, until now, to odd, low-level IT staff to put right, and seen as a concern only of data-rich industries such as banking, telecoms and air travel, information protection is now high on the boss's agenda in businesses of every variety.\n\nThe scramble to organize security checks was sparked by massive leakages of customer and employee data this year—from organizations as diverse as Time Warner, the American defense contractor Science Applications International Corp. and the card processor CardSystems Solutions. These have left managers hurriedly peering into their own IT systems in search of potential vulnerabilities.\n\n\"Data is becoming an asset which needs to be guarded as much as any other asset,\" says Haim Mendelson of Stanford University's business school. \"The ability to guard customer data is the key to market value, which the board is responsible for on behalf of shareholders.\" Indeed, just as there is the concept of Generally Accepted Accounting Principles (GAAP), perhaps it is time for GASP, Generally Accepted Security Practices, suggested Eli Noam of New York's Columbia Business School. \"Setting the proper investment level for security, redundancy, and recovery is a management issue, not a technical one,\" he says.\n\nThe mystery is that this should come as a surprise to any boss. Surely it should be obvious to even the dimmest executive that trust, that most valuable of economic assets, is easily destroyed and hugely expensive to restore—and that few things are more likely to destroy trust than a company letting sensitive personal data get into the wrong hands.\n\nThe current state of affairs may have been encouraged—though not justified—by the lack of legal penalty (in America, but not Europe) for data leakage. Until California recently passed a law, American firms did not have to tell anyone, even the victim, when data went astray. That may change fast: lots of proposed data security legislation is now doing the rounds in Washington, D.C. Meanwhile, the theft of information about some 40 million credit-card accounts in America, disclosed on June 17th, overshadowed a hugely important decision a day earlier by America's Federal Trade Commission (FTC) that puts corporate America on notice that regulators will act if firms fail to provide adequate data security.",
       "sort_order": 5,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 4
     },
@@ -87,6 +78,7 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "How Can a Parent Help?\n\nMothers and fathers can do a lot to ensure a safe landing in early adulthood for their kids. Even if a job's starting salary seems too small to satisfy an emerging adult's need for rapid content, the transition from school to work can be less of a setback if the start-up adult is ready for the move. Here are a few measures, drawn from my book Ready or Not, Here Life Comes, that parents can take to prevent what I call \"work-life unreadiness\":\n\n[41] ____________________ You can start this process when they are 11 or 12. Periodically review their emerging strengths and weaknesses with them and work together on any shortcomings, like difficulty in communicating well or collaborating. Also, identify the kinds of interests they keep coming back to, as these offer clues to the careers that will fit them best.\n\n[42] ____________________ Kids need a range of authentic role models—as opposed to members of their clique, pop stars and vaunted athletes. Have regular dinner-table discussions about people the family knows and how they got where they are. Discuss the joys and downsides of your own career and encourage your kids to form some ideas about their own future. When asked what they want to do, they should be discouraged from saying \"I have no idea.\" They can change their minds 200 times, but having only a foggy view of the future is of little good.\n\n[43] ____________________ Teachers are responsible for teaching kids how to learn; parents should be responsible for teaching them how to work. Assign responsibilities around the house and make sure homework deadlines are met. Encourage teenagers to take a part-time job. Kids need plenty of practice delaying gratification and deploying effective organizational skills, such as managing time and setting priorities.\n\n[44] ____________________ Playing video games encourages immediate content. And hours of watching TV shows with canned laughter only teaches kids to process information in a passive way. At the same time, listening through earphones to the same monotonous beats for long stretches encourages kids to stay inside their bubble instead of pursuing other endeavors. All these activities can prevent the growth of important communication and thinking skills and make it difficult for kids to develop the kind of sustained concentration they will need for most jobs.\n\n[45] ____________________ They should know how to deal with setbacks, stresses and feelings of inadequacy. They should also learn how to solve problems and resolve conflicts, ways to brainstorm and think critically. Discussions at home can help kids practice doing these things and help them apply these skills to everyday life situations.",
       "sort_order": 6,
+      "passage_type": "reading_part_b",
       "type": "reading_part_b",
       "passage_number": 5
     }
@@ -102,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "natives",
+          "value": "A",
           "content": "natives"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "inhabitants",
+          "value": "B",
           "content": "inhabitants"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "peoples",
+          "value": "C",
           "content": "peoples"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "individuals",
+          "value": "D",
           "content": "individuals"
         }
       ],
@@ -131,6 +123,7 @@
       "sort_order": 1,
       "answer": "B",
       "question_number": 1,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -143,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "confusedly",
+          "value": "A",
           "content": "confusedly"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "cheerfully",
+          "value": "B",
           "content": "cheerfully"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "worriedly",
+          "value": "C",
           "content": "worriedly"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "hopefully",
+          "value": "D",
           "content": "hopefully"
         }
       ],
@@ -172,6 +165,7 @@
       "sort_order": 2,
       "answer": "D",
       "question_number": 2,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -184,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "shared",
+          "value": "A",
           "content": "shared"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "forgot",
+          "value": "B",
           "content": "forgot"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "attained",
+          "value": "C",
           "content": "attained"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "rejected",
+          "value": "D",
           "content": "rejected"
         }
       ],
@@ -213,6 +207,7 @@
       "sort_order": 3,
       "answer": "A",
       "question_number": 3,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -225,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "related",
+          "value": "A",
           "content": "related"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "close",
+          "value": "B",
           "content": "close"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "open",
+          "value": "C",
           "content": "open"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "devoted",
+          "value": "D",
           "content": "devoted"
         }
       ],
@@ -254,6 +249,7 @@
       "sort_order": 4,
       "answer": "C",
       "question_number": 4,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -266,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "access",
+          "value": "A",
           "content": "access"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "succession",
+          "value": "B",
           "content": "succession"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "right",
+          "value": "C",
           "content": "right"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "return",
+          "value": "D",
           "content": "return"
         }
       ],
@@ -295,6 +291,7 @@
       "sort_order": 5,
       "answer": "C",
       "question_number": 5,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -307,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Presumably",
+          "value": "A",
           "content": "Presumably"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Incidentally",
+          "value": "B",
           "content": "Incidentally"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Obviously",
+          "value": "C",
           "content": "Obviously"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Generally",
+          "value": "D",
           "content": "Generally"
         }
       ],
@@ -336,6 +333,7 @@
       "sort_order": 6,
       "answer": "D",
       "question_number": 6,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -348,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "unique",
+          "value": "A",
           "content": "unique"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "common",
+          "value": "B",
           "content": "common"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "particular",
+          "value": "C",
           "content": "particular"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "typical",
+          "value": "D",
           "content": "typical"
         }
       ],
@@ -377,6 +375,7 @@
       "sort_order": 7,
       "answer": "B",
       "question_number": 7,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -389,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "freedom",
+          "value": "A",
           "content": "freedom"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "origin",
+          "value": "B",
           "content": "origin"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "impact",
+          "value": "C",
           "content": "impact"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "reform",
+          "value": "D",
           "content": "reform"
         }
       ],
@@ -418,6 +417,7 @@
       "sort_order": 8,
       "answer": "A",
       "question_number": 8,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -430,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "therefore",
+          "value": "A",
           "content": "therefore"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "however",
+          "value": "B",
           "content": "however"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "indeed",
+          "value": "C",
           "content": "indeed"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "moreover",
+          "value": "D",
           "content": "moreover"
         }
       ],
@@ -459,6 +459,7 @@
       "sort_order": 9,
       "answer": "B",
       "question_number": 9,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -471,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "with",
+          "value": "A",
           "content": "with"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "about",
+          "value": "B",
           "content": "about"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "among",
+          "value": "C",
           "content": "among"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "by",
+          "value": "D",
           "content": "by"
         }
       ],
@@ -500,6 +501,7 @@
       "sort_order": 10,
       "answer": "C",
       "question_number": 10,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -512,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "allowed",
+          "value": "A",
           "content": "allowed"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "preached",
+          "value": "B",
           "content": "preached"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "granted",
+          "value": "C",
           "content": "granted"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "funded",
+          "value": "D",
           "content": "funded"
         }
       ],
@@ -541,6 +543,7 @@
       "sort_order": 11,
       "answer": "A",
       "question_number": 11,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -553,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Since",
+          "value": "A",
           "content": "Since"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "If",
+          "value": "B",
           "content": "If"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Unless",
+          "value": "C",
           "content": "Unless"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "While",
+          "value": "D",
           "content": "While"
         }
       ],
@@ -582,6 +585,7 @@
       "sort_order": 12,
       "answer": "D",
       "question_number": 12,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -594,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "as",
+          "value": "A",
           "content": "as"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "for",
+          "value": "B",
           "content": "for"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "under",
+          "value": "C",
           "content": "under"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "against",
+          "value": "D",
           "content": "against"
         }
       ],
@@ -623,6 +627,7 @@
       "sort_order": 13,
       "answer": "A",
       "question_number": 13,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -635,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "spread",
+          "value": "A",
           "content": "spread"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "interference",
+          "value": "B",
           "content": "interference"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "exclusion",
+          "value": "C",
           "content": "exclusion"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "influence",
+          "value": "D",
           "content": "influence"
         }
       ],
@@ -664,6 +669,7 @@
       "sort_order": 14,
       "answer": "C",
       "question_number": 14,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -676,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "support",
+          "value": "A",
           "content": "support"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "cry",
+          "value": "B",
           "content": "cry"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "plea",
+          "value": "C",
           "content": "plea"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "wish",
+          "value": "D",
           "content": "wish"
         }
       ],
@@ -705,6 +711,7 @@
       "sort_order": 15,
       "answer": "B",
       "question_number": 15,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -717,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "urged",
+          "value": "A",
           "content": "urged"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "intended",
+          "value": "B",
           "content": "intended"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "expected",
+          "value": "C",
           "content": "expected"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "promised",
+          "value": "D",
           "content": "promised"
         }
       ],
@@ -746,6 +753,7 @@
       "sort_order": 16,
       "answer": "D",
       "question_number": 16,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -758,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "controlling",
+          "value": "A",
           "content": "controlling"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "former",
+          "value": "B",
           "content": "former"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "remaining",
+          "value": "C",
           "content": "remaining"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "original",
+          "value": "D",
           "content": "original"
         }
       ],
@@ -787,6 +795,7 @@
       "sort_order": 17,
       "answer": "C",
       "question_number": 17,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -799,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "slower",
+          "value": "A",
           "content": "slower"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "faster",
+          "value": "B",
           "content": "faster"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "easier",
+          "value": "C",
           "content": "easier"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "tougher",
+          "value": "D",
           "content": "tougher"
         }
       ],
@@ -828,6 +837,7 @@
       "sort_order": 18,
       "answer": "A",
       "question_number": 18,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -840,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "created",
+          "value": "A",
           "content": "created"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "produced",
+          "value": "B",
           "content": "produced"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "contributed",
+          "value": "C",
           "content": "contributed"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "preferred",
+          "value": "D",
           "content": "preferred"
         }
       ],
@@ -869,6 +879,7 @@
       "sort_order": 19,
       "answer": "B",
       "question_number": 19,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -881,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "puzzled by",
+          "value": "A",
           "content": "puzzled by"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "hostile to",
+          "value": "B",
           "content": "hostile to"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "pessimistic about",
+          "value": "C",
           "content": "pessimistic about"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "unprepared for",
+          "value": "D",
           "content": "unprepared for"
         }
       ],
@@ -910,6 +921,7 @@
       "sort_order": 20,
       "answer": "D",
       "question_number": 20,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -922,26 +934,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "stress the importance of professional training",
+          "value": "A",
           "content": "stress the importance of professional training"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "spotlight the soccer superstars in the World Cup",
+          "value": "B",
           "content": "spotlight the soccer superstars in the World Cup"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "introduce the topic of what makes expert performance",
+          "value": "C",
           "content": "introduce the topic of what makes expert performance"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "explain why some soccer teams play better than others",
+          "value": "D",
           "content": "explain why some soccer teams play better than others"
         }
       ],
@@ -951,6 +963,7 @@
       "sort_order": 21,
       "answer": "C",
       "question_number": 21,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -963,26 +976,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "fun",
+          "value": "A",
           "content": "fun"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "craze",
+          "value": "B",
           "content": "craze"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "hysteria",
+          "value": "C",
           "content": "hysteria"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "excitement",
+          "value": "D",
           "content": "excitement"
         }
       ],
@@ -992,6 +1005,7 @@
       "sort_order": 22,
       "answer": "B",
       "question_number": 22,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1004,26 +1018,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "depends on meaningful processing of information",
+          "value": "A",
           "content": "depends on meaningful processing of information"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "results from intuitive rather than cognitive exercises",
+          "value": "B",
           "content": "results from intuitive rather than cognitive exercises"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "is determined by genetic rather than psychological factors",
+          "value": "C",
           "content": "is determined by genetic rather than psychological factors"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "requires immediate feedback and a high degree of concentration",
+          "value": "D",
           "content": "requires immediate feedback and a high degree of concentration"
         }
       ],
@@ -1033,6 +1047,7 @@
       "sort_order": 23,
       "answer": "A",
       "question_number": 23,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1045,26 +1060,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "talent is a dominating factor for professional success",
+          "value": "A",
           "content": "talent is a dominating factor for professional success"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "biographical data provide the key to excellent performance",
+          "value": "B",
           "content": "biographical data provide the key to excellent performance"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the role of talent tends to be overlooked",
+          "value": "C",
           "content": "the role of talent tends to be overlooked"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "high achievers owe their success mostly to nurture",
+          "value": "D",
           "content": "high achievers owe their success mostly to nurture"
         }
       ],
@@ -1074,6 +1089,7 @@
       "sort_order": 24,
       "answer": "D",
       "question_number": 24,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1086,26 +1102,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "“Faith will move mountains.”",
+          "value": "A",
           "content": "“Faith will move mountains.”"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "“One reaps what one sows.”",
+          "value": "B",
           "content": "“One reaps what one sows.”"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "“Practice makes perfect.”",
+          "value": "C",
           "content": "“Practice makes perfect.”"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "“Like father, like son.”",
+          "value": "D",
           "content": "“Like father, like son.”"
         }
       ],
@@ -1115,6 +1131,7 @@
       "sort_order": 25,
       "answer": "C",
       "question_number": 25,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1127,26 +1144,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Answering philosophical questions.",
+          "value": "A",
           "content": "Answering philosophical questions."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Folding or cutting paper into different shapes.",
+          "value": "B",
           "content": "Folding or cutting paper into different shapes."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Telling the differences between certain concepts.",
+          "value": "C",
           "content": "Telling the differences between certain concepts."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Choosing words or graphs similar to the given ones.",
+          "value": "D",
           "content": "Choosing words or graphs similar to the given ones."
         }
       ],
@@ -1156,6 +1173,7 @@
       "sort_order": 26,
       "answer": "D",
       "question_number": 26,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1168,26 +1186,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "People no longer use IQ scores as an indicator of intelligence.",
+          "value": "A",
           "content": "People no longer use IQ scores as an indicator of intelligence."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "More versions of IQ tests are now available on the Internet.",
+          "value": "B",
           "content": "More versions of IQ tests are now available on the Internet."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "The test content and formats for adults and children may be different.",
+          "value": "C",
           "content": "The test content and formats for adults and children may be different."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Scientists have defined the important elements of human intelligence.",
+          "value": "D",
           "content": "Scientists have defined the important elements of human intelligence."
         }
       ],
@@ -1197,6 +1215,7 @@
       "sort_order": 27,
       "answer": "C",
       "question_number": 27,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1209,26 +1228,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the scores are obtained through different computational procedures",
+          "value": "A",
           "content": "the scores are obtained through different computational procedures"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "creativity rather than analytical skills is emphasized now",
+          "value": "B",
           "content": "creativity rather than analytical skills is emphasized now"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "vos Savant's case is an extreme one that will not repeat",
+          "value": "C",
           "content": "vos Savant's case is an extreme one that will not repeat"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the defining characteristic of IQ tests has changed",
+          "value": "D",
           "content": "the defining characteristic of IQ tests has changed"
         }
       ],
@@ -1238,6 +1257,7 @@
       "sort_order": 28,
       "answer": "A",
       "question_number": 28,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1250,26 +1270,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "test scores may not be reliable indicators of one's ability",
+          "value": "A",
           "content": "test scores may not be reliable indicators of one's ability"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "IQ scores and SAT results are highly correlated",
+          "value": "B",
           "content": "IQ scores and SAT results are highly correlated"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "testing involves a lot of guesswork",
+          "value": "C",
           "content": "testing involves a lot of guesswork"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "traditional tests are out of date",
+          "value": "D",
           "content": "traditional tests are out of date"
         }
       ],
@@ -1279,6 +1299,7 @@
       "sort_order": 29,
       "answer": "A",
       "question_number": 29,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1291,26 +1312,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Supportive.",
+          "value": "A",
           "content": "Supportive."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Skeptical.",
+          "value": "B",
           "content": "Skeptical."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Impartial.",
+          "value": "C",
           "content": "Impartial."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Biased.",
+          "value": "D",
           "content": "Biased."
         }
       ],
@@ -1320,6 +1341,7 @@
       "sort_order": 30,
       "answer": "B",
       "question_number": 30,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1332,26 +1354,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the safety net they used to enjoy has disappeared",
+          "value": "A",
           "content": "the safety net they used to enjoy has disappeared"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "their chances of being laid off have greatly increased",
+          "value": "B",
           "content": "their chances of being laid off have greatly increased"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "they are more vulnerable to changes in family economics",
+          "value": "C",
           "content": "they are more vulnerable to changes in family economics"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "they are deprived of unemployment or disability insurance",
+          "value": "D",
           "content": "they are deprived of unemployment or disability insurance"
         }
       ],
@@ -1361,6 +1383,7 @@
       "sort_order": 31,
       "answer": "C",
       "question_number": 31,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1373,26 +1396,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "a higher sense of security",
+          "value": "A",
           "content": "a higher sense of security"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "less secured payments",
+          "value": "B",
           "content": "less secured payments"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "less chance to invest",
+          "value": "C",
           "content": "less chance to invest"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "a guaranteed future",
+          "value": "D",
           "content": "a guaranteed future"
         }
       ],
@@ -1402,6 +1425,7 @@
       "sort_order": 32,
       "answer": "B",
       "question_number": 32,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1414,26 +1438,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "help reduce the cost of healthcare",
+          "value": "A",
           "content": "help reduce the cost of healthcare"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "popularize among the middle class",
+          "value": "B",
           "content": "popularize among the middle class"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "compensate for the reduced pensions",
+          "value": "C",
           "content": "compensate for the reduced pensions"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "increase the families' investment risk",
+          "value": "D",
           "content": "increase the families' investment risk"
         }
       ],
@@ -1443,6 +1467,7 @@
       "sort_order": 33,
       "answer": "D",
       "question_number": 33,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1455,26 +1480,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "financial risks tend to outweigh political risks",
+          "value": "A",
           "content": "financial risks tend to outweigh political risks"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the middle class may face greater political challenges",
+          "value": "B",
           "content": "the middle class may face greater political challenges"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "financial problems may bring about political problems",
+          "value": "C",
           "content": "financial problems may bring about political problems"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "financial responsibility has been shifted to government",
+          "value": "D",
           "content": "financial responsibility has been shifted to government"
         }
       ],
@@ -1484,6 +1509,7 @@
       "sort_order": 34,
       "answer": "C",
       "question_number": 34,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1496,26 +1522,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The Middle Class on the Alert",
+          "value": "A",
           "content": "The Middle Class on the Alert"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "The Middle Class on the Cliff",
+          "value": "B",
           "content": "The Middle Class on the Cliff"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "The Middle Class in Conflict",
+          "value": "C",
           "content": "The Middle Class in Conflict"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The Middle Class in Ruins",
+          "value": "D",
           "content": "The Middle Class in Ruins"
         }
       ],
@@ -1525,6 +1551,7 @@
       "sort_order": 35,
       "answer": "B",
       "question_number": 35,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1537,26 +1564,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the fierce business competition",
+          "value": "A",
           "content": "the fierce business competition"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the feeble boss-board relations",
+          "value": "B",
           "content": "the feeble boss-board relations"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the threat from news reports",
+          "value": "C",
           "content": "the threat from news reports"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the severity of data leakage",
+          "value": "D",
           "content": "the severity of data leakage"
         }
       ],
@@ -1566,6 +1593,7 @@
       "sort_order": 36,
       "answer": "D",
       "question_number": 36,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1578,26 +1606,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "whether there is any weak point",
+          "value": "A",
           "content": "whether there is any weak point"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "what sort of data has been stolen",
+          "value": "B",
           "content": "what sort of data has been stolen"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "who is responsible for the leakage",
+          "value": "C",
           "content": "who is responsible for the leakage"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "how the potential spies can be located",
+          "value": "D",
           "content": "how the potential spies can be located"
         }
       ],
@@ -1607,6 +1635,7 @@
       "sort_order": 37,
       "answer": "A",
       "question_number": 37,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1619,26 +1648,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "shareholders' interests should be properly attended to",
+          "value": "A",
           "content": "shareholders' interests should be properly attended to"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "information protection should be given due attention",
+          "value": "B",
           "content": "information protection should be given due attention"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "businesses should enhance their level of accounting security",
+          "value": "C",
           "content": "businesses should enhance their level of accounting security"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the market value of customer data should be emphasized",
+          "value": "D",
           "content": "the market value of customer data should be emphasized"
         }
       ],
@@ -1648,6 +1677,7 @@
       "sort_order": 38,
       "answer": "B",
       "question_number": 38,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1660,26 +1690,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "see the link between trust and data protection",
+          "value": "A",
           "content": "see the link between trust and data protection"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "perceive the sensitivity of personal data",
+          "value": "B",
           "content": "perceive the sensitivity of personal data"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "realize the high cost of data restoration",
+          "value": "C",
           "content": "realize the high cost of data restoration"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "appreciate the economic value of trust",
+          "value": "D",
           "content": "appreciate the economic value of trust"
         }
       ],
@@ -1689,6 +1719,7 @@
       "sort_order": 39,
       "answer": "A",
       "question_number": 39,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1701,26 +1732,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "data leakage is more severe in Europe",
+          "value": "A",
           "content": "data leakage is more severe in Europe"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "FTC's decision is essential to data security",
+          "value": "B",
           "content": "FTC's decision is essential to data security"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "California takes the lead in security legislation",
+          "value": "C",
           "content": "California takes the lead in security legislation"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "legal penalty is a major solution to data leakage",
+          "value": "D",
           "content": "legal penalty is a major solution to data leakage"
         }
       ],
@@ -1730,6 +1761,7 @@
       "sort_order": 40,
       "answer": "D",
       "question_number": 40,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1742,44 +1774,44 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Set a Good Example for Your Kids",
+          "value": "A",
           "content": "Set a Good Example for Your Kids"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Build Your Kids' Work Skills",
+          "value": "B",
           "content": "Build Your Kids' Work Skills"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Place Time Limits on Leisure Activities",
+          "value": "C",
           "content": "Place Time Limits on Leisure Activities"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Talk about the Future on a Regular Basis",
+          "value": "D",
           "content": "Talk about the Future on a Regular Basis"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Help Kids Develop Coping Strategies",
+          "value": "E",
           "content": "Help Kids Develop Coping Strategies"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Help Your Kids Figure Out Who They Are",
+          "value": "F",
           "content": "Help Your Kids Figure Out Who They Are"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Build Your Kids' Sense of Responsibility",
+          "value": "G",
           "content": "Build Your Kids' Sense of Responsibility"
         }
       ],
@@ -1789,6 +1821,7 @@
       "sort_order": 41,
       "answer": "F",
       "question_number": 41,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1801,44 +1834,44 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Set a Good Example for Your Kids",
+          "value": "A",
           "content": "Set a Good Example for Your Kids"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Build Your Kids' Work Skills",
+          "value": "B",
           "content": "Build Your Kids' Work Skills"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Place Time Limits on Leisure Activities",
+          "value": "C",
           "content": "Place Time Limits on Leisure Activities"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Talk about the Future on a Regular Basis",
+          "value": "D",
           "content": "Talk about the Future on a Regular Basis"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Help Kids Develop Coping Strategies",
+          "value": "E",
           "content": "Help Kids Develop Coping Strategies"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Help Your Kids Figure Out Who They Are",
+          "value": "F",
           "content": "Help Your Kids Figure Out Who They Are"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Build Your Kids' Sense of Responsibility",
+          "value": "G",
           "content": "Build Your Kids' Sense of Responsibility"
         }
       ],
@@ -1848,6 +1881,7 @@
       "sort_order": 42,
       "answer": "D",
       "question_number": 42,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1860,44 +1894,44 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Set a Good Example for Your Kids",
+          "value": "A",
           "content": "Set a Good Example for Your Kids"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Build Your Kids' Work Skills",
+          "value": "B",
           "content": "Build Your Kids' Work Skills"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Place Time Limits on Leisure Activities",
+          "value": "C",
           "content": "Place Time Limits on Leisure Activities"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Talk about the Future on a Regular Basis",
+          "value": "D",
           "content": "Talk about the Future on a Regular Basis"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Help Kids Develop Coping Strategies",
+          "value": "E",
           "content": "Help Kids Develop Coping Strategies"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Help Your Kids Figure Out Who They Are",
+          "value": "F",
           "content": "Help Your Kids Figure Out Who They Are"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Build Your Kids' Sense of Responsibility",
+          "value": "G",
           "content": "Build Your Kids' Sense of Responsibility"
         }
       ],
@@ -1907,6 +1941,7 @@
       "sort_order": 43,
       "answer": "B",
       "question_number": 43,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1919,44 +1954,44 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Set a Good Example for Your Kids",
+          "value": "A",
           "content": "Set a Good Example for Your Kids"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Build Your Kids' Work Skills",
+          "value": "B",
           "content": "Build Your Kids' Work Skills"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Place Time Limits on Leisure Activities",
+          "value": "C",
           "content": "Place Time Limits on Leisure Activities"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Talk about the Future on a Regular Basis",
+          "value": "D",
           "content": "Talk about the Future on a Regular Basis"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Help Kids Develop Coping Strategies",
+          "value": "E",
           "content": "Help Kids Develop Coping Strategies"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Help Your Kids Figure Out Who They Are",
+          "value": "F",
           "content": "Help Your Kids Figure Out Who They Are"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Build Your Kids' Sense of Responsibility",
+          "value": "G",
           "content": "Build Your Kids' Sense of Responsibility"
         }
       ],
@@ -1966,6 +2001,7 @@
       "sort_order": 44,
       "answer": "C",
       "question_number": 44,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1978,44 +2014,44 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Set a Good Example for Your Kids",
+          "value": "A",
           "content": "Set a Good Example for Your Kids"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Build Your Kids' Work Skills",
+          "value": "B",
           "content": "Build Your Kids' Work Skills"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Place Time Limits on Leisure Activities",
+          "value": "C",
           "content": "Place Time Limits on Leisure Activities"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Talk about the Future on a Regular Basis",
+          "value": "D",
           "content": "Talk about the Future on a Regular Basis"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Help Kids Develop Coping Strategies",
+          "value": "E",
           "content": "Help Kids Develop Coping Strategies"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Help Your Kids Figure Out Who They Are",
+          "value": "F",
           "content": "Help Your Kids Figure Out Who They Are"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Build Your Kids' Sense of Responsibility",
+          "value": "G",
           "content": "Build Your Kids' Sense of Responsibility"
         }
       ],
@@ -2025,8 +2061,8 @@
       "sort_order": 45,
       "answer": "E",
       "question_number": 45,
+      "question_type": "multiple_choice",
       "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:34.620Z"
+  ]
 }

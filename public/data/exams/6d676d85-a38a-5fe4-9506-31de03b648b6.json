@@ -4,24 +4,10 @@
     "category_id": "ky1",
     "title": "2022年全国硕士研究生招生考试英语（一）真题",
     "year": 2022,
-    "exam_type": "ky1",
+    "exam_type": "real",
     "duration_minutes": 75,
-    "total_score": 60.0,
-    "pass_score": 36.0,
-    "is_published": true,
-    "created_at": "2026-10-02T14:12:25.356941+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "total_score": 60,
+    "pass_score": 36
   },
   "passages": [
     {
@@ -32,6 +18,7 @@
       "title": "Section I: Use of English",
       "content": "The idea that plants have some degree of consciousness first took root in the early 2000s; the term \"plant neurobiology\" was [1] around the notion that some aspects of plant behavior could be [2] to intelligence in animals. [3] plants lack brains, the firing of electrical signals in their stems and leaves nonetheless triggered responses that [4] consciousness, researchers previously reported.\n\nBut such an idea is untrue, according to a new opinion article. Plant biology is complex and fascinating, but it [5] so greatly from that of animals that so-called [6] of plant intelligence is inconclusive, the authors wrote.\n\nBeginning in 2006, some scientists have [7] that plants possess neuron-like cells that interact with hormones and neurotransmitters, [8] \"a plant nervous system, [9] to that in animals,\" said lead study author Lincoln Taiz. \"They [10] claimed that plants have brain-like command centers at their root tips.\"\n\nThis [11] makes sense if you simplify the workings of a complex brain, [12] it to an array of electrical pulses; cells in plants also communicate through electrical signals. [13], the signaling in a plant is only [14] similar to the firing in a complex animal brain, which is more than \"a mass of cells that communicate by electricity,\" Taiz said.\n\n\"For consciousness to evolve, a brain with a threshold [15] of complexity and capacity is required,\" he [16]. \"Since plants don't have nervous systems, the [17] that they have consciousness are effectively zero.\"\n\nAnd what's so great about consciousness, anyway? Plants can't run away from [18], so investing energy in a body system which [19] a threat and can feel pain would be a very [20] evolutionary strategy, according to the article.",
       "sort_order": 1,
+      "passage_type": "cloze",
       "type": "cloze",
       "passage_number": 1
     },
@@ -43,6 +30,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "People often complain that plastics are too durable. Water bottles, shopping bags, and other trash litter the planet, from Mount Everest to the Mariana Trench, because plastics are everywhere and don't break down easily. But some plastic materials change over time. They crack and frizzle. They \"weep\" out additives. They melt into sludge. All of which creates huge headaches for institutions, such as museums, trying to preserve culturally important objects. The variety of plastic objects at risk is dizzying: early radios, avant-garde sculptures, celluloid animation stills from Disney films, the first artificial heart.\n\nCertain artifacts are especially vulnerable because some pioneers in plastic art didn't always know how to mix ingredients properly, says Thea van Oosten, a polymer chemist who, until retiring a few years ago, worked for decades at the Cultural Heritage Agency of the Netherlands (RCE). \"It's like baking a cake: If you don't have exact amounts, it goes wrong,\" she says. \"The object you make is already a time bomb.\"\n\nAnd sometimes, it's not the artist's fault. In the 1960s, the Italian artist Piero Gilardi began to create hundreds of bright, colorful foam pieces. Those pieces included small beds of roses and other items as well as a few dozen \"nature carpets\"—large rectangles decorated with foam pumpkins, cabbages, and watermelons. He intended people to sit, lie, and walk on these carpets—which meant they had to be durable.\n\nUnfortunately, the polyurethane foam he used is inherently unstable. It's often gone in 15 or 20 years. As Gilardi's nature carpets began to crumble, museums locked some of them away in the dark.\n\nSo van Oosten and colleagues worked to preserve Gilardi's sculptures. They infused some with Stabiltex, a mixture of water and synthetic resin, and bathed others in a solution of Plexisol, an acrylic resin. The treatments restored elasticity to the carpets, giving them another few decades of life.\n\nSuch struggles, as art of all types begins to disintegrate, are increasingly common.\n\nAnd more is at stake here than individual objects. Joana Lia Ferreira, an assistant professor of conservation and restoration at the NOVA School of Science and Technology, notes that archaeologists first defined the great material ages of human history—Stone Age, Iron Age, and so on—after examining artifacts in museums. We now live in an age of plastic, she says, \"and what we decide to collect today, what we decide to preserve...will have a strong impact on how in the future we'll be seen.\"",
       "sort_order": 2,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 1
     },
@@ -54,6 +42,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "As the latest crop of students pen their undergraduate application form and weigh up their options, it may be worth considering just how the point, purpose and value of a degree has changed and what Generation Z need to consider as they start the third stage of their educational journey.\n\nMillennials were told that if you did well in school, got a decent degree, you would be set up for life. But that promise has been found wanting. As degrees became universal, they became devalued. Education was no longer a secure route of social mobility. Today, 28 per cent of graduates in the UK are in non-graduate roles, a percentage which is double the average among the OECD countries.\n\nThis is not to say that there is no point in getting a degree, but rather stress that a degree is not for everyone, that the switch from classroom to lecture hall is not an inevitable one and that other options are available.\n\nThankfully, there are signs that this is already happening, with Generation Z seeking to learn from their millennial predecessors, even if parents and teachers tend to be still set in the degree mindset. Employers have long seen the advantages of hiring school leavers who often prove themselves to be more committed and loyal employees than graduates. Many too are seeing the advantages of scrapping a degree requirement for certain roles.\n\nFor those for whom a degree is the desired route, consider that this may well be the first of many. In this age of generalists, it pays to have specific knowledge or skills. Postgraduates now earn 40 per cent more than graduates. When more and more of us have a degree, it makes sense to have two.\n\nIt is unlikely that Generation Z will be done with education at 18 or 21; they will need to be constantly upskilling throughout their career to stay employable. It has been estimated that this generation, due to the pressures of technology, the wish for personal fulfilment and desire for diversity, will work for 17 different employers over the course of their working life and have five different careers. Education, and not just knowledge gained on campus, will be a core part of Generation Z's career trajectory.\n\nOlder generations often talk about their degree in the present and personal tense: \"I am a geographer,\" or \"I am a classicist.\" Their sons or daughters would never say such a thing; it's as if they already know that their degree won't define them in the same way.",
       "sort_order": 3,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 2
     },
@@ -65,6 +54,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "Enlightening, challenging, stimulating, fun. These were some of the words that Nature readers used to describe their experience of art-science collaborations in a series of articles on partnerships between artists and researchers. Nearly 40% of the roughly 350 people who responded to an accompanying poll said they had collaborated with artists; and almost all said they would consider doing so in future.\n\nSuch an encouraging result is not surprising. Scientists are increasingly seeking out visual artists to help them communicate their work to new audiences. \"Artists help scientists reach a broader audience and make emotional connections that enhance learning,\" one respondent said.\n\nOne example of how artists and scientists have together rocked the scenes came last month when the Sydney Symphony Orchestra performed a reworked version of Antonio Vivaldi's The Four Seasons. They reimagined the 300-year-old score by injecting the latest climate prediction data for each season provided by Monash University's Climate Change Communication Research Hub. The performance was a creative call to action ahead of November's United Nations Climate Change Conference in Glasgow, UK.\n\nBut a genuine partnership must be a two-way street. Fewer artists than scientists responded to the Nature poll, however, several respondents noted that artists do not simply assist scientists with their communication requirements. Nor should their work be considered only as an object of study. The alliances are most valuable when scientists and artists have a shared stake in a project, are able to jointly design it and can critique each other's work. Such an approach can both prompt new research as well as result in powerful art.\n\nMore than half a century ago, the Massachusetts Institute of Technology opened its Center for Advanced Visual Studies (CAVS) to explore the role of technology in culture. The founders deliberately focused their projects around light—hence the \"visual studies\" in the name. Light was a something that both artists and scientists had an interest in, and therefore could form the basis of collaboration. As science and technology progressed, and divided into more sub-disciplines, the centre was simultaneously looking to a time when leading researchers could also be artists, writers and poets, and vice versa.\n\nNature's poll findings suggest that this trend is as strong as ever, but, to make a collaboration work, both sides need to invest time, and embrace surprise and challenge. The reach of art-science tie-ups needs to go beyond the necessary purpose of research communication, and participants must not fall into the trap of stereotyping each other. Artists and scientists alike are immersed in discovery and invention, and challenge and critique are core to both, too.",
       "sort_order": 4,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 3
     },
@@ -76,6 +66,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "The personal grievance provisions of New Zealand's Employment Relations Act 2000 (ERA) prevent an employer from firing an employee without good cause. Instead, dismissals must be justified. Employers must both show cause and act in a procedurally fair way.\n\nPersonal grievance procedures were designed to guard the jobs of ordinary workers from unjustified dismissals. The premise was that the balance of power in an employment relationship is inherently tilted against the employee, who needs special protections. It was also designed to reinforce the standard dismissal process: an employer cannot simply give an employee contractual notice.\n\nBut these provisions create difficulties for businesses when applied to highly paid managers and executives. As countless boards and business owners will attest, constraining firms from firing poorly performing, high-earning managers is a handbrake on boosting productivity and overall performance. The difference between C-grade and A-grade managers may very well be the difference between business success or failure.\n\nBetween two equally sized teams, all other things being equal, the team with the better manager will win. Because managers are responsible for organizing resources to achieve business objectives, a bad manager can quickly jeopardize company results. Discretionary work effort is rapidly foregone when employees lose confidence in their bosses, and employees will eventually depart the firm for greener pastures. When poorly performing managers cannot be removed without considerable difficulty, other workers may be placing those jobs at risk.\n\nIf not placing jobs at risk, to the extent employment protection laws constrain business owners from dismissing under-performing managers, those laws act as a constraint on firm productivity and therefore on workers' wages. Indeed, in \"An International Perspective on New Zealand's Productivity Paradox\" (2014), the Productivity Commission singled out the low quality of managerial capabilities as a cause of the country's poor productivity growth record.\n\nNor are highly paid managers themselves immune from the harm caused by the ERA's unjustified dismissal procedures. Because employment protection laws make it costlier to fire an employee, employers are more cautious about hiring new staff. This makes it harder for the marginal manager to gain employment. And firms pay staff less because firms carry the burden of the employment arrangement going wrong.\n\nIron-clad employment protection procedures can also be a barrier for high-performing managers to make quick exits. The threat of a grievance process can create huge difficulties in ending employment arrangements quietly, cleanly and quickly, even if both sides agree that they should end.\n\nAcross the Tasman Sea, Australia deals with the unjustified dismissal paradox by excluding employees earning above a specified \"high-income threshold\" from the protection of its unfair dismissal laws. In New Zealand, a 2016 private members' Bill tried to permit firms and high-income employees to contract out of the unjustified dismissal regime. However, the mechanisms proposed were unwieldy and the Bill was voted down following the change in government later that year.",
       "sort_order": 5,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 4
     },
@@ -87,6 +78,7 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "(41) Teri Byrd\nI was a zoo and wildlife-park employee for years, both in the UK and in the US, and I was always told that the main purpose of zoos was for the benefit of the animals and for conservation purposes. This claim was false. Neither one of them actually participated in any contributions to animal research or conservation. They are profitable institutions whose bottom line is much more important than the condition of the animals.\nAnimals despise being captives in zoos. No matter how you \"enhance\" enclosures, they do not allow for freedom, a natural diet or adequate exercise. Animals end up stressed and unhealthy or dead. It's past time for transparency with these institutions, and it's past time to eliminate zoos from our culture.\n\n(42) Karen R. Sime\nAs a zoology professor, I agree with Emma Marris that zoo displays can be sad and cruel, but she understates the educational potential.\nMy colleagues and I surveyed students in our classes about their early experiences with animals. The vast majority of our students told us that zoo visits were the crucial and very early experience that led to their passion for biology. We need to educate children to care about animals and nature, and zoos remain the best way to do that.\n\n(43) Greg Newberry\nEmma Marris's article is an insult and a disservice to the thousands of zoo professionals who work tirelessly to improve how they care for animals. Zoos are not static; they are constantly evolving to provide better care for animals.\nZoos do vital conservation work and help people, especially children, connect with the broader natural world. They are not the soulless prisons that Ms. Marris implies.\n\n(44) Dean Gallea\nZoos and the captive animals they house serve a higher purpose. Without them, far more people would travel to wilderness areas, disrupting wildlife and damaging ecosystems.\nBy keeping a relatively small number of animals in captivity, we can satisfy the public's desire to see animals while leaving the vast majority undisturbed in their natural environments.\n\n(45) John Fraser\nMarris misrepresents the findings of our research. Our work actually demonstrates that zoo visitors gain a deeper appreciation for biodiversity and are more motivated to take action to protect the natural world.\nZoos serve as an essential bridge between human society and wildlife, helping millions of urban dwellers understand the natural world we live in.\n\n[A] Zoos which spare no effort to take care of animals should not be subjected to unfair criticism.\n[B] To pressure zoos to spend less on their animals would lead to inhumane outcomes for the precious creatures in their care.\n[C] While animals in captivity deserve sympathy, zoos play a significant role in starting young people down the path of related sciences.\n[D] Zoos save people trips to wilderness areas and thus contribute to wildlife conservation.\n[E] For wild animals that cannot be returned to their natural habitats, zoos offer the best alternative.\n[F] Zoos should have been closed down as they prioritize money making over animals' wellbeing.\n[G] Marris distorts our findings which actually prove that zoos serve as an indispensable link between man and nature.",
       "sort_order": 6,
+      "passage_type": "reading_part_b",
       "type": "reading_part_b",
       "passage_number": 5
     }
@@ -102,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "coined",
+          "value": "A",
           "content": "coined"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "discovered",
+          "value": "B",
           "content": "discovered"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "collected",
+          "value": "C",
           "content": "collected"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "issued",
+          "value": "D",
           "content": "issued"
         }
       ],
@@ -131,6 +123,7 @@
       "sort_order": 1,
       "answer": "A",
       "question_number": 1,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -143,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "attributed",
+          "value": "A",
           "content": "attributed"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "directed",
+          "value": "B",
           "content": "directed"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "compared",
+          "value": "C",
           "content": "compared"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "confined",
+          "value": "D",
           "content": "confined"
         }
       ],
@@ -172,6 +165,7 @@
       "sort_order": 2,
       "answer": "C",
       "question_number": 2,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -184,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Unless",
+          "value": "A",
           "content": "Unless"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "When",
+          "value": "B",
           "content": "When"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Once",
+          "value": "C",
           "content": "Once"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Though",
+          "value": "D",
           "content": "Though"
         }
       ],
@@ -213,6 +207,7 @@
       "sort_order": 3,
       "answer": "D",
       "question_number": 3,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -225,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "coped",
+          "value": "A",
           "content": "coped"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "consisted",
+          "value": "B",
           "content": "consisted"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "hinted",
+          "value": "C",
           "content": "hinted"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "extended",
+          "value": "D",
           "content": "extended"
         }
       ],
@@ -254,6 +249,7 @@
       "sort_order": 4,
       "answer": "C",
       "question_number": 4,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -266,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "suffers",
+          "value": "A",
           "content": "suffers"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "benefits",
+          "value": "B",
           "content": "benefits"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "develops",
+          "value": "C",
           "content": "develops"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "differs",
+          "value": "D",
           "content": "differs"
         }
       ],
@@ -295,6 +291,7 @@
       "sort_order": 5,
       "answer": "D",
       "question_number": 5,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -307,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "acceptance",
+          "value": "A",
           "content": "acceptance"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "evidence",
+          "value": "B",
           "content": "evidence"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "cultivation",
+          "value": "C",
           "content": "cultivation"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "creation",
+          "value": "D",
           "content": "creation"
         }
       ],
@@ -336,6 +333,7 @@
       "sort_order": 6,
       "answer": "B",
       "question_number": 6,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -348,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "doubted",
+          "value": "A",
           "content": "doubted"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "denied",
+          "value": "B",
           "content": "denied"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "argued",
+          "value": "C",
           "content": "argued"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "requested",
+          "value": "D",
           "content": "requested"
         }
       ],
@@ -377,6 +375,7 @@
       "sort_order": 7,
       "answer": "C",
       "question_number": 7,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -389,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "adapting",
+          "value": "A",
           "content": "adapting"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "forming",
+          "value": "B",
           "content": "forming"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "repairing",
+          "value": "C",
           "content": "repairing"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "testing",
+          "value": "D",
           "content": "testing"
         }
       ],
@@ -418,6 +417,7 @@
       "sort_order": 8,
       "answer": "B",
       "question_number": 8,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -430,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "analogous",
+          "value": "A",
           "content": "analogous"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "essential",
+          "value": "B",
           "content": "essential"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "suitable",
+          "value": "C",
           "content": "suitable"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "sensitive",
+          "value": "D",
           "content": "sensitive"
         }
       ],
@@ -459,6 +459,7 @@
       "sort_order": 9,
       "answer": "A",
       "question_number": 9,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -471,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "just",
+          "value": "A",
           "content": "just"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "ever",
+          "value": "B",
           "content": "ever"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "still",
+          "value": "C",
           "content": "still"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "even",
+          "value": "D",
           "content": "even"
         }
       ],
@@ -500,6 +501,7 @@
       "sort_order": 10,
       "answer": "D",
       "question_number": 10,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -512,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "restriction",
+          "value": "A",
           "content": "restriction"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "experiment",
+          "value": "B",
           "content": "experiment"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "perspective",
+          "value": "C",
           "content": "perspective"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "demand",
+          "value": "D",
           "content": "demand"
         }
       ],
@@ -541,6 +543,7 @@
       "sort_order": 11,
       "answer": "C",
       "question_number": 11,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -553,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "attaching",
+          "value": "A",
           "content": "attaching"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "reducing",
+          "value": "B",
           "content": "reducing"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "returning",
+          "value": "C",
           "content": "returning"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "exposing",
+          "value": "D",
           "content": "exposing"
         }
       ],
@@ -582,6 +585,7 @@
       "sort_order": 12,
       "answer": "B",
       "question_number": 12,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -594,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "However",
+          "value": "A",
           "content": "However"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Moreover",
+          "value": "B",
           "content": "Moreover"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Therefore",
+          "value": "C",
           "content": "Therefore"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Otherwise",
+          "value": "D",
           "content": "Otherwise"
         }
       ],
@@ -623,6 +627,7 @@
       "sort_order": 13,
       "answer": "A",
       "question_number": 13,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -635,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "temporarily",
+          "value": "A",
           "content": "temporarily"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "literally",
+          "value": "B",
           "content": "literally"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "superficially",
+          "value": "C",
           "content": "superficially"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "imaginarily",
+          "value": "D",
           "content": "imaginarily"
         }
       ],
@@ -664,6 +669,7 @@
       "sort_order": 14,
       "answer": "C",
       "question_number": 14,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -676,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "list",
+          "value": "A",
           "content": "list"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "level",
+          "value": "B",
           "content": "level"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "label",
+          "value": "C",
           "content": "label"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "load",
+          "value": "D",
           "content": "load"
         }
       ],
@@ -705,6 +711,7 @@
       "sort_order": 15,
       "answer": "B",
       "question_number": 15,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -717,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "recalled",
+          "value": "A",
           "content": "recalled"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "agreed",
+          "value": "B",
           "content": "agreed"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "questioned",
+          "value": "C",
           "content": "questioned"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "added",
+          "value": "D",
           "content": "added"
         }
       ],
@@ -746,6 +753,7 @@
       "sort_order": 16,
       "answer": "D",
       "question_number": 16,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -758,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "chances",
+          "value": "A",
           "content": "chances"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "risks",
+          "value": "B",
           "content": "risks"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "excuses",
+          "value": "C",
           "content": "excuses"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "assumptions",
+          "value": "D",
           "content": "assumptions"
         }
       ],
@@ -787,6 +795,7 @@
       "sort_order": 17,
       "answer": "A",
       "question_number": 17,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -799,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "danger",
+          "value": "A",
           "content": "danger"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "failure",
+          "value": "B",
           "content": "failure"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "warning",
+          "value": "C",
           "content": "warning"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "control",
+          "value": "D",
           "content": "control"
         }
       ],
@@ -828,6 +837,7 @@
       "sort_order": 18,
       "answer": "A",
       "question_number": 18,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -840,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "represents",
+          "value": "A",
           "content": "represents"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "includes",
+          "value": "B",
           "content": "includes"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "reveals",
+          "value": "C",
           "content": "reveals"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "recognizes",
+          "value": "D",
           "content": "recognizes"
         }
       ],
@@ -869,6 +879,7 @@
       "sort_order": 19,
       "answer": "D",
       "question_number": 19,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -881,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "humble",
+          "value": "A",
           "content": "humble"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "poor",
+          "value": "B",
           "content": "poor"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "practical",
+          "value": "C",
           "content": "practical"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "easy",
+          "value": "D",
           "content": "easy"
         }
       ],
@@ -910,6 +921,7 @@
       "sort_order": 20,
       "answer": "B",
       "question_number": 20,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -922,36 +934,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "maintaining their plastic items",
+          "value": "A",
           "content": "maintaining their plastic items"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "obtaining durable plastic artifacts",
+          "value": "B",
           "content": "obtaining durable plastic artifacts"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "handling outdated plastic exhibits",
+          "value": "C",
           "content": "handling outdated plastic exhibits"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "classifying their plastic collections",
+          "value": "D",
           "content": "classifying their plastic collections"
         }
       ],
       "correct_answer": "A",
       "explanation": "21.根据第一段内容，博物馆在面正面临困难。方\n[A] maintaining their plastic items\n［A］维护其塑料物品\n[B] obtaining durable plastic artifacts\n［B］获取耐久的塑料手工艺品\n[C] handling outdated plastic exhibits\n[C]处理过时的塑料展品\n[D] classifying their plastic collections\n［D］对其塑料藏品进行分类\n锁定\n答案\n1. 定位：由题干关键词 Paragraph 1 museums are faced with difficulties 可先定位至第一段\n⑦⑧句（creates huge headaches for...museums）,再通过回指词 All of which 可将定位范围进一步扩大到③至⑧句（some plastic materials...They...They...They...） 0\n2. 分析：③至⑥句指出部分塑料材料会变形变质，⑦⑧句进而指出这给博物馆带来了大麻烦，博物馆努力保护重要文物，而多种塑料文物岌岌可危。可见，博物馆面临的困难是“难以保护老化变质的塑料文物”。\n3. 确定：A项是对⑦⑧句（preserve culturally important objects...plastic objects at risk）的概括。\n排除\n干扰\nB\n1. 定位：由选项关键词durable可定位至第一段①②句(durable、don't break down easily) 0\n2. 排除：B项由①②句内容“公众抱怨塑料太过耐久”及随后所述博物馆塑料文物面临的险情“变形变质、岌岌可危”臆断出“博物馆渴望拥有耐久的塑料文物而不得(difficulties in obtaining...)\",实际上误读段落前后两部分的关系。\nC\n1. 定位：由选项关键词outdated plastic可定位至第一段⑧句(early radios... the fir",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 21,
       "answer": "A",
       "question_number": 21,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8c9b4beb-1372-5ec9-ab64-9eac8b05636a",
@@ -963,36 +976,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "immune to decay",
+          "value": "A",
           "content": "immune to decay"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "improperly shaped",
+          "value": "B",
           "content": "improperly shaped"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "inherently flawed",
+          "value": "C",
           "content": "inherently flawed"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "complex in structure",
+          "value": "D",
           "content": "complex in structure"
         }
       ],
       "correct_answer": "C",
       "explanation": "22. Van Oosten believes that certain plastic objects are.\n22.范•奥斯藤认为,某些塑料物件O\n[A] immune to decay\n［A］不会腐烂\n[B] improperly shaped\n［B］塑形不当\n[C] inherently flawed\n［C］本身有缺陷\n[D] complex in structure\n［D］构造复杂\n锁定\n答案\nC\n1. 定位：由题干关键词 Van Oosten, certain plastic objects 可定位至第二段(Thea van Oosten‘Certain artifacts...) o\n2. 分析：该段①句间接援引范•奥斯藤观点指出“某些塑料手工艺品之所以格外脆弱，是因为先驱艺术家并不总是知道如何正确地混合各种成分”，②③则以直接引语作以阐释，先将“制作手工艺品”与“烤蛋糕”作类比，指出“如若用量不精准，就会出问题”，后将“所做的手工艺品/蛋糕”比喻为“定时炸弹”，指岀“物品损毁只是时间问题”。可见，他认为某些塑料物件“当初制作之时便配比不当，存在先天缺陷，因而终究会岀问题”。\n3. 确定：C项体现①句所述塑料物件的先天缺陷“各成分用量、配比不当”(didn't...mix ingredients properly)。\n排除\n干扰\nA\n1. 定位：由选项关键词decay可定位至第二段①句(especially vulnerable) o\n2. 排除:A项immune to decay与该句\"某些手工艺品格外脆弱(易变形变质)\"完全相悖。\nB\n1. 定位：由选项关键词improperly shaped可关联至第二段①句(didn't...properly) o\n2. 排除：B项将“艺术家对原料成分的混合不当”扭曲为“艺术家对艺术品外形的塑造不当”。注:shape意为“使成形；塑造”。\nD\n1. 定位：由选项关键词complex in structure可关联至第三段③句(decorated with foam pumpk",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 22,
       "answer": "C",
       "question_number": 22,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "5a8531ec-5712-5414-a22c-621665a2254d",
@@ -1004,36 +1018,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "keep them from hurting visitors",
+          "value": "A",
           "content": "keep them from hurting visitors"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "duplicate them for future display",
+          "value": "B",
           "content": "duplicate them for future display"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "have their ingredients analyzed",
+          "value": "C",
           "content": "have their ingredients analyzed"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "prevent them from further damage",
+          "value": "D",
           "content": "prevent them from further damage"
         }
       ],
       "correct_answer": "D",
       "explanation": "23. 博物馆暂停展出部分吉拉尔迪的艺术作品以________。\n[A] keep them from hurting visitors 防止它们伤害参观者\n[B] duplicate them for future display 复制它们以供将来展出\n[C] have their ingredients analyzed 分析它们的成分\n[D] prevent them from further damage 防止它们受到更大程度的损坏\n\n锁定答案：D\n1. 定位：由题干关键词 Museums stopped exhibiting some of Gilardi's artworks 定位至第四段（Museums locked some of them away in the dark...）。\n2. 分析：该段指出吉拉尔迪使用的聚氨酯泡沫材料本质上不稳定，往往 15 到 20 年就会老化损坏；随着他的“自然地毯”作品开始碎裂坍塌，博物馆不得不将其中一部分锁在暗处避光保存。由此可知，博物馆暂停展出部分作品是为了防止它们继续受损。\n3. 确定：［D］是对第四段“材料易老化碎裂、博物馆将其避光封存”这一因果关系的合理归纳。\n\n排除干扰：\n- ［A］：由第四段“作品碎裂、坍塌”无端臆断出“作品可能伤及参观者”，但文中需要被保护的对象是艺术品本身，而非参观者。\n- ［B］：第五段提及化学家通过合成树脂处理恢复地毯弹性以延长寿命，并未提及“复制（duplicate）作品”以供未来展出，属于无中生有。\n- ［C］：文中提到学者分析塑料成分问题（第二段），但博物馆撤展锁进暗处的直接目的并非为了分析成分，而是避免光照等进一步损坏。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 23,
       "answer": "D",
       "question_number": 23,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ea280a3f-7110-52d1-9b46-4d40ac9ae510",
@@ -1045,36 +1060,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "costly",
+          "value": "A",
           "content": "costly"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "unworthy",
+          "value": "B",
           "content": "unworthy"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "unpopular",
+          "value": "C",
           "content": "unpopular"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "challenging",
+          "value": "D",
           "content": "challenging"
         }
       ],
       "correct_answer": "D",
       "explanation": "24. The author thinks that preservation of plastics is・\n24.作者认为，保护塑料文物是。\n[A] costly\n［A］代价高昂的\n[B] unworthy\nCB］不值得的\n[C] unpopular\n［C］不得人心的\n[D] challenging\n［D］具有挑战性的\n\n锁定\n答案\nD\n1. 定位:结合题文同序原则和题干关键词preservation of plastics可定位至涉及作者观点的第六段(preservation of plastics will...) o\n2. 分析:第六段中作者先提出观点“保护塑料文物很可能会愈加困难”，随后论证观点“旧物件持续老化变质，更糟的是，可生物降解的新型塑料日益普遍”。可见，塑料文物保护工作将会是“极为艰难、充满挑战的”。\n3. 确定：D项challenging概括第六段get harder. Worse等体现的难度。\n排除\n干扰\nA\n1. 定位：由选项costly可联系到第六段“保护塑料文物越来越难”(get harder) o\n2. 排除:A项由“塑料文物难以保护”主观推断出“保护塑料文物花费极大”，但文中并未提及。\nB\n1. 定位：由选项unworthy可联系到第六段②③句。\n2. 排除:B项由两句信息“旧物件持续老化变质；可降解塑料日益普遍”主观得岀“塑料文物保护工作只会劳而无功”，而这两种趋势只能体现塑料文物保护工作“难度加大”，不涉及主观态度“不值得/划不来”。\nC\n1. 定位：由选项unpopular可联系到第六段①句。\n2. 排除:C项对该句断章取义，理解为“尽管有范•奥斯藤这样的成功故事，但保护塑料物件的工作会更加困难，因此会少有人涉足”，但结合后两句可知，作者意在强调“保护工作会非常困难”，并未论及“人们是否还会热衷于保护工作”。技巧总结本题易于定位(定位段为第六段)，解题关键在借助逻辑衔接词、词汇照应等线索把握段落行文逻辑，体味作者观点。具体而言，首先由 preservation of p",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 24,
       "answer": "D",
       "question_number": 24,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "94f843b7-357d-561e-ade3-4f90ccdddca9",
@@ -1086,36 +1102,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "will inspire future scientific research",
+          "value": "A",
           "content": "will inspire future scientific research"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "has profound historical significance",
+          "value": "B",
           "content": "has profound historical significance"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "will help us separate the material ages",
+          "value": "C",
           "content": "will help us separate the material ages"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "has an impact on today's cultural life",
+          "value": "D",
           "content": "has an impact on today's cultural life"
         }
       ],
       "correct_answer": "B",
       "explanation": "25. In Ferreira^s opinion, preservation of plastic artifacts\n25.在费雷拉看来，保护塑料手工艺品O\n[A] will inspire future scientific research\n[A]会启发未来的科学研究\n[B] has profound historical significance\n[B]具有深远的历史意义\n[C] will help us separate the material ages\n[C]会帮助我们划分出材料时代\n[D] has an impact on today's cultural life\n[D]对当今文化生活产生巨大影响\n锁定\n答案\nB\n1. 定位:由题干人物关键词 Ferreira's opinion 可定位至末段(Joana Lia Ferreira...notes...)。\n2. 分析:末段①句指出“面临威胁的不只是单个物件”,②③句援引费雷拉观点指出“考古学家考察博物馆中的文物/人工制品之后界定了材料时代，塑料时代收藏、保护的文物也必将影响后世如何看待我们”，也即“保护塑料文物关乎后世对我们的评判、界定，具有深远的历史意义”。\n3. 确定：B 项是对③句 have a strong impact on how in the future we'll be seen 的合理概括。\n排除\n干扰\nA\n1. 定位：由选项关键词future scientific research可定位至末段②③句(examiningjn the future) „\n2. 排除:A项将两处信息杂糅，两处信息分别指“考古学家当初对馆藏文物/人工制品的研究”以及“后世会如何看待我们”，无关“未来的科学研究”。\nC\n1. 定位：由选项关键词separate the material ages可定位至末段②句(defined the great material ages)。\n2. 排除：C项混淆②③句信息，帮助我们划分、界定材料时代的是“材料时代的人工制品”，并非“塑料制品”",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 25,
       "answer": "B",
       "question_number": 25,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a72f925d-2341-5897-aec4-8a42597b76e6",
@@ -1127,36 +1144,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "be careful in choosing a college",
+          "value": "A",
           "content": "be careful in choosing a college"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "be diligent at each educational stage",
+          "value": "B",
           "content": "be diligent at each educational stage"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "reassess the necessity of college education",
+          "value": "C",
           "content": "reassess the necessity of college education"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "postpone their undergraduate application",
+          "value": "D",
           "content": "postpone their undergraduate application"
         }
       ],
       "correct_answer": "C",
       "explanation": "26. 作者建议 Z 世代应该________。\n[A] be careful in choosing a college 选择大学时三思而行\n[B] be diligent at each educational stage 在每个教育阶段都勤奋学习\n[C] reassess the necessity of college education 重估大学教育的必要性\n[D] postpone their undergraduate application 推迟本科入学申请\n\n锁定答案：C\n1. 定位：由题干中 Generation Z should 和选项关键词可定位至首段及第三段。\n2. 分析：首段指出，在最新一批学生（Z 世代）填写本科入学申请表、斟酌选择之时，或许值得思考“学位的意义、目的和价值到底已发生何种变化”以及“即将开启高等教育阶段的 Z 世代需要考虑什么”。第二、三段进一步指出，随着学位普及和贬值，大学不再是社会流动的绝对保障，学位也并非适合每一个人（a degree is not for everyone），还有其他选择。可见作者建议 Z 世代重新评估接受大学教育的必要性。\n3. 确定：［C］中 reassess the necessity of college education 是对首段“思考学位目的和价值的变化”及第三段“并非人人都需读大学”的精准概括。\n\n排除干扰：\n- ［A］：张冠李戴，将首段 Z 世代正在做的事情“斟酌备选院校（weigh up their options）”误作作者建议，忽略了作者意在引发对“读大学本身是否必要”的反思。\n- ［B］：“在每个教育阶段都勤奋学习”在文中未曾作为建议提出；相反，第二段指出千禧一代被告知“在学校表现好、拿好学位就能安稳一生”，但这一承诺已经落空。\n- ［D］：“推迟本科入学申请”属无中生有，首段仅客观描述学生正在填报申请，并未建议推迟。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 26,
       "answer": "C",
       "question_number": 26,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "195ef9a1-f650-5b01-904c-c9f13d443c6c",
@@ -1168,36 +1186,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Millennial's opinion about work",
+          "value": "A",
           "content": "Millennial's opinion about work"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the shrinking value of a degree",
+          "value": "B",
           "content": "the shrinking value of a degree"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "public discontent with education",
+          "value": "C",
           "content": "public discontent with education"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the desired route of social mobility",
+          "value": "D",
           "content": "the desired route of social mobility"
         }
       ],
       "correct_answer": "B",
       "explanation": "【锁定答案】B\n1. 定位：根据题干中 The percentage...roles 可定位至第二段⑤句(28 per cent...roles...)。\n2. 分析：第二段⑤句指出，超过四分之一的英国大学毕业生从事着无需本科学历的工作。再看前文内容：随着大学学位的普及，其价值不免降低；教育不再是实现社会阶层流动的可靠途径。联系可知，⑤句所援引的数据是在说明大学学位不再被就业市场看重，意即学位价值降低。\n3. 确定：B项 the shrinking value of a degree 是对⑤句信息的准确概括，且复现③句 degrees...became devalued。\n\n【排除干扰】\n[A] 1. 定位：根据选项内容可定位至第二段①②句(Millennials were told...But...)。\n2. 排除：选项将题干直接定位句(第二段⑤句)结合该段第①②句进行过度引申：“大学学位不再是体面生活的保证”使得千禧一代“改变了对工作的看法，开始对所有工作一视同仁”，故大学毕业生从事无需本科学历的工作比例增加，但文中并未提及千禧一代的工作观。\n[C] 1. 定位：根据选项内容可定位至第二段③④句(degrees...devalued...Education was no longer...)。\n2. 排除：选项将题干定位句第二段⑤句结合③④句进行过度引申：“大学学位的价值降低，大学教育不再能实现社会阶层跃升，公众对此颇为不满，故大学毕业生从事非毕业生工作的比例增加”。文中并未提及公众对教育的不满。\n[D] 1. 定位：根据选项内容可定位至第二段④句(Education...mobility)。\n2. 排除：题干+ D项将第④⑤句理解为取舍关系“教育不再是实现社会流动性的可靠途径，从事无需本科学历的工作才是”，而实际上两者是观点一例证关系“教育不再能保证社会流动：很大一批大学毕业生从事着无需本科学历的工作”。\n\n【技巧总结】本题属于写作目的题。解答此类题时需注意，援引某个数据、事例目的都是为了服务于段落/文章主旨，因此，检验选项正确与否需看其是否符合段落/文章主旨。此外，由于主旨必不能脱离文本，故检验选项时亦可依据其是否确为文中所提及的信息。如本题，读题可发现解答本题的关键在于分清“导致英国大量大学毕业生从事无需本科学历的工作的原因”，且正确项必须符合两个要求：1. 确为文中所提及的信息；2. 和题干信息(对应第二段⑤句)存在因果关系。B项是文中所提及的信息(they/degrees became devalued)，且能和题干信息形成合理的因果关系(学位贬值 -> 大量大学毕业生从事无需本科学历的工作)，故正确；而千禧一代的工作观(Millennial's opinion)、公众的不满(public discontent)、实现社会阶层流动的理想途径(the desired route)文中均未提及，故A、C、D三项皆可排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 27,
       "answer": "B",
       "question_number": 27,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c71f5899-bb0b-54f2-a17d-a88600a0bc06",
@@ -1209,36 +1228,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Generation Z are seeking to earn a decent degree",
+          "value": "A",
           "content": "Generation Z are seeking to earn a decent degree"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "school leavers are willing to be skilled workers",
+          "value": "B",
           "content": "school leavers are willing to be skilled workers"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "employers are taking a realistic attitude to degree",
+          "value": "C",
           "content": "employers are taking a realistic attitude to degree"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "parents are changing their minds about education",
+          "value": "D",
           "content": "parents are changing their minds about education"
         }
       ],
       "correct_answer": "C",
       "explanation": "锁定 答案 C\n1. 定位：根据题干关键词a good sign可定位至第四段首句(there are signs...)。\n2. 分析：第四段首先指出，有迹象表明“大学不是Z世代的唯一出路”这一情形已经出现，随后明确有哪些迹象：1. Z世代已经谋求向千禧前辈学习从事无需本科学历的工作；2.雇主早已认识到相较大学毕业生来说雇用中学毕业生的好处；3.许多雇主还认识到取消某些职位的大学学历要求的诸多好处；其中2、3点表明中学毕业生在一定程度上受到了雇主的青睐，即雇主不再将有无大学学位视为判断员工是否适合雇用的标准。\n3. 确定：题干+ C项是对2、3点(文中第四段第②③句)的准确概括:taking a realistic attitude to degree对应have long seen the advantages...和seeing the advantages...的深层内涵。\n排除干扰：\nA. 1. 定位：根据题干Generation Z可定位至第四段首句(Generation Z...)。2. 排除：该项张冠李戴：将“尽管父母和老师还固守着学位论，Z世代却已在谋求向千禧前辈学习”改为“Z世代在谋求获得像样的学位”。B. 1. 定位：根据题干school leavers可定位至第四段②句(...school leavers...)。2. 排除：该项利用该句“中学毕业生工作认真敬业”这一碎片信息捏造而来。文章并未提到中学毕业生是否愿意成为技术工人。D. 1. 定位：根据题干parents可定位至第四段首句(parents...)。2. 排除：该项与首句意思相悖：该句指出父母和老师往往仍固守学位论，而非正在改变对教育的看法。技巧总结：对于某些正面解答较为困难的题目，如果各选项的结构极为相似，可从选项入手，采用“关键词定位一关键信息比对”的方式判断正误。如本题，各项均为X are doing/willing to do Y的结构，比对可知C项概括雇主做法，确定为正确项。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 28,
       "answer": "C",
       "question_number": 28,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "40b15423-2ecc-5ead-9783-bf8cc7eb61ef",
@@ -1250,36 +1270,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "make an early decision on their career",
+          "value": "A",
           "content": "make an early decision on their career"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "attend on-the-job training programs",
+          "value": "B",
           "content": "attend on-the-job training programs"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "team up with high-paid postgraduates",
+          "value": "C",
           "content": "team up with high-paid postgraduates"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "further their studies in a specific field",
+          "value": "D",
           "content": "further their studies in a specific field"
         }
       ],
       "correct_answer": "D",
       "explanation": "锁定 答案 D\n1. 定位：根据题干关键词Paragraph 5,those with one degree可定位至第五段(For those for whom a degree is the desired route...)。\n2. 分析：第五段首句先提出建议：认为获取大学学位是理想路线的人应把大学学位当作是许多学位中的第一个。随后进一步阐释：在目前这个通才时代，掌握专门的知识或技能大有裨益；研究生薪资比本科生高40%；当越来越多的人拥有一个学位时，拥有两个便是明智之举。可见，作者认为那些拥有了一个学位(本科学位)的人应继续深造。\n3. 确定：题干+ D项是对第五段作者建议的准确概括；其中further their studies in a specific field综合自②句have specific knowledge or skills，③句Postgraduates，④句have two。\n排除干扰：\nA. 1. 定位：根据题干early decision on...career可定位至首句(this...the first of many)。2. 排除：该项过度引申。首句意在提出“渴望获取大学学位的人拿到本科学位之后应该继续深造”，并未指出“因此应当提前做好职业规划”。B. 1. 定位：根据题干training programs可定位至②句(have specific knowledge or skills)。2. 排除：断章取义。“拥有专门的知识和技能”此处是指研究生阶段教育，而非“在职能力培训”。C. 1. 定位：根据题干关键词high-paid postgraduates、team up可定位至③④句。2. 排除：曲解两句关系。two指的是“一个人拥有两个学位”，并非“本科生与研究生合作”。技巧总结：考查“作者建议”的题目有时难在识别隐藏于定位句中的建议性表达。本题固定句式(it pays to do sth, it makes sense to do sth)和祈使语气(consider...)均在提出建议，综合得出“继续深造，获取更多学位”，从而确定D项正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 29,
       "answer": "D",
       "question_number": 29,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "d21ab2f1-d3ff-5d90-a832-848c167e30b8",
@@ -1291,36 +1312,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Lifelong learning will define them.",
+          "value": "A",
           "content": "Lifelong learning will define them."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "They will make qualified educators.",
+          "value": "B",
           "content": "They will make qualified educators."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Degrees will no longer appeal them.",
+          "value": "C",
           "content": "Degrees will no longer appeal them."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "They will have a limited choice of jobs.",
+          "value": "D",
           "content": "They will have a limited choice of jobs."
         }
       ],
       "correct_answer": "A",
       "explanation": "锁定 答案 A\n1. 定位：根据题干the last two paragraphs可定位至第六、七段。\n2. 分析：第六段指出，Z世代在其职业生涯中会从事5种职业、为17个雇主工作，他们需要不断提升职业技能才能保持就业能力。所以教育（不仅仅是学校里学的知识）将是Z世代职业轨迹的核心部分。第七段指出，对于一生所从事的职业和大学所学专业高度相关的老一辈人来说，大学学位是定义其身份的关键因素，然而对于Z世代却并非如此（言外之意：终身学习才能定义Z世代）。\n3. 确定：A项是对第六、七段信息的高度概括，其中Lifelong learning总结自第六段constantly up-skilling throughout their career... Education, and not just knowledge gained on campus；define采用第七段define一词。\n排除干扰：\nB. 1. 定位：根据选项关键词make qualified educators可定位至第六段首句。2. 排除：断章取义，目的是保持就业能力，而非成为合格的教育者。C. 1. 定位：根据选项可定位至第六段末句。2. 排除：误读，强调终身学习的重要性，并非表示学位对Z世代失去了吸引力。D. 1. 定位：根据选项limited choice of jobs可定位至第六段②句。2. 排除：与该句“Z世代的职业选择非常丰富”相悖。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 30,
       "answer": "A",
       "question_number": 30,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "3097b94f-1fa1-5cc5-b03c-7620e27462d8",
@@ -1332,36 +1354,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "caught the attention of critics",
+          "value": "A",
           "content": "caught the attention of critics"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "received favorable responses",
+          "value": "B",
           "content": "received favorable responses"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "promoted academic publishing",
+          "value": "C",
           "content": "promoted academic publishing"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "sparked heated public disputes",
+          "value": "D",
           "content": "sparked heated public disputes"
         }
       ],
       "correct_answer": "B",
       "explanation": "31. 根据第一段可知，艺术与科学的合作已经________。\n[A] caught the attention of critics 引起了评论家的注意\n[B] received favorable responses 得到了积极的响应\n[C] promoted academic publishing 促进了学术出版\n[D] sparked heated public disputes 引发了激烈的公共争议\n\n锁定答案：B\n1. 定位：由题干信息 Paragraph 1 及 art-science collaborations 定位至首段。\n2. 分析：首段开篇用“富于启发、颇具挑战、振奋人心、饶有乐趣（Enlightening, challenging, stimulating, fun）”概括《自然》杂志读者对科艺合作的体验评价，随后指出在约 350 名受访者中，近 40% 与艺术家合作过，且几乎所有人都表示未来愿意合作。第二段首句进一步将此结果定性为“令人鼓舞的结果（Such an encouraging result）”。可见科艺合作获得了积极反响。\n3. 确定：［B］准确概括了受访者积极正面的评价与踊跃合作的意愿。\n\n排除干扰：\n- ［A］：偷换主体，将《自然》杂志读者（Nature readers / 科研人员与受访者）的体验评价偷换为“评论家们（critics）的关注”，原文并未提及评论家。\n- ［C］：“促进学术出版”无中生有，首段仅提及《自然》发表系列文章并附带问卷调查，未说明科艺合作推动了学术出版。\n- ［D］：“引发激烈公共争议”与首段积极、鼓舞人心的基调完全相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 31,
       "answer": "B",
       "question_number": 31,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "b93be53d-4a4f-5b83-912d-0245a168a38a",
@@ -1373,36 +1396,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "art can offer audiences easy access to science",
+          "value": "A",
           "content": "art can offer audiences easy access to science"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "science can help with the expression of emotions",
+          "value": "B",
           "content": "science can help with the expression of emotions"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "public participation in science has a promising future",
+          "value": "C",
           "content": "public participation in science has a promising future"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "art is effective in facilitating scientific innovations",
+          "value": "D",
           "content": "art is effective in facilitating scientific innovations"
         }
       ],
       "correct_answer": "A",
       "explanation": "【锁定答案】A\n1. 定位：根据题干 The reworked version of The Four Seasons 定位至第三段①句。\n2. 分析：第三段以“例如”开头，说明本段内容是对第二段内容的例证。第二段主要阐述了科学家日益寻求与艺术家合作，艺术家能够帮助科学家以新的方式传播他们的科研成果。第三段详细列举了《四季》的改编版本如何通过艺术形式向公众传达气候变化的科学数据。因此，提到《四季》的改编版本是为了说明艺术能够帮助公众理解科学。\n3. 确定：A项 art can offer audiences easy access to science（艺术能让受众更好地理解科学）契合第二段主旨与第三段的例证目的。\n\n【排除干扰】\n[B] 科学有助于人们表达情感：第三段强调的是通过音乐表达科学数据，而非用科学表达情感，主客体倒置。\n[C] 公众参与科学有很好的前景：文中并未提及公众直接参与科研，而是公众作为受众接触科学。\n[D] 艺术有助于促进科学创新：第三段强调的是艺术在传播科学（research communication）方面的作用，而非促进科学本身的创新（innovations）。\n\n【技巧总结】本题为写作目的题（例证题）。解答例证题的关键在于寻找事例所服务的论点。论点通常出现在事例之前（即第二段末或第二段主旨句）。由第二段 Scientists are increasingly seeking out visual artists... Artists help scientists... 这一语义链条可知其重在说明“艺术家对于科学家传播科学的作用”，从而锁定A项。D项利用考生做题时间紧而来不及细看或不把选项读到底的倾向设置干扰，对此应保持警惕。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 32,
       "answer": "A",
       "question_number": 32,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "14aef499-ac6e-5a8a-b604-240d34248269",
@@ -1414,36 +1438,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "their role may be underestimated",
+          "value": "A",
           "content": "their role may be underestimated"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "their reputation may be impaired",
+          "value": "B",
           "content": "their reputation may be impaired"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "their creativity may be inhibited",
+          "value": "C",
           "content": "their creativity may be inhibited"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "their work may be misguided",
+          "value": "D",
           "content": "their work may be misguided"
         }
       ],
       "correct_answer": "A",
       "explanation": "33. 在艺术与科学的合作关系中，一些艺术家似乎担心________。\n[A] their role may be underestimated 他们的作用可能被低估了\n[B] their reputation may be impaired 他们的声誉可能会受到损害\n[C] their creativity may be inhibited 他们的创造力可能会被抑制\n[D] their work may be misguided 他们的工作可能会被误导\n\n锁定答案：A\n1. 定位：由题干关键词 Some artists、worry、art-science partnership 定位至第四段（But a genuine partnership... Fewer artists... noted...）。\n2. 分析：第四段①句指出真正的合作必须是双向的；②③句转而提到受访者（包括艺术家）的提醒：艺术家并不仅仅是在科研传播需求上辅助科学家（do not simply assist scientists with their communication requirements），他们的作品也不应仅仅被当作研究对象（Nor should their work be considered only as an object of study）。④句强调最有价值的合作需要双方共同利益、共同设计与互相批评。由此可见，一些艺术家担心自己在合作中的角色被局限和低估。\n3. 确定：［A］中 their role may be underestimated 精准概括了“仅被视为辅助传播或研究对象”所反映的价值低估。\n\n排除干扰：\n- ［B］：原文未提及艺术家的“声誉受损（reputation impaired）”，属于过度推断。\n- ［C］：原文指出真正的合作能激发新研究并产出优秀艺术（result in powerful art），并未担忧创造力受到抑制。\n- ［D］：原文强调双方应互相批评切磋，未提及工作“被误导（misguided）”。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 33,
       "answer": "A",
       "question_number": 33,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "00a6f4d0-67f8-57b8-913c-3f9cfa4390bf",
@@ -1455,36 +1480,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "It was headed alternately by artists and scientists.",
+          "value": "A",
           "content": "It was headed alternately by artists and scientists."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It exemplified valuable art-science alliances.",
+          "value": "B",
           "content": "It exemplified valuable art-science alliances."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Its projects aimed at advancing visual studies.",
+          "value": "C",
           "content": "Its projects aimed at advancing visual studies."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Its founders sought to raise the status of artists.",
+          "value": "D",
           "content": "Its founders sought to raise the status of artists."
         }
       ],
       "correct_answer": "B",
       "explanation": "34. What does the author say about CAVS?\n34.关于高级视觉研究中心，作者说了什么？\n[A] It was headed alternately by artists and scientists.\n[A]它由艺术家和科学家交替负责。\n[B] It exemplified valuable art-science alliances.\n[B]它体现了有价值的艺术和科学联盟。\n[C] Its projects aimed at advancing visual studies.\n[C]它的项目旨在推动视觉研究的发展。\n[D] Its founders sought to raise the status of artists.\n[D]它的创始人试图提高艺术家的地位。\n\n【答案锁定】B\n1. 定位：由题干信息CAVS可定位至第五段(CAVS)。\n2. 分析：第五段①句点明麻省理工学院设立高级视觉研究中心(CAVS)的初衷“探索科技在人文艺术中的作用”，②③句揭示该中心促成科艺合作的关键因素“以双方的兴趣/利益共同点为基础”，④句补充指出该中心一直坚持与时俱进，谋求科学与艺术的深度融合。结合第四段末两句“最有价值的科艺合作是双方都有共同的利益关系，能够共同参与项目设计并评判彼此成果”可判断,作者高度认可CAVS的做法，认为它是有价值的科艺联盟之典范。\n3. 确定：选项 It exemplified valuable art-science alliances 既体现了作者对 CAVS 的高度认可，又明确了第五段与第四段末两句之间的“观点/论点一例子/论据”关联，[B]正确。\n\n【排除干扰】\n[A] 定位至第五段④句，选项将该句所述“一流的科学家和艺术家突破各自专业边界，成为复合型人才”曲解为“艺术家和科学家轮流接管项目”。\n[C] 定位至第五段②句，选项将该句所述“项目组有意将光作为研究重点”断章取义为“旨在推动视觉研究的发展”，而下文明确其意在促成科艺合作。\n[D] 定位至第五段②③句，选项利用段中个别词汇捏造出“创始人试图提高艺术家的地位”，文中并未提及相关信息。\n\n【技巧总结】本题针对事例细节设题，解题关键在于抓住段中的关键信息，结合上下文明确事例的论点，能与之对应的选项即为正确项。综上可知，该段重在展现CAVS是如何促成科学与艺术达成合作共赢的，为“有价值的科艺联盟”的正面例证，B项与之对应。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 34,
       "answer": "B",
       "question_number": 34,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e1004ba0-e2aa-5dfd-b93b-29a461a61f45",
@@ -1496,36 +1522,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "are likely to go beyond public expectations",
+          "value": "A",
           "content": "are likely to go beyond public expectations"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "will intensify interdisciplinary competition",
+          "value": "B",
           "content": "will intensify interdisciplinary competition"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "should do more than communicating science",
+          "value": "C",
           "content": "should do more than communicating science"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "are becoming more popular than before",
+          "value": "D",
           "content": "are becoming more popular than before"
         }
       ],
       "correct_answer": "C",
       "explanation": "35. 在最后一段中，作者认为艺术与科学的合作________。\n[A] are likely to go beyond public expectations 可能会超出公众预期\n[B] will intensify interdisciplinary competition 将加剧跨学科竞争\n[C] should do more than communicating science 不应止步于科学传播\n[D] are becoming more popular than before 正变得比以往更受欢迎\n\n锁定答案：C\n1. 定位：由题干关键词 In the last paragraph 定位至第六段。\n2. 分析：最后一段①句肯定了科艺合作的趋势，并指出双方需要投入时间、拥抱惊喜与挑战；②句明确点明作者观点：“科艺合作的范畴需要超越单纯研究传播这一必要目的（The reach of art-science tie-ups needs to go beyond the necessary purpose of research communication），且双方不能陷入刻板印象的陷阱”；③句补充双方同样沉浸于发现与发明之中。\n3. 确定：［C］中 should do more than communicating science 与原文 needs to go beyond the necessary purpose of research communication 高度同义对应。\n\n排除干扰：\n- ［A］：“超出公众预期”偷换概念，原文是双方“拥抱惊喜（embrace surprise）”以及合作目标“超越传播需求”，未提及公众预期。\n- ［B］：“加剧跨学科竞争”与全文倡导深度合作（collaboration / partnership）的主旨完全背离。\n- ［D］：“比以往更受欢迎”片面曲解首句 this trend is as strong as ever（这一趋势一如既往地强劲），且未抓住作者在最后一段提出的核心主张（needs to go beyond...）。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 35,
       "answer": "C",
       "question_number": 35,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a9515f1f-41fb-5c9e-932f-8b227d12f677",
@@ -1537,36 +1564,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "punish dubious corporate practices",
+          "value": "A",
           "content": "punish dubious corporate practices"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "improve traditional hiring procedures",
+          "value": "B",
           "content": "improve traditional hiring procedures"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "exempt employers from certain duties",
+          "value": "C",
           "content": "exempt employers from certain duties"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "protect the rights of ordinary workers",
+          "value": "D",
           "content": "protect the rights of ordinary workers"
         }
       ],
       "correct_answer": "D",
       "explanation": "【锁定答案】D\n1. 定位：结合题干关键词personal grievance provisions与are intended to可定位至第二段①句(Personal grievance procedures were designed to...)。\n2. 分析：第二段①句指出，ERA的个人申诉程序旨在保护普通员工的工作岗位，避免员工被“不正当解雇”，意即：保障普通员工“免遭不正当解雇”的权利。\n3. 确定：题干+ D项契合第二段①句文意：are intended to protect the rights of ordinary workers同义改写were designed to guard the jobs of ordinary workers from \"unjustified dismissals\"。\n\n【排除干扰】\n[A] 1. 定位：由选项关键词corporate practices可定位至第二段②句(conduct by management)。\n2. 排除：A项错将条款的惩罚对象由“随意的解雇行为”扩大为“一切可疑的企业行为”；此外，惩罚只是个人申诉条款达到“保护普通员工的工作岗位”这一目的的途径，而非目的本身。\n[B] 1. 定位：由选项关键词procedures可定位至第一段③句(procedurally)以及第二段①句(procedures)。\n2. 排除：第一段③句的procedurally与第二段①句的procedures分别指“解雇流程”“个人申诉的流程”，B项论及的“招聘流程”这一细节与原文不符；其主体内容“完善流程”也并非条款目的所在，与题干所问不符。\n[C] 1. 定位：由选项关键词employers可定位至第一段(an employer/Employers)。\n2. 排除：C项“免除雇主的特定责任”与第一段中条款的具体规定“雇主必须给出解雇理由，并通过公正的程序解雇员工”的言外之意“雇主必须承担更多的责任”相悖。\n\n【技巧总结】目的细节题的基本解题思路为：根据表达目的的标记词(aim at、intend to、with the purpose of、so as to、in order to等)锁定目的相关内容，然后选取对其进行改写或概括的选项。第二段①句以were designed to引出“ERA的个人申诉条款”的目的：guard the jobs of ordinary workers from \"unjustified dismissals\"。由此可知，个人申诉条款的目的在于“保护”，保护群体为“普通员工”，保护内容为“避免被不正当解雇的权益”，D项同时包含三个方面的内容，故锁定为正确项。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 36,
       "answer": "D",
       "question_number": 36,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "638e6a90-25dc-5d65-97cc-01b35acd7a57",
@@ -1578,36 +1606,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "hinder business development",
+          "value": "A",
           "content": "hinder business development"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "undermine managers' authority",
+          "value": "B",
           "content": "undermine managers' authority"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "affect the public image of the firms",
+          "value": "C",
           "content": "affect the public image of the firms"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "worsen labor-management relations",
+          "value": "D",
           "content": "worsen labor-management relations"
         }
       ],
       "correct_answer": "A",
       "explanation": "【锁定答案】A\n1. 定位：由题干关键词Paragraph 3, the provisions可定位至第三段（these provisions）。\n2. 分析：第三段①句概述指出“个人申诉条款（these provisions所指）如应用于企业管理人员，会给企业带来不少难题”。②句明确个人申诉条款给企业带来的具体难题：限制企业解雇表现不佳的管理人员，阻碍企业生产效率以及整体业绩的提高，即阻碍企业发展。\n3. 确定：A项 hinder business development 高度概括了②句中 a handbrake on boosting productivity and overall performance，契合①句中 create difficulties for businesses。\n\n【排除干扰】\n[B] 1. 定位：由选项关键词managers' authority可关联至第三段③句中对经理等级的表述（C-grade and A-grade managers）。\n2. 排除：B项错误有二：1. ③句中A级与C级界定的是工作能力高低而非其职权大小；2. 根据⑤句“无法仅凭工作能力不足就解雇员工”，可知条款“巩固”而非“动摇”了经理的职权。\n[C] 1. 定位：选项 affect the public image of the firms 对第三段②句 handbrake on... overall performance断章取义。\n2. 排除：C项将②句中个人申诉条款的影响对象overall performance由“企业的整体业绩”曲解为“企业的公众形象”，文中并无信息支持。\n[D] 1. 定位：选项关键词 labor-management relations 对第三段③④句 The difference between... managers... workers 断章取义。\n2. 排除：D项将③④句中论述的“管理人员能力差”与“员工下岗”之间经济上的消极因果关联窜改为“企业与劳动者之间的不和谐雇佣关系”，故错误。\n\n【技巧总结】联系选项谓语hinder、undermine、affect、worsen与题干关键词the provisions可知，本题询问“条款的影响（重点关注消极影响）”，实际为因果细节题。因果题解题时应紧抓文章的显性（如because、for、due to等）和隐性因果标志词（如contribute to、harm、affect等），具体到本题：1. 在题干限定的范围“第三段”找到因果标志词：create difficulties for、constraining... from、is a handbrake on... The difference between... and... may very well be the difference between... or... Between... or...；2. 提取因果关系链：①条款使企业发展困难；②条款限制企业解雇表现不佳的高薪经理 -> 阻碍企业生产效率及整体业绩的提高；③经理水平高低 -> 决定企业成败 -> 决定低能的普通员工是否能保住工作。3. 对比选项：A项契合前两个因果关系，B项与第二个因果关系不符，C项与以上三个因果关系均无直接关联，D项窜改第三个因果关系。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 37,
       "answer": "A",
       "question_number": 37,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c41ec98b-13be-5208-b0a6-b9e78fceac67",
@@ -1619,36 +1648,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Imposing reasonable wage restraints.",
+          "value": "A",
           "content": "Imposing reasonable wage restraints."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Enforcing employment protection laws.",
+          "value": "B",
           "content": "Enforcing employment protection laws."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Limiting the powers of business owners.",
+          "value": "C",
           "content": "Limiting the powers of business owners."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Dismissing poorly performing managers.",
+          "value": "D",
           "content": "Dismissing poorly performing managers."
         }
       ],
       "correct_answer": "D",
       "explanation": "【锁定答案】D\n1. 定位：由题干关键词Productivity Commission可定位至第五段②句(Productivity Commission)。\n2. 分析：第五段①句提出论点：限制企业主解雇表现不佳的经理可能限制企业生产效率和员工薪资。②句引用新西兰生产力委员会的结论具体说明：管理能力低下是该国生产率增长数据不佳的原因之一。联系委员会的职责“促进本国生产率增长”可反推其可能支持企业解雇表现不佳的经理，以提高整体管理能力。\n3. 确定：D项 Dismissing poorly performing managers 由第五段①句 constrain... from dismissing under-performing managers、②句 the low quality of managerial capabilities 反推而来。\n\n【排除干扰】\n[A] 1. 定位：由选项关键词wage restraints可定位至第五段①句(constraint on... wages)。\n2. 排除：由第五段①句 constraint on firm productivity and therefore on workers' wages可知“员工薪资受限”是“企业生产效率受限”产生的结果，而非“提高生产效率的手段”，故A项错误。\n[B] 1. 定位：由选项关键词employment protection laws可定位至第五段①句(employment protection laws)。\n2. 排除：第五段①句指出“就业保护法限制了企业的生产效率”，故B项“强制实施就业保护法”这一措施会进一步加剧该国生产率增长的不良状况，不符合生产力委员会的职责。\n[C] 1. 定位：由选项关键词business owners可定位至第五段①句(business owners)。\n2. 排除：结合第五段①句与第三段②句可知为了促进本国生产率增长，生产力委员会需“保障”而非“限制”企业主的合理解雇权，排除C项。\n\n【技巧总结】本题由题干关键词the Productivity Commission定位至第五段②句，但句中仅言及生产力委员会的研究发现，并未直接谈及委员会的对策，解题时需对第五段②句进行分析推理。推理题应避免拘泥于细枝末节，而需抓取大方向，如关注点、基本关系以及褒贬倾向。具体来看，第五段②句中in \"An International...\" (2014)部分点明信息来源，为细节信息，可略过不看；主干的谓语部分 singled out A as a cause of B提示基本关系“管理能力低下导致新西兰生产率增长数据不佳”，联系主语“生产力委员会”这一名称可知：委员会关注点在于“提高生产力”及其影响因素“管理能力强弱”。对比选项后发现：A项措施为企业管理的内容之一，对管理能力强弱无影响；B、C两项措施均有损企业的“管理能力”；D项措施有利于增强企业“管理能力”，故锁定为正确项。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 38,
       "answer": "D",
       "question_number": 38,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "1dd07672-d300-5e91-bbc1-c1f22ecb470a",
@@ -1660,36 +1690,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Highly paid managers lose their jobs.",
+          "value": "A",
           "content": "Highly paid managers lose their jobs."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Employees suffer from salary cuts.",
+          "value": "B",
           "content": "Employees suffer from salary cuts."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Society sees a rise in overall well-being.",
+          "value": "C",
           "content": "Society sees a rise in overall well-being."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Employers need to hire new staff.",
+          "value": "D",
           "content": "Employers need to hire new staff."
         }
       ],
       "correct_answer": "B",
       "explanation": "【锁定答案】B\n1. 定位：结合题文同序的出题规律及本题关键词effect, unjustified dismissal procedures，可定位至第六、七段(caused/because/suffers from/affect/hamper, unjustified dismissal procedures)。\n2. 分析：第六段介绍“ERA的不正当解雇程序对高薪经理自身的伤害”：使能力平平的经理们更难被雇用，并使包括经理在内的全体员工薪酬减少。第七段介绍ERA的不正当解雇程序对社会整体的伤害“阻碍社会繁荣与整体福祉”。\n3. 确定：B项Employees suffer from salary cuts同义改写第六段④句中ERA的不正当解雇程序对全体员工的伤害firms pay staff less。\n\n【排除干扰】\n[A] 1. 定位：由选项关键词Highly paid managers可定位至第六段①③句(highly paid managers, manager)。\n2. 排除：A项虽契合第六段①句的概述“使高薪经理受害”，但其强调的经理所受的具体伤害“直接下岗”与②句所述“企业更难解雇员工(costlier to fire an employee)”不符。\n[C] 1. 定位：由选项关键词overall well-being可定位至第七段②句(overall well-being)。\n2. 排除：C项将第七段②句中不正当解雇程序对整体福祉产生的影响由“阻碍”窜改为“助长”。\n[D] 1. 定位：由选项关键词hire new staff可定位至第六段②句(hiring new staff)。\n2. 排除：D项将第六段②句中ERA的不正当解雇程序对雇主招聘的影响由“招工更加谨慎(主观态度)”窜改为“招工需求扩大(客观情况)”。\n\n【技巧总结】本题就“同一事物对不同主体的影响”命制细节题，常规解题思路为“题干/选项定位法+排除法”：1. 首先根据题干已知关键信息ERA's unjustified dismissal procedures以及考研命题规律“题文同序(38题针对第五段末句设题、40题针对第八段设题)”可初步定位至第六、七段；2. 随后根据各个选项所涉及的受影响主体分别进行定位，A项对应第六段①③句，B项对应第六段④句，C项对应第七段②句，D项对应第六段②句；3. 将选项与原文相比对，详见“锁定答案”与“排除干扰”。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 39,
       "answer": "B",
       "question_number": 39,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "acfbf399-5e67-5fd2-8e96-5a1cb2025be9",
@@ -1701,36 +1732,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "has secured managers' earnings",
+          "value": "A",
           "content": "has secured managers' earnings"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "has produced undesired results",
+          "value": "B",
           "content": "has produced undesired results"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "is beneficial to business owners",
+          "value": "C",
           "content": "is beneficial to business owners"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "is difficult to put into practice",
+          "value": "D",
           "content": "is difficult to put into practice"
         }
       ],
       "correct_answer": "C",
       "explanation": "锁定 答案 C\n1. 定位：由题干关键词\"high-income threshold\" in Australia可定位至第八段①句(Australia...high-income threshold)。\n2. 分析：第八段①句指出，澳大利亚为应对“不正当解雇悖论”，将超过特定“高收入门槛”的员工排除在“不公平解雇法”的保护范围之外。联系上文“不正当解雇法应用于高薪管理人员会阻碍企业发展”，可反推知，澳大利亚政府的“高收入门槛”有利于保障企业主的权益。\n3. 确定：C项is beneficial to business owners契合澳大利亚政府设置\"高收入门槛\"的目的(deals with the unjustified dismissal paradox)。\n排除干扰：\nA. 1. 定位：由选项关键词managers' earnings可定位至第八段①句。2. 排除：与第八段①句言外之意“高收入经理的工作与收入无法受到法律保障”相悖。B. 1. 定位：选项关键词undesired results由第八段中消极语义词unjustified、unfair、unwieldy捏造，排除。D. 1. 定位：选项论及\"低可行性\"，可关联至第八段③句中的unwieldy, was voted down，但那是新西兰的法案而非澳大利亚，张冠李戴，排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 40,
       "answer": "C",
       "question_number": 40,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ef5c81bb-7ed8-5f90-af8a-713429535664",
@@ -1785,11 +1817,12 @@
       ],
       "correct_answer": "F",
       "explanation": "41. 答案F\n【选项推测】第一、二段为Teri Byrd的观点。（1） A项关键词unfair criticism（不公指责）近义复现首段③句claim was false（说法有误）。（2）B项spend less与首段末句bottom line（盈利情况）存在关联,且“减少用于动物的开支”似乎是对首段④⑤句内容“在动物研究或保护方面投入不足”“自身营收高于动物利益\"的归纳。（3）F项money making、animals' wellbeing分别近义复现首段末句bottom line、condition of the animalso 【备选项】ABF。\n【锁定答案】首段Byrd直接表达对动物园的不满：动物园声称以保护动物为己任，而实际上自己的经济利益远比动物的生存状况重要。第二段通过介绍动物园中动物的悲惨生存状况，发出呼吁：应当让动物园的经营管理透明化，应当让动物园彻底从人类文化中消失。F项核心义“动物园将营收置于动物福祉之上，应被关停\"正确概括Byrd的观点，其中Zoos should have been closed down复现第二段末句it's past time to eliminate zoos,句式结构 prioritize A over B 是对首段末句 A is much more important than B的同义转述，且表达因果关系的as完美呈现原文“因为不满亠所以呼吁”的逻辑。\n【排除干扰】A、B项的核心态度均为“支持动物园”，与Teri Byrd的观点截然相反，故可快速排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 41,
       "answer": "F",
       "question_number": 41,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "859ad829-6532-5c09-ac32-a30896f4f619",
@@ -1844,11 +1877,12 @@
       ],
       "correct_answer": "C",
       "explanation": "42. 答案C\n【选项推测】第三、四段为Karen R. Sime的观点。（1）C项关键信息young people, related sciences与第四段首句students .biological sciences为上下义关联。（2）D项trips to wilderness areas复现第四段\n②句 travel to wilderness areas0【备选项】C Do\n【锁定答案】第三段Sime直陈观点：尽管如马里斯所言，将动物关起来供人观赏可能可悲又残忍，但是（But）她低估了动物园的教育价值。第四段论证这一价值：有些大学生正是受参观动物园这一早期经\n\n历启发，才选择学习生物科学专业，言下之意为，动物园的存在有助于促使孩子萌发从事相关专业的欲望。C项核心义“动物园有助于启发年轻人从事相关科研工作”与之契合，其中逻辑词While对应原文But,合理传达Sime先让步否定、后强烈肯定动物园的态度，zoos play a significant role in starting...对应第四段首句zoo visits were the crucial...experience that led...,体现动物园的关键推动作用。\n【排除干扰】D项核心义“动物园让人们无需去野外，从而有利于保护野生动物”呈现的是动物园的“环保价值”，并非第三、四段所强调的“教育价值”。且D项中所呈现的因果逻辑与第三、四段所隐含的因果逻辑“动物园启发孩子未来从事相关科研工作，从而有利于动物保护事业”有很大出入。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 42,
       "answer": "C",
       "question_number": 42,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c9f0a74e-46a5-55a7-935d-e2e1fdb3f350",
@@ -1903,11 +1937,12 @@
       ],
       "correct_answer": "A",
       "explanation": "43. 答案A\n【选项推测】第五、六段为Greg Newberry的观点。（1）A项unfair criticism复现第五段首句an insult and a disservice,均表达\"不公对待\"之意。（2）C 项 young peoplerelated sciences 与第五段末句children‘research似有关联。（3）E项natural habitats于第六段首句原词复现。【备选项】A C E。\n【锁定答案】第五段Newberry对马里斯的文章进行直接驳斥：马里斯所用论据陈旧过时，她的文章纯粹是在侮辱致力于动物保护事业的动物园工作人员，是在贬损动物园的崇高使命。第六段进行间接驳斥：动物园为动物保护做出了杰出贡献，反衬马里斯的指责完全失实。综合可知，Newberry认为在动物保护方面发挥重要作用的动物园不应受到这些不公指责，A项核心义与之匹配,unfair准确传达原文insult‘disservice、undermine the noble mission 等用词的感情色彩,spare no effort to take care of animals 可以概括原文 work tirelessly ^constantly evolving to improve how they care for animals 等内容。\n【排除干扰】C、E项分别指向动物园的教育价值“启发年轻人从事相关科研工作”以及对动物的庇护作用“收留无法回归野外的动物”，而Newberry谈及的动物园价值为：（1）让孩子与更广阔世界（动物世界和自然世界）建立联结；（2）保护所有动物以及地球。二者并不相符，排除两项。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 43,
       "answer": "A",
       "question_number": 43,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f94e8663-e053-5377-adc6-72337222f9a4",
@@ -1962,11 +1997,12 @@
       ],
       "correct_answer": "D",
       "explanation": "44. 答案D\n【选项推测】第七、八段为Dean Gallea的观点。（1）D项关键词trips to wilderness areas复现第七段末句 travel to wild areaso （2）E 项 their natural habitats 是第八段末句 their natural environments 的同义表达。【备选项】D E。\n【锁定答案】第七段①②句Gallea表明看法：动物园以及被囚禁的动物是为了一个更高的目标服务。第七段③句和第八段分别从反面和正面解释这一更高目标：动物园满足了人们与动物接触的需要，让人们不用远赴野外去观赏动物，从而有助于减少对野生动物的打扰或伤害。D项核心义“动物园让人们无需去野外，从而有利于保护野生动物\"与之完全匹配，选项中save people trips、contribute to wildlife conservation是对第七段末句“如果没有动物园，那么会有更多的人去野外打扰或伤害野生动物”的反向改写，且也可对应到第八段leaving the vast majority undisturbed（使绝大多数动物不受打扰）。\n【排除干扰】E项核心义“动物园的价值：收留无法回归野外的动物”与第七、八段所述“动物园的价值:保护野外的动物”不符，故可排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 44,
       "answer": "D",
       "question_number": 44,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "70efe185-a6ea-5e0a-9eec-72e4c109d093",
@@ -2021,12 +2057,12 @@
       ],
       "correct_answer": "G",
       "explanation": "45. 答案G\n【选项推测】第九、十段为John Fraser的观点。G项定位词distorts our findings近义复现第九段首句misrepresents the findings of our research,均表达\"歪曲了我们的研究发现\"之意。【备选项】G。\n【锁定答案】第九段首句Fraser指出马里斯对其研究发现进行了选择性描述与刻意歪曲。第九段末句及第十段通过介绍其研究发现，力证马里斯所言有误：“我们”的研究实际证明，动物园在建立人与动物、人与自然的联结方面具有重要价值。G项核心义“马里斯歪曲研究”“动物园是联结人与自然的纽带\"是对Fraser观点的全面概括，选项中prove、link between man and nature分别改写末段②句provides strong support for‘connecting people with...nature o",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 45,
       "answer": "G",
       "question_number": 45,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:13.913Z"
+  ]
 }

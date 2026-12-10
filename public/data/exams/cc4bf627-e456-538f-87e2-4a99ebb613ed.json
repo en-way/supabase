@@ -6,22 +6,8 @@
     "year": 2022,
     "exam_type": "real",
     "duration_minutes": 75,
-    "total_score": 60.0,
-    "pass_score": 36.0,
-    "is_published": true,
-    "created_at": "2026-10-02T14:12:25.356941+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "total_score": 60,
+    "pass_score": 36
   },
   "passages": [
     {
@@ -32,6 +18,7 @@
       "title": "Section I: Use of English",
       "content": "Harlan Coben believes that if you're a writer, you'll find the time; and that if you can't find the time, then writing isn't a priority and you're not a writer. For him writing is a [1] job—a job like any other. He has [2] it with plumbing, pointing out that a plumber doesn't wake up and say that he can't work with pipes today.\n\n[3], like most writers these days, you're holding down a job to pay the bills, it's not [4] to find the time to write. But it's not impossible. It requires determination and single-mindedness. [5] that most bestselling authors began writing when they were doing other things to earn a living. And today, even writers who are fairly [6] often have to do other work to [7] their writing income.\n\nAs Harlan Coben has suggested, it's a [8] of priorities. To make writing a priority, you'll have to [9] some of your day-to-day activities and some things you really enjoy. Depending on your [10] and your lifestyle, that might mean spending less time watching television or listening to music, though some people can write [11] they listen to music. You might have to [12] the amount of exercise or sport you do. You'll have to make social media an [13] activity rather than a daily, time-consuming [14]. There'll probably have to be less socialising with your friends and less time with your family. It's a [15] learning curve and it won't always make you popular.\n\nThere's just one thing you should try to keep at least some time for, [16] your writing—and that's reading. Any writer needs to read as much and as widely as they can; it's the one [17] supporter—something you can't do without.\n\nTime is finite. The older you get, the [18] it seems to go. We need to use it as carefully and as [19] as we can, that means prioritising our activities so that we spend most time on the things we really want to do. If you're a writer, that means—[20] writing.",
       "sort_order": 1,
+      "passage_type": "cloze",
       "type": "cloze",
       "passage_number": 1
     },
@@ -43,6 +30,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "On a recent sunny day, 13,000 chickens roam over Larry Brown's 40 windswept acres in Shiner, Texas. Some rest in the shade of a parked car. Others drink water with the cows. This all seems random, but it's by design, part of what the $6.1 billion U.S. egg industry bets will be its next big thing: climate-friendly eggs.\n\nThese eggs, which are making their debut now on shelves for as much as $8 a dozen, are still labeled organic and animal-friendly, but they're also from birds that live on farms using regenerative agriculture—special techniques to cultivate rich soils that can trap greenhouse gases. Such eggs could be marketed as helping to fight climate change.\n\n\"I'm excited about our progress,\" says Brown, who harvests eggs for Denver-based NestFresh Eggs and is adding more cover crops that draw worms and crickets for the chickens to eat. The birds' waste then fertilizes fields. Such improvements \"allow our hens to forage for higher-quality natural feed that will be good for the land, the hens, and the eggs that we supply to our customers.\"\n\nThe egg industry's push is the first major test of whether animal products from regenerative farms can become the next premium offering. In barely more than a decade, organic eggs went from being dismissed as a niche product in natural foods stores to being sold at Walmart. More recently there were similar doubts about probiotics and plant-based meats, but both have exploded into major supermarket categories. If the sustainable-egg rollout is successful, it could open the floodgates for regenerative beef, broccoli, and beyond.\n\nRegenerative products could be a hard sell, because the concept is tough to define quickly, says Julie Stanton, associate professor of agricultural economics at Pennsylvania State University Brandywine. Such farming also brings minimal, if any, improvement to the food products (though some producers say their eggs have more protein).\n\nThe industry is betting that the same consumers paying more for premium attributes such as free-range, non-GMO, and pasture-raised eggs will embrace sustainability. Surveys show that younger generations are more concerned about climate change, and some of the success of plant-based meat can be chalked up to shoppers wanting to signal their desire to protect the environment. Young adults \"really care about the planet,\" says John Brunnquell, president of Egg Innovations. \"They are absolutely altering the food chain beyond what I think even they understand what they're doing.\"",
       "sort_order": 2,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 1
     },
@@ -54,6 +42,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "More Americans are opting to work well into retirement, a growing trend that threatens to upend the old workforce model.\n\nOne in three Americans who are at least 40 have or plan to have a job in retirement to prepare for a longer life, according to a survey conducted by Harris Poll for TD Ameritrade. Even more surprising is that more than half of \"unretirees\"—those who plan to work in retirement or went back to work after retiring—said they would be employed in their later years even if they had enough money to settle down, the survey showed.\n\nFinancial needs aren't the only culprit for the \"unretirement\" trend. Other reasons, according to the study, include personal fulfillment, such as staying mentally fit, preventing boredom or avoiding depression. About 72% of \"unretiree\" respondents said that they would return to work once retired to keep mentally fit, while 59% said it would be tied to making ends meet.\n\n\"The concept of retirement is evolving,\" said Christine Russell, senior manager of retirement at TD Ameritrade. \"It's not just about finances. The value of work is also driving folks to continue working past retirement.\"\n\nOne reason for the change in retirement patterns: Americans are living longer. The share of the population 65 and older was 16% in 2018, up 3.2% from the prior year, according to the U.S. Census Bureau. That's also up 30.2% since 2010. Older Americans are also the fastest-growing segment of the U.S. workforce, and boomers are expected to live longer than previous generations. The percentage of retirement-age people in the labor force has doubled over the past three decades. About 20% of people 65 and older were in the workforce in February, up from an all-time low of 10% in January 1985, according to money manager United Income.\n\nBecause of longer life spans, Americans are also boosting their savings to preserve their nest eggs, the TD Ameritrade study showed, which surveyed 2,000 adults between 40 to 79. Six in 10 \"unretirees\" are increasing their savings in anticipation of a longer life, according to the survey. Among the most popular ways they are doing this, the company said, is by reducing their overall expenses, securing life insurance or maximizing their contributions to retirement accounts.\n\nUnfortunately, many people who are opting to work in retirement are preparing to do so because they are worried about making ends meet in their later years, said Brent Weiss, a co-founder at Baltimore-based financial-planning firm Facet Wealth. He suggested that preretirees should speak with a financial adviser to set long-term financial goals.\n\n\"The most challenging moments in life are getting married, starting a family and ultimately retiring,\" Weiss said. \"It's not just a financial decision, but an emotional one. Many people believe they can't retire.\"",
       "sort_order": 3,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 2
     },
@@ -65,6 +54,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "We have all encountered them, in both our personal and professional lives. Think about the times you felt tricked or frustrated by a membership or subscription that had a seamless sign-up process but was later difficult to cancel. Something that should be simple and transparent can be complicated, intentionally or unintentionally, in ways that impair consumer choice. These are examples of dark patterns.\n\nFirst coined in 2010 by user experience expert Harry Brignull, \"dark patterns\" is a catch-all term for practices that manipulate user interfaces to influence the decision-making ability of users. Brignull identifies 12 types of common dark patterns, ranging from misdirection and hidden costs to \"roach motel,\" where a user experience seems easy and intuitive at the start, but turns difficult when the user tries to get out.\n\nIn a 2019 study of 53,000 product pages and 11,000 websites, researchers found that about one in 10 employs these design practices. Though widely prevalent, the concept of dark patterns is still not well understood. Business and nonprofit leaders should be aware of dark patterns and try to avoid the gray areas they engender.\n\nWhere is the line between ethical, persuasive design and dark patterns? Businesses should engage in conversations with IT, compliance, risk, and legal teams to review their privacy policy, and include in the discussion the customer/user experience designers and coders responsible for the company's user interface, as well as the marketers and advertisers responsible for sign-ups, checkout baskets, pricing, and promotions. Any or all these teams can play a role in creating or avoiding \"digital deception.\"\n\nLawmakers and regulators are slowly starting to address the ambiguity around dark patterns, most recently at the state level. In March, the California Attorney General announced the approval of additional regulations under the California Consumer Privacy Act (CCPA) that \"ensure that consumers will not be confused or misled when seeking to exercise their data privacy rights.\" The regulations aim to ban dark patterns—this means prohibiting companies from using \"confusing language or unnecessary steps such as forcing them to click through multiple screens or listen to reasons why they shouldn't opt out.\"\n\nAs more states consider promulgating additional regulations, there is a need for greater accountability from within the business community. Dark patterns also can be addressed on a self-regulatory basis, but only if organizations hold themselves accountable, not just to legal requirements but also to industry best practices and standards.",
       "sort_order": 4,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 3
     },
@@ -76,6 +66,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "Although ethics classes are common around the world, scientists are unsure if their lessons can actually change behavior; evidence either way is weak, relying on contrived laboratory tests or sometimes unreliable self-reports. But a new study published in Cognition found that, in at least one real-world situation, a single ethics lesson may have had lasting effects.\n\nThe researchers investigated one class session's impact on eating meat. They chose this particular behavior for three reasons, according to study co-author Eric Schwitzgebel, a philosopher at the University of California, Riverside: students' attitudes on the topic are variable and unstable, behavior is easily measurable, and ethics literature largely agrees that eating less meat is good because it reduces environmental harm and animal suffering. Half of the students in four large philosophy classes read an article on the ethics of factory-farmed meat, optionally watched an 11-minute video on the topic and joined a 50-minute discussion. The other half focused on charitable giving instead. Then, unknown to the students, the researchers studied their anonymized meal-card purchases for that semester—nearly 14,000 receipts for almost 500 students.\n\nSchwitzgebel predicted the intervention would have no effect; he had previously found that ethics professors do not differ from other professors on a range of behaviors, including voting rates, blood donation and returning library books. But among student subjects who discussed meat ethics, meal purchases containing meat decreased, from 52 to 45 percent—and this effect held steady for the study's duration of several weeks. Purchases from the other group remained at 52 percent.\n\n\"That's actually a pretty large effect for a pretty small intervention,\" Schwitzgebel says. Psychologist Nina Strohminger at the University of Pennsylvania, who was not involved in the study, says she wants the effect to be real but cannot rule out some unknown confounding variable. And if real, she notes, it might be reversible by another nudge: \"Easy come, easy go.\"\n\nSchwitzgebel suspects the greatest impact came from social influence—classmates or teaching assistants leading the discussions may have shared their own vegetarianism, showing it as achievable or more common. Second, the video may have had an emotional impact. Least rousing, he thinks, was rational argument, although his co-authors say reason might play a bigger role. Now the researchers are probing the specific effects of teaching style, teaching assistants' eating habits and students' video exposure. Meanwhile, Schwitzgebel—who had predicted no effect—will be eating his words.",
       "sort_order": 5,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 4
     },
@@ -87,6 +78,7 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "How to Get Active Again\n\n[A] Make It a Habit.\n[B] Don't Go It Alone.\n[C] Start Low, Go Slow.\n[D] Talk With Your Doctor.\n[E] Listen to Your Body.\n[F] Go Through the Motions.\n[G] Round Out Your Routine.\n\nGetting back into exercise can be a challenge in the best of times, but with gyms and in-person exercise classes off-limits to many people these days, it can be tricky to know where to start. And it's important to get the right dose of activity. \"Too much too soon either results in injury or burnout,\" says Mary Yoke, PhD, a faculty member in the kinesiology department at Indiana University in Bloomington. The following simple strategies will help you return to exercise safely after a break.\n\n[41] ____________________\nDon't try to go back to what you were doing before your break. If you were walking 3 miles a day, playing 18 holes of golf three times a week, or lifting 10-pound dumbbells for three sets of 10 reps, reduce activity to half a mile every other day, or nine holes of golf once a week with short walks on other days, or use 5-pound dumbbells for one set of 10 reps. Increase time, distance, and intensity gradually. \"This isn't something you can do overnight,\" says Keri L. Denay, MD, lead author of a recent American College of Sports Medicine advisory that encourages Americans to not overlook the benefits of activity during the pandemic. But you will reap benefits such as less anxiety and improved sleep right away.\n\n[42] ____________________\nIf you're breathing too hard to talk in complete sentences, back off. If you feel good, go a little longer or faster. Feeling wiped out after a session? Go easier next time. And stay alert to serious symptoms, such as chest pain or pressure, severe shortness of breath or dizziness, or faintness, and seek medical attention immediately.\n\n[43] ____________________\nConsistency is the key to getting stronger and building endurance and stamina. Ten minutes of activity per day is a good start, says Marcus Jackovitz, DPT, a physical therapist at the University of Miami Hospital. All the experts we spoke with highly recommend walking because it's the easiest, most accessible form of exercise. Although it can be a workout on its own, if your goal is to get back to Zumba classes, tennis, cycling, or any other activity, walking is also a great first step.\n\n[44] ____________________\nEven if you can't yet do a favorite activity, you can practice the moves. With or without a club or racket, swing like you're hitting the ball. Paddle like you're in a kayak or canoe. Mimic your favorite swimming strokes. The action will remind you of the joy the activity brought you and prime your muscles for when you can get out there again.\n\n[45] ____________________\nExercising with others \"can keep you accountable and make it more fun, so you're more likely to do it again,\" Jackovitz says. You can do activities such as golf and tennis or take a walk with others and still be socially distant. But when you can't connect in person, consider using technology. Chat on the phone with a friend while you walk around your neighborhood. FaceTime with a relative as you strength train or stretch at home. You can also join a livestream or on-demand exercise class.",
       "sort_order": 6,
+      "passage_type": "reading_part_b",
       "type": "reading_part_b",
       "passage_number": 5
     }
@@ -102,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "difficult",
+          "value": "A",
           "content": "difficult"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "normal",
+          "value": "B",
           "content": "normal"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "steady",
+          "value": "C",
           "content": "steady"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "pleasant",
+          "value": "D",
           "content": "pleasant"
         }
       ],
@@ -131,6 +123,7 @@
       "sort_order": 1,
       "answer": "B",
       "question_number": 1,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -143,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "combined",
+          "value": "A",
           "content": "combined"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "compared",
+          "value": "B",
           "content": "compared"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "confused",
+          "value": "C",
           "content": "confused"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "confronted",
+          "value": "D",
           "content": "confronted"
         }
       ],
@@ -172,6 +165,7 @@
       "sort_order": 2,
       "answer": "B",
       "question_number": 2,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -184,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "If",
+          "value": "A",
           "content": "If"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Though",
+          "value": "B",
           "content": "Though"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Once",
+          "value": "C",
           "content": "Once"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Unless",
+          "value": "D",
           "content": "Unless"
         }
       ],
@@ -213,6 +207,7 @@
       "sort_order": 3,
       "answer": "A",
       "question_number": 3,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -225,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "enough",
+          "value": "A",
           "content": "enough"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "strange",
+          "value": "B",
           "content": "strange"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "wrong",
+          "value": "C",
           "content": "wrong"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "easy",
+          "value": "D",
           "content": "easy"
         }
       ],
@@ -254,6 +249,7 @@
       "sort_order": 4,
       "answer": "D",
       "question_number": 4,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -266,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Accept",
+          "value": "A",
           "content": "Accept"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Explain",
+          "value": "B",
           "content": "Explain"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Remember",
+          "value": "C",
           "content": "Remember"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Suppose",
+          "value": "D",
           "content": "Suppose"
         }
       ],
@@ -295,6 +291,7 @@
       "sort_order": 5,
       "answer": "C",
       "question_number": 5,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -307,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "well-known",
+          "value": "A",
           "content": "well-known"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "well-advised",
+          "value": "B",
           "content": "well-advised"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "well-informed",
+          "value": "C",
           "content": "well-informed"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "well-chosen",
+          "value": "D",
           "content": "well-chosen"
         }
       ],
@@ -336,6 +333,7 @@
       "sort_order": 6,
       "answer": "A",
       "question_number": 6,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -348,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "donate",
+          "value": "A",
           "content": "donate"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "generate",
+          "value": "B",
           "content": "generate"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "supplement",
+          "value": "C",
           "content": "supplement"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "calculate",
+          "value": "D",
           "content": "calculate"
         }
       ],
@@ -377,6 +375,7 @@
       "sort_order": 7,
       "answer": "C",
       "question_number": 7,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -389,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "cause",
+          "value": "A",
           "content": "cause"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "purpose",
+          "value": "B",
           "content": "purpose"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "question",
+          "value": "C",
           "content": "question"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "condition",
+          "value": "D",
           "content": "condition"
         }
       ],
@@ -418,6 +417,7 @@
       "sort_order": 8,
       "answer": "C",
       "question_number": 8,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -430,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "highlight",
+          "value": "A",
           "content": "highlight"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "sacrifice",
+          "value": "B",
           "content": "sacrifice"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "continue",
+          "value": "C",
           "content": "continue"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "explore",
+          "value": "D",
           "content": "explore"
         }
       ],
@@ -459,6 +459,7 @@
       "sort_order": 9,
       "answer": "B",
       "question_number": 9,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -471,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "relations",
+          "value": "A",
           "content": "relations"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "interests",
+          "value": "B",
           "content": "interests"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "memories",
+          "value": "C",
           "content": "memories"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "skills",
+          "value": "D",
           "content": "skills"
         }
       ],
@@ -500,6 +501,7 @@
       "sort_order": 10,
       "answer": "B",
       "question_number": 10,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -512,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "until",
+          "value": "A",
           "content": "until"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "because",
+          "value": "B",
           "content": "because"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "while",
+          "value": "C",
           "content": "while"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "before",
+          "value": "D",
           "content": "before"
         }
       ],
@@ -541,6 +543,7 @@
       "sort_order": 11,
       "answer": "C",
       "question_number": 11,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -553,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "put up with",
+          "value": "A",
           "content": "put up with"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "make up for",
+          "value": "B",
           "content": "make up for"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "hang on to",
+          "value": "C",
           "content": "hang on to"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "cut down on",
+          "value": "D",
           "content": "cut down on"
         }
       ],
@@ -582,6 +585,7 @@
       "sort_order": 12,
       "answer": "D",
       "question_number": 12,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -594,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "intelligent",
+          "value": "A",
           "content": "intelligent"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "occasional",
+          "value": "B",
           "content": "occasional"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "intensive",
+          "value": "C",
           "content": "intensive"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "emotional",
+          "value": "D",
           "content": "emotional"
         }
       ],
@@ -623,6 +627,7 @@
       "sort_order": 13,
       "answer": "B",
       "question_number": 13,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -635,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "habit",
+          "value": "A",
           "content": "habit"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "test",
+          "value": "B",
           "content": "test"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "decision",
+          "value": "C",
           "content": "decision"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "plan",
+          "value": "D",
           "content": "plan"
         }
       ],
@@ -664,6 +669,7 @@
       "sort_order": 14,
       "answer": "A",
       "question_number": 14,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -676,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "tough",
+          "value": "A",
           "content": "tough"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "gentle",
+          "value": "B",
           "content": "gentle"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "rapid",
+          "value": "C",
           "content": "rapid"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "funny",
+          "value": "D",
           "content": "funny"
         }
       ],
@@ -705,6 +711,7 @@
       "sort_order": 15,
       "answer": "A",
       "question_number": 15,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -717,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "in place of",
+          "value": "A",
           "content": "in place of"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "in charge of",
+          "value": "B",
           "content": "in charge of"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "in response to",
+          "value": "C",
           "content": "in response to"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "in addition to",
+          "value": "D",
           "content": "in addition to"
         }
       ],
@@ -746,6 +753,7 @@
       "sort_order": 16,
       "answer": "D",
       "question_number": 16,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -758,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "indispensable",
+          "value": "A",
           "content": "indispensable"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "innovative",
+          "value": "B",
           "content": "innovative"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "invisible",
+          "value": "C",
           "content": "invisible"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "instant",
+          "value": "D",
           "content": "instant"
         }
       ],
@@ -787,6 +795,7 @@
       "sort_order": 17,
       "answer": "A",
       "question_number": 17,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -799,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "duller",
+          "value": "A",
           "content": "duller"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "harder",
+          "value": "B",
           "content": "harder"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "quieter",
+          "value": "C",
           "content": "quieter"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "quicker",
+          "value": "D",
           "content": "quicker"
         }
       ],
@@ -828,6 +837,7 @@
       "sort_order": 18,
       "answer": "D",
       "question_number": 18,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -840,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "peacefully",
+          "value": "A",
           "content": "peacefully"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "generously",
+          "value": "B",
           "content": "generously"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "productively",
+          "value": "C",
           "content": "productively"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "gratefully",
+          "value": "D",
           "content": "gratefully"
         }
       ],
@@ -869,6 +879,7 @@
       "sort_order": 19,
       "answer": "C",
       "question_number": 19,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -881,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "at most",
+          "value": "A",
           "content": "at most"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "in turn",
+          "value": "B",
           "content": "in turn"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "on average",
+          "value": "C",
           "content": "on average"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "above all",
+          "value": "D",
           "content": "above all"
         }
       ],
@@ -910,6 +921,7 @@
       "sort_order": 20,
       "answer": "D",
       "question_number": 20,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -922,36 +934,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "at a considerably low cost",
+          "value": "A",
           "content": "at a considerably low cost"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "at the demand of regular shoppers",
+          "value": "B",
           "content": "at the demand of regular shoppers"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "as a replacement for organic eggs",
+          "value": "C",
           "content": "as a replacement for organic eggs"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "on specially designed farms",
+          "value": "D",
           "content": "on specially designed farms"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］气候友好型鸡蛋出现于首段末尾，该段①句至③句描述得州一个养鸡场的场景，随后④句指出该场景“看起来散漫无序，实际上是刻意设计的结果”，并指出它是美国蛋品行业新趋势的缩影，末尾冒号后面点明这个新趋势即气候友好型鸡蛋。综上可推知，该段前三句描述的农场是一个专门生产气候友好型鸡蛋的农场，④句则暗示这类农场是专门设计的农场（it's by design），且由下文第二、三段可进一步得知这类农场运用了再生农业这一专项技术来生产气候友好型鸡蛋。因此［D］正确。\n［命题解密］［D］中specially designed（专为某一目的设计的）对应首段④句的短语by design（本指“故意地；有计划地”，在文中与random相对，强调专门性、目的性）。\n［A］由首段描述的户外散养场景联想到常见的散养情形“不用修建鸡舍，节省饲料和人工费用”，进而臆断出生产成本低，而由第二、三段可知文中所述的散养方式并不是传统意义上的散养方式，而是需要运用专门的再生农业技术，暗示其成本可能并不低。［B］实际上指出气候友好型鸡蛋的生产是受市场需求驱动，与文意相悖，文中第二、四、五段提到蛋品行业正对“气候友好型鸡蛋”这个新品类进行积极营销，其最终能否打开市场尚无定论，由此可推知这类鸡蛋的生产不是源于现有市场的实际需求，而是为了开辟新的市场空间，而且regular shoppers一般指“常客；老顾客”，刚上架的新品类显然尚未积累老顾客。［C］曲解“有机鸡蛋”的相关信息：第二段①句暗示气候友好型鸡蛋不仅仅是有机鸡蛋，而且还运用了对气候友好的再生农业技术，具备新卖点；第四段②句则对有机鸡蛋通过营销从小众走向大众的市场发展趋势作了集中论述，以此暗示新推出的气候友好型鸡蛋很可能也会经历同样的市场发展趋势；综上仅能得知相比有机鸡蛋，气候友好型鸡蛋更有卖点，但无法推出行业生产后者是为了替代前者。\n［技巧总结］题干关键词climate-friendly eggs出现于开篇段的末尾，且以冒号引出，说明其为全文话题，下文的These eggs、Such eggs、sustainable-egg、Regenerative products均指代这类鸡蛋，围绕这些表达的相关信息均可作为解题依据。四个选项涉及这类鸡蛋的生产成本、生产动机（市场需求、品类更替）、生产方式（农场特点），需分别进行回文定位，核查相关信息。具体来看，［A］中关键信息“成本低”无法根据原文准确推断出来；［B］中“顾客”似乎对应文中的产品销售等信息，但“应老顾客的需求”与文中多处暗示的信息恰恰相反，气候友好型鸡蛋作为刚刚上架的新品类是为了挖掘市场潜力，而非因为老顾客的需求。［C］中“有机鸡蛋”在第四段有集中论述，但选项曲解了行文逻辑，该段提及有机鸡蛋和可持续鸡蛋（气候友好型鸡蛋）的目的是以前者为例子说明后者，并未指出后者会替代前者。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 21,
       "answer": "D",
       "question_number": 21,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "480b6cbb-8e28-5f79-ac1a-20bdb9087d66",
@@ -963,36 +976,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "reducing the damage of worms",
+          "value": "A",
           "content": "reducing the damage of worms"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "accelerating the disposal of waste",
+          "value": "B",
           "content": "accelerating the disposal of waste"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "creating a sustainable system",
+          "value": "C",
           "content": "creating a sustainable system"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "attracting customers to his products",
+          "value": "D",
           "content": "attracting customers to his products"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］根据题干人名 Larry Brown 及其态度定位至第三段。该段指出他正增加覆盖作物以吸引蠕虫与蟋蟀供鸡群觅食，鸡群粪便又反哺农田，从而实现“土地—母鸡—鸡蛋”的良性生态循环。他感到振奋的正是建立可持续生态系统的进展，故［C］creating a sustainable system 正确。\n［命题解密］［A］称“减少蠕虫危害”与原文“吸引蠕虫供鸡食用”语义相反；［B］仅片面抓取 waste（粪便）而臆造“加速废物处理”；［D］虽提及向顾客供蛋，但未能概括循环耕作系统的核心进展，均以偏概全。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 22,
       "answer": "C",
       "question_number": 22,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8626f085-5b7e-5952-92d5-387a63038f35",
@@ -1004,36 +1018,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the doubts over natural feeds",
+          "value": "A",
           "content": "the doubts over natural feeds"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the setbacks in the egg industry",
+          "value": "B",
           "content": "the setbacks in the egg industry"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the potential of regenerative products",
+          "value": "C",
           "content": "the potential of regenerative products"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the promotional success of supermarkets",
+          "value": "D",
           "content": "the promotional success of supermarkets"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］根据题干关键词 organic eggs 定位至第四段②句。前一句提出问题：再生农场动物产品能否成为下一个高端卖点；紧接着作者举有机鸡蛋为例，指出其十多年间从被轻视的小众商品发展到打入沃尔玛，随后指出这若成功将为再生牛肉、西兰花等打开闸门，意在论证再生农产品拥有巨大市场潜力，故［C］the potential of regenerative products 正确。\n［命题解密］［A］对天然饲料的质疑、［B］蛋品行业的挫折、［D］超市的促销成功均曲解或脱离了该例证为再生农牧业前景背书的写作意图。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 23,
       "answer": "C",
       "question_number": 23,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "babe368c-8bd7-5dbf-bc84-2be94a134c9e",
@@ -1045,36 +1060,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "are reluctant to change their diet",
+          "value": "A",
           "content": "are reluctant to change their diet"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "are likely to buy climate-friendly eggs",
+          "value": "B",
           "content": "are likely to buy climate-friendly eggs"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "are curious about new food",
+          "value": "C",
           "content": "are curious about new food"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "are amazed at agriculture advances",
+          "value": "D",
           "content": "are amazed at agriculture advances"
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］末段①句指出蛋品行业的看法：花更多钱购买“自由放养”“非转基因”等产品的消费者同样会乐意购买“可持续性”产品（指气候友好型鸡蛋）。随后②句阐述上述看法的依据：调查显示年轻人更关心气候变化，这是植物肉取得市场成功的部分原因。③④句引用一家蛋品生产商的总裁的言论进一步强化②句的信息。综上可推知年轻人更关心气候变化，很可能会购买气候友好型产品，［B］正确。\n［命题解密］题干中的young people不仅直接对应②③④句的younger generations、Young adults、They，实际上也指向①句中蛋品行业所押注的那类消费者（the same consumers paying...），而正确项既能直接对应②③句中年轻人的特点（are more concerned about climate change、really care about the planet），也能间接照应①句中那类消费者的购买意愿（will embrace sustainability）。\n［A］不符合末段传递的语义逻辑：年轻人更关心气候变化，因此会更乐意为了保护环境而改变饮食结构（比如他们更愿意接受植物肉）。［C］将末段信息“年轻人有很强的环境意识，愿意购买环境友好型食品”曲解为“年轻人有好奇心，愿意购买新型食品”。［D］中“农业的进步”偏离末段的主题，末段论述的焦点是消费者对气候友好型农产品的购买意愿，并未谈论农业取得的进步。\n［技巧总结］本题表面上考查对末段信息的梳理和推断，本质上也考查对末段主旨乃至全文主题的把握，有两种解题思路。思路一是从选项出发，将选项逐一回文定位，比对原文信息：四个选项描述年轻人在某方面的行为偏好（［A］、［B］）和情感态度（［C］、［D］），需要在末段中找到描述行为偏好或做事意愿的表达，以及描述情感态度的表达，然后核实选项是否符合原文信息。思路二是从段落主旨和全文主题出发，找到与其最为贴近、相似或匹配的选项：本文开篇段引出全文话题“气候友好型鸡蛋”，下文几段围绕此话题展开论述，着重论述了这类鸡蛋的市场潜力，末段进一步聚焦这类鸡蛋在年轻人群中的市场潜力，选项中只有［B］出现了全文主题词“气候友好型鸡蛋”，而且也符合末段主旨。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 24,
       "answer": "B",
       "question_number": 24,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "78ce4df8-06a5-5f14-8cfd-1d1dc2853f9a",
@@ -1086,36 +1102,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "market prospects",
+          "value": "A",
           "content": "market prospects"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "standard definition",
+          "value": "B",
           "content": "standard definition"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "nutritional value",
+          "value": "C",
           "content": "nutritional value"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "moral implication",
+          "value": "D",
           "content": "moral implication"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］约翰•布伦克尔和朱莉•斯坦顿分别出自末段和第五段。由第五段可知，朱莉•斯坦顿是一位学者，她对再生产品抱有怀疑态度，认为再生产品可能很难被市场接受（其市场前景可能并不好），而且再生农业对再生产品的改良作用也微乎其微。由末段可知，约翰•布伦克尔是Egg Innovations公司的总裁（暗示其代表的是蛋品生产商），而且他的言论（“年轻人很关心地球，他们正在改变食品供应链”，暗示年轻人更乐意购买环境友好型食品）与末段首句蛋品行业的看法（“那些为散养、非转基因等食品标签买单的消费者也会更乐意为可持续性买单”）本质上是一致的，均强调再生鸡蛋的市场前景：会吸引那些具有气候/环境意识的消费者。综上可知，二人对再生产品的市场前景持不同态度，［A］正确。\n［命题解密］正确项［A］可以涵盖斯坦顿对再生产品市场前景的描述（第五段的could be a hard sell）以及末段布伦克尔/蛋品行业对再生鸡蛋市场前景的描述（the same consumers... will embrace sustainability、shoppers wanting to... protect the environment、really care about the planet）。\n［B］源自第五段中斯坦顿的看法“再生产品的概念很难快速定义（暗示其定义比较复杂）”，但末段布伦克尔言论中并未涉及对再生产品的定义，而且文中也未提到蛋品行业在这方面的看法，故排除该项。\n［C］源自第五段中斯坦顿的看法“再生农业技术对再生产品的改良作用微乎其微（尽管一些生产商宣称其鸡蛋含有更多蛋白质）”，但据此无法推知其他生产商或整个蛋品行业对再生鸡蛋营养价值的看法，而且末段布伦克尔的言论中并未谈论再生鸡蛋的营养价值，故也可排除该项。［D］在文中无据可依。\n［技巧总结］题干中的would（也许；会）表示推测，表明本题为推理判断题。解题思路为：先找到与两个人物相关的句群或段落，然后根据人物的身份和言论信息解读人物的观点态度，最后比对两人的观点态度，推断出两人的分歧点。解题的主要难点是把握布伦克尔的观点态度，可结合其身份信息（蛋品生产商）以及全文主旨（蛋品行业/生产商看好再生鸡蛋的市场前景）推断出其言论暗含的观点态度。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 25,
       "answer": "A",
       "question_number": 25,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "aec1555c-0c72-5d55-b4dd-f97e61fc5cf7",
@@ -1127,36 +1144,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "over half of the retirees are physically fit for work",
+          "value": "A",
           "content": "over half of the retirees are physically fit for work"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the old workforce is as active as the younger one",
+          "value": "B",
           "content": "the old workforce is as active as the younger one"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "one in three Americans enjoy earlier retirement",
+          "value": "C",
           "content": "one in three Americans enjoy earlier retirement"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "more Americans are willing to work in retirement",
+          "value": "D",
           "content": "more Americans are willing to work in retirement"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］根据survey conducted by Harris Poll定位至第二段。该段介绍两项调查结果（...according to a survey... the survey showed）：①句指出，三分之一的美国人已经或计划在退休后继续工作；②句指出，其中有超过一半的人表示即便他们手头已有足够安享晚年的资金，也仍愿意在晚年继续工作。可见，该调查表明越来越多的美国人选择退休后继续工作，［D］正确。\n［命题解密］［D］中的willing to work是对第二段②句they would be employed in their later years even if they had enough money to settle down（即便经济宽裕仍愿继续工作）的同义概括。\n［A］曲解第二段②句的内容：该句指出有超过一半的人表示退休后想要继续工作，但并未提及他们的身体状况，physically fit for work在文中无据可依。［B］由第一段的threatens to upend the old workforce model捏造而来，文中并未在年老员工与年轻员工之间作对比，as active as the younger one在文中缺乏依据，亦排除。［C］one in three Americans enjoy earlier retirement曲解第二段①句的信息，文中指出三分之一的美国人打算在退休后继续工作，而非三分之一的美国人乐于提前退休。［D］既与两项具体发现的核心义相一致，也契合该调查所服务的“现象句”，故为正确项。\n［技巧总结］本题题干关键词指向第二段的调查，但需结合第一段的主题句理解第二段的调查结果。第一段指出，越来越多的美国人选择退休后继续工作，这一增长趋势可能会颠覆旧有的劳动力模式。第二段紧接着引用哈里斯民调的调查数据对第一段的观点进行数据支撑。因此，正确项不仅要准确反映第二段的具体调查结果，而且要与第一段的主旨句保持高度一致，［D］完美契合这两点要求。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 26,
       "answer": "D",
       "question_number": 26,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ee090953-2ec7-59b2-978c-0bd47960b9a4",
@@ -1168,36 +1186,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "retirement may cause problems for them",
+          "value": "A",
           "content": "retirement may cause problems for them"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "boredom can be relieved after retirement",
+          "value": "B",
           "content": "boredom can be relieved after retirement"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the mental health of retirees is overlooked",
+          "value": "C",
           "content": "the mental health of retirees is overlooked"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "“unretirement” contributes to the economy",
+          "value": "D",
           "content": "“unretirement” contributes to the economy"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］根据题干定位至第三段。该段①②句指出美国人不退休的两个原因“财务需求”和“个人满足感/情感需求”，③句援引受访者的看法具体说明：有人不退休是为了心理健康，有人是为了生计。可见，美国人认为不退休可以避免财务或健康问题，换言之即退休可能会引发这些问题，故［A］正确。\n［命题解密］［A］是对美国人的看法“不退休以避免财务或健康问题”的合理推断。\n［错项排除］［B］利用第三段②句boredom干扰，但与该句暗含文意“不退休可防止无聊”恰好相反。\n［C］利用第三段②③句复现词mentally fit干扰，但原文实指“一些人不退休是为了保持心理健康”，并未提及“退休人员的心理健康是否得到关注”。\n［D］中the economy源自第三段①句Financial needs，但根据本段末句making ends meet（维持生计）及上段末句even if they had enough money可知，文意实指“不退休旨在满足个人的财务需求”，而非“利于宏观经济发展”。\n［技巧总结］推理引申题往往难以直接选出正确项，可采用排除法。本题中，［A］没有明显定位词，难以直接判断正误，可先保留。［B］可根据关键词boredom轻松定位，并判断出该项与文意相悖，故排除。［C］虽近义复现文中关键词mentally fit，但其核心义is overlooked在文中并无依据，故排除。［D］可根据the economy定位至第三段①③句，但回文阅读后发现该项曲解原文含义，故排除。此时再检视［A］，发现该项可由本段主旨“美国人为避免财务和心理问题而不退休”反推而来，故正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 27,
       "answer": "A",
       "question_number": 27,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8d77e500-62cc-50fd-83d6-a32abf627094",
@@ -1209,36 +1228,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "labor shortage",
+          "value": "A",
           "content": "labor shortage"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "population growth",
+          "value": "B",
           "content": "population growth"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "longer life expectancy",
+          "value": "C",
           "content": "longer life expectancy"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "rising living costs",
+          "value": "D",
           "content": "rising living costs"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］根据Retirement patterns定位至第五段首句。该句指出，退休模式逐渐转变的一个原因是美国人的寿命越来越长。可见［C］正确。\n［命题解密］题干+［C］是对第五段首句的同义转述，其中partly due to...对应One reason..., longer life expectancy对应are living longer。\n［A］劳动力短缺源自第一段末尾upend the old workforce model（颠覆旧的劳动力模式），但第一段并未分析退休模式改变的原因。［B］人口增长属无中生有，文章未提及。［D］生活成本上涨利用常识进行干扰，人们可能会直觉认为生活成本上涨迫使人们不得不退休后继续工作，但原文明确指出客观推动力是寿命延长（living longer），生活成本上涨在第五段中并未提及。\n［技巧总结］本题属于因果细节题，解题关键在于迅速锁定段落主题句。根据题干中的Retirement patterns are changing定位至第五段首句，该句直接给出原因One reason for the change in retirement patterns: Americans are living longer。考生只要专注段首主题句即可，不必花费过多时间理解段中的长难句，也就不会掉入命题人利用其中细节设立的陷阱。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 28,
       "answer": "C",
       "question_number": 28,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "da1a5552-10d5-5a24-809f-205aec90a803",
@@ -1250,36 +1270,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "investing more in stocks",
+          "value": "A",
           "content": "investing more in stocks"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "taking up odd jobs",
+          "value": "B",
           "content": "taking up odd jobs"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "getting well-paid work",
+          "value": "C",
           "content": "getting well-paid work"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "spending less",
+          "value": "D",
           "content": "spending less"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］根据increasing their savings定位至第六段②句，该句指出，许多“不退休者”都在增加储蓄，③句进一步指出，这些人最常用的增加储蓄的方法包括减少总体开支（doing this回指increasing their savings），可见［D］正确。\n［命题解密］［D］spending less是对第六段③句reducing their overall expenses的同义转述。\n［错项排除］[A]investing more in stocks（多投资股票）、[B]taking up odd jobs（打零工）与[C]getting well-paid work（找一份高薪工作）均利用常识“增加收入即可增加储蓄”臆断干扰，但文中第六段③句明确说明最常用的方式是削减总体开支（reducing their overall expenses），三项在文中均未提及，故排除。\n［技巧总结］本题易于定位，但定位句并未提供答案，此时应通读对应文段，从上下文寻找线索。先看上文，该句与定位句含义一致，仅指出“美国人在增加储蓄”这一事实，并未具体说明“增储方法”；再看下文，该句出现关键词ways（方法）及表方式的标志词by（通过……；借由……），由此可判断该介词后内容为答案来源，［D］符合原文reducing their overall expenses，故正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 29,
       "answer": "D",
       "question_number": 29,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "2accdad5-e99c-5b92-8712-6739c0ae4bbf",
@@ -1316,11 +1337,12 @@
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］根据Brent Weiss定位至第七、八段。第七段中，韦斯指出，许多人因担心晚年生计而被迫选择不退休，但他们实际应该在退休前咨询财务顾问，设定长期的财务目标。可见在韦斯眼中，对于退休，许多人尚未做好财务准备。第八段中，韦斯继续指出，退休还是一个情感决定，许多人认为自己不能退休，即尚未做好退休的情感准备。［A］概括了许多人面对退休时的状态，正确。\n［命题解密］题干+［A］是对韦斯话语的合理推断。\n［B］unafraid与第七段①句are worried about体现的“担忧、害怕”情绪恰好相反。［C］disappointed利用第七段段首的Unfortunately干扰，将之曲解为“退休后的生活令人遗憾、失望”，但此处实际指韦斯对人们的退休观念感到遗憾、惋惜。［D］enthusiastic利用末段emotional干扰，将之曲解为表积极正面的“有感染力的、激动人心的”，但此处该词意为“情感的；情绪的”，为中性词。\n［技巧总结］本题易于定位，难点在于定位句表意委婉，考生需进行适度推理。各项均为描述人物状态或态度的词，故应尤其注意定位句处的情感态度表达词（如情态动词、形容词、副词等）。Unfortunately一词奠定了定位段的情感基调，即韦斯评述的是一种令人遗憾惋惜的现象。most challenging形容退休极具挑战，worried、can't retire体现许多人对退休的担忧和恐惧，只有［A］最能契合这一态度。与此相反，［C］disappointed适用于描述“退休后生活不如预期”的情形，与本题提问对象“选择不退休的许多人”不符，故均排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 30,
       "answer": "A",
       "question_number": 30,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "1b388e93-8c9d-5543-9472-c79981ff1bf4",
@@ -1332,36 +1354,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "improve user experiences",
+          "value": "A",
           "content": "improve user experiences"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "leak user information for profit",
+          "value": "B",
           "content": "leak user information for profit"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "undermine users' decision-making",
+          "value": "C",
           "content": "undermine users' decision-making"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "remind users of hidden costs",
+          "value": "D",
           "content": "remind users of hidden costs"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］题干已给出明确定位（前两段）。首段列举黑暗模式的例子，并指出它们损害消费者的选择权（impair consumer choice）；第二段①句进一步指出，黑暗模式实指操纵用户界面以影响用户决策能力的做法（manipulate user interfaces to influence the decision-making ability of users）。综合可知，黑暗模式损害用户的决策，［C］正确。\n［命题解密］［C］对应首段末句 impair consumer choice、第二段①句 influence the decision-making ability of users（influence 呼应 impair，实指“产生负面影响”）。\n［错项排除］［A］利用第二段②句 a user experience seems easy and intuitive 干扰，但忽略了该句的语义重点“当用户试图退出时，用户体验变得非常困难”；［B］由第五段 data privacy rights 过度推导而来，与前两段阐述的事实无关且超出定位范围；［D］利用第二段②句 hidden costs 干扰，“隐藏成本”实为黑暗模式欺诈用户的一种常见形式，并非“提醒用户注意”。\n［技巧总结］本题针对概念描述部分命制事实细节题，解题关键在于精准定位并区辨概念的语义色彩，同时注意正确项往往是对原文信息的同义改写。具体来看，可先基于前两段中 have encountered、felt tricked or frustrated、impair consumer choice、turns difficult... to get out 等消极语义场，排除正面表述［A］与［D］，再排除超范围的［B］，从而锁定［C］。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 31,
       "answer": "C",
       "question_number": 31,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "450bd174-55c4-54ed-8c25-255d10b3b15b",
@@ -1373,36 +1396,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "their major flaws",
+          "value": "A",
           "content": "their major flaws"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "their complex designs",
+          "value": "B",
           "content": "their complex designs"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "their severe damage",
+          "value": "C",
           "content": "their severe damage"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "their strong presence",
+          "value": "D",
           "content": "their strong presence"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］根据题干关键词 The 2019 study 定位到第三段。该段①句引用 2019 年针对黑暗模式展开的一项涵盖 5.3 万个产品页面和 1.1 万个网站的研究，说明“大约有十分之一的页面或网站运用了黑暗设计手法”；②句紧接着明确问题“尽管黑暗模式广泛存在（widely prevalent），却仍未被充分了解”；③句针对该问题提议各大组织领导了解并避免运用黑暗模式。可见，文中借该项研究说明黑暗模式“大量运用/普遍存在”，进而引出相关建议，［D］正确。\n［命题解密］“题干 + ［D］”是对第三段①②句的正确推导，strong presence 不仅概括①句 53,000 product pages and 11,000 websites... one in 10 employs these design practices，而且契合②句 widely prevalent。\n［错项排除］［A］由第三段末 avoid the gray areas they engender 反推而来；［B］揭示用户接口的复杂操纵特征与［C］说明商业利益驱动的策略设计均仅重述前两段提及的黑暗模式表象特征，三项均非本文引用 2019 年研究所说明的核心事实，也与写作目的不符。\n［技巧总结］本题就引用论证处命制写作目的题，须注意引用的目的通常是引出主题或论证观点。解答本题时，可根据论据（2019 年关于黑暗模式的研究）本身的数据占比锁定［D］，再通过对比下文总结概括性内容（widely prevalent）确认［D］准确无误。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 32,
       "answer": "D",
       "question_number": 32,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ddecbd99-eac0-5b15-913a-4cf98d0ed52a",
@@ -1414,36 +1438,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "listen to customer feedback",
+          "value": "A",
           "content": "listen to customer feedback"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "talk with relevant teams",
+          "value": "B",
           "content": "talk with relevant teams"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "turn to independent agencies",
+          "value": "C",
           "content": "turn to independent agencies"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "rely on professional training",
+          "value": "D",
           "content": "rely on professional training"
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］根据题干关键词 digital deception 与 businesses 定位至第四段②③句。该段指出企业应当与 IT、合规、风控及法务团队展开对话（engage in conversations with IT, compliance, risk, and legal teams）以审查隐私政策，并将负责用户界面的设计师、程序员以及负责注册和促销的营销及广告团队纳入讨论，这些团队均在制造或避免“数字欺诈”中发挥作用。\n［命题解密］“题干 + ［B］”是对第四段②③句的正确概括，talk 同义复现 engage in conversations，relevant teams 概括 IT, compliance, risk, and legal teams 等多部门团队。\n［错项排除］［A］将第四段②句 include in the discussion the customer/user experience designers and coders 曲解为“听取客户反馈”；［C］、［D］均利用第四段②句提及的各专业团队干扰，［C］错将其概括为“独立机构”，［D］将“与专业团队对话”曲解为“展开专业培训”。\n［技巧总结］本题定位句为长难句且并列信息较多，解题时可先提炼句子主干（Businesses should engage in conversations with... and include in the discussion...），迅速抓住“与多个相关团队沟通协作”的核心动作，比对选项对象即可排除明显不符的［A］［C］［D］，锁定［B］。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 33,
       "answer": "B",
       "question_number": 33,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "d336eb7c-450e-5682-b476-31c67923a436",
@@ -1480,11 +1505,12 @@
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］细节事实题（法案条文目的定位）。\n［精准定位］根据题干关键词 additional regulations under the CCPA 定位至第五段②③句。该段指出，《加州消费者隐私法案》（CCPA）补充规定旨在确保消费者在行使其数据隐私权时不会被迷惑或误导（will not be confused or misled），并明确禁止企业运用黑暗模式人为设置退出或选择障碍，即保护消费者免受欺骗，故［B］protect consumers from being tricked 正确。\n［错项排除］［A］guide users through opt-out processes（引导用户完成选择退出流程）仅是对禁令反面的过度引申，法案旨在阻止欺诈性界面而非提供操作指南；［C］grant companies data privacy rights（赋予公司数据隐私权）将“消费者（consumers）”的权益对象偷换为“公司（companies）”；［D］restrict access to problematic content（限制接触有问题的内容）属无中生有，黑暗模式涉及用户界面误导而非屏蔽网页内容。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 34,
       "answer": "B",
       "question_number": 34,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "80bb9c86-3e99-5a9c-851b-147b1bfe8ae5",
@@ -1521,11 +1547,12 @@
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］段落主旨与细节推断题。\n［精准定位］根据题干关键词 the last paragraph 与 key to coping with dark patterns 定位至末段①②句。文章最后指出，整个商界必须承担起更多责任（greater accountability），暗黑模式问题可以在行业自律或企业自我监管（on a self-regulatory basis）的基础上得以解决，前提是各机构主动担当、严于律己。由此可知，企业的自我约束与行业自律是应对黑暗模式的关键所在，故［B］businesses' self-discipline 正确。\n［错项排除］［A］new legal requirements（新的法律要求）与［C］strict regulatory standards（严格的监管标准）均与末段强调的非强制性“self-regulatory（自我监管/自律）”机制相悖；［D］consumers' safety awareness（消费者的安全意识）将责任主体由“商界/企业（business community / organizations）”偷换为“消费者”。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 35,
       "answer": "B",
       "question_number": 35,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "88539a0f-b76b-5daa-800d-5f4fd09c242c",
@@ -1537,36 +1564,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "hard to determine",
+          "value": "A",
           "content": "hard to determine"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "narrowly interpreted",
+          "value": "B",
           "content": "narrowly interpreted"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "difficult to ignore",
+          "value": "C",
           "content": "difficult to ignore"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "poorly summarized",
+          "value": "D",
           "content": "poorly summarized"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］第一段①句指出，科学家们拿不准道德课是否真的能够改变人们的行为，因为证据不足，依赖的大多是人为的实验室测试或是不可靠的自陈报告（are unsure if their lessons can actually change behavior; evidence either way is weak）。换言之，科学家们普遍认为道德课的影响难以确定，故［A］正确。\n［命题解密］正确项［A］hard to determine 是对文首句 are unsure 与 evidence either way is weak 的同义概括。\n［干扰排除］［B］曲解文意，文中并未指责道德课的效果被狭隘理解。\n［C］反向干扰，科学家拿不准其是否有效果，而非其效果难以忽视。\n［D］无中生有，文中并未谈及对效果的总结质量问题。\n［技巧总结］首句细节题注意对比转折词前的让步与疑问焦点（unsure 对应 hard to determine）。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 36,
       "answer": "A",
       "question_number": 36,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ec215c23-35fd-5294-8be8-eb8371ccc438",
@@ -1578,36 +1606,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "It is common among students.",
+          "value": "A",
           "content": "It is common among students."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It is a behavior easy to measure.",
+          "value": "B",
           "content": "It is a behavior easy to measure."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "It is important to students.",
+          "value": "C",
           "content": "It is important to students."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "It is a hot topic in ethics classes.",
+          "value": "D",
           "content": "It is a hot topic in ethics classes."
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］第二段②句明确指出研究人员选择吃肉行为的三项原因：学生对此态度多变、行为易于量化、以及伦理文献普遍认同少吃肉有益（They chose this particular behavior for three reasons ... behavior is easily measurable）。由此可知，易于测量是选择其作为研究对象的原因之一，［B］正确。\n［命题解密］正确项［B］It is a behavior easy to measure 与原文 behavior is easily measurable 直接吻合。\n［干扰排除］［A］虽然吃肉很普遍，但研究者看重的是容易客观量化（超市购买记录）。\n［C］与［D］属于无中生有，文中并未提及这对学生是否重要或是课堂热点辩题。\n［技巧总结］因果事实题直接对照原文中的解释说明从句（They chose this particular behavior for three reasons ... behavior is easily measurable）。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 37,
       "answer": "B",
       "question_number": 37,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "7bf202e4-7d07-5660-bf84-a1c3fe8f2089",
@@ -1619,36 +1648,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "are seldom critical of their students",
+          "value": "A",
           "content": "are seldom critical of their students"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "are less sociable than other professors",
+          "value": "B",
           "content": "are less sociable than other professors"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "are not sensitive to political issues",
+          "value": "C",
           "content": "are not sensitive to political issues"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "are not necessarily ethically better",
+          "value": "D",
           "content": "are not necessarily ethically better"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］第三段①句指出，研究者此前发现伦理学教授与其他学科教授在诸多现实行为上并无二致（ethics professors do not differ from other professors on a range of behaviors），比如投票率、献血、按时还书等。这说明伦理学教授在道德层面上未必比其他人表现得更好，［D］正确。\n［命题解密］正确项［D］are not necessarily ethically better 是对 do not differ from other professors on a range of behaviors 的合理深层引申。\n［干扰排除］［A］与［B］主观臆断伦理学教授对学生的宽容度或自身的社交性格，文中无依据。\n［C］将句中的投票率细节偷换为对政治问题不敏感。\n［技巧总结］例证推理题需要把握引证所要说明的宏观论点：知识上的道德并不必然转化为行为上的优越。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 38,
       "answer": "D",
       "question_number": 38,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e53f2ac5-dca6-5558-acf3-cd8e428d365a",
@@ -1660,36 +1690,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "permanent",
+          "value": "A",
           "content": "permanent"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "predictable",
+          "value": "B",
           "content": "predictable"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "uncertain",
+          "value": "C",
           "content": "uncertain"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "unrepeatable",
+          "value": "D",
           "content": "unrepeatable"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］第四段②③句指出心理学家尼娜·施特罗明格的看法：她希望这种影响是真实的，但无法排除存在未知的混杂变量；而且即便是真实的，也可能会被另一个轻微的干预所逆转（cannot rule out some unknown confounding variable ... might be reversible）。这表明她认为这种干预的效果是不确定的，［C］正确。\n［命题解密］正确项［C］uncertain 是对 cannot rule out some unknown confounding variable 以及 might be reversible 的高度抽象提炼。\n［干扰排除］［A］与末句“来得快，去得也快（Easy come, easy go）”完全相悖。\n［B］与［D］将不确定性偷换为可预测性或不可重复性。\n［技巧总结］人物观点题抓关键情态动词与转折词（cannot rule out, might be reversible 即 uncertain）。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 39,
       "answer": "C",
       "question_number": 39,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "7c47cec7-595f-5ac0-8a44-25f2b7a26cdc",
@@ -1701,36 +1732,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "can bring psychological benefits",
+          "value": "A",
           "content": "can bring psychological benefits"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "can be analyzed statistically",
+          "value": "B",
           "content": "can be analyzed statistically"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "is a result of multiple factors",
+          "value": "C",
           "content": "is a result of multiple factors"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "is a sign of self-development",
+          "value": "D",
           "content": "is a sign of self-development"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］第五段①句指出，施维茨格贝尔推测最大的影响来自社会影响——即同学或助教在讨论中起到的示范作用；②句接着指出，这一影响可能不仅包含理性说服，还夹杂着情感驱动（greatest impact came from social influence ... emotional impact ... rational argument）。由此可知，学生行为的改变是多种因素共同作用的结果，［C］正确。\n［命题解密］正确项［C］is a result of multiple factors 是对文中 social influence、emotional impact 以及 rational argument 等多重维度的概括。\n［干扰排除］［A］无中生有，文中并未讨论心理健康益处。\n［B］将前面的实验统计事实误用为对成因的猜测。\n［D］过度解读，行为变化并非单纯自我发展的标志。\n［技巧总结］归纳总结题注意段落中并列递进的要素结构（not only ... but also ... 提示多重因素驱动）。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 40,
       "answer": "C",
       "question_number": 40,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8e19c856-54b0-5bdb-a47f-4e642c255fbb",
@@ -1742,54 +1774,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Make It a Habit",
+          "value": "A",
           "content": "Make It a Habit"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Don't Go It Alone",
+          "value": "B",
           "content": "Don't Go It Alone"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Start Low, Go Slow",
+          "value": "C",
           "content": "Start Low, Go Slow"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Talk With Your Doctor",
+          "value": "D",
           "content": "Talk With Your Doctor"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Listen to Your Body",
+          "value": "E",
           "content": "Listen to Your Body"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Go Through the Motions",
+          "value": "F",
           "content": "Go Through the Motions"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Round Out Your Routine",
+          "value": "G",
           "content": "Round Out Your Routine"
         }
       ],
       "correct_answer": "C",
       "explanation": "［定位/考点］段落主旨匹配（第二段）。\n［解题思路］第二段开篇即告诫恢复锻炼者“切勿试图直接回到中断前的运动量”，随后列举步行（从每天 3 英里减至隔天半英里）、高尔夫（18 洞减为 9 洞）以及举重（减至 5 磅哑铃 1 组）的具体减量方案，并总结指出应循序渐进地增加运动时长、距离与强度（Increase time, distance, and intensity gradually）。［C］Start Low, Go Slow（低起步，慢慢来）精准概括全段主旨。\n［错项排除］其中 Start Low 对应段首“先降低初始运动基线（reduce activity）”，Go Slow 对应段中“逐步递增强度（gradually）”，可排除侧重身体反馈监测的［E］Listen to Your Body 及聚焦坚持养成习惯的［A］Make It a Habit。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 41,
       "answer": "C",
       "question_number": 41,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "6ba926eb-48b3-5ad9-b358-083e0a9716d4",
@@ -1801,54 +1834,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Make It a Habit",
+          "value": "A",
           "content": "Make It a Habit"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Don't Go It Alone",
+          "value": "B",
           "content": "Don't Go It Alone"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Start Low, Go Slow",
+          "value": "C",
           "content": "Start Low, Go Slow"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Talk With Your Doctor",
+          "value": "D",
           "content": "Talk With Your Doctor"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Listen to Your Body",
+          "value": "E",
           "content": "Listen to Your Body"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Go Through the Motions",
+          "value": "F",
           "content": "Go Through the Motions"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Round Out Your Routine",
+          "value": "G",
           "content": "Round Out Your Routine"
         }
       ],
       "correct_answer": "E",
       "explanation": "［定位/考点］段落主旨匹配（第3段）。\n［解题思路］第三段围绕运动者的身体反应提出建议：如果喘得太厉害，就停下来；如果没有不良反应，就可以多运动一会儿；并对一些严重的症状保持警惕，如果不适的症状过于明显，那么需要立即寻求治疗。可见，第三段建议运动者时刻关注自己的身体状况，运动时要根据身体的不同反应来调整运动量，E项“倾听身体的声音”准确概括该段主旨，其中Listen to与段中stay alert to近义，段中的 breathing feel / feeling symptoms 等是 your body 的具体体现。\n［错项排除］C项Go Slow虽与段中back off / Go easier所传达的“停下来”或“慢慢来”之意相符，但②句明确指出如果运动时感觉良好，可以增长运动时间或者提高运动的速度。可见，第三段并非一味强调“要从低基础开始慢慢加码”，而更侧重于强调“根据身体的反应来调整运动的强度和节奏”，故可排除C项。D项的Doctor虽与段中末句的medical attention语义相关，但本段末句仅针对严重的身体症状提议“立即寻求治疗”，并未明确指出要“与医生交谈”,D项无法正确概括段意，故排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 42,
       "answer": "E",
       "question_number": 42,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ff6d0e7f-bcac-576c-a207-5765b884d0e7",
@@ -1860,54 +1894,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Make It a Habit",
+          "value": "A",
           "content": "Make It a Habit"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Don't Go It Alone",
+          "value": "B",
           "content": "Don't Go It Alone"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Start Low, Go Slow",
+          "value": "C",
           "content": "Start Low, Go Slow"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Talk With Your Doctor",
+          "value": "D",
           "content": "Talk With Your Doctor"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Listen to Your Body",
+          "value": "E",
           "content": "Listen to Your Body"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Go Through the Motions",
+          "value": "F",
           "content": "Go Through the Motions"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Round Out Your Routine",
+          "value": "G",
           "content": "Round Out Your Routine"
         }
       ],
       "correct_answer": "A",
       "explanation": "［定位/考点］段落主旨匹配（第4段）。\n［解题思路］第四段首先点明坚持不懈是增强体力、耐力和毅力的关键因素，随后提出具体可行的建议“每天步行十分钟”并说明原因。由此可见，第四段强调运动不在时长和强度，而在于每天的坚持，也就是说要将运动变成每天的习惯。A项契合本段段意，故正确。\n［错项排除］C项的Go Slow所体现的“慢慢来”看似是段中the easiest“最简单的”之意的体现，但本段重在强调将“每天十分钟运动”这一运动方式的简单易行、可坚持，而非强调“要慢慢增加运动强度”，故排除C项。G项的Round Out“完善”之意虽然与段中的“a good start”及“a great first step”所传递的“步行可以作为其他运动形式的补充和过渡”之意相近，但本段段末彰显“步行”的好处，是为了例证“每天运动十分钟”这一建议的可操作性，G项“完善你的常规锻炼”无法概括本段主旨，故排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 43,
       "answer": "A",
       "question_number": 43,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "1f2f80ab-95f7-5c2f-8295-419d6cf5be38",
@@ -1919,54 +1954,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Make It a Habit",
+          "value": "A",
           "content": "Make It a Habit"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Don't Go It Alone",
+          "value": "B",
           "content": "Don't Go It Alone"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Start Low, Go Slow",
+          "value": "C",
           "content": "Start Low, Go Slow"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Talk With Your Doctor",
+          "value": "D",
           "content": "Talk With Your Doctor"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Listen to Your Body",
+          "value": "E",
           "content": "Listen to Your Body"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Go Through the Motions",
+          "value": "F",
           "content": "Go Through the Motions"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Round Out Your Routine",
+          "value": "G",
           "content": "Round Out Your Routine"
         }
       ],
       "correct_answer": "F",
       "explanation": "［定位/考点］段落主旨匹配（第5段）。\n［解题思路］第五段观点鲜明，呈“总—分”的论证模式，围绕“练习动作”这一中心话题展开。首句先引出中心话题“练习动作”，随后以击球、划船、游泳等运动为例，具体解释如何在不具备相关器械或条件的情况下练习动作，末句指出练习动作的益处。F项“练习动作”精确概括本段段意，其中 Go Through近义复现段中的practice, Motions近义复现段中的moves。\n［错项排除］G项的Round Out、Routine虽然与段中的prime、moves近义，但第五段侧重强调在不能去打球、划船或游泳的情况下，练习击球、划桨和游泳等动作，以调动运动状态，且prime强调“这些练习会使肌肉为恢复运动做好准备”，并非指完善锻炼组合，G项无法准确概括段落大意。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 44,
       "answer": "F",
       "question_number": 44,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c09fee0f-40d2-57e0-a133-2c9236dca53c",
@@ -1978,58 +2014,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Make It a Habit",
+          "value": "A",
           "content": "Make It a Habit"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Don't Go It Alone",
+          "value": "B",
           "content": "Don't Go It Alone"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Start Low, Go Slow",
+          "value": "C",
           "content": "Start Low, Go Slow"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Talk With Your Doctor",
+          "value": "D",
           "content": "Talk With Your Doctor"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Listen to Your Body",
+          "value": "E",
           "content": "Listen to Your Body"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Go Through the Motions",
+          "value": "F",
           "content": "Go Through the Motions"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Round Out Your Routine",
+          "value": "G",
           "content": "Round Out Your Routine"
         }
       ],
       "correct_answer": "B",
       "explanation": "［定位/考点］段落主旨匹配（第六段）。\n［解题思路］第六段首句点明与他人共同锻炼的双重益处——既能形成相互监督与约束（keep you accountable），又能增添运动乐趣，从而提高长期坚持的概率；随后针对疫情期间的具体实践提出两类变通方案：选择高尔夫、网球、散步等可保持社交距离的结伴运动，或在居家锻炼时借助电话、FaceTime 及线上实时健身课程与亲友连线互动。［B］Don't Go It Alone（不要独自锻炼/不要单独行动）全面概括了上述所有建议。\n［错项排除］段中所提到的 online / livestream classes 只是实现“与他人互动锻炼”的技术手段，并不涉及医疗咨询（［D］Talk With Your Doctor）或多元化组合训练（［G］Round Out Your Routine）。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 45,
       "answer": "B",
       "question_number": 45,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:14.767Z",
-  "title": "2022年全国硕士研究生招生考试英语（二）真题",
-  "total_score": 60.0,
-  "pass_score": 36.0
+  ]
 }

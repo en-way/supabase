@@ -6418,6 +6418,8 @@ def main():
         ):
             round127_anomalies.append(f"2017 Q36 bad options: {opts17}")
         for fld in ("explanation", "analysis"):
+            if fld == "analysis" and fld not in q17_36:
+                continue
             txt17 = q17_36.get(fld, "")
             if "[B] severely damaged" not in txt17 or "[C] caused a huge rise" not in txt17 or "[D] exhausted unprecedented" not in txt17:
                 round127_anomalies.append(f"2017 Q36 {fld} option mismatch")

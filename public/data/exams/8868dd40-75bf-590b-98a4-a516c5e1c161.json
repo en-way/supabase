@@ -6,22 +6,8 @@
     "year": 2018,
     "exam_type": "real",
     "duration_minutes": 75,
-    "total_score": 60.0,
-    "pass_score": 36.0,
-    "is_published": true,
-    "created_at": "2026-10-09T15:07:11.336494+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "total_score": 60,
+    "pass_score": 36
   },
   "passages": [
     {
@@ -32,6 +18,7 @@
       "title": "Section I: Use of English",
       "content": "Why do people read negative Internet comments and do other things that will obviously be painful? Because humans have an inherent need to [1] uncertainty, according to a recent study in Psychological Science. The new research reveals that the need to know is so strong that people will [2] to satisfy their curiosity, even when it is clear the answer will [3].\n\nIn a series of four experiments, behavioral scientists at the University of Chicago and the Wisconsin School of Business tested students' willingness to [4] themselves to unpleasant stimuli in an effort to satisfy curiosity. For one [5], each participant was shown a pile of pens that the researcher claimed were from a previous experiment. The twist? Half of the pens would [6] an electric shock when clicked.\n\nTwenty-seven students were told which pens were electrified; another twenty-seven were told only that some were electrified. [7] left alone in the room, the students who did not know which ones would shock them clicked more pens and incurred more shocks than the students who knew what would [8]. Subsequent experiments reproduced this effect with other stimuli, [9] the sound of fingernails on a chalkboard and photographs of disgusting insects.\n\nThe drive to [10] is deeply rooted in humans, much the same as the basic drives for [11] or shelter, says Christopher Hsee of the University of Chicago. Curiosity is often considered a good instinct - it can [12] new scientific advances, for instance - but sometimes such [13] can backfire. The insight that curiosity can drive you to do [14] things is a profound one.\n\nUnhealthy curiosity is possible to [15], however. In a final experiment, participants who were encouraged to [16] how they would feel after viewing an unpleasant picture were less likely to [17] to see such an image. These results suggest that imagining the [18] of following through on one's curiosity ahead of time can help determine [19] it is worth the endeavor. \"Thinking about long-term [20] is key to reducing the possible negative effects of curiosity,\" Hsee says. In other words, don't read online comments.",
       "sort_order": 1,
+      "passage_type": "cloze",
       "type": "cloze",
       "passage_number": 1
     },
@@ -43,6 +30,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "It is curious that Stephen Koziatek feels almost as though he has to justify his efforts to give his students a better future.\n\nMr. Koziatek is part of something pioneering. He is a teacher at a New Hampshire high school where learning is not something of books and tests and mechanical memorization, but practical. When did it become accepted wisdom that students should be able to name the 13th president of the United States but be utterly overwhelmed by a broken bike chain?\n\nAs Koziatek knows, there is learning in just about everything. Nothing is necessarily gained by forcing students to learn geometry at a graffitied desk stuck with generations of discarded chewing gum. They can also learn geometry by assembling a bicycle.\n\nBut he's also found a kind of insidious prejudice. Working with your hands is seen as almost a mark of inferiority. Schools in the family of vocational education \"have that stereotype... that it's for kids who can't make it academically,\" he says.\n\nOn one hand, that viewpoint is a logical product of America's evolution. Manufacturing is not the economic engine that it once was. The job security that the US economy once offered to high school graduates has largely evaporated. More education is the new principle. We want more for our kids, and rightfully so.\n\nBut the headlong push into bachelor's degrees for all - and the subtle devaluing of anything less - misses an important point: That's not the only thing the American economy needs. Yes, a bachelor's degree opens more doors. But even now, 54 percent of the jobs in the country are middle-skill jobs, such as construction and high-skill manufacturing. But only 44 percent of workers are adequately trained.\n\nIn other words, at a time when the working class has turned the country on its political head, frustrated that the opportunity that once defined America is vanishing, one obvious solution is staring us in the face. There is a gap in working-class jobs, but the workers who need those jobs most aren't equipped to do them. Koziatek's Manchester School of Technology High School is trying to fill that gap.\n\nKoziatek's school is a wake-up call. When education becomes one-size-fits-all, it risks overlooking a nation's diversity of gifts.",
       "sort_order": 2,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 1
     },
@@ -54,6 +42,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "While fossil fuels - coal, oil, gas - still generate roughly 85 percent of the world's energy supply, it's clearer than ever that the future belongs to renewable sources such as wind and solar. The move to renewables is picking up momentum around the world: They now account for more than half of new power sources going on line.\n\nSome growth stems from a commitment by governments and farsighted businesses to fund cleaner energy sources. But increasingly the story is about the plummeting prices of renewables, especially wind and solar. The cost of solar panels has dropped by 80 percent and the cost of wind turbines by close to one-third in the past eight years.\n\nIn many parts of the world renewable energy is already a principal energy source. In Scotland, for example, wind turbines provide enough electricity to power 95 percent of homes. While the rest of the world takes the lead - notably China and Europe - the United States is also seeing a remarkable shift. In March - for the first time - wind and solar power accounted for more than 10 percent of the power generated in the US, reported the US Energy Information Administration.\n\nPresident Trump has underlined fossil fuels - especially coal - as the path to economic growth. In a recent speech in Iowa, he dismissed wind power as an unreliable energy source. But that message did not play well with many in Iowa - where wind turbines dot the fields and provide 36 percent of the state's electricity generation - and where tech giants like Microsoft are being attracted by the availability of clean energy to power their data centers.\n\nThe question \"what happens when the wind doesn't blow or the sun doesn't shine?\" has provided a quick put-down for skeptics. But a boost in the storage capacity of batteries is making their ability to keep power flowing around the clock more likely.\n\nThe advance is driven in part by vehicle manufacturers, who are placing big bets on battery-powered electric vehicles. Although electric cars are still a rarity on roads now, this massive investment could change the picture rapidly in coming years.\n\nWhile there's a long way to go, the trend lines for renewables are spiking. The pace of change in energy sources appears to be speeding up - perhaps just in time to have a meaningful effect in slowing climate change. What Washington does - or doesn't do - to promote alternative energy may mean less and less at a time of a global shift in thought.",
       "sort_order": 3,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 2
     },
@@ -65,6 +54,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "The power and ambition of the giants of the digital economy is astonishing - Amazon has just announced the purchase of the upmarket grocery chain Whole Foods for $13.5bn, but two years ago Facebook paid even more than that to acquire the WhatsApp messaging service, which doesn't have any physical product at all. What WhatsApp offered Facebook was an intricate and finely detailed web of its users' friendships and social lives.\n\nFacebook promised the European commission then that it would not link phone numbers to Facebook identities, but it broke the promise almost as soon as the deal went through. Even without knowing what was in the messages, the knowledge of who sent them and to whom was enormously revealing and still could be. What political journalist, what party whip, would not want to know the makeup of the WhatsApp groups in which Theresa May's enemies are currently plotting? It may be that the value of Whole Foods to Amazon is not so much the 460 shops it owns, but the records of which customers have purchased what.\n\nCompetition law appears to be the only way to address these imbalances of power. But it is clumsy. For one thing, it is very slow compared to the pace of change within the digital economy. By the time a problem has been addressed and remedied it may have vanished in the marketplace, to be replaced by new abuses of power. But there is a deeper conceptual problem, too. Competition law as presently interpreted deals with financial disadvantage to consumers and this is not obvious when the users of these services don't pay for them. The users of their services are not their customers. That would be the people who buy advertising from them - and Facebook and Google, the two virtual giants, dominate digital advertising to the disadvantage of all other media and entertainment companies.\n\nThe product they're selling is data, and we, the users, convert our lives to data for the benefit of the digital giants. Just as some ants farm the bugs called aphids for the honeydew they produce when they feed, so Google farms us for the data that our digital lives yield. Ants keep predatory insects away from where their aphids feed; Gmail keeps the spammers out of our inboxes. It doesn't feel like a human or democratic relationship, even if both sides benefit.",
       "sort_order": 4,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 3
     },
@@ -76,6 +66,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "To combat the trap of putting a premium on being busy, Cal Newport, author of Deep Work: Rules for Focused Success in a Distracted World, recommends building a habit of \"deep work\" - the ability to focus without distraction.\n\nThere are a number of approaches to mastering the art of deep work - be it lengthy retreats dedicated to a specific task; developing a daily ritual; or taking a \"journalistic\" approach to seizing moments of deep work when you can throughout the day. Whichever approach, the key is to determine your length of focus time and stick to it.\n\nNewport also recommends \"deep scheduling\" to combat constant interruptions and get more done in less time. \"At any given point, I should have deep work scheduled for roughly the next month. Once on the calendar, I protect this time like I would a doctor's appointment or important meeting,\" he writes.\n\nAnother approach to getting more done in less time is to rethink how you prioritise your day - in particular how we craft our to-do lists. Tim Harford, author of Messy: The Power of Disorder to Transform Our Lives, points to a study in the early 1980s that divided undergraduates into two groups: some were advised to set out monthly goals and study activities; others were told to plan activities and goals in much more detail, day by day.\n\nWhile the researchers assumed that the well-structured daily plans would be most effective when it came to the execution of tasks, they were wrong: the detailed daily plans demotivated students. Harford argues that inevitable distractions often render the daily to-do list ineffective, while leaving room for improvisation in such a list can reap the best results.\n\nIn order to make the most of our focus and energy, we also need to embrace downtime, or as Newport suggests, \"be lazy\".\n\n\"Idleness is not just a vacation, an indulgence or a vice; it is as indispensable to the brain as vitamin D is to the body...[idleness] is, paradoxically, necessary to getting any work done,\" he argues.\n\nSrini Pillay, an assistant professor of psychiatry at Harvard Medical School, believes this counterintuitive link between downtime and productivity may be due to the way our brains operate. When our brains switch between being focused and unfocused on a task, they tend to be more efficient.\n\n\"What people don't realise is that in order to complete these tasks they need to use both the focus and unfocus circuits in their brain,\" says Pillay.",
       "sort_order": 5,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 4
     },
@@ -87,6 +78,7 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "Five Ways to Make Conversation with Anyone\n\nConversations are links, which means when you have a conversation with a new person a link gets formed and every conversation you have after that moment will strengthen the link.\n\nYou meet new people every day: the grocery worker, the cab driver, new people at work or the security guard at the door. Simply starting a conversation with them will form a link.\n\nHere are five simple ways that you can make the first move and start a conversation with strangers.\n\n[41] ____________________\nSuppose you are in a room with someone you don't know and something within you says \"I want to talk with this person\" - this is something that mostly happens with all of us. You wanted to say something, the first word, but it just won't come out - it feels like it is stuck somewhere. I know the feeling and here is my advice: just get it out.\nJust think: what is the worst that could happen? They won't talk with you? Well, they are not talking with you now!\nI truly believe that once you get that first word out everything else will just flow. So keep it simple: \"Hi\", \"Hey\" or \"Hello\" - do the best you can to gather all of the enthusiasm and energy you can, put on a big smile and just say \"Hi\".\n\n[42] ____________________\nIt's a problem all of us face: you have limited time with the person that you want to talk with and you want to make this talk memorable.\nHonestly, if we got stuck in the rut of \"hi\", \"hello\", \"how are you?\" and \"what's going on?\", you will fail to give the initial jolt to the conversation that can make it so memorable.\nSo don't be afraid to ask more personal questions. Trust me, you'll be surprised to see how much people are willing to share if you just ask.\n\n[43] ____________________\nWhen you meet a person for the first time, make an effort to find the things which you and that person have in common so that you can build the conversation from that point. When you start conversation from there and then move outwards, you'll find all of a sudden that the conversation becomes a lot easier.\n\n[44] ____________________\nImagine you are pouring your heart out to someone and they are just busy on their phone, and if you ask for their attention you get the response \"I can multitask\". It is not pleasant and it shows that you don't care about the person.\nSo when someone tries to communicate with you, just be in that communication wholeheartedly. Make eye contact. Trust me, eye contact is where all the magic happens. When you make eye contact, you can feel the conversation.\n\n[45] ____________________\nYou all came into a conversation where you first met the person, but after some time you may have met again and have forgotten their name. Isn't that awkward!\nSo, remember the little details of the people you met or you talked with; perhaps the places they have been to, the places they want to go, the things they like, the things they hate - whatever you talk about.\nWhen you remember such things you can automatically become investor in their wellbeing. So they feel a responsibility to you to keep that relationship going.\n\nThat's it. Five amazing ways that you can make conversation with almost anyone. Every person is a really good book to read, or to have a conversation with!",
       "sort_order": 6,
+      "passage_type": "reading_part_b",
       "type": "reading_part_b",
       "passage_number": 5
     }
@@ -102,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "ignore",
+          "value": "A",
           "content": "ignore"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "protect",
+          "value": "B",
           "content": "protect"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "resolve",
+          "value": "C",
           "content": "resolve"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "discuss",
+          "value": "D",
           "content": "discuss"
         }
       ],
@@ -131,8 +123,8 @@
       "sort_order": 1,
       "answer": "C",
       "question_number": 1,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "7ff1169e-9907-5b1c-8df5-6ddf5c326b3f",
@@ -144,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "seek",
+          "value": "A",
           "content": "seek"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "refuse",
+          "value": "B",
           "content": "refuse"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "wait",
+          "value": "C",
           "content": "wait"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "regret",
+          "value": "D",
           "content": "regret"
         }
       ],
@@ -173,8 +165,8 @@
       "sort_order": 2,
       "answer": "A",
       "question_number": 2,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "c56c8f80-36ab-5394-a4f9-5b9f5f4248d3",
@@ -186,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "rise",
+          "value": "A",
           "content": "rise"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "hurt",
+          "value": "B",
           "content": "hurt"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "last",
+          "value": "C",
           "content": "last"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "mislead",
+          "value": "D",
           "content": "mislead"
         }
       ],
@@ -215,8 +207,8 @@
       "sort_order": 3,
       "answer": "B",
       "question_number": 3,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "e69483a5-f79e-5f43-a98f-80513493908d",
@@ -228,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "expose",
+          "value": "A",
           "content": "expose"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "alert",
+          "value": "B",
           "content": "alert"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "tie",
+          "value": "C",
           "content": "tie"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "treat",
+          "value": "D",
           "content": "treat"
         }
       ],
@@ -257,8 +249,8 @@
       "sort_order": 4,
       "answer": "A",
       "question_number": 4,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "547d6606-3385-56b9-9009-e629e44aec78",
@@ -270,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "concept",
+          "value": "A",
           "content": "concept"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "message",
+          "value": "B",
           "content": "message"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "review",
+          "value": "C",
           "content": "review"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "trial",
+          "value": "D",
           "content": "trial"
         }
       ],
@@ -299,8 +291,8 @@
       "sort_order": 5,
       "answer": "D",
       "question_number": 5,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "0e1e4b76-1573-5b1d-bbdf-c1ce35c61095",
@@ -312,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "deliver",
+          "value": "A",
           "content": "deliver"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "remove",
+          "value": "B",
           "content": "remove"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "weaken",
+          "value": "C",
           "content": "weaken"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "interrupt",
+          "value": "D",
           "content": "interrupt"
         }
       ],
@@ -341,8 +333,8 @@
       "sort_order": 6,
       "answer": "A",
       "question_number": 6,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "d0154760-d6a2-5bac-bd8b-a278230010d1",
@@ -354,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Unless",
+          "value": "A",
           "content": "Unless"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "When",
+          "value": "B",
           "content": "When"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "If",
+          "value": "C",
           "content": "If"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Though",
+          "value": "D",
           "content": "Though"
         }
       ],
@@ -383,8 +375,8 @@
       "sort_order": 7,
       "answer": "B",
       "question_number": 7,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "80b59871-65f0-5f90-8500-d9d773bc6f2b",
@@ -396,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "change",
+          "value": "A",
           "content": "change"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "continue",
+          "value": "B",
           "content": "continue"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "happen",
+          "value": "C",
           "content": "happen"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "disappear",
+          "value": "D",
           "content": "disappear"
         }
       ],
@@ -425,8 +417,8 @@
       "sort_order": 8,
       "answer": "C",
       "question_number": 8,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "3631c249-d831-513b-943a-82f53795d4c5",
@@ -438,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "owing to",
+          "value": "A",
           "content": "owing to"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "rather than",
+          "value": "B",
           "content": "rather than"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "regardless of",
+          "value": "C",
           "content": "regardless of"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "such as",
+          "value": "D",
           "content": "such as"
         }
       ],
@@ -467,8 +459,8 @@
       "sort_order": 9,
       "answer": "D",
       "question_number": 9,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "79672e42-9ff2-5fce-8d6c-abccc7b307af",
@@ -480,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "disagree",
+          "value": "A",
           "content": "disagree"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "discover",
+          "value": "B",
           "content": "discover"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "forgive",
+          "value": "C",
           "content": "forgive"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "forget",
+          "value": "D",
           "content": "forget"
         }
       ],
@@ -509,8 +501,8 @@
       "sort_order": 10,
       "answer": "B",
       "question_number": 10,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "37e8defd-2771-5ef1-90aa-0d41833c2edc",
@@ -522,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "food",
+          "value": "A",
           "content": "food"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "pay",
+          "value": "B",
           "content": "pay"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "marriage",
+          "value": "C",
           "content": "marriage"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "schooling",
+          "value": "D",
           "content": "schooling"
         }
       ],
@@ -551,8 +543,8 @@
       "sort_order": 11,
       "answer": "A",
       "question_number": 11,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "ea4f706c-02ed-556b-a216-7422dcef259d",
@@ -564,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "begin with",
+          "value": "A",
           "content": "begin with"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "lead to",
+          "value": "B",
           "content": "lead to"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "rest on",
+          "value": "C",
           "content": "rest on"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "learn from",
+          "value": "D",
           "content": "learn from"
         }
       ],
@@ -593,8 +585,8 @@
       "sort_order": 12,
       "answer": "B",
       "question_number": 12,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "c8c3d519-8673-5927-b23d-7ac332396cc1",
@@ -606,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "diligence",
+          "value": "A",
           "content": "diligence"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "withdrawal",
+          "value": "B",
           "content": "withdrawal"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "persistence",
+          "value": "C",
           "content": "persistence"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "inquiry",
+          "value": "D",
           "content": "inquiry"
         }
       ],
@@ -635,8 +627,8 @@
       "sort_order": 13,
       "answer": "D",
       "question_number": 13,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "94deaeaa-9335-5035-9422-12fad331d26d",
@@ -648,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "self-deceptive",
+          "value": "A",
           "content": "self-deceptive"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "self-reliant",
+          "value": "B",
           "content": "self-reliant"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "self-destructive",
+          "value": "C",
           "content": "self-destructive"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "self-evident",
+          "value": "D",
           "content": "self-evident"
         }
       ],
@@ -677,8 +669,8 @@
       "sort_order": 14,
       "answer": "C",
       "question_number": 14,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "17ca3d5d-7a2f-5552-89e4-d34950104601",
@@ -690,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "trace",
+          "value": "A",
           "content": "trace"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "define",
+          "value": "B",
           "content": "define"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "resist",
+          "value": "C",
           "content": "resist"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "replace",
+          "value": "D",
           "content": "replace"
         }
       ],
@@ -719,8 +711,8 @@
       "sort_order": 15,
       "answer": "C",
       "question_number": 15,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "56005280-beca-5a75-85a8-2bb7af1a5ee1",
@@ -732,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "conceal",
+          "value": "A",
           "content": "conceal"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "overlook",
+          "value": "B",
           "content": "overlook"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "predict",
+          "value": "C",
           "content": "predict"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "design",
+          "value": "D",
           "content": "design"
         }
       ],
@@ -761,8 +753,8 @@
       "sort_order": 16,
       "answer": "C",
       "question_number": 16,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "74a1bac3-be4e-568b-9e1c-3a2f27569a54",
@@ -774,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "pretend",
+          "value": "A",
           "content": "pretend"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "remember",
+          "value": "B",
           "content": "remember"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "promise",
+          "value": "C",
           "content": "promise"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "choose",
+          "value": "D",
           "content": "choose"
         }
       ],
@@ -803,8 +795,8 @@
       "sort_order": 17,
       "answer": "D",
       "question_number": 17,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "80fa5ba5-5170-5948-80bf-e5888cf1f7cf",
@@ -816,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "outcome",
+          "value": "A",
           "content": "outcome"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "relief",
+          "value": "B",
           "content": "relief"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "plan",
+          "value": "C",
           "content": "plan"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "duty",
+          "value": "D",
           "content": "duty"
         }
       ],
@@ -845,8 +837,8 @@
       "sort_order": 18,
       "answer": "A",
       "question_number": 18,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "c168ad9c-0cf0-5bda-8ba2-5f929798f6dc",
@@ -858,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "where",
+          "value": "A",
           "content": "where"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "why",
+          "value": "B",
           "content": "why"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "whether",
+          "value": "C",
           "content": "whether"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "how",
+          "value": "D",
           "content": "how"
         }
       ],
@@ -887,8 +879,8 @@
       "sort_order": 19,
       "answer": "C",
       "question_number": 19,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "a79efefb-5719-5972-a150-d11730b11d49",
@@ -900,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "limitations",
+          "value": "A",
           "content": "limitations"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "consequences",
+          "value": "B",
           "content": "consequences"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "investments",
+          "value": "C",
           "content": "investments"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "strategies",
+          "value": "D",
           "content": "strategies"
         }
       ],
@@ -929,8 +921,8 @@
       "sort_order": 20,
       "answer": "B",
       "question_number": 20,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "aabcdf3f-02cb-50c1-bf5b-c4187bb43f65",
@@ -942,37 +934,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "practical ability",
+          "value": "A",
           "content": "practical ability"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "academic training",
+          "value": "B",
           "content": "academic training"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "pioneering spirit",
+          "value": "C",
           "content": "pioneering spirit"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "mechanical memorization",
+          "value": "D",
           "content": "mechanical memorization"
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］写作目的题＋例证功能。\n［解题思路］第二段第二句指出 Koziatek 所在的高中教学特色是实践性的（learning is not something of books... but practical）。紧接着第三句通过反问指出：学生能够说出第13任总统的名字，却完全不会应对坏掉的自行车链条（be utterly overwhelmed by a broken bike chain）。提及坏掉的自行车链条，正是为了具象化说明传统教育下学生“缺乏实际动手与实践能力”。A项 practical ability 为第二句 practical 的原词复现与正解。\n［错项排除］[B] academic training（学术培训）与[D] mechanical memorization（机械记忆）是传统教育过分强调的内容，而非学生所缺乏的能力；[C] pioneering spirit（开创精神）属于 Koziatek 所在高中的办学特征，而非学生欠缺的技能。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 21,
       "answer": "A",
       "question_number": 21,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e2f7fb07-a122-5ee1-b647-de1c8c6443fe",
@@ -984,37 +976,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "have a stereotyped mind",
+          "value": "A",
           "content": "have a stereotyped mind"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "have no career motivation",
+          "value": "B",
           "content": "have no career motivation"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "are not academically successful",
+          "value": "C",
           "content": "are not academically successful"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "are financially disadvantaged",
+          "value": "D",
           "content": "are financially disadvantaged"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］事实细节题＋同义改写。\n［解题思路］根据题干 prejudice 与 vocational education 定位至第四段第三句：Schools in the family of vocational education have that stereotype... that it's for kids who can't make it academically（职业教育类学校有这种刻板印象……即它是面向那些在学业上无法取得成功的孩子）。C项 are not academically successful 是对 can't make it academically 的标准同义改写。\n［错项排除］[A] have a stereotyped mind（思维模式化）将学校面临的刻板印象偷换为学生自身固化；[B] have no career motivation（缺乏职业动机）无中生有；[D] are financially disadvantaged（经济贫困）将体力劳动地位低下误解为经济困难。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 22,
       "answer": "C",
       "question_number": 22,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "82eeac46-292f-549b-8a19-846232e66a3e",
@@ -1026,37 +1018,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "used to have big financial concerns",
+          "value": "A",
           "content": "used to have big financial concerns"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "used to have more job opportunities",
+          "value": "B",
           "content": "used to have more job opportunities"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "are reluctant to work in manufacturing",
+          "value": "C",
           "content": "are reluctant to work in manufacturing"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "are entitled to more educational privileges",
+          "value": "D",
           "content": "are entitled to more educational privileges"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］推理引申题＋今昔对比。\n［解题思路］根据题干 Paragraph 5 与 high school graduates 定位至第五段第二、三句：Manufacturing is not the economic engine that it once was. The job security that the US economy once offered to high school graduates has largely evaporated（制造业已不再是曾经的经济引擎，美国经济曾提供给高中毕业生的就业保障很大程度上已不复存在）。这表明过去制造业繁荣时，高中毕业生享有更多就业机会和保障。B项 used to have more job opportunities 是对原文反向推导的准确表达。\n［错项排除］[A] used to have big financial concerns（过去有很大的经济顾虑）时态颠倒；[C] are reluctant to work in manufacturing（不愿进入制造业）违背文意；[D] are entitled to more educational privileges（享有更多教育特权）曲解了原文想让孩子多受教育的愿望。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 23,
       "answer": "B",
       "question_number": 23,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "27e30145-09be-548c-8e9b-647c7de7128a",
@@ -1068,37 +1060,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "helps create a lot of middle-skill jobs",
+          "value": "A",
           "content": "helps create a lot of middle-skill jobs"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "may narrow the gap in working-class jobs",
+          "value": "B",
           "content": "may narrow the gap in working-class jobs"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "is expected to yield a better-trained workforce",
+          "value": "C",
           "content": "is expected to yield a better-trained workforce"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "indicates the overvaluing of higher education",
+          "value": "D",
           "content": "indicates the overvaluing of higher education"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］事实细节题＋态度观点推断。\n［解题思路］根据题干定位至第六段首句：But the headlong push into bachelor's degrees for all - and the subtle devaluing of anything less - misses an important point: That's not the only thing the American economy needs（但盲目向所有人推行学士学位——并暗中贬低其他教育——忽略了重要一点：这并非美国经济的唯一所需）。下文进一步指出54%的工作仍是中等技能工作，说明盲目推行本科教育高估了高等学位的普适必要性，D项 indicates the overvaluing of higher education 精准概括了全段论点。\n［错项排除］[A] helps create a lot of middle-skill jobs（有助于创造大量中等技能岗位）与原文逻辑相悖，推行本科学位忽视了中等技能需求；[B] may narrow the gap in working-class jobs（可能缩小工人职位缺口）将解决方案与问题混淆；[C] is expected to yield a better-trained workforce（有望产生训练更好的劳动力）与原文仅有44%合格工人的事实相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 24,
       "answer": "D",
       "question_number": 24,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "43f49c8e-caf2-575b-a970-ffb770837088",
@@ -1110,37 +1102,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "supportive",
+          "value": "A",
           "content": "supportive"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "tolerant",
+          "value": "B",
           "content": "tolerant"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "disappointed",
+          "value": "C",
           "content": "disappointed"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "cautious",
+          "value": "D",
           "content": "cautious"
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］作者态度题＋全文行文脉络。\n［解题思路］通读全文，作者在第二段称赞 Koziatek 的实践是 Mr. Koziatek is part of something pioneering（具有开创性的事业），在第七段指出其学校正致力于填补国家急需的技能缺口（trying to fill that gap），末段更是将其学校评价为一记及时的警钟（wake-up call），防止教育走向一刀切。全篇字里行间充满了对该学校的赞许与支持，因此A项 supportive（支持的）为正确答案。\n［错项排除］[B] tolerant（容忍的）、[C] disappointed（失望的）、[D] cautious（谨慎的）均无法体现作者高度肯定赞赏的主基调。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 25,
       "answer": "A",
       "question_number": 25,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "065b2d66-6a23-5450-9bbb-59b1c7f70fd6",
@@ -1152,37 +1144,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "rising",
+          "value": "A",
           "content": "rising"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "falling",
+          "value": "B",
           "content": "falling"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "changing",
+          "value": "C",
           "content": "changing"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "stabilizing",
+          "value": "D",
           "content": "stabilizing"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］词义猜测题＋上下文语境。\n［解题思路］根据定位词 Paragraph 2 定位至第二段第二、三句：But increasingly the story is about the plummeting prices of renewables, especially wind and solar. The cost of solar panels has dropped by 80 percent and the cost of wind turbines by close to one-third...。第三句中价格猛降80%和近三分之一（dropped by 80 percent）直接对第二句的 plummeting prices 进行数据阐释，plummeting 意为“暴跌；急剧下降”，与 falling（下降）词义最接近。\n［错项排除］[A] rising（上涨）、[C] changing（改变）、[D] stabilizing（趋于稳定）均与后句的价格骤跌80%语义不符。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 26,
       "answer": "B",
       "question_number": 26,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "67bf6310-abba-5f5c-ba33-38b4f42ae8d5",
@@ -1194,37 +1186,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "is as extensive as in Europe",
+          "value": "A",
           "content": "is as extensive as in Europe"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "is progressing notably",
+          "value": "B",
           "content": "is progressing notably"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "has proved to be impractical",
+          "value": "C",
           "content": "has proved to be impractical"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "faces many challenges",
+          "value": "D",
           "content": "faces many challenges"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］事实细节题＋同义改写。\n［解题思路］根据题干 Paragraph 3 与 in America 定位至第三段第三、四句：...the United States is also seeing a remarkable shift. In March - for the first time - wind and solar power accounted for more than 10 percent of the power generated in the US...。文中指出美国正在经历显著的转变（remarkable shift），风能和太阳能发电占比历史性突破10%。B项 is progressing notably（正在显著进步）是对 seeing a remarkable shift 的精准同义置换。\n［错项排除］[A] is as extensive as in Europe（与欧洲一样广泛）与原文美国正在跟进的描述不符；[C] has proved to be impractical（被证实不切实际）与实际突破10%相悖；[D] faces many challenges（面临诸多挑战）并非第三段强调的核心事实。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 27,
       "answer": "B",
       "question_number": 27,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8c96576d-2663-54e9-8ab2-37c48d22d04e",
@@ -1236,37 +1228,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "wind energy has replaced fossil fuels",
+          "value": "A",
           "content": "wind energy has replaced fossil fuels"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "there is a shortage of clean energy supply",
+          "value": "B",
           "content": "there is a shortage of clean energy supply"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "tech giants are investing in clean energy",
+          "value": "C",
           "content": "tech giants are investing in clean energy"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "wind is a widely used energy source",
+          "value": "D",
           "content": "wind is a widely used energy source"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］事实细节题＋细节事实识别。\n［解题思路］根据定位词 Iowa 定位至第四段第三句：...where wind turbines dot the fields and provide 36 percent of the state's electricity generation...。句中指出在爱荷华州风力发电机遍布田野（dot the fields），并提供了该州36%的电力供应。这充分说明风能是当地广泛使用的能源。D项 wind is a widely used energy source 正确反映了该事实。\n［错项排除］[A] wind energy has replaced fossil fuels（风能取代了化石燃料）言过其实，仅占36%；[B] there is a shortage of clean energy supply（清洁能源供应不足）与科技巨头被其充足供应所吸引相反；[C] tech giants are investing in clean energy（科技巨头投资清洁能源）偷换概念，科技巨头是被清洁能源吸引以运营数据中心，而非投资开发清洁能源。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 28,
       "answer": "D",
       "question_number": 28,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8cdf8aff-dbdf-522d-999e-7a75d6e83d49",
@@ -1278,37 +1270,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Its application has boosted battery storage.",
+          "value": "A",
           "content": "Its application has boosted battery storage."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It is commonly used in car manufacturing.",
+          "value": "B",
           "content": "It is commonly used in car manufacturing."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Its continuous supply is becoming a reality.",
+          "value": "C",
           "content": "Its continuous supply is becoming a reality."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Its sustainable exploitation will remain difficult.",
+          "value": "D",
           "content": "Its sustainable exploitation will remain difficult."
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］事实细节题＋推理归纳。\n［解题思路］根据定位词 Paragraphs 5 & 6 定位至第五段：质疑者常提出“无风无阳光时怎么办”的反驳，但电池存储容量的提升正使其全天候供电能力变得更有可能（making their ability to keep power flowing around the clock more likely）。keep power flowing around the clock（全天候/不间断供电）与 continuous supply 对应，more likely 表明其正在成为现实。C项准确反映了两段阐述的趋势。\n［错项排除］[A] Its application has boosted battery storage（其应用促进了电池存储）因果倒置，是电池存储进步促进了清洁能源应用；[B] It is commonly used in car manufacturing（通常用于汽车制造）与电动车仍属罕见（still a rarity）相悖；[D] Its sustainable exploitation will remain difficult（可持续开发仍将困难）与技术突破的前景相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 29,
       "answer": "C",
       "question_number": 29,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a47f4413-f2eb-5b8b-a3f4-b760f32ba065",
@@ -1320,37 +1312,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "is not really encouraged by the US government",
+          "value": "A",
           "content": "is not really encouraged by the US government"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "is not competitive enough with regard to its cost",
+          "value": "B",
           "content": "is not competitive enough with regard to its cost"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "will bring the US closer to other countries",
+          "value": "C",
           "content": "will bring the US closer to other countries"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "will accelerate global environmental change",
+          "value": "D",
           "content": "will accelerate global environmental change"
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］推理引申题＋末段深层含义推断。\n［解题思路］根据定位词 the last paragraph 定位至第七段末句：What Washington does - or doesn't do - to promote alternative energy may mean less and less at a time of a global shift in thought（在全人类思想观念发生全球性转变之际，华盛顿政府为推广替代能源所做的事情——或者不做的事情——其影响力可能越来越微不足道）。结合第四段特朗普总统公开贬低风能（dismissed wind power），可推知美国政府并未真正大力鼓励和推动可再生能源发展。因此A项 is not really encouraged by the US government 为正解。\n［错项排除］[B] is not competitive enough with regard to its cost（成本上不够有竞争力）与第二段成本大跌相反；[C] will bring the US closer to other countries（使美国与其他国家更紧密）缺乏依据；[D] will accelerate global environmental change（加速全球环境变化）曲解了减缓气候变化（slowing climate change）的本意。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 30,
       "answer": "A",
       "question_number": 30,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "b40a8264-84ba-58d0-88a4-e91c6c380c1d",
@@ -1362,37 +1354,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "digital products",
+          "value": "A",
           "content": "digital products"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "quality service",
+          "value": "B",
           "content": "quality service"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "physical assets",
+          "value": "C",
           "content": "physical assets"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "user information",
+          "value": "D",
           "content": "user information"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］事实细节题＋核心意图识别。\n［解题思路］根据定位词 Paragraph 1 与 Facebook acquired WhatsApp 定位至第一段末句：...acquire the WhatsApp messaging service, which doesn't have any physical product at all. What WhatsApp offered Facebook was an intricate and finely detailed web of its users' friendships and social lives。这表明 WhatsApp 没有任何实体产品，它能给 Facebook 带来的正是由用户关系网络构成的详尽用户数据与社交生活信息。D项 user information 为其高度提炼。\n［错项排除］[A] digital products（数字产品）与[C] physical assets（实体资产）与原文 doesn't have any physical product at all 矛盾；[B] quality service（优质服务）只是表面现象，并非两年前斥资收购的核心资产。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 31,
       "answer": "D",
       "question_number": 31,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "498f1cd4-cdeb-55df-b4fb-86081cd848c4",
@@ -1404,37 +1396,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "pose a risk to Facebook users",
+          "value": "A",
           "content": "pose a risk to Facebook users"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "mislead the European commission",
+          "value": "B",
           "content": "mislead the European commission"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "worsen political disputes",
+          "value": "C",
           "content": "worsen political disputes"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "mess up customer records",
+          "value": "D",
           "content": "mess up customer records"
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］事实细节题＋后果推断。\n［解题思路］根据定位词 Linking phone numbers to Facebook identities 定位至第二段：Facebook 违背承诺将手机号与社交身份关联，即使不知道消息内容，了解谁与谁通信也是极其泄密的（enormously revealing），后文以政界丑闻和用户购买记录为例，说明个人隐私面临严重泄露风险。A项 pose a risk to Facebook users（对 Facebook 用户构成风险）准确概括了其潜在危害。\n［错项排除］[B] mislead the European commission（误导欧盟委员会）是批准收购时的误导与违约行为，并非绑定账号本身的后果；[C] worsen political disputes（加剧政治争端）源自“特蕾莎·梅政敌在群内密谋”的隐私泄露例证，文中并未提及会加剧政治争端；[D] mess up customer records（弄乱客户记录）违背原文记录变得极具价值并暴露隐私的表述。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 32,
       "answer": "A",
       "question_number": 32,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8b0f3f5e-3080-5a90-b0d9-e0501aecbc05",
@@ -1446,37 +1438,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "should serve the new market powers",
+          "value": "A",
           "content": "should serve the new market powers"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "may worsen the economic imbalance",
+          "value": "B",
           "content": "may worsen the economic imbalance"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "cannot keep pace with the changing market",
+          "value": "C",
           "content": "cannot keep pace with the changing market"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "should not provide just one legal solution",
+          "value": "D",
           "content": "should not provide just one legal solution"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］作者观点题＋同义转换。\n［解题思路］根据定位词 competition law 定位至第三段第三、四句：For one thing, it is very slow compared to the pace of change within the digital economy. By the time a problem has been addressed and remedied it may have vanished in the marketplace...。作者明确指出反垄断法非常迟缓，根本赶不上数字经济的变化节奏。C项 cannot keep pace with the changing market（跟不上市场的变化步伐）是对 very slow compared to the pace of change 的精准改写。\n［错项排除］[A] should serve the new market powers（应当服务新的市场力量）违背反垄断法监管市场的宗旨；[B] may worsen the economic imbalance（可能加剧经济失衡）无中生有；[D] should not provide just one legal solution（不应只提供一种法律方案）偏离文意。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 33,
       "answer": "C",
       "question_number": 33,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "1a30c7a2-c630-5beb-ae92-245cb1bbe8d3",
@@ -1488,37 +1480,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "they are not financially reliable",
+          "value": "A",
           "content": "they are not financially reliable"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "they are not defined as customers",
+          "value": "B",
           "content": "they are not defined as customers"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the services are generally digital",
+          "value": "C",
           "content": "the services are generally digital"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the services are paid for by advertisers",
+          "value": "D",
           "content": "the services are paid for by advertisers"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］事实细节题＋因果逻辑。\n［解题思路］根据题干定位至第三段第六、七句：Competition law as presently interpreted deals with financial disadvantage to consumers and this is not obvious when the users of these services don't pay for them. The users of their services are not their customers. That would be the people who buy advertising from them...。作者指出，现行反垄断法关注的是消费者的经济损失，而普通用户免费使用平台，并非法律定义的“客户”（真正的客户是广告商）。B项 they are not defined as customers 直接对应 The users of their services are not their customers。\n［错项排除］[A] they are not financially reliable（他们在经济上不可靠）曲解了用户不付费；[C] the services are generally digital（服务普遍是数字化的）不是反垄断法难以保护的根本法律原因；[D] the services are paid for by advertisers（服务由广告商买单）是客观商业模式，但法律保护缺失的核心在于用户未被界定为客户。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 34,
       "answer": "B",
       "question_number": 34,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f5d63b81-7702-5d86-9fe2-4ad756c987f0",
@@ -1530,37 +1522,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "a typical competition pattern among digital giants",
+          "value": "A",
           "content": "a typical competition pattern among digital giants"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "a win-win business model between digital giants",
+          "value": "B",
           "content": "a win-win business model between digital giants"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the benefits provided for digital giants' customers",
+          "value": "C",
           "content": "the benefits provided for digital giants' customers"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the relationship between digital giants and their users",
+          "value": "D",
           "content": "the relationship between digital giants and their users"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］写作手法题＋比喻类比说明。\n［解题思路］根据定位词 ants analogy 定位至第四段第二至四句：Just as some ants farm the bugs called aphids for the honeydew they produce when they feed, so Google farms us for the data that our digital lives yield. Ants keep predatory insects away from where their aphids feed; Gmail keeps the spammers out of our inboxes. It doesn't feel like a human or democratic relationship, even if both sides benefit。作者借蚂蚁饲养蚜虫汲取蜜露并为其驱赶天敌的关系，生动比喻数字巨头通过提供邮箱等服务圈养用户以获取个人数据的不平等控制关系。D项 the relationship between digital giants and their users 精确揭示了类比所阐明的核心对象，故选[D]。\n［错项排除］[A] a typical competition pattern among digital giants（数字巨头间的竞争模式）与[B] a win-win business model between digital giants（数字巨头间的双赢商业模式）均错将类比对象锁定为科技巨头彼此之间；[C] the benefits provided for digital giants' customers（为数字巨头客户提供的利益）混淆了“免费服务使用者（users）”与“付费广告客户（customers）”的概念，偏离了巨头与普通数据用户关系不对等的批判本质。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 35,
       "answer": "D",
       "question_number": 35,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "497dd171-727b-5532-bddf-121fb89432b1",
@@ -1572,37 +1564,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "list your immediate tasks",
+          "value": "A",
           "content": "list your immediate tasks"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "make specific daily plans",
+          "value": "B",
           "content": "make specific daily plans"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "keep to your focus time",
+          "value": "C",
           "content": "keep to your focus time"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "seize every minute to work",
+          "value": "D",
           "content": "seize every minute to work"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］事实细节题＋核心要素识别。\n［解题思路］根据定位词 key to mastering the art of deep work 定位至第二段末句：Whichever approach, the key is to determine your length of focus time and stick to it（无论哪种方法，关键都在于确定专注时间的长短并坚持下去）。stick to 意为“坚持”，与 keep to 同义。C项 keep to your focus time（坚守你的专注时间）是原句的直接对应正解。\n［错项排除］[A] list your immediate tasks（列出眼前的任务）与[B] make specific daily plans（制定具体每日计划）在后文均被指出存在弊端；[D] seize every minute to work（抓紧每分每秒工作）曲解了新闻工作者式在有空时专注工作的内涵。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 36,
       "answer": "C",
       "question_number": 36,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "b3daf8d9-3679-5795-bc8c-cef3e978caf4",
@@ -1614,37 +1606,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "daily schedules are indispensable to studying",
+          "value": "A",
           "content": "daily schedules are indispensable to studying"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "students are hardly motivated by monthly goals",
+          "value": "B",
           "content": "students are hardly motivated by monthly goals"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "detailed plans may not be as fruitful as expected",
+          "value": "C",
           "content": "detailed plans may not be as fruitful as expected"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "distractions may actually increase efficiency",
+          "value": "D",
           "content": "distractions may actually increase efficiency"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］事实细节题＋同义转换。\n［解题思路］根据定位词 study in the early 1980s 与 Harford 定位至第五段首句：While the researchers assumed that the well-structured daily plans would be most effective when it came to the execution of tasks, they were wrong: the detailed daily plans demotivated students。研究表明，原本以为最详尽的每日计划最有效，事实证明却适得其反，详细计划反而打击了学生积极性。C项 detailed plans may not be as fruitful as expected（详尽的计划可能不如预期的那样有成效）准确表达了实验结论。\n［错项排除］[A] daily schedules are indispensable to studying（每日日程对学习必不可少）与实验结论相反；[B] students are hardly motivated by monthly goals（学生很难受月度目标激励）事实相反，月度目标组表现更好；[D] distractions may actually increase efficiency（干扰可能提高效率）是对不可避免干扰的错误解读。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 37,
       "answer": "C",
       "question_number": 37,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "cdc9d9fa-6558-5d2c-a4e2-3ba15b7be02f",
@@ -1656,37 +1648,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "an essential factor in accomplishing any work",
+          "value": "A",
           "content": "an essential factor in accomplishing any work"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "an effective way to save time and energy",
+          "value": "B",
           "content": "an effective way to save time and energy"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "a major contributor to physical health",
+          "value": "C",
           "content": "a major contributor to physical health"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "a desirable mental state for busy people",
+          "value": "D",
           "content": "a desirable mental state for busy people"
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］作者观点题＋同义转换。\n［解题思路］根据定位词 Newport 与 idleness 定位至第七段（引述段）：[idleness] is, paradoxically, necessary to getting any work done, he argues（闲暇看似矛盾，实则是完成任何工作所必需的）。necessary to getting any work done 意即“完成任何工作所必不可少的”。A项 an essential factor in accomplishing any work（完成任何工作中不可或缺的要素）是对原文的完美同义转换。\n［错项排除］[B] an effective way to save time and energy（节省时间和精力的有效方式）偏离文意，闲暇旨在恢复精力而非单纯节约时间；[C] a major contributor to physical health（身体健康的主要贡献者）借比喻维生素D进行过度引申；[D] a desirable mental state for busy people（忙碌人群理想的心态）未触及“完成工作所必需”的实质。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 38,
       "answer": "A",
       "question_number": 38,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "fb4a2a25-db56-55dc-94ea-a09a314a765c",
@@ -1698,37 +1690,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "can result in psychological well-being",
+          "value": "A",
           "content": "can result in psychological well-being"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "can bring about greater efficiency",
+          "value": "B",
           "content": "can bring about greater efficiency"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "is aimed at better balance in work",
+          "value": "C",
           "content": "is aimed at better balance in work"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "is driven by task urgency",
+          "value": "D",
           "content": "is driven by task urgency"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］事实细节题＋同义改写。\n［解题思路］根据定位词 Pillay 与 shift between being focused and unfocused 定位至第八段第二句：When our brains switch between being focused and unfocused on a task, they tend to be more efficient（当我们的大脑在一项任务上于专注与非专注状态之间切换时，往往效率更高）。B项 can bring about greater efficiency（能够带来更高的效率）是对 tend to be more efficient 的直接同义置换。\n［错项排除］[A] can result in psychological well-being（能够带来心理健康）无中生有；[C] is aimed at better balance in work（旨在更好平衡工作）并非大脑机制的目标；[D] is driven by task urgency（受任务紧迫性驱动）偏离原文。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 39,
       "answer": "B",
       "question_number": 39,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "fdcc858c-5c03-5f7e-8094-a1354832446b",
@@ -1740,37 +1732,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the key to eliminating distractions",
+          "value": "A",
           "content": "the key to eliminating distractions"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the cause of the lack of focus time",
+          "value": "B",
           "content": "the cause of the lack of focus time"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "ways to relieve the tension of busy life",
+          "value": "C",
           "content": "ways to relieve the tension of busy life"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "approaches to getting more done in less time",
+          "value": "D",
           "content": "approaches to getting more done in less time"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］主旨大意题＋篇章宏观归纳。\n［解题思路］通读全文，文章开篇提出 Cal Newport 克服盲目忙碌陷阱的“深度工作”理念，第二段阐述掌握深度工作的多种途径（approaches to mastering the art of deep work），第三段提出高效日程规划以在更少时间内完成更多工作（get more done in less time），第四段探讨每日任务清单的灵活安排（Another approach to getting more done in less time），第五段以实验印证过于死板的日程会削弱学生动力；第六至九段则进一步阐明留出闲暇与专注/非专注脑回路切换对提升产出效率的关键作用。全文核心贯穿于如何在较少时间内完成更多工作的科学方法与途径。D项 approaches to getting more done in less time（在更少时间内完成更多工作的方法）为文章最佳主旨概括。\n［错项排除］[A] the key to eliminating distractions（消除干扰的关键）与[B] the cause of the lack of focus time（缺乏专注时间的原因）以及[C] ways to relieve the tension of busy life（缓解忙碌生活紧张感的方法）均仅涉及局部细节或片面解读，无法涵盖整篇探讨工作效能方法的宏观架构。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 40,
       "answer": "D",
       "question_number": 40,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "187b29bb-3a68-560f-af7b-ca5be19c855b",
@@ -1782,55 +1774,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Just say it",
+          "value": "A",
           "content": "Just say it"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Be present",
+          "value": "B",
           "content": "Be present"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Skip the small talk",
+          "value": "C",
           "content": "Skip the small talk"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Ask for an opinion",
+          "value": "D",
           "content": "Ask for an opinion"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Find the \"me too\"s",
+          "value": "E",
           "content": "Find the \"me too\"s"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Name, places, things",
+          "value": "F",
           "content": "Name, places, things"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Pay a unique compliment",
+          "value": "G",
           "content": "Pay a unique compliment"
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］新题型小标题匹配。\n［解题思路］[41]段描述在陌生人面前想说话却卡在喉咙不知如何开口的心理状态，作者给出的建议是：just get it out... So keep it simple: \"Hi\", \"Hey\" or \"Hello\"... put on a big smile and just say \"Hi\"（大胆说出来，保持简单直接说声嗨）。A项 Just say it（想说就说/直接说出口）与段落主旨和原词 just say \"Hi\" 完美匹配。\n［错项排除］段落核心是克服开不了口的恐惧直接说话，而非泛泛寒暄或讨好夸奖，其他选项无法概括该段。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 41,
       "answer": "A",
       "question_number": 41,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "587c468a-72c1-57b4-9615-c9d7e26117b9",
@@ -1842,55 +1834,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Just say it",
+          "value": "A",
           "content": "Just say it"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Be present",
+          "value": "B",
           "content": "Be present"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Skip the small talk",
+          "value": "C",
           "content": "Skip the small talk"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Ask for an opinion",
+          "value": "D",
           "content": "Ask for an opinion"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Find the \"me too\"s",
+          "value": "E",
           "content": "Find the \"me too\"s"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Name, places, things",
+          "value": "F",
           "content": "Name, places, things"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Pay a unique compliment",
+          "value": "G",
           "content": "Pay a unique compliment"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］新题型小标题匹配。\n［解题思路］[42]段指出人们常陷入枯燥无聊的日常寒暄套话中（got stuck in the rut of \"hi\", \"hello\", \"how are you?\" and \"what's going on?\"），导致谈话无法给人留下深刻印象，因此建议 don't be afraid to ask more personal questions（不要害怕问更个性化、深入的问题）。C项 Skip the small talk（跳过闲聊/略过套路寒暄）精准契合该段核心。\n［错项排除］[D] Ask for an opinion 虽涉及提问，但原文建议是询问个性化问题以突破表面套话，并非征求对方意见。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 42,
       "answer": "C",
       "question_number": 42,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "39c17eb6-6385-531b-8355-ffa57c5b90d2",
@@ -1902,55 +1894,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Just say it",
+          "value": "A",
           "content": "Just say it"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Be present",
+          "value": "B",
           "content": "Be present"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Skip the small talk",
+          "value": "C",
           "content": "Skip the small talk"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Ask for an opinion",
+          "value": "D",
           "content": "Ask for an opinion"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Find the \"me too\"s",
+          "value": "E",
           "content": "Find the \"me too\"s"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Name, places, things",
+          "value": "F",
           "content": "Name, places, things"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Pay a unique compliment",
+          "value": "G",
           "content": "Pay a unique compliment"
         }
       ],
       "correct_answer": "E",
       "explanation": "［考点提炼］新题型小标题匹配（第[43]段）。\n［解题思路］[43]段明确指出初次见面时，应当主动寻找双方共同拥有的兴趣或经历（make an effort to find the things which you and that person have in common），并以此为基点向外延伸展开交谈，谈话会顿时轻松许多。E项 Find the \"me too\"s（寻找“我也是”的共同共鸣点）精准且地道地对应了“寻找共同点（have in common）”，故选[E]。\n［错项排除］[A] Just say it（勇于开口说出来）对应第[41]段；[C] Skip the small talk（跳过客套寒暄）对应第[42]段；[B] Be present 与 [F] Name, places, things 分别对应后两段，均不涉寻找共同话题。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 43,
       "answer": "E",
       "question_number": 43,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "3aaadfb3-f412-5362-a17c-06787c37983c",
@@ -1962,55 +1954,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Just say it",
+          "value": "A",
           "content": "Just say it"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Be present",
+          "value": "B",
           "content": "Be present"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Skip the small talk",
+          "value": "C",
           "content": "Skip the small talk"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Ask for an opinion",
+          "value": "D",
           "content": "Ask for an opinion"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Find the \"me too\"s",
+          "value": "E",
           "content": "Find the \"me too\"s"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Name, places, things",
+          "value": "F",
           "content": "Name, places, things"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Pay a unique compliment",
+          "value": "G",
           "content": "Pay a unique compliment"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］新题型小标题匹配。\n［解题思路］[44]段举出低头看手机、心不在焉听人倾诉的反面事例，进而提出正向建议：just be in that communication wholeheartedly. Make eye contact（全心全意投入交流中，保持目光接触）。B项 Be present（专注当下/全心投入）精准对应 be in that communication wholeheartedly。\n［错项排除］该段强调的是倾听与交谈时的专注投入态度，与其他选项无关。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 44,
       "answer": "B",
       "question_number": 44,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c52e6673-8c89-530d-a02c-5095a32d4342",
@@ -2022,56 +2014,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Just say it",
+          "value": "A",
           "content": "Just say it"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Be present",
+          "value": "B",
           "content": "Be present"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Skip the small talk",
+          "value": "C",
           "content": "Skip the small talk"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Ask for an opinion",
+          "value": "D",
           "content": "Ask for an opinion"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Find the \"me too\"s",
+          "value": "E",
           "content": "Find the \"me too\"s"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Name, places, things",
+          "value": "F",
           "content": "Name, places, things"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Pay a unique compliment",
+          "value": "G",
           "content": "Pay a unique compliment"
         }
       ],
       "correct_answer": "F",
       "explanation": "［考点提炼］新题型小标题匹配。\n［解题思路］[45]段讲述再次相遇却忘记对方名字的尴尬，并建议：remember the little details of the people you met or you talked with; perhaps the places they have been to, the places they want to go, the things they like, the things they hate...（记住对方的细枝末节：去过或想去的地方、喜欢或讨厌的事物）。F项 Name, places, things（名字、地点、事物）准确归纳了段落所列举的细节记忆范畴。\n［错项排除］[G] Pay a unique compliment 虽提及给人关注，但段落落脚点在于记住对方去过的地方和喜好事物等具体细节，而非赞美对方。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 45,
       "answer": "F",
       "question_number": 45,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:20.630Z"
+  ]
 }

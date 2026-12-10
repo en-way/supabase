@@ -6,22 +6,8 @@
     "year": 2016,
     "exam_type": "real",
     "duration_minutes": 75,
-    "total_score": 60.0,
-    "pass_score": 36.0,
-    "is_published": true,
-    "created_at": "2026-10-02T14:12:25.356941+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "total_score": 60,
+    "pass_score": 36
   },
   "passages": [
     {
@@ -33,7 +19,6 @@
       "content": "In Cambodia, the choice of a spouse is a complex one for the young male. It may involve not only his parents and his friends, [1] those of the young woman, but also a matchmaker. A young man can [2] a likely spouse on his own and then ask his parents to [3] the marriage negotiations, or the young man's parents may make the choice of a spouse, giving the child little to say in the selection. [4], a girl may veto the spouse her parents have chosen. [5] a spouse has been selected, each family investigates the other to make sure its child is marrying [6] a good family.\n\nThe traditional wedding is a long and colorful affair. Formerly it lasted three days, [7] by the 1980s it more commonly lasted a day and a half. Buddhist priests offer a short sermon and [8] prayers of blessing. Parts of the ceremony involve ritual hair cutting, [9] cotton threads soaked in holy water around the bride's and groom's wrists, and [10] a candle around a circle of happily married and respected couples to bless the [11]. Newlyweds traditionally move in with the wife's parents and may [12] with them up to a year, [13] they can build a new house nearby.\n\nDivorce is legal and easy to [14], but not common. Divorced persons are [15] with some disapproval. Each spouse retains [16] property he or she [17] into the marriage, and jointly-acquired property is [18] equally. Divorced persons may remarry, but a gender prejudice [19] up: The divorced male doesn't have a waiting period before he can remarry [20] the woman must wait ten months.",
       "sort_order": 1,
       "passage_type": "cloze",
-      "order_index": 0,
       "type": "cloze",
       "passage_number": 1
     },
@@ -46,7 +31,6 @@
       "content": "France, which prides itself as the global innovator of fashion, has decided its fashion industry has lost an absolute right to define physical beauty for women. Its lawmakers gave preliminary approval last week to a law that would make it a crime to employ ultra-thin models on runways. The parliament also agreed to ban websites that \"incite excessive thinness\" by promoting extreme dieting.\n\nSuch measures have a couple of uplifting motives. They suggest beauty should not be defined by looks that end up impinging on health. That's a start. And the ban on ultra-thin models seems to go beyond protecting models from starving themselves to death - as some have done. It tells the fashion industry that it must take responsibility for the signal it sends women, especially teenage girls, about the social tape-measure they must use to determine their individual worth.\n\nThe bans, if fully enforced, would suggest to women (and many men) that they should not let others be arbiters of their beauty. And perhaps faintly, they hint that people should look to intangible qualities like character and intellect rather than dieting their way to size zero or wasp-waist physiques.\n\nThe French measures, however, rely too much on severe punishment to change a culture that still regards beauty as skin-deep-and bone-showing. Under the law, using a fashion model that does not meet a government-defined index of body mass could result in a $85,000 fine and six months in prison.\n\nThe fashion industry knows it has an inherent problem in focusing on material adornment and idealized body types. In Denmark, the United States, and a few other countries, it is trying to set voluntary standards for models and fashion images that rely more on peer pressure for enforcement.\n\nIn contrast to France's actions, Denmark's fashion industry agreed last month on rules and sanctions regarding the age, health, and other characteristics of models. The newly revised Danish Fashion Ethical Charter clearly states: \"We are aware of and take responsibility for the impact the fashion industry has on body ideals, especially on young people.\" The charter's main tool of enforcement is to deny access for designers and modeling agencies to Copenhagen Fashion Week (CFW), which is run by the Danish Fashion Institute. But in general it relies on a name-and-shame method of compliance.\n\nRelying on ethical persuasion rather than law to address the misuse of body ideals may be the best step. Even better would be to help elevate notions of beauty beyond the material standards of a particular industry.",
       "sort_order": 2,
       "passage_type": "reading",
-      "order_index": 1,
       "type": "reading",
       "passage_number": 1
     },
@@ -59,7 +43,6 @@
       "content": "For the first time in history more people live in towns than in the country. In Britain this has had a curious result. While polls show Britons rate \"the countryside\" alongside the royal family, Shakespeare and the National Health Service (NHS) as what makes them proudest of their country, this has limited political support.\n\nA century ago Octavia Hill launched the National Trust not to rescue stylish houses but to save \"the beauty of natural places for everyone forever.\" It was specifically to provide city dwellers with spaces for leisure where they could experience \"a refreshing air.\" Hill's pressure later led to the creation of national parks and green belts. They don't make countryside any more, and every year concrete consumes more of it. It needs constant guardianship.\n\nAt the next election none of the big parties seem likely to endorse this sentiment. The Conservatives' planning reform explicitly gives rural development priority over conservation, even authorizing \"off-plan\" building where local people might object. The concept of sustainable development has been defined as profitable. Labour likewise wants to discontinue local planning where councils oppose development. The Liberal Democrats are silent. Only Ukip, sensing its chance, has sided with those pleading for a more considered approach to using green land. Its Campaign to Protect Rural England struck terror into many local Conservative parties.\n\nThe sensible place to build new houses, factories and offices is where people are, in cities and towns where infrastructure is in place. The London agents Stirling Ackroyd recently identified enough sites for half a million houses in the London area alone, with no intrusion on green belt. What is true of London is even truer of the provinces.\n\nThe idea that \"housing crisis\" equals \"concreted meadows\" is pure lobby talk. The issue is not the need for more houses but, as always, where to put them. Under lobby pressure, George Osborne favours rural new-build against urban renovation and renewal. He favours out-of-town shopping sites against high streets. This is not a free market but a biased one. Rural towns and villages have grown and will always grow. They do so best where building sticks to their edges and respects their character. We do not need to ruin urban conservation areas. Why ruin rural ones?\n\nDevelopment should be planned, not let rip. After the Netherlands, Britain is Europe's most crowded country. Half a century of town and country planning has enabled it to retain an enviable rural coherence, while still permitting low-density urban living. There is no doubt of the alternative - the ribbon development and fragmented sprawl of the 1930s. The countryside had to be defended then. It must be defended now, if only for the great and growing numbers who love it so that it is considered a national treasure. It should unite the left and right of the political spectrum.",
       "sort_order": 3,
       "passage_type": "reading",
-      "order_index": 2,
       "type": "reading",
       "passage_number": 2
     },
@@ -72,7 +55,6 @@
       "content": "\"There is one and only one social responsibility of business,\" wrote Milton Friedman, a Nobel Prize-winning economist, \"that is, to use its resources and engage in activities designed to increase its profits.\" But even if you accept Friedman's premise and regard corporate social responsibility (CSR) policies as a waste of shareholders' money, things may not be absolutely clear-cut. New research suggests that CSR may create monetary value for companies - at least when they are prosecuted for corruption.\n\nThe largest firms in America and Britain together spend more than $15 billion a year on CSR, according to an estimate by EPG, a consulting firm. This could add value to their businesses in three ways. First, consumers may take CSR spending as a \"signal\" that a company's products are of high quality. Second, customers may be willing to buy a company's products as an indirect way to donate to the good causes it helps. And third, through a more diffuse \"halo effect,\" CSR may earn a company greater respect from both consumers and others.\n\nPrevious studies on CSR have had trouble differentiating these effects because consumers can be affected by all three. A recent study attempts to separate them by looking at bribery prosecutions under America's Foreign Corrupt Practices Act (FCPA).\n\nThe study found that, among prosecuted firms, those with the most comprehensive CSR programmes tended to get more lenient penalties. Their analysis ruled out the possibility that it was firms' political influence, rather than their CSR stand, that accounted for the leniency: Companies that contributed more to political campaigns did not receive lower fines.\n\nIn all, the study concludes that whereas prosecutors should only evaluate a case based on its merits, they do seem to be influenced by a company's record in CSR. \"We estimate that either eliminating a substantial labour-rights concern, such as child labour, or increasing corporate giving by about 20% results in fines that generally are 40% lower than the typical punishment for bribing foreign officials,\" says one researcher.\n\nResearchers admit that their study does not answer the question of how much businesses ought to spend on CSR. Nor does it reveal how much companies are banking on the halo effect, rather than the other possible benefits, when they decide their CSR budgets. What it does show is that online reputation management may not be enough: When companies get into serious legal trouble, having built up a reservoir of good character can win them a less costly punishment.",
       "sort_order": 4,
       "passage_type": "reading",
-      "order_index": 3,
       "type": "reading",
       "passage_number": 3
     },
@@ -85,7 +67,6 @@
       "content": "There will eventually come a day when The New York Times ceases to publish stories on newsprint. Exactly when that day will be is a matter of debate. \"Sometime in the future,\" the paper's publisher said back in 2010.\n\nNostalgia for ink on paper and the rustle of pages aside, there's plenty of incentive to ditch print. The infrastructure required to make a physical newspaper - printing presses, delivery trucks - isn't just expensive; it's excessive at a time when online-only competitors don't have the same set of financial constraints. Readers are migrating away from print anyway. And though print ad sales continue to dwarf their online and mobile counterparts, revenue from print is still declining.\n\nOverhead may be high and circulation lower, but rushing to eliminate its print edition would be a mistake, says BuzzFeed CEO Jonah Peretti.\n\nPeretti says the Times shouldn't waste time getting out of the print business, but only if they go about doing it the right way. \"Figuring out a way to accelerate that transition would make sense for them,\" he said, \"but if you discontinue it, you're going to have your most loyal customers really upset with you.\"\n\nSometimes that's worth making a change anyway. Peretti gives the example of Netflix discontinuing its DVD-mailing service to focus on streaming. \"It was seen as a blunder,\" he said. The move turned out to be foresighted. And if Peretti were in charge at the Times? \"I wouldn't pick a year to end print,\" he said, \"I would raise prices and make it into more of a legacy product.\"\n\nThe most loyal customers would still get the product they favor, the idea goes, and they'd feel like they were helping sustain the quality of something they believe in. \"So if you're overpaying for print, you could feel like you were helping,\" Peretti said. \"Then increase it at a higher rate each year and essentially make it generate more revenue.\" In other words, look at print as a luxury, and make it for the people who are already obsessed with it. Which may be what the Times is doing, given that a home-delivery subscription was recently bumped to $8.60 a week, or more than twice as much as a digital-only subscription.\n\n\"It's a really hard thing to do and it's a tremendous luxury that BuzzFeed doesn't have a legacy business,\" Peretti remarked. \"But we're going to have questions like that where we have things we're doing that don't make sense when the market changes and the world changes. In those situations, it's better to be more aggressive than less aggressive.\"",
       "sort_order": 5,
       "passage_type": "reading",
-      "order_index": 4,
       "type": "reading",
       "passage_number": 4
     },
@@ -97,8 +78,7 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "No matter how formal or informal the work environment, the way you present yourself has an impact. This is especially true in first impressions. According to research from Princeton University, people assess your competence, trustworthiness, and likeability in just a tenth of a second, solely based on the way you look.\n\nThe difference between today's workplace and the \"dress for success\" era is that the range of options is so much broader. Norms have evolved and fragmented. In some settings, red sneakers or dress T-shirts can convey status; in others not so much. Plus, whatever image we present is magnified by social-media services like LinkedIn. Chances are, your headshots are seen much more often now than a decade or two ago. Millennials, it seems, face the paradox of being the least formal generation yet the most conscious of style and personal branding. It can be confusing.\n\nSo how do we navigate this? How do we know when to invest in an upgrade? And what's the best way to pull off one that enhances our goals? Here are some tips:\n\n[41] _________________________________\nAs an executive coach, I've seen image upgrades be make-or-break over the years. But they don't make sense in every situation. If you're doing it simply because you're bored or you've decided to be more \"stylish,\" that's probably not a good enough reason to spend time and money on clothes. On the other hand, if you're in a period of transition - say, you've taken a new job or you're preparing for a promotion - it can be a good time to reassess your image. If it's working for you, maybe there's no need for an upgrade and that's OK.\n\n[42] _________________________________\nGet clear on what impact you're trying to achieve. Do you need to appear more authoritative, or more approachable? Does your work require you to convey confidence and competence, or creativity and innovation? As image consultant Sarah Jane Sloane puts it, you want to figure out whether you're trying to look like \"a sleek executive or a colorful bohemian or something in between.\" Once you know your goal, it's easier to create a look that aligns with it. (It's OK to use characterizations like that.)\n\n[43] _________________________________\nLook at your work environment like an anthropologist. What are the norms of your industry and company? What are senior leaders wearing? Are there specific pieces or styles that communicate credibility? A three-piece suit might make you look like a leader in one company, but alienate you in another. The better you understand your context, the more control you can have over your impact.\n\n[44] _________________________________\nEnlist the support of professionals. You don't need a whole glam squad, but consider hiring a stylist for a couple of hours or consulting a knowledgeable salesperson or friend. It's not as expensive as you might think.\n\n[45] _________________________________\nThe point of a style upgrade isn't to become more vain, or to spend more time fussing with your clothes. It's to make getting dressed easy and give you more time and mental energy for what matters. Edit down your options. Buy all your clothes at once with a stylist instead of shopping alone, one article of clothing at a time.",
       "sort_order": 6,
-      "passage_type": "reading",
-      "order_index": 5,
+      "passage_type": "reading_part_b",
       "type": "reading_part_b",
       "passage_number": 5
     }
@@ -114,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "as well as",
+          "value": "A",
           "content": "as well as"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "by way of",
+          "value": "B",
           "content": "by way of"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "on behalf of",
+          "value": "C",
           "content": "on behalf of"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "with regard to",
+          "value": "D",
           "content": "with regard to"
         }
       ],
@@ -143,8 +123,8 @@
       "sort_order": 1,
       "answer": "A",
       "question_number": 1,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "e03210a0-b170-5311-8767-226d6b62aa01",
@@ -156,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "adapt to",
+          "value": "A",
           "content": "adapt to"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "provide for",
+          "value": "B",
           "content": "provide for"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "compete with",
+          "value": "C",
           "content": "compete with"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "decide on",
+          "value": "D",
           "content": "decide on"
         }
       ],
@@ -185,8 +165,8 @@
       "sort_order": 2,
       "answer": "D",
       "question_number": 2,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "f78beced-c615-5859-a943-8c68bc5fd7a6",
@@ -198,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "renew",
+          "value": "A",
           "content": "renew"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "close",
+          "value": "B",
           "content": "close"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "arrange",
+          "value": "C",
           "content": "arrange"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "postpone",
+          "value": "D",
           "content": "postpone"
         }
       ],
@@ -227,8 +207,8 @@
       "sort_order": 3,
       "answer": "C",
       "question_number": 3,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "08a6f347-2e80-5e75-b4a3-a92335afb48c",
@@ -240,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "In theory",
+          "value": "A",
           "content": "In theory"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "In time",
+          "value": "B",
           "content": "In time"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Above all",
+          "value": "C",
           "content": "Above all"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "For example",
+          "value": "D",
           "content": "For example"
         }
       ],
@@ -269,8 +249,8 @@
       "sort_order": 4,
       "answer": "A",
       "question_number": 4,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "5a08eedc-74e1-5ecb-83f4-d4929995cccd",
@@ -282,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Although",
+          "value": "A",
           "content": "Although"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Lest",
+          "value": "B",
           "content": "Lest"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "After",
+          "value": "C",
           "content": "After"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Unless",
+          "value": "D",
           "content": "Unless"
         }
       ],
@@ -311,8 +291,8 @@
       "sort_order": 5,
       "answer": "C",
       "question_number": 5,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "fdd5bedc-37a9-5dac-bb59-91be72c0fb03",
@@ -324,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "within",
+          "value": "A",
           "content": "within"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "into",
+          "value": "B",
           "content": "into"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "from",
+          "value": "C",
           "content": "from"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "through",
+          "value": "D",
           "content": "through"
         }
       ],
@@ -353,8 +333,8 @@
       "sort_order": 6,
       "answer": "B",
       "question_number": 6,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "c39efd21-ca44-5e8d-adf6-4545f7007994",
@@ -366,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "since",
+          "value": "A",
           "content": "since"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "or",
+          "value": "B",
           "content": "or"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "so",
+          "value": "C",
           "content": "so"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "but",
+          "value": "D",
           "content": "but"
         }
       ],
@@ -395,8 +375,8 @@
       "sort_order": 7,
       "answer": "D",
       "question_number": 7,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "7a6999b4-7a42-54b8-a328-fafbee70a6fb",
@@ -408,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "test",
+          "value": "A",
           "content": "test"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "recite",
+          "value": "B",
           "content": "recite"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "copy",
+          "value": "C",
           "content": "copy"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "create",
+          "value": "D",
           "content": "create"
         }
       ],
@@ -437,8 +417,8 @@
       "sort_order": 8,
       "answer": "B",
       "question_number": 8,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "09ec31f5-75ad-5ce3-9b27-a5f82066d6c2",
@@ -450,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "folding",
+          "value": "A",
           "content": "folding"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "piling",
+          "value": "B",
           "content": "piling"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "wrapping",
+          "value": "C",
           "content": "wrapping"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "tying",
+          "value": "D",
           "content": "tying"
         }
       ],
@@ -479,8 +459,8 @@
       "sort_order": 9,
       "answer": "D",
       "question_number": 9,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "6887606c-77ee-54d2-b3de-f211419779a9",
@@ -492,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "passing",
+          "value": "A",
           "content": "passing"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "lighting",
+          "value": "B",
           "content": "lighting"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "hiding",
+          "value": "C",
           "content": "hiding"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "serving",
+          "value": "D",
           "content": "serving"
         }
       ],
@@ -521,8 +501,8 @@
       "sort_order": 10,
       "answer": "A",
       "question_number": 10,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "a290d61a-3097-5a4b-9a4f-95fa06095027",
@@ -534,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "association",
+          "value": "A",
           "content": "association"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "meeting",
+          "value": "B",
           "content": "meeting"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "collection",
+          "value": "C",
           "content": "collection"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "union",
+          "value": "D",
           "content": "union"
         }
       ],
@@ -563,8 +543,8 @@
       "sort_order": 11,
       "answer": "D",
       "question_number": 11,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "ad9831c8-11ed-5849-ab5c-995fae3c6a0c",
@@ -576,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "grow",
+          "value": "A",
           "content": "grow"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "part",
+          "value": "B",
           "content": "part"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "live",
+          "value": "C",
           "content": "live"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "deal",
+          "value": "D",
           "content": "deal"
         }
       ],
@@ -605,8 +585,8 @@
       "sort_order": 12,
       "answer": "C",
       "question_number": 12,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "a05414ce-657c-5b41-9871-397e6e47590a",
@@ -618,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "whereas",
+          "value": "A",
           "content": "whereas"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "until",
+          "value": "B",
           "content": "until"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "for",
+          "value": "C",
           "content": "for"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "if",
+          "value": "D",
           "content": "if"
         }
       ],
@@ -647,8 +627,8 @@
       "sort_order": 13,
       "answer": "B",
       "question_number": 13,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "64f17522-f9af-5b7e-b6f9-6f17dbec0174",
@@ -660,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "follow",
+          "value": "A",
           "content": "follow"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "obtain",
+          "value": "B",
           "content": "obtain"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "challenge",
+          "value": "C",
           "content": "challenge"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "avoid",
+          "value": "D",
           "content": "avoid"
         }
       ],
@@ -689,8 +669,8 @@
       "sort_order": 14,
       "answer": "B",
       "question_number": 14,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "b61ccf74-f239-58e4-99c0-999676a6519d",
@@ -702,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "isolated",
+          "value": "A",
           "content": "isolated"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "persuaded",
+          "value": "B",
           "content": "persuaded"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "viewed",
+          "value": "C",
           "content": "viewed"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "exposed",
+          "value": "D",
           "content": "exposed"
         }
       ],
@@ -731,8 +711,8 @@
       "sort_order": 15,
       "answer": "C",
       "question_number": 15,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "28195ea0-6469-5b1f-9fd9-a1d2c08ff5f0",
@@ -744,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "whatever",
+          "value": "A",
           "content": "whatever"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "however",
+          "value": "B",
           "content": "however"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "whenever",
+          "value": "C",
           "content": "whenever"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "wherever",
+          "value": "D",
           "content": "wherever"
         }
       ],
@@ -773,8 +753,8 @@
       "sort_order": 16,
       "answer": "A",
       "question_number": 16,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "a53db274-431d-52db-9b88-c5f79b2fb87b",
@@ -786,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "changed",
+          "value": "A",
           "content": "changed"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "brought",
+          "value": "B",
           "content": "brought"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "shaped",
+          "value": "C",
           "content": "shaped"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "pushed",
+          "value": "D",
           "content": "pushed"
         }
       ],
@@ -815,8 +795,8 @@
       "sort_order": 17,
       "answer": "B",
       "question_number": 17,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "c8d0da25-97c4-5dae-9f53-1c6e7a234fd1",
@@ -828,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "withdrawn",
+          "value": "A",
           "content": "withdrawn"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "invested",
+          "value": "B",
           "content": "invested"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "donated",
+          "value": "C",
           "content": "donated"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "divided",
+          "value": "D",
           "content": "divided"
         }
       ],
@@ -857,8 +837,8 @@
       "sort_order": 18,
       "answer": "D",
       "question_number": 18,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "bfe27492-fdfc-5b5c-aa4d-24f962796a05",
@@ -870,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "clears",
+          "value": "A",
           "content": "clears"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "shows",
+          "value": "B",
           "content": "shows"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "warms",
+          "value": "C",
           "content": "warms"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "breaks",
+          "value": "D",
           "content": "breaks"
         }
       ],
@@ -899,8 +879,8 @@
       "sort_order": 19,
       "answer": "B",
       "question_number": 19,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "3afd04ba-b23f-5d3c-8616-99b56a23ebc0",
@@ -912,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "while",
+          "value": "A",
           "content": "while"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "once",
+          "value": "B",
           "content": "once"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "so that",
+          "value": "C",
           "content": "so that"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "in that",
+          "value": "D",
           "content": "in that"
         }
       ],
@@ -941,8 +921,8 @@
       "sort_order": 20,
       "answer": "A",
       "question_number": 20,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "a51c61ba-1a65-5483-bac1-63ddd8527361",
@@ -954,37 +934,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Physical beauty would be redefined.",
+          "value": "A",
           "content": "Physical beauty would be redefined."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "New runways would be constructed.",
+          "value": "B",
           "content": "New runways would be constructed."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Websites about dieting would thrive.",
+          "value": "C",
           "content": "Websites about dieting would thrive."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The fashion industry would decline.",
+          "value": "D",
           "content": "The fashion industry would decline."
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］事实细节题。\n［精准定位］第一段①句指出，法国裁定其时尚业不再享有界定女性形体美的绝对权（its fashion industry has lost an absolute right to define physical beauty for women），②③句进一步阐述禁止极瘦模特走秀、取缔极端节食网站的法案。\n［命题解密］题干与正确项 [A] Physical beauty would be redefined是对第一段主旨的概括提炼：极瘦不再是唯一的美，形体美将被重新定义。\n［错项排除］[B]项曲解法规对T台模特的限制；[C]项颠倒黑白，法案意在取缔（ban）此类网站而非让其蓬勃发展（thrive）；[D]项过度推断，法规旨在规范模特健康，并非导致整个时尚行业衰退。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 21,
       "answer": "A",
       "question_number": 21,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "06521eee-90a1-530f-befc-1d47798902f8",
@@ -996,37 +976,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "indicating the state of",
+          "value": "A",
           "content": "indicating the state of"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "heightening the value of",
+          "value": "B",
           "content": "heightening the value of"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "losing faith in",
+          "value": "C",
           "content": "losing faith in"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "doing harm to",
+          "value": "D",
           "content": "doing harm to"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］词义推断题。\n［精准定位］第二段②句指出：They suggest beauty should not be defined by looks that end up impinging on health.\n［解题思路］上文提到模特因过度节食而饿死（starving themselves to death），法令明确反对以牺牲健康为代价的瘦削，因此美不应由最终“危害/损害”健康的容貌来界定。[D] doing harm to 意为“对……造成损害”，与 impinging on 含义最为接近。\n［错项排除］[A] indicating the state of（表明……的状态）；[B] heightening the value of（提高……的价值）；[C] losing faith in（对……失去信心），均脱离损害健康的语境。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 22,
       "answer": "D",
       "question_number": 22,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "2d08bb22-23d9-5a45-bc42-a845f075b78e",
@@ -1038,37 +1018,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The French measures have already failed.",
+          "value": "A",
           "content": "The French measures have already failed."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Its inherent problems are getting worse.",
+          "value": "B",
           "content": "Its inherent problems are getting worse."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Models are no longer under peer pressure.",
+          "value": "C",
           "content": "Models are no longer under peer pressure."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "New standards are being set in Denmark.",
+          "value": "D",
           "content": "New standards are being set in Denmark."
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］事实细节正误判断题。\n［精准定位］第五段②句指出：In Denmark, the United States, and a few other countries, it is trying to set voluntary standards for models and fashion images... 第六段详细介绍了丹麦时尚界达成的行业自愿新标准。\n［命题解密］正确项 [D] New standards are being set in Denmark 是对五、六两段关于丹麦时尚伦理宪章事实的同义转述。\n［错项排除］[A]项无中生有，法案刚获初步批准，谈不上已经失败；[B]项中 are getting worse 原文未提及；[C]项与文意相反，丹麦等国的自愿标准恰恰更多依赖同侪压力（rely more on peer pressure）来执行。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 23,
       "answer": "D",
       "question_number": 23,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "9e1ed05c-65c7-5629-bcaf-762273ef6ccd",
@@ -1080,37 +1060,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "pursuing perfect physical conditions",
+          "value": "A",
           "content": "pursuing perfect physical conditions"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "caring too much about models' character",
+          "value": "B",
           "content": "caring too much about models' character"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "showing little concern for health factors",
+          "value": "C",
           "content": "showing little concern for health factors"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "setting a high age threshold for models",
+          "value": "D",
           "content": "setting a high age threshold for models"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］事实推断与因果细节题。\n［精准定位］第六段①句提到丹麦达成关于模特年龄、健康及其它特征的规范与处罚（rules and sanctions regarding the age, health...），③句指出主要强制手段为拒绝违规设计师参加哥本哈根时装周（to deny access for designers and modeling agencies to CFW）。\n［命题解密］结合宪章强调对模特健康负责可知，如果设计师不顾及模特健康因素，极易被CFW拒之门外，[C] showing little concern for health factors 符合题意。\n［错项排除］[A]项追求完美体魄并非受罚理由；[B]项注重模特品格符合文章提倡方向；[D]项设定高年龄门槛与保护未成年模特的初衷背道而驰。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 24,
       "answer": "C",
       "question_number": 24,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "3341c55d-b5bd-598b-a201-1a5d548cc6af",
@@ -1122,37 +1102,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The Great Threats to the Fashion Industry",
+          "value": "A",
           "content": "The Great Threats to the Fashion Industry"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Just Another Round of Struggle for Beauty",
+          "value": "B",
           "content": "Just Another Round of Struggle for Beauty"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "A Dilemma for the Starving Models in France",
+          "value": "C",
           "content": "A Dilemma for the Starving Models in France"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "A Challenge to the Fashion Industry's Body Ideals",
+          "value": "D",
           "content": "A Challenge to the Fashion Industry's Body Ideals"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］全文主旨大意题。\n［精准定位］全文围绕法国立法禁止超瘦模特以及丹麦等国推行行业健康自愿标准展开，核心议题在于挑战并纠正时尚界长期奉行的病态身材标准（misuse of body ideals）。\n［命题解密］[D] A Challenge to the Fashion Industry's Body Ideals（对时尚业身材典范的挑战）精准涵盖全文中心论题，且态度鲜明中肯。\n［错项排除］[A]项夸大事实，文章并非讨论时尚业的灭顶之灾；[B]项泛泛而谈，偏离法律与行业规范的主旨；[C]项局限于法国模特的困境，忽视了国际反思与伦理标准的主线。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 25,
       "answer": "D",
       "question_number": 25,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "d74e5671-7644-5eb8-8de4-9334a77251b9",
@@ -1164,37 +1144,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "is not well reflected in politics",
+          "value": "A",
           "content": "is not well reflected in politics"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "is fully backed by the royal family",
+          "value": "B",
           "content": "is fully backed by the royal family"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "didn't start till the Shakespearean age",
+          "value": "C",
           "content": "didn't start till the Shakespearean age"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "has brought much benefit to the NHS",
+          "value": "D",
           "content": "has brought much benefit to the NHS"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］第一段③句明确指出：英国人很重视乡村，认为“乡村”与王室、莎士比亚、NHS 一样，令他们引以为傲，但是这种民意得到的政治支持却非常有限。换言之，英国民众对乡村的观点没有在政治中得到很好的体现。［A］正确。\n\n［命题解密］正确项［A］是对第一段③句has limited political support的合理解读。\n\n［B］利用③句royal family、support等词捏造出“受到王室的全面支持”，但文中并未介绍王室的态度。［C］利用③句Shakespeare捏造关联，但文中用其旨在体现“人们对countryside的重视：将其与Shakespeare相提并论”，并未介绍英国民众乡村观的起始时间。［D］利用③句NHS捏造关联，由makes them proudest捏造出“带给NHS许多好处”，但同样文中提到NHS旨在突出人们对乡村的重视（将其与NHS等并列，视为“国之四宝”），二者并无直接关联。\n\n［技巧总结］本题直接考点为第一段③句（长难句），实际全面考查对第一段信息的分析能力。正确解答此类试题需要考生：1）会读题，抓住各选项关键信息，锁定答题范围；2）细读文，借助语法知识理清句子结构，由逻辑关联词确定各语义成分功能，明确句子语义重点以及各提及对象之间关系。具体来看，首先读题：根据四个选项关键词politics、royal family、Shakespearean age、NHS可锁定本题答题范围在③句。随后梳理理清句子结构：While构成句内转折，语义重点在后：转折之前Britons rate the countryside alongside... as...（人们认为乡村与 一样，都是 ）为题干所述内容（即民众对乡村的看法），其中the countryside与the royal family、Shakespeare、NHS为并列平行结构，四者之间并无直接语义逻辑关联；this（指代前半句）has limited political support为语义重点。最后于语义重点中比对选项：唯有［A］体现作者强调内容，故正确；［B］、［C］、［D］均以并列平行结构the royal family、Shakespeare、NHS强生关联，故错误。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 26,
       "answer": "A",
       "question_number": 26,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "50727b5f-da01-5201-a678-11c9bdd022b7",
@@ -1206,37 +1186,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "largely overshadowed",
+          "value": "A",
           "content": "largely overshadowed"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "properly protected",
+          "value": "B",
           "content": "properly protected"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "effectively reinforced",
+          "value": "C",
           "content": "effectively reinforced"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "gradually destroyed",
+          "value": "D",
           "content": "gradually destroyed"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］第二段④句指出：现在他们（即英国当局）不仅不再建设乡村，甚至逐年用混凝土（即城市建设）吞噬乡村（土地）。这很明显与①②句所述国民托管组织宗旨（永葆自然美之地）背道而驰，损坏了③句所述该组织所取得的成果（使得国家公园和绿化带得以创建）。故［D］正确。\n\n［命题解密］正确项［D］是对④句中第二分句的同义概括，其中gradually对应every year, destroyed对应consumes。\n\n［A］因④句They don't make countryside any more and... consumes more of it 而来，但句中They 实指英国当局，而非组织本身，组织所取得的成就是“被破坏，逐渐消失”而非“被蒙上阴影，黯然失色”。［B］根据⑤句constant guardianship（持续保护）制造出properly protected（恰当保护），却将文意“作者建议乡村需要持续保护”篡改为“作者描述组织目前的成果维护情况”。［C］源自④句concrete一词，但此处该词为名词“混凝土”（混凝土吞噬了该组织的成果），并非动词“巩固，加强”（该组织的成果正被加强）。\n\n［技巧总结］本题就涉及今昔变化以及多个提及对象的段落（第二段）命制事实概括题。解答此类题时需要考生：1）根据原文时态或时间标记词（no more, not any more, no longer）等理解事实细节、概括得出今昔变化；2）借助作者评论性话语把握整体趋势。如本题，首先了解事实细节：根据A century ago可推知国民托管组织的创建初衷“旨在永葆自然美之地”，根据later可推知该组织的成就“使得诸多国家公园和绿化带得以创建”，根据一般现在时态及every year可推知英国住建当局不再建设乡村，相反每年混凝土还吞噬乡村。随后概括今昔对比得出：国民托管组织的成果正逐年被破坏。最后结合末句作者评注（呼吁）“乡村需要持续保护”，可确定［D］为答案。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 27,
       "answer": "D",
       "question_number": 27,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "03c979af-ee58-5c88-8549-a0169572cc14",
@@ -1248,37 +1228,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Labour is under attack for opposing development.",
+          "value": "A",
           "content": "Labour is under attack for opposing development."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "The Conservatives may abandon \"off-plan\" building.",
+          "value": "B",
           "content": "The Conservatives may abandon \"off-plan\" building."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Ukip may gain from its support for rural conservation.",
+          "value": "C",
           "content": "Ukip may gain from its support for rural conservation."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The Liberal Democrats are losing political influence.",
+          "value": "D",
           "content": "The Liberal Democrats are losing political influence."
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］根据第三段⑥⑦句可知，Ukip是下一届选举中唯一支持乡村保护的政党，且⑥句中“嗅到了机会”暗示UKip将从中获利，⑦句中其发起的运动使得许多地方保守党胆战心惊（证明其已然获利），故［C］正确。\n\n［命题解密］根据本段各句主语可知，作者按“三大党派（保守党、工党、自由民主党）VS独立党（UKip）”的逻辑行文，通过介绍各党派对于“乡村开发还是保护”的态度（即对于民意的支持与否），反衬出唯一支持民意的独立党（UKip）的举动以及可能由此带来的影响（获利）。［C］为根据该信息做出的合理推断。\n\n［A］从④句中得出，但句中指出“地方议会反对乡村开发”，而不是工党；工党“反对地方规划”，故错误。［B］根据②句off-plan building得出，但该句指出保守党“支持乡村开发优先于乡村保护，甚至批准'计划外'建设”，由此并不能推知保守党将“放弃计划外建设”，故错误。［D］根据⑤句得出，但由The Liberal Democrats are silent 只能推知自民党未就“乡村保护”表态，losing political influence从⑤句中难以推断，证实［C］正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 28,
       "answer": "C",
       "question_number": 28,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "acc48f83-7285-5e5c-933d-4c358758c20b",
@@ -1290,37 +1270,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "shows his disregard for the character of rural areas",
+          "value": "A",
           "content": "shows his disregard for the character of rural areas"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "stresses the necessity of easing the housing crisis",
+          "value": "B",
           "content": "stresses the necessity of easing the housing crisis"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "highlights his firm stand against lobby pressure",
+          "value": "C",
           "content": "highlights his firm stand against lobby pressure"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "reveals a strong prejudice against urban areas",
+          "value": "D",
           "content": "reveals a strong prejudice against urban areas"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］第五段⑥⑦句指出：乡村得到了发展且将一直发展下去，而在村镇边缘建设并尊重其特征的做法最为可取。而③④句指出：在游说团体的压力下，Osborne支持乡村新建，支持城外购物场所建设。言外之意为：Osborne的做法与这种可取的做法背道而驰，不尊重乡村的特征。［A］正确。\n\n［命题解密］正确项［A］由第三四句Osborne的做法以及第六七句作者所建议的做法对比推断得出。\n\n［B］利用①②句中housing crisis, need for more houses干扰，文中指出“住房危机等同于将草地变成混凝土建筑纯粹是游说之词，问题不是需要更多房屋而是建在哪里”，可见作者意在强调“住房危机并非需要在乡村建房的合理借口”，由此并不能推知Osborne强调缓解住房危机。［C］与③句Under lobby pressure...（在游说团体的压力下……）文意相悖。［D］与③句against urban renovation and renewal（反对城市改造更新）相悖，Osborne反对城市更新并非出于“对城市的偏见”，而是出于“对游说团体的顺从”。\n\n［技巧总结］本题就作者对George Osborne的观点态度进行考查。通常作者态度往往体现在字里行间的用词色彩上（褒义、贬义、中性）；在涉及对比的语段中，往往体现在作者对不同立场的取舍上。本题中，首先由Under lobby pressure（迫于游说团体的压力）以及a biased one（有偏见/不公允的市场）可知作者对Osborne持批评态度，进而排除［B］与［C］（均含肯定色彩）；再结合后文作者对乡村建设的建议（building sticks to their edges and respects their character）对比Osborne的实际做法，即可得知唯有［A］跟countryside搭边，且指出了 Osborne对乡村的忽视，故正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 29,
       "answer": "A",
       "question_number": 29,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f6e70ba5-e837-5ed3-a084-99afe51db7cd",
@@ -1332,37 +1312,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the size of population in Britain",
+          "value": "A",
           "content": "the size of population in Britain"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the enviable urban lifestyle in Britain",
+          "value": "B",
           "content": "the enviable urban lifestyle in Britain"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the town-and-country planning in Britain",
+          "value": "C",
           "content": "the town-and-country planning in Britain"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the political life in today's Britain",
+          "value": "D",
           "content": "the political life in today's Britain"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］第六段③句指岀半个世纪的城乡规划使得拥挤度位居欧洲第二的英国拥有令人艳羡的乡村协调性以及低密度城市居住条件，很明显作者对英国城乡规划表示欣赏。［C］正确。\n\n［命题解密］题干 + 正确项［C］是对第六段③句 town and country planning has enabled... enviable rural coherence... low-density urban living的合理解读，其中 appreciation 对应原文 enviable。\n\n［A］源自②句Europe's most crowded country,但文中意在说明英国拥挤程度之高（反衬城乡规划的重要作用），而非欣赏英国的人口规模。［B］根据③句enviable, urban living捏造出“令人羡慕的城市生活”，但文中enviable修饰的是rural coherence（乡村和谐协调），而非urban living。［D］为全文的引申信息，但纵观全文，作者一直强调“政党不支持乡村保护”，故作者不可能对其表示欣赏。\n\n［技巧总结］题干问及“作者对……的欣赏”，结合选项内容可知，本题考查考生对第六段具体细节的理解。本题解答可借助褒义词enviable迅速反推答案：纵观第六段，唯有③句中使用了具有明显褒贬色彩的形容词enviable（令人羡慕的），从而确定答题范围为③句；随后细读该句：Half a century of town and country planning has enabled it to retain an enviable rural coherence, while still permitting low-density urban living（半个世纪的城乡规划使得拥挤度位居欧洲第二的英国拥有令人艳羡的乡村协调性，同时还允许低密度的城市生活），由主语Half a century of town and country planning以及谓语动词has enabled可知，英国之所以拥有令人艳羡的乡村协调性（enviable rural coherence），以及低密度的城市生活（low-density urban living)，体现出作者的赏识，故［C］正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 30,
       "answer": "C",
       "question_number": 30,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c5ab2dfe-7d27-5867-9e05-f1ab4aa74dd0",
@@ -1374,37 +1354,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "tolerance",
+          "value": "A",
           "content": "tolerance"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "skepticism",
+          "value": "B",
           "content": "skepticism"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "approval",
+          "value": "C",
           "content": "approval"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "uncertainty",
+          "value": "D",
           "content": "uncertainty"
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］首段①句先介绍Friedman观点，②句则转折指出“即便认同其前提假设，……，事实可能也非绝对分明”，③句则指出新研究表明CSR能够给企业带来货币价值。由此可推知，作者对于Friedman的言论持怀疑态度，［B］正确。\n\n［命题解密］由①句wrote Milton Friedman, a Nobel Prize-winning economist可知作者对Friedman的身份给予了客观介绍；紧接着在②句以But even if you accept Friedman's premise...引出自己的看法，其中premise说明Friedman言论仅仅是一家之言（属于未经验证的前提假设），things may not be absolutely clear-cut则直接针对Friedman言论提出质疑；最后在③句借New research（新研究发现）直接驳斥Friedman观点，由此可知作者对Friedman言论持怀疑态度，即［B］正确。\n\n［A］“宽容”、［C］“认可”与文意相悖；［D］“不确定”，纵观全文，作者态度十分明确（借助研究结论肯定CSR的积极价值，反驳Friedman言论），而非不确定。\n\n［技巧总结］作者观点态度题的解答关键在于：1）把握文章主旨大意；2）理清各观点持有者之间的逻辑关系；3）关注带有褒贬色彩的词汇或特殊句式。一般而言，转折连词（如本题中的But）、作者对论据（或某一观点）的评价性话语（如本题中的things may not be absolutely clear-cut）、以及具有公信力的新近事实（如本题中借引的新研究发现）往往和作者观点一致；让步假设、虚拟语气等的真实语义和表面含义通常相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 31,
       "answer": "B",
       "question_number": 31,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f24021e3-ef9b-5c7d-8989-79cfd2527395",
@@ -1416,37 +1396,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "guarding it against malpractices",
+          "value": "A",
           "content": "guarding it against malpractices"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "protecting it from being defamed",
+          "value": "B",
           "content": "protecting it from being defamed"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "winning trust from consumers",
+          "value": "C",
           "content": "winning trust from consumers"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "raising the quality of its products",
+          "value": "D",
           "content": "raising the quality of its products"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］第二段介绍了 CSR使企业增值的三种方式：一、消费者将CSR看作是企业产品质量高的标志；二、消费者出于间接捐助慈善事业的心理愿意购买产品；三、CSR使消费者及他人对企业更加关注并认可。可见这三种方式共同之处在于“为企业赢得来自消费者的信任”，［C］正确。\n\n［命题解密］［C］抓住了③④⑤句核心关键人物consumers/customers,并概括提炼出内容背后信息：无论是第一种方式中所提及的“将CSR视作企业产品质量高的标志(take... as a signal that...)”，还是第二种方式中所提及的“出于间接捐助慈善事业的心理愿意购买产品(willing to buy... as an indirect way to donate...)”，亦或是第三种方式中所提及的“赢得来自消费者及他人的尊重(earn greater respect from both consumers and others)”，均与“赢得消费者信任(winning trust from consumers)”密切相关。\n\n［A］利用第二段末句halo effect（光环效应）设置干扰，将第三段首句消费者可能受到所有三种效应的影响、以及行贿诉讼偷换概念为防范企业做出不法行为。［B］将文意偷换为保护企业名誉免遭诋毁。［D］对第一种方式断章取义，由consumers may take CSR spending as a signal that a company's products are of high quality（消费者可能会将企业在CSR上的花销看作是企业产品高质量的标志）捏造出“提高企业产品质量”，但实际上这只是消费者的主观认知而非客观事实。\n\n［技巧总结］由题目设问方式According to Paragraph 2, CSR helps a company by可知本题既可是考查第二段主旨，也可能是事实细节考查。浏览第二段可知，该段论述了CSR使企业增值的三种方式，且各方式均与消费者对于企业的信任度相关，可初步推知［C］正确；而［A］与［B］与该部分信息无直接关联，可排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 32,
       "answer": "C",
       "question_number": 32,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "55bbd2d0-35c5-58e4-80d8-17bc07d49cb7",
@@ -1458,37 +1438,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "less controversial",
+          "value": "A",
           "content": "less controversial"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "more effective",
+          "value": "B",
           "content": "more effective"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "more lasting",
+          "value": "C",
           "content": "more lasting"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "less severe",
+          "value": "D",
           "content": "less severe"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］第四段①句（考查词所在句）指出：研究发现CSR计划最全面的企业往往会受到更宽大的处罚。②句随即解释该现象，指出原因在于企业在CSR方面的立场（CSR stand），并于冒号后对该立场进行说明：政治竞选捐款较多的企业并未获得较低罚款。由解释说明逻辑可知，lower fines与more lenient penalties语义同向，故判断出［D］正确。\n\n［命题解密］题干more lenient与正确项［D］less severe同义。从语法结构上来看，题干所在句与下文解释说明部分构成取舍关系，通过排除政治捐款的影响，突显CSR对减轻企业处罚的重要作用。\n\n［A］利用第四段中ruled out the possibility设置干扰，臆断出受到的处罚“争议较小”，偏离文意。［B］“更有效”和［C］“更持久”均无法与句中penalties形成合理搭配。\n\n［技巧总结］词义推断题的解题关键在于：在明确代入该词的句子信息的基础上，结合上下文语境（尤其是相邻句之间的逻辑关系：如因果、解释说明、并列或对比等），寻找同义复现或反义线索，以确保段落间建立起顺滑一致的逻辑关系。如本题的解答，通过判断第四段①②句间为补充解释关系，得知leniency与lower fines同义，基本确定［D］正确。再结合研究目的（区分CSR的三种效应、验证光环效应的影响）、研究方式（研究美国的行贿诉讼案例）以及第一段便已经明确的研究结论（CSR的光环效应能使企业在被诉时受益），可推知研究发现（考查词所在句内容）：CSR计划最全面的企业在被诉时受罚较轻，确定［D］为答案。而其他三项则无法在其间建立顺滑的逻辑关系，故排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 33,
       "answer": "D",
       "question_number": 33,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "d99a963f-d4eb-5d8a-87be-09e52ede7a9e",
@@ -1500,37 +1480,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "has an impact on their decision",
+          "value": "A",
           "content": "has an impact on their decision"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "comes across as reliable evidence",
+          "value": "B",
           "content": "comes across as reliable evidence"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "increases the chance of being penalized",
+          "value": "C",
           "content": "increases the chance of being penalized"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "constitutes part of the investigation",
+          "value": "D",
           "content": "constitutes part of the investigation"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］根据题干直接定位至第五段。该段首句指出，检察官原本应该只是基于案情本身进行评判，但实际上他们确实会受到公司CSR记录的影响，可见［A］符合文义。\n\n［命题解密］正确项［A］ has an impact 是对原文 they do seem to be influenced by a company's record in CSR的同义改写。\n\n［B］将检察官“基于案情本身判案，但难免受公司CSR记录的影响(seem to be influenced by)”夸大为“将公司CSR记录视为判案可靠证据(reliable evidence)”。［C］对②句increasing... by about 20% result in fines断章取义，从而将文中完整信息“企业捐赠提高20%/即CSR记录佳，则罚款会降低40%”改为“CSR记录会使得公司受罚可能性增加”。［D］对“检察官判案受企业CSR记录影响”过度推断出“企业CSR记录是检察官调查的一部分(constitutes part of the investigation)”，但由第三段可知，这种影响并非来自“调查”，而是来自“光环效应”。\n\n［技巧总结］本题就第五段所述的“研究结论”命制事实细节题。对于该类题型，需从两个角度加以考虑：①遵循事实细节题正确项的一般原则“题干+正确项=//~原文某句”；②注意“研究是为了论证文章主旨，研究结论体现的便是文章主旨”，故题干+正确项应与文章主旨高度契合。如本题题干+正确项 ［A］ When prosecutors evaluate a case, a company's CSR record has an impact on their decision 对应①句主要内容 they/prosecutors do seem to be influenced by a company's record in CSR，又体现了文章主旨，企业CSR会在其被诉时创造货币价值。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 34,
       "answer": "A",
       "question_number": 34,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "47695546-3425-5746-b6b9-866d98793294",
@@ -1542,37 +1522,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Its negative effects on businesses are often overlooked.",
+          "value": "A",
           "content": "Its negative effects on businesses are often overlooked."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "The necessary amount of companies' spending on it is unknown.",
+          "value": "B",
           "content": "The necessary amount of companies' spending on it is unknown."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Companies' financial capacity for it has been overestimated.",
+          "value": "C",
           "content": "Companies' financial capacity for it has been overestimated."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "It has brought much benefit to the banking industry.",
+          "value": "D",
           "content": "It has brought much benefit to the banking industry."
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］末段首句指出，研究未能回答“企业应该在CSR上投入多少”这一问题，也即企业在CSR上具体的必要花费数额尚不得而知，［B］正确。\n\n［命题解密］正确项［B］是对末段首句their study does not answer the question of how much businesses ought to spend on CSR 的同义改写。\n\n［A］误认为末段③句get into trouble with the law... costly punishment 是在介绍“CSR 被人们所忽视的负面影响”，而实际上该句是在说明CSR最起码的积极作用。［C］将末段①句信息“研究未能解答企业应该在CSR上投入多少”曲解为“研究高估了企业的CSR支出能力/CSR财政能力”。［D］根据末段②句词汇banking望文生义、捏造出“CSR能为银行业带来很多收益”，而实际上banking on意为“指望”，和“银行业”无关。\n\n［技巧总结］从原文来看，命题的陷阱在于取舍结构、倒装句、否定句等特殊句式。从选项来看，命题人通常会采用望文生义（文中取某词僻义或特殊用法，选项却用其常见含义）、断章取义（不是整体理解句子信息，而是将个别词汇糅杂到一起形成完整的语句）等方式形成干扰。本题中，根据［A］negative effect、［B］spending on、［C］financial capacity、［D］banking industry 不难分别定位至③句、①句、①句、②句，但需要借助语法知识、语义逻辑、以及文章主题等才能理解到［C］曲解文意、［A］断章取义、［D］望文生义，只有［B］是对①句主要内容的同义表达。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 35,
       "answer": "B",
       "question_number": 35,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "dfa9db38-90bb-5ffb-b741-b8140360eb71",
@@ -1584,37 +1564,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the high cost of operation",
+          "value": "A",
           "content": "the high cost of operation"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the increasing online ad sales",
+          "value": "B",
           "content": "the increasing online ad sales"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the pressure from its investors",
+          "value": "C",
           "content": "the pressure from its investors"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the complaints from its readers",
+          "value": "D",
           "content": "the complaints from its readers"
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］因果事实细节题。\n［精准定位］第二段①②句指出报纸放弃印刷版的充足动力：The infrastructure required to make a physical newspaper - printing presses, delivery trucks - isn't just expensive; it's excessive at a time when online-only competitors don't have the same set of financial constraints.\n［命题解密］维持实体印刷版的印刷机、送货车等基础设施造价高昂，甚至在网络竞争对手面前显得过于昂贵，即高昂的运营维护成本，[A] the high cost of operation 正确对应 expensive 和 excessive。\n［错项排除］[B]项与第四句 print ad sales continue to dwarf their online... 形成的反差不符；[C]项投资者施压与[D]项读者投诉在文中均未提及。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 36,
       "answer": "A",
       "question_number": 36,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "b662fd6b-af42-5d8d-9775-0a06acc0c3d3",
@@ -1626,37 +1606,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "end the print edition for good",
+          "value": "A",
           "content": "end the print edition for good"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "make strategic adjustments",
+          "value": "B",
           "content": "make strategic adjustments"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "seek new sources of readership",
+          "value": "C",
           "content": "seek new sources of readership"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "aim for efficient management",
+          "value": "D",
           "content": "aim for efficient management"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］人物观点理解题。\n［精准定位］第三段至第五段Peretti指出：急于淘汰纸质版是个错误（rushing to eliminate... would be a mistake），不应彻底放弃忠实读者，而是可以通过提高售价将其转变为传承奢侈品（raise prices and make it into more of a legacy product）。\n［命题解密］Peretti建议不要一刀切停印，而是因势利导改变定位与定价策略，[B] make strategic adjustments（做出战略性调整）高度概括其策略主张。\n［错项排除］[A]项永久停印恰恰是Peretti明确反对的愚蠢做法；[C]项寻找新读者与关注忠实拥趸（most loyal customers）相悖；[D]项以高效管理为目标偏离文章产品转型的重心。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 37,
       "answer": "B",
       "question_number": 37,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "38e93748-e4d6-5367-95b5-d3a81301eb98",
@@ -1668,37 +1648,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "helps restore the glory of former times",
+          "value": "A",
           "content": "helps restore the glory of former times"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "is meant for the most loyal customers",
+          "value": "B",
           "content": "is meant for the most loyal customers"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "will have the cost of printing reduced",
+          "value": "C",
           "content": "will have the cost of printing reduced"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "expands the popularity of the paper",
+          "value": "D",
           "content": "expands the popularity of the paper"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］段落推理判断题。\n［精准定位］第六段①④句：The most loyal customers would still get the product they favor... In other words, look at print as a luxury, and make it for the people who are already obsessed with it.\n［命题解密］所谓传承产品（legacy product）就是将纸质报纸作为一种奢侈品，专供那些对其深深入迷、甚至心甘情愿支付高溢价的最忠实客户，[B] is meant for the most loyal customers 是最核心的本质特征。\n［错项排除］[A]项恢复往昔辉煌脱离实际；[C]项并未减少印刷成本；[D]项扩大知名度与定位小众忠实读者群体的策略完全相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 38,
       "answer": "B",
       "question_number": 38,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "083829d9-33d6-5e41-a849-b6bbca55369e",
@@ -1710,37 +1690,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "traditional luxuries can stay unaffected",
+          "value": "A",
           "content": "traditional luxuries can stay unaffected"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "cautiousness facilitates problem-solving",
+          "value": "B",
           "content": "cautiousness facilitates problem-solving"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "aggressiveness better meets challenges",
+          "value": "C",
           "content": "aggressiveness better meets challenges"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "legacy businesses are becoming outdated",
+          "value": "D",
           "content": "legacy businesses are becoming outdated"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］人物观点态度题。\n［精准定位］第七段末句Peretti总结道：In those situations, it's better to be more aggressive than less aggressive.\n［命题解密］当市场与世界发生巨变、过去的做法不再奏效时，更加积极进取比谨小慎微更能从容应对挑战，[C] aggressiveness better meets challenges 与原文原词精妙吻合。\n［错项排除］[A]项传统奢侈品不受影响与全文求变理念不符；[B]项主张谨慎行事与原文 more aggressive 正好相反；[D]项断言传承业务彻底过时过于武断绝对。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 39,
       "answer": "C",
       "question_number": 39,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8abc9a35-3865-52fb-b581-8f500bf1bb54",
@@ -1752,37 +1732,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Shift to Online Newspapers All at Once",
+          "value": "A",
           "content": "Shift to Online Newspapers All at Once"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Make Your Print Newspaper a Luxury Good",
+          "value": "B",
           "content": "Make Your Print Newspaper a Luxury Good"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Keep Your Newspapers Forever in Fashion",
+          "value": "C",
           "content": "Keep Your Newspapers Forever in Fashion"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Cherish the Newspaper Still in Your Hand",
+          "value": "D",
           "content": "Cherish the Newspaper Still in Your Hand"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］文章标题归纳题。\n［精准定位］全文开篇陈述纸质《纽约时报》终将走向终结的行业困局，随后借BuzzFeed CEO Peretti的建言，深入论证传统报业不应仓促关停纸质版，而应提价并将其打造成供忠实受众享用的传承奢侈品（look at print as a luxury）。\n［命题解密］[B] Make Your Print Newspaper a Luxury Good（让你的纸版报纸成为奢侈品）契合原刊标题（Make Them a Luxury Good），精准概括全文核心破局方案。\n［错项排除］[A]项一蹴而就转入网络正是文中反对的鲁莽行为；[C]项让报纸永远保持流行脱离现实；[D]项珍惜手中报纸流于感性怀旧，偏离商业战略调整的主题。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 40,
       "answer": "B",
       "question_number": 40,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "29ee1eb8-1186-5659-bb3e-74eabda56114",
@@ -1794,55 +1774,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Create a new image of yourself",
+          "value": "A",
           "content": "Create a new image of yourself"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Have confidence in yourself",
+          "value": "B",
           "content": "Have confidence in yourself"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Decide if the time is right",
+          "value": "C",
           "content": "Decide if the time is right"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Understand the context",
+          "value": "D",
           "content": "Understand the context"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Work with professionals",
+          "value": "E",
           "content": "Work with professionals"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Know your goals",
+          "value": "F",
           "content": "Know your goals"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Make it efficient",
+          "value": "G",
           "content": "Make it efficient"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］小标题匹配题。\n［精准定位］第四段讨论何时应该进行形象升级：指出形象升级并不能适用于每种情况，但在职业过渡期（in a period of transition）则是重新评估形象的合适时机（a good time to reassess your image）。\n［命题解密］全段关键词围绕 a good time 和是否需要升级展开，[C] Decide if the time is right（判断时机是否合适）准确概括本段中心论点。\n［错项排除］[A] Create a new image of yourself 过于宽泛，无法体现本段对时机的权衡考量。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 41,
       "answer": "C",
       "question_number": 41,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f99263e3-ac44-51ba-8f23-463e9724d07c",
@@ -1854,55 +1834,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Create a new image of yourself",
+          "value": "A",
           "content": "Create a new image of yourself"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Have confidence in yourself",
+          "value": "B",
           "content": "Have confidence in yourself"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Decide if the time is right",
+          "value": "C",
           "content": "Decide if the time is right"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Understand the context",
+          "value": "D",
           "content": "Understand the context"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Work with professionals",
+          "value": "E",
           "content": "Work with professionals"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Know your goals",
+          "value": "F",
           "content": "Know your goals"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Make it efficient",
+          "value": "G",
           "content": "Make it efficient"
         }
       ],
       "correct_answer": "F",
       "explanation": "［考点提炼］小标题匹配题。\n［精准定位］第五段首句总领：Get clear on what impact you're trying to achieve. 末尾明确指出：Once you know your goal, it's easier to create a look that aligns with it.\n［命题解密］全段强调明确自己想通过外在形象达到的目标与影响力，[F] Know your goals（明确你的目标）为原文 your goal 的直接对应。\n［错项排除］其他选项均未涉及目标（goals）与预期成效的设定。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 42,
       "answer": "F",
       "question_number": 42,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "629f30ad-b44e-5f73-9ffd-9da04705f2a5",
@@ -1914,55 +1894,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Create a new image of yourself",
+          "value": "A",
           "content": "Create a new image of yourself"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Have confidence in yourself",
+          "value": "B",
           "content": "Have confidence in yourself"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Decide if the time is right",
+          "value": "C",
           "content": "Decide if the time is right"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Understand the context",
+          "value": "D",
           "content": "Understand the context"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Work with professionals",
+          "value": "E",
           "content": "Work with professionals"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Know your goals",
+          "value": "F",
           "content": "Know your goals"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Make it efficient",
+          "value": "G",
           "content": "Make it efficient"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］小标题匹配题。\n［精准定位］第六段建议像人类学家一样审视工作环境：Look at your work environment like an anthropologist. 段末总结：The better you understand your context, the more control you can have over your impact.\n［命题解密］全段剖析所处行业与公司的风气与环境脉络，[D] Understand the context（了解你所处的环境/语境）与段末原词完美呼应。\n［错项排除］其他选项均脱离了对工作环境与背景规范的考察。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 43,
       "answer": "D",
       "question_number": 43,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "7a372dc6-4dd0-5ae1-942f-d2da7aebc904",
@@ -1974,55 +1954,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Create a new image of yourself",
+          "value": "A",
           "content": "Create a new image of yourself"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Have confidence in yourself",
+          "value": "B",
           "content": "Have confidence in yourself"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Decide if the time is right",
+          "value": "C",
           "content": "Decide if the time is right"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Understand the context",
+          "value": "D",
           "content": "Understand the context"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Work with professionals",
+          "value": "E",
           "content": "Work with professionals"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Know your goals",
+          "value": "F",
           "content": "Know your goals"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Make it efficient",
+          "value": "G",
           "content": "Make it efficient"
         }
       ],
       "correct_answer": "E",
       "explanation": "［考点提炼］小标题匹配题。\n［精准定位］第七段首句开门见山：Enlist the support of professionals. 接着具体建议雇佣形象造型师（hiring a stylist）或向懂行的销售人员请教。\n［命题解密］[E] Work with professionals（与专业人士合作）与段首首句及 hiring a stylist 形成直接呼应。\n［错项排除］其他选项均未涉及寻求外部专业人员支持这一核心行动。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 44,
       "answer": "E",
       "question_number": 44,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "96354400-bb07-503d-8968-181014881c75",
@@ -2034,56 +2014,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Create a new image of yourself",
+          "value": "A",
           "content": "Create a new image of yourself"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Have confidence in yourself",
+          "value": "B",
           "content": "Have confidence in yourself"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Decide if the time is right",
+          "value": "C",
           "content": "Decide if the time is right"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Understand the context",
+          "value": "D",
           "content": "Understand the context"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Work with professionals",
+          "value": "E",
           "content": "Work with professionals"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Know your goals",
+          "value": "F",
           "content": "Know your goals"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Make it efficient",
+          "value": "G",
           "content": "Make it efficient"
         }
       ],
       "correct_answer": "G",
       "explanation": "45. 【答案】G 【精解】第八段首两句通过正反对比指出：提升形象不是为了变得更自负或花费更多时间考虑穿衣打扮，而是为了减少决策疲劳，提高效率；后文进一步介绍正确做法，即如何高效地提升形象。选项[G] Make it efficient 为对本段主要观点的概括，efficient 与段末两句的具体做法一致。\n【干扰项设置】根据首句的 become more vain（变得更加虚荣、自负），可能会将包含 confidence（信心）的[B] Have confidence in yourself 当作正确项。但首先 vain 与 confidence 语义及褒贬色彩不同，vain 强调“爱慕虚荣”，为贬义，confidence 为褒义；其次，文中针对 become more vain 予以否定，与[B]的肯定态度不符；再次，继续阅读本段可知后文主要针对如何提高效率提出建议，并非“要有自信”，故排除[B]选项。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 45,
       "answer": "G",
       "question_number": 45,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:23.330Z"
+  ]
 }

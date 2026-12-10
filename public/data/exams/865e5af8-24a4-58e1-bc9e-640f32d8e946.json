@@ -6,22 +6,8 @@
     "year": 2015,
     "exam_type": "real",
     "duration_minutes": 75,
-    "total_score": 60.0,
-    "pass_score": 36,
-    "is_published": true,
-    "created_at": "2026-10-02T14:12:25.356941+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "total_score": 60,
+    "pass_score": 36
   },
   "passages": [
     {
@@ -32,6 +18,7 @@
       "title": "Section I: Use of English",
       "content": "Though not biologically related, friends are as \"related\" as fourth cousins, sharing about 1% of genes. That is [1] a study, published from the University of California and Yale University in the Proceedings of the National Academy of Sciences, has [2].\n\nThe study is a genome-wide analysis [3] 1,932 unique subjects which [4] pairs of unrelated friends and pairs of unrelated strangers. The same type of data was used for [5]. While 1% may seem [6], to geneticists it is a significant number. Most people do not even [7] their fourth cousins but somehow manage to select as friends the people who [8] our kin.\n\nThe study [9] found that the genes for smell were something shared in friends but not genes for immunity. Why this is, is not understood. [10], it could be that smell draws us towards similar environments, but there is more [11] it than that. It could be that people are drawn to each other through many mechanisms that [12] us to choose friends with similar genes, [13] \"functional kinship\" of being friends with [14].\n\nOne of the remarkable findings of the study was that the similar genes seem to be evolving [15] than other genes. Studying this could help [16] why human evolution picked pace in the last 30,000 years, with social environment being a major [17] factor.\n\nThe findings do not simply explain people's [18] to befriend those of similar [19] backgrounds, say the researchers. Though all the subjects were drawn from a population of European extraction, care was taken to [20] that all subjects, friends and strangers were taken from the same population.",
       "sort_order": 1,
+      "passage_type": "cloze",
       "type": "cloze",
       "passage_number": 1
     },
@@ -43,8 +30,9 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "King Juan Carlos of Spain once insisted that \"kings don't abdicate, they die in their sleep.\" But embarrassing scandals and the popularity of the republican left in the recent Euro-elections have forced him to eat his words and stand down. So does the Spanish crisis suggest that monarchy is seeing its last days? Does that mean the writing is on the wall for all European royals, with their magnificent palaces and majestic pageants?\n\nThe Spanish case provides arguments both for and against monarchy. When public opinion is particularly polarized, as it was following the end of the Franco regime, monarchs can rise above \"mere\" politics and \"embody\" a spirit of national unity.\n\nIt is this apparent transcendence of politics that explains monarchs' continuing popularity as heads of state. And so, the Middle East excepted, Europe is the most monarch-infested region in the world, with 10 kingdoms (not counting Vatican city and Andorra). But unlike their absolutist counterparts in the Gulf and Asia, most royal families have survived because they allow voters to avoid the difficult search for a non-controversial but respected public figure.\n\nEven so, kings and queens undoubtedly have a downside. Symbolic of national unity as they claim to be, their very history—and sometimes the way they behave today—embodies outdated and indefensible privileges and inequalities. At a time when Thomas Piketty and other economists are warning of rising inequality and the increasing power of inherited wealth, it is bizarre that wealthy aristocratic families should still be the symbolic heart of modern democratic states.\n\nThe most successful monarchies strive to abandon or hide their old aristocratic ways. They have day-jobs, ride bicycles, not horses (or helicopters). Even so, keeping a monarchical show on the road is becoming increasingly difficult in the era of rolling news and social media.\n\nWhile Europe's monarchies will no doubt be smart enough to survive for some time to come, it is the British royals who have most to fear from the Spanish example.\n\nIt is only the Queen who has preserved the monarchy's reputation with her rather ordinary (if well-heeled) granny style. The danger will come with Charles, who has both an expensive taste of lifestyle and a pretty hierarchical view of the world. He has failed to understand that monarchies have largely survived because they provide a service—as non-controversial and non-political heads of state. Charles ought to know that as English history shows, it is kings, not republicans, who are the monarchy's worst enemies.",
       "sort_order": 2,
+      "passage_type": "reading",
       "type": "reading",
-      "passage_number": 2
+      "passage_number": 1
     },
     {
       "id": "ede28c59-7437-52a1-a3e0-60318052290c",
@@ -54,8 +42,9 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "Just how much does the Constitution protect your digital data? The Supreme Court will now consider whether police can search the contents of a mobile phone without a warrant if the phone is on or around a person during an arrest.\n\nCalifornia has asked the justices to refrain from a sweeping ruling, particularly one that upsets the old assumption that authorities may search through the possessions of suspects at the time of their arrest. It is hard, the state argues, for judges to assess the implications of new and rapidly changing technologies.\n\nThe court would be recklessly modest if it followed California's advice. Enough of the implications are discernable, even obvious, so that the justices can and should provide updated guidelines to police, lawyers and defendants.\n\nThey should start by discarding California's lame argument that exploring the contents of a smartphone—a vast storehouse of digital information—is similar to, say, going through a suspect's purse. The court has ruled that police don't violate the Fourth Amendment when they go through the wallet or pocketbook of an arrestee without a warrant. But exploring one's smartphone is more like entering his or her home. A smartphone may contain an arrestee's reading history, financial history, medical history and comprehensive records of recent correspondence. The development of \"cloud computing\", meanwhile, has made that exploration so much the easier.\n\nAmericans should take steps to protect their digital privacy. But keeping sensitive information on these devices is increasingly a requirement of normal life. Citizens still have a right to expect private documents to remain private and protected by the Constitution's prohibition on unreasonable searches.\n\nAs so often is the case, stating that principle doesn't ease the challenge of line-drawing. In many cases, it would not be overly burdensome for authorities to obtain a warrant to search through phone contents. They could still invalidate Fourth Amendment protections when facing severe, urgent circumstances, and they could take reasonable measures to ensure that phone data are not erased or altered while waiting for a warrant. The court, though, may want to allow room for police to cite situations where they are entitled to more freedom.\n\nBut the justices should not swallow California's argument whole. New, disruptive technology sometimes demands novel applications of the Constitution's protections. Orin Kerr, a law professor, compares the explosion and accessibility of digital information in the 21st century with the establishment of automobile use as a virtual necessity of life in the 20th: The justices had to specify novel rules for the new personal domain of the passenger car then; they must sort out how the Fourth Amendment applies to digital information now.",
       "sort_order": 3,
+      "passage_type": "reading",
       "type": "reading",
-      "passage_number": 3
+      "passage_number": 2
     },
     {
       "id": "049ac61c-06ec-5bb4-ab74-e23ff8297faa",
@@ -65,8 +54,9 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "The journal Science is adding an extra round of statistical checks to its peer-review process, editor-in-chief Marcia McNutt announced today. The policy follows similar efforts from other journals, after widespread concern that basic mistakes in data analysis are contributing to the irreproducibility of many published research findings.\n\n\"Readers must have confidence in the conclusions published in our journal,\" writes McNutt in an editorial. Working with the American Statistical Association, the journal has appointed seven experts to a statistics board of reviewing editors (SBoRE). Manuscripts will be flagged up for additional scrutiny by the journal's internal editors, or by its existing Board of Reviewing Editors or by outside peer reviewers. The SBoRE panel will then find external statisticians to review these manuscripts.\n\nAsked whether any particular papers had impelled the change, McNutt said: \"The creation of the 'statistics board' was motivated by concerns broadly with the application of statistics and data analysis in scientific research and is part of Science's overall drive to increase reproducibility in the research we publish.\"\n\nGiovanni Parmigiani, a biostatistician at the Harvard School of Public Health, a member of the SBoRE group, says he expects the board to \"play primarily an advisory role.\" He considers the \"need for and foresight behind the establishment of the SBoRE to be novelty,\" adding that the board's \"major impact will not only be through the publications in Science itself, but hopefully through a larger group of publishing places that may want to model their approach after Science.\"\n\nJohn Ioannidis, a physician who studies research methodology, says that the policy is \"a most welcome step forward\" and \"long overdue.\" \"Most journals are weak in statistical review, and this damages the quality of what they publish. I think that, for the majority of scientific papers nowadays, statistical review is more essential than expert review,\" he says. But he noted that biomedical journals such as Annals of Internal Medicine, the Journal of the American Medical Association and The Lancet pay strong attention to statistical review.\n\nProfessional scientists are expected to know how to analyse data, but statistical errors are alarmingly common in published research, according to David Vaux, a cell biologist at the Walter and Eliza Hall Institute of Medical Research in Parkville, Australia. Researchers should improve standards, he wrote in 2012, but journals should also take a tougher line, \"engaging reviewers who are statistically literate and editors who can verify the process.\" Vaux says that Science's idea to pass some papers to statisticians \"has some merit, but a weakness is that it relies on the board of reviewing editors to identify the papers that need scrutiny in the first place.\"",
       "sort_order": 4,
+      "passage_type": "reading",
       "type": "reading",
-      "passage_number": 4
+      "passage_number": 3
     },
     {
       "id": "990b8c7a-10fb-51aa-a072-91cc4598c9e1",
@@ -76,8 +66,9 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "Two years ago, Rupert Murdoch's daughter, Elisabeth, spoke of the \"unsettling dearth of integrity across so many of our institutions.\" Integrity had collapsed, she argued, because of a collective acceptance that the only \"sorting mechanism\" in society should be profit and the market. But \"it's us, human beings, we the people who create the society we want, not profit.\"\n\nDriving her point home, she continued: \"It's increasingly apparent that the absence of purpose, of a moral language within government, media or business could become one of the most dangerous goals for capitalism and freedom.\" This same absence of moral purpose was wounding companies such as News International, she thought, making it more likely that it would lose its way as it had with widespread illegal telephone hacking.\n\nAs the hacking trial concludes—finding guilty one ex-editor of the News of the World, Andy Coulson, for conspiring to hack phones, and finding his predecessor, Rebekah Brooks, innocent of the same charge—the wider issue of dearth of integrity still stands. Journalists are known to have hacked the phones of up to 5,500 people. This is hacking on an industrial scale, as was acknowledged by Glenn Mulcaire, the man hired by the News of the World in 2001 to be the point person for phone hacking. Others await trial. This long story still unfolds.\n\nIn many respects, the dearth of moral purpose frames not only the fact of such widespread phone hacking but the terms on which the trial took place. One of the astonishing revelations was how little Rebekah Brooks knew of what went on in her newsroom, how little she thought to ask and the fact that she never inquired how the stories arrived. The core of her successful defence was that she knew nothing.\n\nIn today's world, it has become normal that well-paid executives should not be accountable for what happens in the organisations that they run. Perhaps we should not be so surprised. For a generation, the collective doctrine has been that the sorting mechanism of society should be profit. The words that have mattered are efficiency, flexibility, shareholder value, business-friendly, wealth generation, sales, impact and, in newspapers, circulation. Words degraded to the margin have been justice, fairness, tolerance, proportionality and accountability.\n\nThe purpose of editing the News of the World was not to promote reader understanding, to be fair in what was written or to betray any common humanity. It was to ruin lives in the quest for circulation and impact. Ms Brooks may or may not have had suspicions about how her journalists got their stories, but she asked no questions, gave no instructions nor received traceable, recorded answers.",
       "sort_order": 5,
+      "passage_type": "reading",
       "type": "reading",
-      "passage_number": 5
+      "passage_number": 4
     },
     {
       "id": "c76a6eb9-98a3-5621-9b4e-b007c2adda6e",
@@ -87,8 +78,9 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "How does your reading proceed? Clearly you try to comprehend, in the sense of identifying meanings for individual words and working out relationships between them, drawing on your implicit knowledge of English grammar. (41) _______________________ You begin to infer a context for the text, for instance by taking decisions about what kind of speech event it is: who is speaking, to whom, about what, where, and for what purpose.\n\nThe ways of reading indicated here are without doubt kinds of comprehension. But they show comprehension to consist not just of passive assimilation but of active engagement in inference and problem-solving. You infer information you feel the writer has invited you to grasp by presenting you with specific evidence and clues; (42) _______________________\n\nConceived in this way, comprehension will not follow exactly the same track for each reader. What is in question is not the retrieval of an absolute, fixed or 'true' meaning that can be read off and checked for accuracy, or some timeless relation of the text to the world. (43) _______________________\n\nSuch background material inevitably reflects who we are. (44) _______________________ This does not, however, make interpretation merely relative or arbitrary. Precisely because the same words on the page produce different but overlapping readings, debates about texts can play an important role in social discussion of beliefs and values.\n\nHow we read a given text also depends to some extent on our particular interest in reading it. (45) _______________________ Such dimensions of reading suggest—as others introduced later in the book will also do—that we bring an implicit (often unacknowledged) agenda to any act of reading. It doesn't then necessarily follow that one kind of reading is fuller, more advanced and more worthwhile than another. Ideally, different kinds of reading inform each other, and act as useful reference points for and counterbalances to one another. Together, they make up the reading component of your overall literacy, or relationship to your surrounding textual environment.",
       "sort_order": 6,
+      "passage_type": "reading_part_b",
       "type": "reading_part_b",
-      "passage_number": 6
+      "passage_number": 5
     }
   ],
   "questions": [
@@ -102,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "when",
+          "value": "A",
           "content": "when"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "why",
+          "value": "B",
           "content": "why"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "how",
+          "value": "C",
           "content": "how"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "what",
+          "value": "D",
           "content": "what"
         }
       ],
@@ -131,6 +123,7 @@
       "sort_order": 1,
       "answer": "D",
       "question_number": 1,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -143,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "defended",
+          "value": "A",
           "content": "defended"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "concluded",
+          "value": "B",
           "content": "concluded"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "withdrawn",
+          "value": "C",
           "content": "withdrawn"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "advised",
+          "value": "D",
           "content": "advised"
         }
       ],
@@ -172,6 +165,7 @@
       "sort_order": 2,
       "answer": "B",
       "question_number": 2,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -184,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "for",
+          "value": "A",
           "content": "for"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "with",
+          "value": "B",
           "content": "with"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "on",
+          "value": "C",
           "content": "on"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "by",
+          "value": "D",
           "content": "by"
         }
       ],
@@ -213,6 +207,7 @@
       "sort_order": 3,
       "answer": "C",
       "question_number": 3,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -225,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "compared",
+          "value": "A",
           "content": "compared"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "sought",
+          "value": "B",
           "content": "sought"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "separated",
+          "value": "C",
           "content": "separated"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "connected",
+          "value": "D",
           "content": "connected"
         }
       ],
@@ -254,6 +249,7 @@
       "sort_order": 4,
       "answer": "A",
       "question_number": 4,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -266,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "tests",
+          "value": "A",
           "content": "tests"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "objects",
+          "value": "B",
           "content": "objects"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "samples",
+          "value": "C",
           "content": "samples"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "examples",
+          "value": "D",
           "content": "examples"
         }
       ],
@@ -295,6 +291,7 @@
       "sort_order": 5,
       "answer": "C",
       "question_number": 5,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -307,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "insignificant",
+          "value": "A",
           "content": "insignificant"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "unexpected",
+          "value": "B",
           "content": "unexpected"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "unreliable",
+          "value": "C",
           "content": "unreliable"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "incredible",
+          "value": "D",
           "content": "incredible"
         }
       ],
@@ -336,6 +333,7 @@
       "sort_order": 6,
       "answer": "A",
       "question_number": 6,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -348,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "visit",
+          "value": "A",
           "content": "visit"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "miss",
+          "value": "B",
           "content": "miss"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "seek",
+          "value": "C",
           "content": "seek"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "know",
+          "value": "D",
           "content": "know"
         }
       ],
@@ -377,6 +375,7 @@
       "sort_order": 7,
       "answer": "D",
       "question_number": 7,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -389,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "resemble",
+          "value": "A",
           "content": "resemble"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "influence",
+          "value": "B",
           "content": "influence"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "favor",
+          "value": "C",
           "content": "favor"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "surpass",
+          "value": "D",
           "content": "surpass"
         }
       ],
@@ -418,6 +417,7 @@
       "sort_order": 8,
       "answer": "A",
       "question_number": 8,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -430,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "again",
+          "value": "A",
           "content": "again"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "also",
+          "value": "B",
           "content": "also"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "instead",
+          "value": "C",
           "content": "instead"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "thus",
+          "value": "D",
           "content": "thus"
         }
       ],
@@ -459,6 +459,7 @@
       "sort_order": 9,
       "answer": "B",
       "question_number": 9,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -471,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Meanwhile",
+          "value": "A",
           "content": "Meanwhile"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Furthermore",
+          "value": "B",
           "content": "Furthermore"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Likewise",
+          "value": "C",
           "content": "Likewise"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Perhaps",
+          "value": "D",
           "content": "Perhaps"
         }
       ],
@@ -500,6 +501,7 @@
       "sort_order": 10,
       "answer": "D",
       "question_number": 10,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -512,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "about",
+          "value": "A",
           "content": "about"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "to",
+          "value": "B",
           "content": "to"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "from",
+          "value": "C",
           "content": "from"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "like",
+          "value": "D",
           "content": "like"
         }
       ],
@@ -541,6 +543,7 @@
       "sort_order": 11,
       "answer": "B",
       "question_number": 11,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -553,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "drive",
+          "value": "A",
           "content": "drive"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "observe",
+          "value": "B",
           "content": "observe"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "confuse",
+          "value": "C",
           "content": "confuse"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "limit",
+          "value": "D",
           "content": "limit"
         }
       ],
@@ -582,6 +585,7 @@
       "sort_order": 12,
       "answer": "A",
       "question_number": 12,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -594,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "according to",
+          "value": "A",
           "content": "according to"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "rather than",
+          "value": "B",
           "content": "rather than"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "regardless of",
+          "value": "C",
           "content": "regardless of"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "along with",
+          "value": "D",
           "content": "along with"
         }
       ],
@@ -623,6 +627,7 @@
       "sort_order": 13,
       "answer": "B",
       "question_number": 13,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -635,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "chances",
+          "value": "A",
           "content": "chances"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "responses",
+          "value": "B",
           "content": "responses"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "missions",
+          "value": "C",
           "content": "missions"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "benefits",
+          "value": "D",
           "content": "benefits"
         }
       ],
@@ -664,6 +669,7 @@
       "sort_order": 14,
       "answer": "D",
       "question_number": 14,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -676,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "later",
+          "value": "A",
           "content": "later"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "slower",
+          "value": "B",
           "content": "slower"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "faster",
+          "value": "C",
           "content": "faster"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "earlier",
+          "value": "D",
           "content": "earlier"
         }
       ],
@@ -705,6 +711,7 @@
       "sort_order": 15,
       "answer": "C",
       "question_number": 15,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -717,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "forecast",
+          "value": "A",
           "content": "forecast"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "remember",
+          "value": "B",
           "content": "remember"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "understand",
+          "value": "C",
           "content": "understand"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "express",
+          "value": "D",
           "content": "express"
         }
       ],
@@ -746,6 +753,7 @@
       "sort_order": 16,
       "answer": "C",
       "question_number": 16,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -758,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "unpredictable",
+          "value": "A",
           "content": "unpredictable"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "contributory",
+          "value": "B",
           "content": "contributory"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "controllable",
+          "value": "C",
           "content": "controllable"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "disruptive",
+          "value": "D",
           "content": "disruptive"
         }
       ],
@@ -787,6 +795,7 @@
       "sort_order": 17,
       "answer": "B",
       "question_number": 17,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -799,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "endeavor",
+          "value": "A",
           "content": "endeavor"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "decision",
+          "value": "B",
           "content": "decision"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "arrangement",
+          "value": "C",
           "content": "arrangement"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "tendency",
+          "value": "D",
           "content": "tendency"
         }
       ],
@@ -828,6 +837,7 @@
       "sort_order": 18,
       "answer": "D",
       "question_number": 18,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -840,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "political",
+          "value": "A",
           "content": "political"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "religious",
+          "value": "B",
           "content": "religious"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "ethnic",
+          "value": "C",
           "content": "ethnic"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "economic",
+          "value": "D",
           "content": "economic"
         }
       ],
@@ -869,6 +879,7 @@
       "sort_order": 19,
       "answer": "C",
       "question_number": 19,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -881,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "see",
+          "value": "A",
           "content": "see"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "show",
+          "value": "B",
           "content": "show"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "prove",
+          "value": "C",
           "content": "prove"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "tell",
+          "value": "D",
           "content": "tell"
         }
       ],
@@ -910,6 +921,7 @@
       "sort_order": 20,
       "answer": "A",
       "question_number": 20,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -922,36 +934,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "eased his relationship with his rivals",
+          "value": "A",
           "content": "eased his relationship with his rivals"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "used to enjoy high public support",
+          "value": "B",
           "content": "used to enjoy high public support"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "was unpopular among European royals",
+          "value": "C",
           "content": "was unpopular among European royals"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "ended his reign in embarrassment",
+          "value": "D",
           "content": "ended his reign in embarrassment"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］由首段②句“令人尴尬的丑闻及新近欧洲选举中左翼共和党的人气迫使胡安・卡洛斯退位”可知“卡洛斯尴尬地结束了他的统治”，故［D］正确。\n［命题解密］正确项［D］是对②句的概括与改写，其中ended his reign替换stand down, in embairassment对应 embarrassing scandals o\n［A］中ease the relationship （关系趋缓）完全改变首段②句所述卡洛斯与其敌对者的真实关系\nforced him . ... to stand down（迫使卡洛斯T台/二者敌对性增强）；［B］将首段②句popularity所指对象“左翼共和党”偷换为“卡洛斯”；［C］中European royals源自首段④句，但句中只谈及卡洛斯退位事件对欧洲其他王室的警示作用，而未提及他本人与他们的关系。\n［技巧总结］本题将考查要点指向文首两句。解题最大难点在于关键词abdicate.stand down难知其意，唯有利用意群关联、语义重复来辅助解题。首先，由①②句间结构并列、语义对比关联可推知stand down与abdicate同义（由eat his words可知卡洛斯实质上已经abdicate）;再由①②句与③④句间意群关联“事件（the Spanish crisis）一事件影响（suggest/mean）”可推断①②句所述事件关乎\"危机”；最后由③句通俗易懂的细节信息\"君主制穷途末路（monarchy is s",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 21,
       "answer": "D",
       "question_number": 21,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "dda62aa9-b472-5ae9-8b43-ab4da8ab57c9",
@@ -963,36 +976,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "to give voters more public figures to look up to",
+          "value": "A",
           "content": "to give voters more public figures to look up to"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "to achieve a balance between tradition and reality",
+          "value": "B",
           "content": "to achieve a balance between tradition and reality"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "owing to their undoubted and respectable status",
+          "value": "C",
           "content": "owing to their undoubted and respectable status"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "due to their everlasting political embodiment",
+          "value": "D",
           "content": "due to their everlasting political embodiment"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］第三段首句指出君主作为国家元首受到持续欢迎是因为其应然的政治超越性；末句进一步指出大多数欧洲王室为何存留至今是因为他们为选民提供了一位无可争议且备受尊敬的公众人物。由此可知，欧洲君主作为国家元首被保留重点是因为他们无可争辩且受人尊重的地位，［C］正确。\n\n［命题解密］题干+正确项是对第三段首末句间因果逻辑链接的概括与改写，正确项完全对应末句中 a non-controversial but respected public figure。\n\n［错项排除］［A］将第三段③句 a non-controversial but respected public figure 改为 more public figures to look up to，既改变“人物数量（一个→多个）”又遗漏关键信息（无争议、受尊重）；［B］首先根据事实信息“欧洲王室留存至今”合理延伸出“欧洲王室跨越传统与现实”，但却由此捏造出“达成传统与现实的平衡”并将其视为欧洲保留君主的目的所在；［D］将第三段①句君主得以保留的原因“政治超越性/非政治性”改为与之相反的“政治象征性”。\n\n［技巧总结］纵观选项可知本题实为因果细节题：题干为果，选项为因。典型解答思路为“根据题干定位，于定位处搜索因果关联词，再于关联词前后搜查原因/目的”。如本题，首先根据题干与①句 explains monarchs' continuing popularity as heads of state 和③句 royal families have survived because... 的近义关系，将解题线索集中到第三段①句 this apparent transcendence of politics 和③句 a non-controversial but respected public figure；然后结合第二段末句 rise above \"mere\" politics and \"embody\" a spirit of national unity，即可得出正确答案。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 22,
       "answer": "C",
       "question_number": 22,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a59f67b3-685b-5f66-9f9a-f7c1dceba066",
@@ -1004,36 +1018,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Aristocrats' excessive reliance on inherited wealth.",
+          "value": "A",
           "content": "Aristocrats' excessive reliance on inherited wealth."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "The role of the nobility in modern democracies.",
+          "value": "B",
           "content": "The role of the nobility in modern democracies."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "The simple lifestyle of the aristocratic families.",
+          "value": "C",
           "content": "The simple lifestyle of the aristocratic families."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The nobility's adherence to their privileges.",
+          "value": "D",
           "content": "The nobility's adherence to their privileges."
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］第四段末句指出：在经济学家就“日益加深的不平等和世袭财富权力”发出警告的今日，富有的贵族世家竟然还是现代民主国家的核心象征，这非常怪异。由此可知［B］入选。\n\n［命题解密］题干和正确项［B］所做问答共同构成对③句的同义改写：题干 odd 对应 bizarre，选项 the role of the nobility 对应 wealthy aristocratic families should still be the symbolic heart of modern democratic states。\n\n［错项排除］［A］利用第四段③句 warning of rising inequality and the increasing power of inherited wealth 制造干扰，但这是托马斯·皮凯蒂等经济学家的警告内容，并非作者所指的“奇怪现象”；［C］与第五段所述王室尽管努力展现平民化生活方式但实质未变的事实相反，且文中并未提及贵族生活方式“简朴”；［D］虽然贵族特权不可辩护，但题目问的是“何种现象在现代民主国家显得奇怪”，核心在于“古老贵族在现代民主政体中所扮演的角色”，故［B］为最佳选项。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 23,
       "answer": "B",
       "question_number": 23,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8d3ec68b-2293-5d47-b69f-a80c90bfd506",
@@ -1045,36 +1060,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "fails to adapt himself to his future role",
+          "value": "A",
           "content": "fails to adapt himself to his future role"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "fails to change his lifestyle as advised",
+          "value": "B",
           "content": "fails to change his lifestyle as advised"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "takes republicans as his potential allies",
+          "value": "C",
           "content": "takes republicans as his potential allies"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "takes a tough line on political issues",
+          "value": "D",
           "content": "takes a tough line on political issues"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］文末段指出英国王室危险源于查尔斯王子生活方式奢侈、等级观念严重、未能意识到王室君主存留的原因在于他们为民众提供了一位无可争议且备受尊重的国家元首而非一个生活极尽奢侈、等级观念极为严重的真正意义上的君主。可见，英国王室危机感来自“没能调整自己.适应未来君主角色”的查尔斯王子，［A］正确。\n［命题解密］［A］是对末段所述查尔斯王子不当行为的高度概括，且体现了段中表明的“国王行为”和“王室危机”的直接因果关系。\n［B］源自②句has an expensive taste of lifestyle,但这不足以概括査尔斯的\"错误行为\"，且as advised\n无中生有；［C］源自④句republicans,但该句只暗示他们是英国王室的反对者，并未指出査尔斯将其当作潜在盟友；［D］对③句failed to. . . non-political过度引申，文中并未指出查尔斯政治立场强硬。\n［技巧总结］本题形似考査因果关联，实则考查对查尔斯细节行为的综合概括能力。解题时需“正面概括+反向推导”:一、正确项需能概括关于查尔斯的主要信息，以偏概全以及扭曲事实的选项须排除（女叮B］中lifestyle以偏概全“所有错误行为”且添加新信息“他人建议”、［C］中takes. . . as al",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 24,
       "answer": "A",
       "question_number": 24,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "143b4c2b-98eb-56df-9c9d-1fc5cc5b4bc1",
@@ -1086,36 +1102,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Carlos, Glory and Disgrace Combined",
+          "value": "A",
           "content": "Carlos, Glory and Disgrace Combined"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Charles, Anxious to Succeed to the Throne",
+          "value": "B",
           "content": "Charles, Anxious to Succeed to the Throne"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Carlos, a Lesson for All European Monarchs",
+          "value": "C",
           "content": "Carlos, a Lesson for All European Monarchs"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Charles, Slow to React to the Coming Threats",
+          "value": "D",
           "content": "Charles, Slow to React to the Coming Threats"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］文首段以“西班牙国王卡洛斯被迫退位”事件引发全文探讨问题:欧洲王室是否行将就木？第二至五段分析指出欧洲各王室靠其努力调整仍将持续一段时日；末两段聚焦英国王室，指出查尔斯王子不当行为致其面临危机。纵观全文，作者实以卡洛斯事例警示欧洲王室做出调整，［C］正确。\n［命题解密］正确项恰当涵盖全文主要内容：从\"卡洛斯退位”看\"整个欧洲王室备受争议\"的现状。\n［A］偏离主线：文章关注点在“欧洲各君主国”，而非“卡洛斯个人荣辱”；［B］利用背景信息“查尔斯\n已做王储多年、且登上王位依然遥遥无期”捏造干扰，但非文中信息；［D］只在文章末段提及，且将文意“查尔斯给英国王室带来威胁”改为“查尔斯迟于应对面前威胁”。\n［技巧总结］本题以“文章标题”形式考查考生对全文的把握。解题时可采取思路\"重在对比分析选项，同时回顾文章内容”：四个选项均为“人物+短语”形式：［B］、［D」关注人物Charles仅出现于最末两段，且随后短语均针对查尔斯个人，故排除；［A］、［C］以人物Carlos为文章切入点，但［A］中短语关注的是Carlos个人，排除，［C］ All European Monarchs为全文关注对象，a lesson体现以\"卡洛斯被迫退位看欧洲王室现状”的视角，故正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 25,
       "answer": "C",
       "question_number": 25,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "5ec99c70-d7c3-5710-b506-97a09b7f59b2",
@@ -1127,36 +1144,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "prevent suspects from deleting their phone contents",
+          "value": "A",
           "content": "prevent suspects from deleting their phone contents"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "search for suspects' mobile phones without a warrant",
+          "value": "B",
           "content": "search for suspects' mobile phones without a warrant"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "check suspects' phone contents without being authorized",
+          "value": "C",
           "content": "check suspects' phone contents without being authorized"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "prohibit suspects from using their mobile phones",
+          "value": "D",
           "content": "prohibit suspects from using their mobile phones"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］第一段②句指出，最高法院即将讨论在逮捕过程中，警方可否无证搜查嫌疑人的手机内容。即，最高法院将要解决的问题是“逮捕过程中，未经授权搜查嫌疑人手机内容是否合法”，［C］正确。\n\n［命题解密］题干+正确项［C］构成对首段②句的同义改写：题干中 work out 对应文中 consider；is legitimate to 对应 can；正确项中 check 对应 search；without being authorized 对应 without a warrant。\n\n［错项排除］［A］利用背景信息“警察会阻止嫌疑人删除手机内容”过度推导：最高法院针对的是“（警察）搜查手机内容”，未涉及“（嫌疑人）删除手机内容”。［B］将②句 search the contents of a mobile phone（搜查手机内容［以求找到想要信息］）偷换为与之形近意远的 search for mobile phones（搜索［某一范围］以求找到手机）。［D］将首段②句 the phone is on or around a person 断章取义为“不准嫌疑人携带/使用手机”。\n\n［技巧总结］本题就长难句命制事实信息题。解题时可采用思路：首先提取句子针对主体（主语）、行为（谓语）、具体情形（时间、条件、地点等），并与选项对比、初步判定正误；随后借助上下文检验。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 26,
       "answer": "C",
       "question_number": 26,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ddc6b46c-a5bb-5ecb-b8f2-69dc2e4a7621",
@@ -1168,36 +1186,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "disapproval",
+          "value": "A",
           "content": "disapproval"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "indifference",
+          "value": "B",
           "content": "indifference"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "tolerance",
+          "value": "C",
           "content": "tolerance"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "cautiousness",
+          "value": "D",
           "content": "cautiousness"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］第三段①句指出，最高法院若听从加州建议，则是谦虚到不计后果。第四段①句提议最高法院摒弃加州的蹩脚言论。可见作者并不赞同加州观点，［A］正确。\n［命题解密］正确项［A］是对作者情感表达词recklessly modest（谦虚到不计后果）、discard（摒弃）、lame（蹩脚的，站不住脚的）的合理归纳。\n［B］将第四段①句discarding California's. . . argument （作者提出高院应摒弃加州观点）曲解为“作\n者认为应对加州观点不予理睬（indifference）”。［C］将第三段①句recklessly modest（谦虚到不计后果）所传递的“讽刺、否定”错误理解为“勉强接受/容忍w（tolerance） o ［D］利用第三段①句recklessly（草率，不计后果）设置反向陷阱cautiousness （小心，谨慎），但该词用以说明高院采纳加州观点的后果，而非作者对加州观点的态度。\n\n［技巧总结］本题考查“本文作者”对“文中人物观点”的态度。可从两层面解题：一、作者所用评价性词汇褒贬；二、作者进行评价的逻辑结构。解题时需全面把握作者观点态度，切忌对个别词段断章取义。具体来看，解题时可借两条线索判断：一、综合评价性（贬义）词汇recklessly modest（谦虚到不计后果）should discard（摒弃）、lame argument蹩脚的观点。二、理解第三段中作者对第二段加州观点的批驳（集中体现于...to refrain from. . . . upset the old assumption VS can and should",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 27,
       "answer": "A",
       "question_number": 27,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "b4cde143-ee3f-5f4e-a67a-f15d5d74fa7d",
@@ -1209,36 +1228,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "going through one's wallet",
+          "value": "A",
           "content": "going through one's wallet"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "handling one's historical records",
+          "value": "B",
           "content": "handling one's historical records"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "scanning one's correspondences",
+          "value": "C",
           "content": "scanning one's correspondences"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "getting into one's residence",
+          "value": "D",
           "content": "getting into one's residence"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］第四段③句明确指出：查看一个人的手机就犹如进入他或她的家（entering his or her home），可见［D］正确。\n\n［命题解密］正确项［D］是对第四段③句entering his or her home（进入他或她家中）的同义改写。\n\n［错项排除］［A］错将第四段①句加州观点（作者反驳的观点）“查看手机内容犹如查看钱包（similar to going through a suspect's purse）”当做作者观点。［B］源自第四段④句medical history。［C］源自该句comprehensive records of recent correspondence，但两选项严重以偏概全：只是搜查手机危及的（诸多方面）中的一方面，并非“搜查手机内容”的整体类比对象。\n\n［技巧总结］本题就“文中类比信息”考查“作者观点”。解题时需：准确辨别信息，勿将他人观点当做作者看法；整体理解作者观点，切记以偏概全。具体来看：首先根据题干可找到文中两处对应信息（第四段①句和②③句），随后发现①句为加州观点（California's lame argument），②③句才是作者观点，故舍弃与①句对应的［A］。随后对比发现，［B］［C］均以偏概全，可排除；［D］契合作者整体类比，故正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 28,
       "answer": "D",
       "question_number": 28,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "b570eda5-8e34-58dc-89d5-7cbf2e79bb25",
@@ -1250,36 +1270,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "principles are hard to be clearly expressed",
+          "value": "A",
           "content": "principles are hard to be clearly expressed"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the court is giving police less room for action",
+          "value": "B",
           "content": "the court is giving police less room for action"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "phones are used to store sensitive information",
+          "value": "C",
           "content": "phones are used to store sensitive information"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "citizens' privacy is not effectively protected",
+          "value": "D",
           "content": "citizens' privacy is not effectively protected"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］第五段末句指出：公民有权要求私人文件得到宪法禁止无理搜查的保护。第六段转而指出，申明原则并不能减轻界限划定的挑战:搜查证并不难获取，紧急情况下可越过第四修正案进行搜查，等待搜查证时可采取措施不让嫌疑人删除信息。可见作者认为公民隐私并未受到有效保护，［D］正确。\n［命题解密］正确项［D］是对第六段①一④句.・• doesn't ease the challenge of line-drawing . . . could still invalidate Fourth Amendment protections...的概括与引申。\n［A］将第六段首句 stating that principle doesn't ease the challenge of line-drawing(申明原则并不能\n减轻划定界限的挑战：难在划定界限)曲解为“很难申明原则”。［B］将第六段末句“最高法院可能想要为警方留下更大的行动空间(allow room for police...)改为与之完全相反的“给予警方更小的行动空间(giving less room for action)。［C］利用第五段②句 keeping sensitive information on",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 29,
       "answer": "D",
       "question_number": 29,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "6dcb9a33-1ec1-5ff6-9a85-7c8fef36e61b",
@@ -1291,36 +1312,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the Constitution should be implemented flexibly",
+          "value": "A",
           "content": "the Constitution should be implemented flexibly"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "principles of the Constitution should never be altered",
+          "value": "B",
           "content": "principles of the Constitution should never be altered"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "California's argument violates principles of the Constitution",
+          "value": "C",
           "content": "California's argument violates principles of the Constitution"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "new technology requires reinterpretation of the Constitution",
+          "value": "D",
           "content": "new technology requires reinterpretation of the Constitution"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］根据 Orin Kerr's comparison 定位至末段③句，该句类比指出：当初汽车成为生活必需品时，法官们不得不为其确立新规，同理，如今数字信息成为人类日常生活一部分，法官也应为该新兴领域明令新规。再根据“所举事例旨在为观点服务”原则，可将类比意图追溯到②句：新的颠覆性技术有时需要对宪法保护条例有新的运用。可见，作者类比意图在于说明新技术需要宪法新解释，［D］正确。\n\n［命题解密］正确项［D］是对末段③句类比的概括，又是对②句观点的改写，其中 requires 对应 demands；reinterpretation of the Constitution 对应 novel applications of the Constitution's protections。\n\n［错项排除］［A］貌似与②句 novel applications of the Constitution's protections（宪法保护条例的新运用）及③句 specify novel rules（明确新的规则）同义，因此干扰性极大，但实际上文章讨论的是“宪法保护范围的新运用”并非“宪法本身的灵活实施”。［B］利用常识“宪法原则/精神不变”捏造干扰，但与文意相差甚远。［C］对①句 the justices should not swallow California's argument whole（法官们不应该全盘接受加州观点）过度推导，得出“加州观点”违反了“宪法原则”，而实际上两者并非对立。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 30,
       "answer": "D",
       "question_number": 30,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8297f11e-b98c-59c4-83ab-6635840c63f7",
@@ -1332,36 +1354,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Science intends to simplify its peer-review process",
+          "value": "A",
           "content": "Science intends to simplify its peer-review process"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "journals are strengthening their statistical checks",
+          "value": "B",
           "content": "journals are strengthening their statistical checks"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "few journals are blamed for mistakes in data analysis",
+          "value": "C",
           "content": "few journals are blamed for mistakes in data analysis"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "lack of data analysis is common in research projects",
+          "value": "D",
           "content": "lack of data analysis is common in research projects"
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］首段①句引入文章话题：《科学》将在同行评审程序上额外增加一轮统计审查。②句表明此举仿效其它期刊类似做法以及背后原因。由此可推测其它期刊也在加强统计审查工作，［B］正确。\n\n［命题解密］正确项［B］是对首段的合理概括和同义改写，其中journals是对the journal Science与from other journals的概括，strengthening对应adding an extra round of statistical checks...。\n\n［A］中simplify（简化）与①句adding... extra... checks...相左；［C］与②句“《科学》效仿其他期刊，基于人们普遍担忧数据分析中的基本错误致使发表内容不可复制”暗含的“数据准确性问题堪忧”矛盾；［D］将原文“数据分析错误”偷换成“缺乏数据分析”，将“已发表的研究发现”偷换成“研究项目”。\n\n［技巧总结］题干只涉及段落而没有额外信息时，题目多半考查对段落主旨的把握。解题时首先要通读全段并梳理出段落主旨，然后分别将各项关键词（［A］中peer-review process，［B］中statistical checks，［C］中mistakes in data analysis，［D］中data analysis）与之进行对比，最后锁定正确项。如本题，首段很明显聚焦科研发表的质量问题，因此首先排除“试图淡化问题”的［C］和［D］；再横向对比选项发现只有［A］不涉及段中关键词“数据”，且simplify与“开篇呈现问题”的总基调相反，故为干扰项。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 31,
       "answer": "B",
       "question_number": 31,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e13f257b-8aac-581c-9bc4-7a4e4e7d11ec",
@@ -1373,36 +1396,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "found",
+          "value": "A",
           "content": "found"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "revised",
+          "value": "B",
           "content": "revised"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "marked",
+          "value": "C",
           "content": "marked"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "stored",
+          "value": "D",
           "content": "stored"
         }
       ],
       "correct_answer": "C",
       "explanation": "【精准定位】第二段③④句介绍数据审查的具体流程。③句为流程一，原稿将会被_____ ，以接受额外审查（Manuscripts. . . be flagged up for...）,其中for...表目的；④句为流程二：评审编委会请外来统计学家审查这些原稿（will then. . . review these manuscripts） o结合末段语句\"《科学》把•一些论文交给统计学家的想法”可推知流程第一步应是“从众多稿件中挑出部分文稿进行额外审査”，而“挑出”这一动作必须依靠“标记”来完成，因此推测flag up为“做标记，标示”之意，［C］项mark符合题意。\n【命题解密】正确项［C］是基于上下文语义逻辑合理推断而来。文中flagged up之后的动作目的for additional scrutiny（需要额外审査）暗示并非所有文稿需要统计审査，只挑出/标出需要额外审査的文稿，这也呼应了末段末句的“把部分论文交给统计学家”。考生还可以根据flag的常用词义“（信号/标志）旗”而推测出“做标记”这一含义。\n［A］利用④句中的will then find设置干扰，但其后宾语为“统计专家”，与“稿件”无关；［B］利用编辑\n或研究者惯常行为“对原稿提岀修改意见”，但此处关乎初稿数据准确性的审查，只有审査后才涉及“修正”;［D］内涵为“存储，以备不时之需”，显然与“科研论文的审査”无关。\n【技巧总结】本题考査通过上下文推测词义的能力。推测词义时可，以参考的线索有：1.构词法；2.词语搭配及上下文中的近义词、反义词等相关词；3.上下文中的重述（如定义、解释、同位语等）；4.句子逻辑关系；5.常识。对",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 32,
       "answer": "C",
       "question_number": 32,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "4099b946-5c2a-5946-8a2c-0c0df4fdf177",
@@ -1414,36 +1438,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "pose a threat to all its peers",
+          "value": "A",
           "content": "pose a threat to all its peers"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "meet with strong opposition",
+          "value": "B",
           "content": "meet with strong opposition"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "increase Science's circulation",
+          "value": "C",
           "content": "increase Science's circulation"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "set an example for other journals",
+          "value": "D",
           "content": "set an example for other journals"
         }
       ],
       "correct_answer": "D",
       "explanation": "【精准定位】第四段②③句指出，Parmigiani认为SBoRE的创立富有远见，且可能会产生持久影响。这种影响将不光是辐射《科学》中发表的内容，也有望波及更多想效仿《科学》的出版单位”.即会为其他期刊树起榜样，[D]正确。\n\n［命题解密］题干+ ［D］是对Parmigiani观点的同义转述和改写，set an example for对应第四段③句中model their approach after,是变换角度的合理转述。\n［A］利用②句\"Parmigiani对《科学》此举的赞美（novel、unique）”臆造而来，但由③句可知\"Parmigiani认\n为其他期刊可能会效仿《科学》，也即对同行带来积极影响”;［B］利用②③句have a lasting impact.through a larger group干扰,但与③句文意相悖；［C］错将③句publications\"发行物，出版物、刊物”所指的“文章/论文”曲解为“发行量”，该句意指《科学》新举措会提升文章质量，而未提及对期刊发行量的影响。\n【技巧总结】事实细节题的正确项往往是对原文信息的同义改写、总结概括、或合理引申，本题关键在于识别出set an example for是对第四段③句中model their approach after的同义转述。干扰项的常见设置方式有偷",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 33,
       "answer": "D",
       "question_number": 33,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "bbcbfbc5-21ad-569e-9b3b-9c09c7bc9165",
@@ -1455,36 +1480,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "adds to researchers' workload",
+          "value": "A",
           "content": "adds to researchers' workload"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "diminishes the role of reviewers",
+          "value": "B",
           "content": "diminishes the role of reviewers"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "has room for further improvement",
+          "value": "C",
           "content": "has room for further improvement"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "is to fail in the foreseeable future",
+          "value": "D",
           "content": "is to fail in the foreseeable future"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］第六段③句表明David Vaux对《科学》新举措的看法：把一些论文交给统计学家（审查）的想法“有一定价值，但缺点在于，要先通过评审编委会来决定哪些论文需要细查”，言外之意即，编委会自身缺乏有效监管，这一想法还需要进一步完善，［C］正确。\n\n［命题解密］［C］是对人物引语中 has some merit, but a weakness is that 的合理引申和概括。room for further improvement 是对原文 weakness 的委婉表述。\n\n［错项排除］［A］利用②句中Researchers should improve their standards设置干扰，但联系①句可知“（研究者）提高水准”指的是“提高数据分析技能，减少统计错误”，而非“增加工作量”；［B］与②句engaging reviewers who are statistically literate矛盾，此处恰恰是“重视”审稿人（尤其精通统计的）的作用，而非“削弱”。［D］过度放大文中a weakness而忽略has some merit。\n\n［技巧总结］本题与上题解题思路类似，解题关键在准确定位（由题干定位至末句）并识别出正确项 has room for further improvement 是对句中 has some merit, but a weakness is that 的合理引申和概括。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 34,
       "answer": "C",
       "question_number": 34,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "358d719e-f66b-5190-a6b2-d8607824a6ec",
@@ -1496,36 +1522,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Science Joins Push to Screen Statistics in Papers",
+          "value": "A",
           "content": "Science Joins Push to Screen Statistics in Papers"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Professional Statisticians Deserve More Respect",
+          "value": "B",
           "content": "Professional Statisticians Deserve More Respect"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Data Analysis Finds Its Way onto Editors' Desks",
+          "value": "C",
           "content": "Data Analysis Finds Its Way onto Editors' Desks"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Statisticians Are Coming Back with Science",
+          "value": "D",
           "content": "Statisticians Are Coming Back with Science"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］文首段引入话题，概述《科学》新举措“增加额外统计审查”及其成因；第二三段阐释该举措具体内容及背景原因；第四至六段引三位专家之言对该举措予以评价。由此可知，“《科学》对其发表的论文增加统计审查”为全文论述主题，［A］为最佳题目。\n\n［命题解密］正确项是对文首段话题的完美契合，其中 screen“筛查，审查”对应 checks，joins push 对应 follow similar efforts from other journals；并且准确概括了文章的中心内容。\n\n［错项排除］［B］利用第六段①句 professional 以及文中反复提及的 statisticians 干扰，但选项侧重点为“专业统计学家未受到足够重视”，偏离文章论述中心；［C］强调的是“编辑担起新职责——数据分析”，但文章重心在于“统计审查”；［D］言外之意即“以往统计学家不受期刊重视，如今正找回其地位”，但文中重在探讨“对论文质量的把关”，“统计学家”是作为重要把关者而出现的，并非全文关注的焦点。\n\n［技巧总结］标题题干扰项的典型特点是：涉及文中关键词却重心偏离。本文首段首句（主题句）引入《科学》的一项新举措，后文均围绕此举措展开论述，故该举措是本文话题，［A］是对首段新举措 Science is adding an extra round of statistical checks to its peer-review process 的同义改写。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 35,
       "answer": "A",
       "question_number": 35,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ad82fe26-f395-5a6e-8ed5-db98b5af3923",
@@ -1537,36 +1564,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the consequences of the current sorting mechanism",
+          "value": "A",
           "content": "the consequences of the current sorting mechanism"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "companies' financial loss due to immoral practices",
+          "value": "B",
           "content": "companies' financial loss due to immoral practices"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "governmental ineffectiveness on moral issues",
+          "value": "C",
           "content": "governmental ineffectiveness on moral issues"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the wide misuse of integrity among institutions",
+          "value": "D",
           "content": "the wide misuse of integrity among institutions"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］第一段①句直接引述Elisabeth说辞：我们如此多公共机构中都缺失诚实正直精神，这很令人担忧；②句说明她认为的原因：“利润和市场应该是社会中唯一的分选机制”是一种共识，即当前分选机制以“利”为中心；第二段继续引述，阐释“以利为中心”的后果：会威胁资本主义与自由，会让机构迷途堕落，可见，Elisabeth担忧“一味重利的分选机制的影响”，［A］正确。\n\n［命题解密］题干+正确项［A］是对前两段的概括：题干中upset对应原文unsettling，表明Elisabeth的担忧态度；the consequences of the current \"sorting mechanism\" 对应第二段①②句 could become one of the most dangerous goals... was wounding..., would lose its way...，是担忧的具体内容。\n\n［错项排除］［B］将第二段②句 wounding companies... lose its way... illegal telephone hacking 结合第一段关键词profit形成干扰，但原文逻辑为“道德缺失→行为不当”，而非“行为不当→经济损失”。［C］将第二段①句“政府机构道德缺失（the absence of...）”改为“政府在道德问题上无能”，把“政府”由“问题主体”篡改为“问题治理者”。［D］将原文正直诚实的“缺失（dearth）”偷换为“滥用、使用不当（misuse）”。\n\n［技巧总结］选项为较长的名词结构时，考虑先把信息“化整为零”，排除与文意完全不搭的内容并大致判断答案；然后再结合次要信息分析选项设置思路，确保推断无误。本题选项重心分别为：［A］当前分选机制的后果/影响、［B］企业的经济损失、［C］政府的低效、不称职、［D］正直的误用/滥用。“企业”、“政府”在第二段首句同时提及，两者同属our institutions，共性是“内部都缺失道德（within）”，完全不涉及“财政、经济”以及“政府执行力”问题；“正直”贯穿两段始终，但“使用不当”和文中“缺失”大相径庭。而三项次要信息“因不道德行为、在道德问题上、在机构内部”均与文中要义有所挂钩，造成干扰。［A］中“分选机制”看似“太窄、不着调”，但核心词“影响、后果”辅以限定语“当前的”，使其内涵厚重，实际指代宏观的“社会/经济活动的方式、机制”。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 36,
       "answer": "A",
       "question_number": 36,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "edf7e730-3e93-52b8-ba18-d878e9084a90",
@@ -1578,36 +1606,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Glenn Mulcaire may deny phone hacking as a crime",
+          "value": "A",
           "content": "Glenn Mulcaire may deny phone hacking as a crime"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "more journalists may be found guilty of phone hacking",
+          "value": "B",
           "content": "more journalists may be found guilty of phone hacking"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Andy Coulson should be held innocent of the charge",
+          "value": "C",
           "content": "Andy Coulson should be held innocent of the charge"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "phone hacking will be accepted on certain occasions",
+          "value": "D",
           "content": "phone hacking will be accepted on certain occasions"
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］第三段首句表明两位主编的判决情况，②至⑤句接着指出：参与窃听的记者多达5500人；其余的还在候审，案件事实仍在展开。可见，仍有许多犯案记者将受到法律制裁，［B］符合文意。\n\n［命题解密］［B］是对第三段④⑤句Others await trial（其他人尚待审判）、This long story still unfolds（这一长串事件仍在展开）以及首句the wider issue of dearth of integrity still stands的明确解读。\n\n［错项排除］［A］与③句信息“案件核心人物Glenn Mulcaire承认电话窃听已达到工业规模（as was acknowledged by...）”矛盾。［C］与①句信息“Andy Coulson被判合谋电话窃听罪名成立（finding guilty...）”完全相悖。［D］利用现实情形“某些情况下（如破案时），可允许进行电话窃听”干扰，但脱离文意。\n\n［技巧总结］段落推断题的解答应以“段落/群、或文章主旨”为总指导。第三段继前两段“揭示负面现象”后引入具体案件，可知事例为现象服务，意在说明“现象严峻，亟待改变”，纵观选项，［C］和［D］属于“为窃听开脱”的内容，有违总体导向，［B］表明涉案群体庞大，能突显现象，［A］虽聚焦案件核心人物，但全文仅此一处提及，且“认不认罪”属于个人主观行为，与全文探讨的现象/主旨没有实质性关联。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 37,
       "answer": "B",
       "question_number": 37,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "dd8320e4-a510-50a1-8c54-5e29353496f2",
@@ -1619,36 +1648,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "was hardly convincing",
+          "value": "A",
           "content": "was hardly convincing"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "centered on trivial issues",
+          "value": "B",
           "content": "centered on trivial issues"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "revealed a cunning personality",
+          "value": "C",
           "content": "revealed a cunning personality"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "was part of a conspiracy",
+          "value": "D",
           "content": "was part of a conspiracy"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］第四段首句指出，不光窃听事实，审判中的辩词也体现道德缺失问题。②③句继而以Rebekah的辩词为例说明（one of... revelations）：（身为主编却）对编辑室中发生的事毫不了解，也不闻不问，甚至从不询问新闻内容来源。可见作者认为她无视道德，试图以不知情来推卸责任，［A］正确。\n\n［命题解密］［A］概括了排比强调结构 how little she knew... how little she thought... she never inquired以及astonishing一词所反映的作者的质疑态度。\n\n［错项排除］［B］把反复出现的how little...主观解读为“只关注鸡毛蒜皮，忽略/规避重点问题”，而末句successful表明其辩词成功为其赢得无罪判决，自然不会“无关紧要”。［C］根据②③句暗示的“其辩词有意推卸责任、极力强调自己不知情从而无罪”干扰，但该内容无法与“狡猾性格”绝对挂钩（无视律师角色、人性弱点等），且不是作者在段中想表达的重点。［D］从上段首句conspiring to...（Andy合谋进行电话窃听）衍生出“Rebekah在酝酿阴谋”，在文中并无信息支撑。\n\n［技巧总结］The author believes/holds/implies...本质上属于“态度题”，对应的原文一定有非常明显的体现作者立场的情感词或特殊表达。文中astonishing（惊讶得难以置信）结合“道德缺失”的论述背景，先行暗示作者对其辩词的负面态度，且很坚决，选项中［B］只体现“主次不分”，不涉及“大是大非”；其余三项都契合“负面态度”，但［D］无从得知，［C］关注点在其“（有别于他人的）个人性格（personality）”，而文中讨论的是“人们当前普遍的行为倾向”。只有［A］与how little... how little... never...以及in her newsroom体现的“不可思议、岂有此理”之意吻合。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 38,
       "answer": "A",
       "question_number": 38,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c6144502-fc24-5234-9266-6ed2b59cd330",
@@ -1660,36 +1690,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "a marginalized lifestyle",
+          "value": "A",
           "content": "a marginalized lifestyle"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "unfair wealth distribution",
+          "value": "B",
           "content": "unfair wealth distribution"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "generally distorted values",
+          "value": "C",
           "content": "generally distorted values"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "a rigid moral code",
+          "value": "D",
           "content": "a rigid moral code"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］第五段①句指出如今高管们拿着高薪却不尽职责已成常态。②③句指出原因：如今社会奉行“利益为大”的信条。④⑤句列举的词汇分别对应“利益”和“道德”，并表明人们重前者（have mattered）,轻后者（degraded to the margin） o可见作者认为当前人们重利轻德，价值观已扭曲，［C］正确。\n［命题解密］［C］既提炼了④⑤句所述信条表现中所蕴含的作者批驳和愤懑之情，又反映了①句所述这一信条所导致的畸形现象。\n［A］将⑤句被边缘化的对象由\"道德相关内容（justice, fairness, tolerance.偷换为\"生活方式（a\nlifestyle）w.脱离语境。［B］将①句well-paid executives和⑤句fairness糅杂形成干扰，但文意实为\"高管待遇优厚却严重失职”以及“正向价值观被降至边缘”，并不涉及“财富分配公平与否”这一问题。［D］受degrade\"使堕落、降级）字面含义干扰，以为作者认为当前人们的道德信仰“死板、已落伍（rigid指“［规章、制度等］僵死不变的）”，而文意实为“道德已遭摒弃，道德信仰已不再”。\n［技巧总结］本题考查“作者对当前集体信奉的原则的看法”，题干直接对应的第五段③句与首段②句契合，均落脚于“profit”,再结合罗列词语的共性可判断：作者批判的矛头指向“唯利是从”这一共识，四个选项分别指向“生活条件/行为/习惯、财富分配、价值观、道德准则”，只有［C］",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 39,
       "answer": "C",
       "question_number": 39,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "356a9747-c079-59fa-a6a9-631471745027",
@@ -1701,36 +1732,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The quality of writings is of primary importance.",
+          "value": "A",
           "content": "The quality of writings is of primary importance."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Moral awareness matters in editing a newspaper.",
+          "value": "B",
           "content": "Moral awareness matters in editing a newspaper."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Common humanity is central to news reporting.",
+          "value": "C",
           "content": "Common humanity is central to news reporting."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Journalists need stricter industrial regulations.",
+          "value": "D",
           "content": "Journalists need stricter industrial regulations."
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］第六段①②句对《世界新闻报》的电话窃听行为予以强烈谴责：编辑新闻的目的不是为了增进读者认知，客观公正地呈现事实，展现共同的人性，而是为了追求发行量和影响力，不惜以人们的生活为代价。可见，作者通过正向批驳反向强调“正义、人性等道德”对于报纸编辑的重要性，［B］正确。\n［命题解密］［B］是从末段①②句对《世界新闻报》错误做法的批驳中反向推知的正确方式，是对to be fair in what was written、to betray common humanity>not to ruin lives・・.的准确概括。\n［A］利用①句to promote reader understanding干扰，但该内容意在表明新闻编辑的基本职责\"集散\n信息，传播新闻，以提升读者认知”，并非探讨“新闻写作的水平、质量”。［C］将①句暗含信息“展示共同\n\n人性是新闻编辑的使命之一”夸大为“共同人性是新闻报道的核心”。［D］过度推测文意：全文主要从“道德目的”层面阐释现象/问题，虽然通过谴责现象表达了期许，但并未“建议制定硬性的行业规定”。\n［技巧总结］针对末段的题目（尤其当该题为文章最后一道题时）均与主旨直接相关，命题人有意“梳",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 40,
       "answer": "B",
       "question_number": 40,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "92fd367c-ab3d-5eea-8939-62eaba2f75c5",
@@ -1742,54 +1774,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Are we studying that text and trying to respond in a way that fulfils the requirement of a given course? Reading it simply for pleasure? Skimming it for information? Ways of reading on a train or in bed are likely to differ considerably from reading in a seminar room.",
+          "value": "A",
           "content": "Are we studying that text and trying to respond in a way that fulfils the requirement of a given course? Reading it simply for pleasure? Skimming it for information? Ways of reading on a train or in bed are likely to differ considerably from reading in a seminar room."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Factors such as the place and period in which we are reading, our gender, ethnicity, age and education will also affect the interpretation we arrive at.",
+          "value": "B",
           "content": "Factors such as the place and period in which we are reading, our gender, ethnicity, age and education will also affect the interpretation we arrive at."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "If you are unfamiliar with words or idioms, you guess at their meaning, using clues from them or the context, or look them up in a dictionary. As you read on, you may make inferences about the characters and about their relationship to each other. You also make more general inferences about the world that the text constructs.",
+          "value": "C",
           "content": "If you are unfamiliar with words or idioms, you guess at their meaning, using clues from them or the context, or look them up in a dictionary. As you read on, you may make inferences about the characters and about their relationship to each other. You also make more general inferences about the world that the text constructs."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "In effect, you try to reconstruct the likely meanings or intentions of that author, through your interaction with the text, but you cannot be certain of them.",
+          "value": "D",
           "content": "In effect, you try to reconstruct the likely meanings or intentions of that author, through your interaction with the text, but you cannot be certain of them."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "You make further inferences, for instance, about how the text might be meant to affect the reader, what it might be making the reader feel: surprise, suspense, amusement, disgust, indignation. You also infer information you feel the writer has intentionally left out.",
+          "value": "E",
           "content": "You make further inferences, for instance, about how the text might be meant to affect the reader, what it might be making the reader feel: surprise, suspense, amusement, disgust, indignation. You also infer information you feel the writer has intentionally left out."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "In plays, novels and narrative poems, characters speak and act within a fictional world, but in poetry and prose the world is also spoken by a voice: a narrator or persona.",
+          "value": "F",
           "content": "In plays, novels and narrative poems, characters speak and act within a fictional world, but in poetry and prose the world is also spoken by a voice: a narrator or persona."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Rather, we ascribe meanings to texts on the basis of interaction between what we already know, what we believe, and what we read.",
+          "value": "G",
           "content": "Rather, we ascribe meanings to texts on the basis of interaction between what we already know, what we believe, and what we read."
         }
       ],
       "correct_answer": "C",
       "explanation": "41.本题考核的知识点是：语义一致性+上下文逻辑衔接\n\n【空格推测】首段首句先提出问题“如何进行阅读”,第二句进而指出阅读初级环节“从词汇入手理解\n\n文本给定的信息”，空格后一句则指出阅读高级环节“推理文本语境”。推测空格很可能介绍前后两个阅\n\n读环节的中间环节或是两者的过渡。\n\n【答案敲定】由选项分析可知，[C]为本题备选项。\n\n[C]第一句先以If从句假设情形“如果不知道词义该如何理解文本”，与上句“在知道词义的情况下\n\n如何理解文本”顺承衔接，互为补充，guess at their meaning （ their回指words or idioms）与上句\n\nidentifying meanings for individual words同义复现；选项第二句引入新概念\"语篇实体\"，指导读者如何从\n\n语篇实体前后关联的角度来整体理解文本含义，可看作阅读过程的第二个环节。如此一来，选项与空格\n\n上下文话题上实现从\"词(words)—语篇实体(discourse entities)一语境(context);,的过渡，思维上也从\n\n“确定词义以理解文本客观内容一记住语篇实体的联系以整体把握文本要义〜推理语境以深入理解文\n\n本”依次推进，是为阅读理解的完整过程。故【C】与上下文衔接顺滑、逻辑通顺，为本题答案。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 41,
       "answer": "C",
       "question_number": 41,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "0ecc8a47-66b8-5167-8710-9e309abe2a65",
@@ -1801,54 +1834,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Are we studying that text and trying to respond in a way that fulfils the requirement of a given course? Reading it simply for pleasure? Skimming it for information? Ways of reading on a train or in bed are likely to differ considerably from reading in a seminar room.",
+          "value": "A",
           "content": "Are we studying that text and trying to respond in a way that fulfils the requirement of a given course? Reading it simply for pleasure? Skimming it for information? Ways of reading on a train or in bed are likely to differ considerably from reading in a seminar room."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Factors such as the place and period in which we are reading, our gender, ethnicity, age and education will also affect the interpretation we arrive at.",
+          "value": "B",
           "content": "Factors such as the place and period in which we are reading, our gender, ethnicity, age and education will also affect the interpretation we arrive at."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "If you are unfamiliar with words or idioms, you guess at their meaning, using clues from them or the context, or look them up in a dictionary. As you read on, you may make inferences about the characters and about their relationship to each other. You also make more general inferences about the world that the text constructs.",
+          "value": "C",
           "content": "If you are unfamiliar with words or idioms, you guess at their meaning, using clues from them or the context, or look them up in a dictionary. As you read on, you may make inferences about the characters and about their relationship to each other. You also make more general inferences about the world that the text constructs."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "In effect, you try to reconstruct the likely meanings or intentions of that author, through your interaction with the text, but you cannot be certain of them.",
+          "value": "D",
           "content": "In effect, you try to reconstruct the likely meanings or intentions of that author, through your interaction with the text, but you cannot be certain of them."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "You make further inferences, for instance, about how the text might be meant to affect the reader, what it might be making the reader feel: surprise, suspense, amusement, disgust, indignation. You also infer information you feel the writer has intentionally left out.",
+          "value": "E",
           "content": "You make further inferences, for instance, about how the text might be meant to affect the reader, what it might be making the reader feel: surprise, suspense, amusement, disgust, indignation. You also infer information you feel the writer has intentionally left out."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "In plays, novels and narrative poems, characters speak and act within a fictional world, but in poetry and prose the world is also spoken by a voice: a narrator or persona.",
+          "value": "F",
           "content": "In plays, novels and narrative poems, characters speak and act within a fictional world, but in poetry and prose the world is also spoken by a voice: a narrator or persona."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Rather, we ascribe meanings to texts on the basis of interaction between what we already know, what we believe, and what we read.",
+          "value": "G",
           "content": "Rather, we ascribe meanings to texts on the basis of interaction between what we already know, what we believe, and what we read."
         }
       ],
       "correct_answer": "E",
       "explanation": "42. 本题考核的知识点是：同义复现+上下文逻辑衔接\n\n【空格推测】第二段第二句提出段落主旨“阅读理解还包括主动推理和解决问题”，之后以一个分句\n\n具体论述“如何主动推理”，空格为另一个分句，也应对段落主旨作进一步阐释，应重点关注与inference\n\n和problem-solving有关的备选项。\n\n【答案敲定】由选项分析可知，【D】【E】为本题备选项。\n\n【D】 中主旨词“重现可能的含义或效果”、“作者意欲表达的信息”虽与读者推理相关，且In effect体\n\n现的上下句间进一步明确的关系也说得通(推理文本中的证据线索隐含的信息，以揣摩作者意图一实际\n\n上(更确切地说)，重现给定句子、图像或引用所隐含的意义或效果，这些可能是作者想要表达的)，但选\n\n项与上句所述推理过程均拘泥于文本框架，很大程度上受制于作者，读者自主思考引申的空间不大，也\n\n即读者对文本的理解基本相同，与空格下文第三段“如此看来，读者的阅读轨迹不尽相同”前后矛盾，故\n\n排除。\n\n【E】 指岀“读者应继续深入推理、超越文本本身”，是对段落主旨的进一步阐释，空格前句You\n\ninfer…和选项的You make further inference...体现两者递进，完整说明\"阅读过程中应如何进行推\n\n理”；同时空格前句的初步推理强调“根据作者留下的证据和线索来推理文本中言而未明的信息”，显然\n\n受制于文本构思，受到作者影响较大，而选项侧重说明“读者基于个人实际情况而进行推理”，受作者影\n\n响相对较小，选项中the author... be far less responsible所体现的前后比较关系成立。另外，【E】所述\n\n“读者对文本具有个人独特反应”也与空格下段“如此看来，读者阅读轨迹不尽相同”暗存因果，衔接合\n\n理，故【E】正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 42,
       "answer": "E",
       "question_number": 42,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "77536439-e408-5e2f-8e68-15d1142b6680",
@@ -1860,54 +1894,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Are we studying that text and trying to respond in a way that fulfils the requirement of a given course? Reading it simply for pleasure? Skimming it for information? Ways of reading on a train or in bed are likely to differ considerably from reading in a seminar room.",
+          "value": "A",
           "content": "Are we studying that text and trying to respond in a way that fulfils the requirement of a given course? Reading it simply for pleasure? Skimming it for information? Ways of reading on a train or in bed are likely to differ considerably from reading in a seminar room."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Factors such as the place and period in which we are reading, our gender, ethnicity, age and education will also affect the interpretation we arrive at.",
+          "value": "B",
           "content": "Factors such as the place and period in which we are reading, our gender, ethnicity, age and education will also affect the interpretation we arrive at."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "If you are unfamiliar with words or idioms, you guess at their meaning, using clues from them or the context, or look them up in a dictionary. As you read on, you may make inferences about the characters and about their relationship to each other. You also make more general inferences about the world that the text constructs.",
+          "value": "C",
           "content": "If you are unfamiliar with words or idioms, you guess at their meaning, using clues from them or the context, or look them up in a dictionary. As you read on, you may make inferences about the characters and about their relationship to each other. You also make more general inferences about the world that the text constructs."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "In effect, you try to reconstruct the likely meanings or intentions of that author, through your interaction with the text, but you cannot be certain of them.",
+          "value": "D",
           "content": "In effect, you try to reconstruct the likely meanings or intentions of that author, through your interaction with the text, but you cannot be certain of them."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "You make further inferences, for instance, about how the text might be meant to affect the reader, what it might be making the reader feel: surprise, suspense, amusement, disgust, indignation. You also infer information you feel the writer has intentionally left out.",
+          "value": "E",
           "content": "You make further inferences, for instance, about how the text might be meant to affect the reader, what it might be making the reader feel: surprise, suspense, amusement, disgust, indignation. You also infer information you feel the writer has intentionally left out."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "In plays, novels and narrative poems, characters speak and act within a fictional world, but in poetry and prose the world is also spoken by a voice: a narrator or persona.",
+          "value": "F",
           "content": "In plays, novels and narrative poems, characters speak and act within a fictional world, but in poetry and prose the world is also spoken by a voice: a narrator or persona."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Rather, we ascribe meanings to texts on the basis of interaction between what we already know, what we believe, and what we read.",
+          "value": "G",
           "content": "Rather, we ascribe meanings to texts on the basis of interaction between what we already know, what we believe, and what we read."
         }
       ],
       "correct_answer": "G",
       "explanation": "43. 本题考核的知识点是：上下文逻辑衔接+词汇复现\n\n【空格推测】空格前句以否定排比句式(What is in qustion is not. . . or. . . or...)否定人们对阅读理解\n\n的一系列误解，推测空格很可能转折给出作者认为的阅读理解的真正内涵。\n\n【答案敲定】由选项分析可知为本题备选项。\n\n【B】中Factors such as...列举读者个人背景信息，与第四段首句Such background material可能互为指\n\n代，但选项与空格前句What is in question is not...存在逻辑断层，同时选项中\"个人背景信息促使读者倾\n\n向某种解读”与空格前句“阅读理解不是读取、核验文本中显而易见的客观信息”关联不大，故排除。\n\n【G】以Rather转折指出阅读理解的正确内涵“基于'文本所呈现的客观信息'和'语境所体现的读者\n\n主观信息'的相互作用来理解文本含义”，与上句人们对阅读理解的误解“仅从文本客观信息角度来理解\n\n文本”形成合理转折逻辑，两句一反一正，共同阐释第三段首句主旨“每位读者的阅读轨迹不尽相同”；另\n\n外【G】中提及读者的个人因素(various kinds of background, social knowledge, belief and attitude)也与第\n\n四段首句的Such background material形成照应，故敲定【G】为答案。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 43,
       "answer": "G",
       "question_number": 43,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e3a3ac32-94f8-529c-8017-16988cb02e86",
@@ -1919,54 +1954,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Are we studying that text and trying to respond in a way that fulfils the requirement of a given course? Reading it simply for pleasure? Skimming it for information? Ways of reading on a train or in bed are likely to differ considerably from reading in a seminar room.",
+          "value": "A",
           "content": "Are we studying that text and trying to respond in a way that fulfils the requirement of a given course? Reading it simply for pleasure? Skimming it for information? Ways of reading on a train or in bed are likely to differ considerably from reading in a seminar room."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Factors such as the place and period in which we are reading, our gender, ethnicity, age and education will also affect the interpretation we arrive at.",
+          "value": "B",
           "content": "Factors such as the place and period in which we are reading, our gender, ethnicity, age and education will also affect the interpretation we arrive at."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "If you are unfamiliar with words or idioms, you guess at their meaning, using clues from them or the context, or look them up in a dictionary. As you read on, you may make inferences about the characters and about their relationship to each other. You also make more general inferences about the world that the text constructs.",
+          "value": "C",
           "content": "If you are unfamiliar with words or idioms, you guess at their meaning, using clues from them or the context, or look them up in a dictionary. As you read on, you may make inferences about the characters and about their relationship to each other. You also make more general inferences about the world that the text constructs."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "In effect, you try to reconstruct the likely meanings or intentions of that author, through your interaction with the text, but you cannot be certain of them.",
+          "value": "D",
           "content": "In effect, you try to reconstruct the likely meanings or intentions of that author, through your interaction with the text, but you cannot be certain of them."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "You make further inferences, for instance, about how the text might be meant to affect the reader, what it might be making the reader feel: surprise, suspense, amusement, disgust, indignation. You also infer information you feel the writer has intentionally left out.",
+          "value": "E",
           "content": "You make further inferences, for instance, about how the text might be meant to affect the reader, what it might be making the reader feel: surprise, suspense, amusement, disgust, indignation. You also infer information you feel the writer has intentionally left out."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "In plays, novels and narrative poems, characters speak and act within a fictional world, but in poetry and prose the world is also spoken by a voice: a narrator or persona.",
+          "value": "F",
           "content": "In plays, novels and narrative poems, characters speak and act within a fictional world, but in poetry and prose the world is also spoken by a voice: a narrator or persona."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Rather, we ascribe meanings to texts on the basis of interaction between what we already know, what we believe, and what we read.",
+          "value": "G",
           "content": "Rather, we ascribe meanings to texts on the basis of interaction between what we already know, what we believe, and what we read."
         }
       ],
       "correct_answer": "B",
       "explanation": "44. 本题考核的知识点是：代词指代+上下文逻辑衔接\n\n【空格推测】第四段空格后两句转折(however)指出“读者千差万别的背景信息对文本理解具有积极\n\n作用”，故推测空格内容很可能暗示“读者背景信息对文本解读存在负面影响”。\n\n【答案敲定】由选项分析可知，【B】为本题备选项。\n\n【B】指出“读者的性别、种族、社会阶层等这些个人特质会影响其对文本的解读、使其带上明显个人\n\n主观色彩\"，暗示读者个人特质可能不利于文本解读，能与空格下两句形成转折关系；同时Factors such\n\nas...也呼应首句Such background material、who we are,实现与上文的衔接，故敲定【B】为答案。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 44,
       "answer": "B",
       "question_number": 44,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a3d12945-219b-54ca-b8a9-a86647b5be0f",
@@ -1978,55 +2014,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Are we studying that text and trying to respond in a way that fulfils the requirement of a given course? Reading it simply for pleasure? Skimming it for information? Ways of reading on a train or in bed are likely to differ considerably from reading in a seminar room.",
+          "value": "A",
           "content": "Are we studying that text and trying to respond in a way that fulfils the requirement of a given course? Reading it simply for pleasure? Skimming it for information? Ways of reading on a train or in bed are likely to differ considerably from reading in a seminar room."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Factors such as the place and period in which we are reading, our gender, ethnicity, age and education will also affect the interpretation we arrive at.",
+          "value": "B",
           "content": "Factors such as the place and period in which we are reading, our gender, ethnicity, age and education will also affect the interpretation we arrive at."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "If you are unfamiliar with words or idioms, you guess at their meaning, using clues from them or the context, or look them up in a dictionary. As you read on, you may make inferences about the characters and about their relationship to each other. You also make more general inferences about the world that the text constructs.",
+          "value": "C",
           "content": "If you are unfamiliar with words or idioms, you guess at their meaning, using clues from them or the context, or look them up in a dictionary. As you read on, you may make inferences about the characters and about their relationship to each other. You also make more general inferences about the world that the text constructs."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "In effect, you try to reconstruct the likely meanings or intentions of that author, through your interaction with the text, but you cannot be certain of them.",
+          "value": "D",
           "content": "In effect, you try to reconstruct the likely meanings or intentions of that author, through your interaction with the text, but you cannot be certain of them."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "You make further inferences, for instance, about how the text might be meant to affect the reader, what it might be making the reader feel: surprise, suspense, amusement, disgust, indignation. You also infer information you feel the writer has intentionally left out.",
+          "value": "E",
           "content": "You make further inferences, for instance, about how the text might be meant to affect the reader, what it might be making the reader feel: surprise, suspense, amusement, disgust, indignation. You also infer information you feel the writer has intentionally left out."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "In plays, novels and narrative poems, characters speak and act within a fictional world, but in poetry and prose the world is also spoken by a voice: a narrator or persona.",
+          "value": "F",
           "content": "In plays, novels and narrative poems, characters speak and act within a fictional world, but in poetry and prose the world is also spoken by a voice: a narrator or persona."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Rather, we ascribe meanings to texts on the basis of interaction between what we already know, what we believe, and what we read.",
+          "value": "G",
           "content": "Rather, we ascribe meanings to texts on the basis of interaction between what we already know, what we believe, and what we read."
         }
       ],
       "correct_answer": "A",
       "explanation": "45.本题考核的知识点是：代词指代+上下文衔接\n\n【空格推测】空格上文提出观点“读者对文本的兴趣影响阅读方式”，结合空格后一句省略回指词\n\nSuch dimensions of reading可推测空格处提及不同层面的阅读，且它们与读者对文本的兴趣有关。\n\n【答案敲定】由选项分析可知，[A][F]为本题备选项。\n\n[A]通过并列设问及直接举例的方式指出“读者的阅读目的不同（即，读者对文本兴趣不同），阅读方\n\n式和阅读深度也不同”，既例证说明了首句内容，也契合下文Such dimensions of reading的具体所指，与\n\n上下文衔接顺畅，故敲定为答案。\n\n[F]列举了几种文学体裁（戏剧、小说、叙事诗）可能会误导读者认为是下文中Such dimensions of\n\nreading所指代的内容，但选项内容“文学作品中的人物话语与作者个人想法并非等同”与段落首句“读\n\n者对文本的特殊兴趣影响阅读方式”并不相关，故排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 45,
       "answer": "A",
       "question_number": 45,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:25.313Z"
+  ]
 }

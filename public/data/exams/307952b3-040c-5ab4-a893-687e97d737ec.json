@@ -6,22 +6,8 @@
     "year": 2014,
     "exam_type": "real",
     "duration_minutes": 75,
-    "total_score": 60.0,
-    "pass_score": 36,
-    "is_published": true,
-    "created_at": "2026-10-09T15:07:11.336494+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "total_score": 60,
+    "pass_score": 36
   },
   "passages": [
     {
@@ -32,8 +18,9 @@
       "title": "Section I: Use of English",
       "content": "Thinner isn't always better. A number of studies have [1] that normal-weight people are in fact at higher risk of some diseases compared to those who are overweight. And there are health conditions for which being overweight is actually [2]. For example, heavier women are less likely to develop calcium deficiency than thin women. [3], among the elderly, being somewhat overweight is often an [4] of good health.\n\nOf even greater [5] is the fact that obesity turns out to be very difficult to define. It is often defined [6] body mass index, or BMI. BMI [7] body mass divided by the square of height. An adult with a BMI of 18 to 25 is often considered to be normal weight. Between 25 and 30 is overweight. And over 30 is considered obese. Obesity, [8], can be divided into moderately obese, severely obese, and very severely obese.\n\nWhile such numerical standards seem [9], they are not. Obesity is probably less a matter of weight than body fat. Some people with a high BMI are in fact extremely fit, [10] others with a low BMI may be in poor [11]. For example, many collegiate and professional football players [12] as obese, though their percentage body fat is low. Conversely, someone with a small frame may have high body fat but a [13] BMI.\n\nToday we have a(n) [14] to label obesity as a disgrace. The overweight are sometimes [15] in the media with their faces covered. Stereotypes [16] with obesity include laziness, lack of will power, and lower prospects for success. Teachers, employers, and health professionals have been shown to harbor biases against the obese. [17] very young children tend to look down on the overweight, and teasing about body build has long been a problem in schools.\n\nNegative attitudes toward obesity, [18] in health concerns, have stimulated a number of anti-obesity [19]. My own hospital system has banned sugary drinks from its facilities. Many employers have instituted weight loss and fitness initiatives. Michelle Obama has launched a high-visibility campaign [20] childhood obesity, even claiming that it represents our greatest national security threat.",
       "sort_order": 1,
-      "passage_number": 1,
-      "type": "cloze"
+      "passage_type": "cloze",
+      "type": "cloze",
+      "passage_number": 1
     },
     {
       "id": "bac5c282-6804-594e-8517-df1d1c638985",
@@ -43,8 +30,9 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "What would you do with $590m? This is now a question for Gloria MacKenzie, an 84-year-old widow who recently emerged from her small, tin-roofed house in Florida to collect the biggest undivided lottery jackpot in history. If she hopes her new-found fortune will yield lasting feelings of fulfilment, she could do worse than read Happy Money by Elizabeth Dunn and Michael Norton.\n\nThese two academics use an array of behavioral research to show that the most rewarding ways to spend money can be counterintuitive. Fantasies of great wealth often involve visions of fancy cars and extravagant homes. Yet satisfaction with these material purchases wears off fairly quickly. What was once exciting and new becomes old-hat; regret creeps in. It is far better to spend money on experiences, say Ms Dunn and Mr Norton, like interesting trips, unique meals or even going to the cinema. These purchases often become more valuable with time — as stories or memories — particularly if they involve feeling more connected to others.\n\nThis slim volume is packed with tips to help wage slaves as well as lottery winners get the most \"happiness bang for your buck.\" It seems most people would be better off if they could shorten their commutes to work, spend more time with friends and family and less of it watching television (something the average American spends a whopping two months a year doing, and is hardly jollier for it). Buying gifts or giving to charity is often more pleasurable than purchasing things for oneself, and luxuries are most enjoyable when they are consumed sparingly. This is apparently the reason McDonald's restricts the availability of its popular McRib — a marketing trick that has turned the pork sandwich into an object of obsession.\n\nReaders of Happy Money are clearly a privileged lot, anxious about fulfilment, not hunger. Money may not quite buy happiness, but people in wealthier countries are generally happier than those in poor ones. Yet the link between feeling good and spending money on others can be seen among rich and poor people around the world, and scarcity enhances the pleasure of most things for most people. Not everyone will agree with the authors' policy ideas, which range from mandating more holiday time to reducing tax incentives for American homebuyers. But most people will come away from this book believing it was money well spent.",
       "sort_order": 2,
-      "passage_number": 1,
-      "type": "reading"
+      "passage_type": "reading",
+      "type": "reading",
+      "passage_number": 1
     },
     {
       "id": "6c7278b2-ff77-53fd-9992-f68186d31c21",
@@ -54,8 +42,9 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "An article in Scientific American has pointed out that empirical research says that, actually, you think you're more beautiful than you are. We have a deep-seated need to feel good about ourselves and we naturally employ a number of self-enhancing strategies to achieve this. Social psychologists have amassed oceans of research into what they call the \"above average effect\", or \"illusory superiority\", and shown that, for example, 70% of us rate ourselves as above average in leadership, 93% in driving and 85% at getting on well with others — all obviously statistical impossibilities.\n\nWe rose-tint our memories and put ourselves into self-affirming situations. We become defensive when criticised, and apply negative stereotypes to others to boost our own esteem. We stalk around thinking we're hot stuff.\n\nPsychologist and behavioural scientist Nicholas Epley oversaw a key study into self-enhancement and attractiveness. Rather than have people simply rate their beauty compared with others, he asked them to identify an original photograph of themselves from a lineup including versions that had been altered to appear more and less attractive. Visual recognition, reads the study, is \"an automatic psychological process, occurring rapidly and intuitively with little or no apparent conscious deliberation\". If the subjects quickly chose a falsely flattering image — which most did — they genuinely believed it was really how they looked.\n\nEpley found no significant gender difference in responses. Nor was there any evidence that those who self-enhanced the most (that is, the participants who thought the most positively doctored pictures were real) were doing so to make up for profound insecurities. In fact, those who thought that the images higher up the attractiveness scale were real directly corresponded with those who showed other markers for having higher self-esteem. \"I don't think the findings that we have are any evidence of personal delusion,\" says Epley. \"It's a reflection simply of people generally thinking well of themselves.\" If you are depressed, you won't be self-enhancing.\n\nKnowing the results of Epley's study, it makes sense that many people hate photographs of themselves viscerally — on one level, they don't even recognise the person in the picture as themselves. Facebook, therefore, is a self-enhancer's paradise, where people can share only the most flattering photos, the cream of their wit, style, beauty, intellect and lifestyles. It's not that people's profiles are dishonest, says Catalina Toma of Wisconsin-Madison University, \"but they portray an idealised version of themselves.\"",
       "sort_order": 3,
-      "passage_number": 2,
-      "type": "reading"
+      "passage_type": "reading",
+      "type": "reading",
+      "passage_number": 2
     },
     {
       "id": "d3b97d7d-9ce2-533d-a976-5ad5cb5eed15",
@@ -65,8 +54,9 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "The concept of man versus machine is at least as old as the industrial revolution, but this phenomenon tends to be most acutely felt during economic downturns and fragile recoveries. And yet, it would be a mistake to think we are right now simply experiencing the painful side of a boom and bust cycle. Certain jobs have gone away for good, outmoded by machines. Since technology has such an insatiable appetite for eating up human jobs, this phenomenon will continue to restructure our economy in ways we cannot immediately foresee.\n\nWhen there is rapid improvement in the price and performance of technology, jobs that were once thought to be immune from automation suddenly become threatened. This argument has attracted a lot of attention, via the success of the book Race Against the Machine, by Erik Brynjolfsson and Andrew McAfee, who both hail from MIT's Center for Digital Business.\n\nThis is a powerful argument, and a scary one. And yet, John Hagel, author of The Power of Pull and other books, says Brynjolfsson and McAfee miss the reason why these jobs are so vulnerable to technology in the first place.\n\nHagel says we have designed jobs in the U.S. that tend to be \"tightly scripted\" and \"highly standardized\" ones that leave no room for \"individual initiative or creativity.\" In short, these are the types of jobs that machines can perform much better at than human beings. That is how we have put a giant target sign on the backs of American workers, Hagel says.\n\nIt's time to reinvent the formula for how work is conducted, since we are still relying on a very 20th century notion of work, Hagel says. In our rapidly changing economy, we more than ever need people in the workplace who can take initiative and exercise their imagination \"to respond to unexpected events\". That is not something machines are good at. They are designed to perform very predictable activities.\n\nAs Hagel notes, Brynjolfsson and McAfee indeed touched on this point in their book. We need to reframe race against the machine as race with the machine. In other words, we need to look at the ways in which machines can augment human labor rather than replace it. So then the problem is not really about technology, but rather, \"how do we innovate our institutions and our work practices?\"",
       "sort_order": 4,
-      "passage_number": 3,
-      "type": "reading"
+      "passage_type": "reading",
+      "type": "reading",
+      "passage_number": 3
     },
     {
       "id": "6cf9c9d9-48d8-522b-b667-903fdc90f50a",
@@ -76,8 +66,9 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "When the government talks about infrastructure contributing to the economy the focus is usually on roads, railways, broadband and energy. Housing is seldom mentioned.\n\nWhy is that? To some extent the housing sector must shoulder the blame. We have not been good at communicating the real value that housing can contribute to economic growth. Then there is the scale of the typical housing project. It is hard to shove for attention among multibillion-pound infrastructure projects, so it is inevitable that the attention is focused elsewhere. But perhaps the most significant reason is that the issue has always been so politically charged.\n\nNevertheless, the affordable housing situation is desperate. Waiting lists increase all the time and we are simply not building enough new homes.\n\nThe comprehensive spending review offers an opportunity for the government to help rectify this. It needs to put historical prejudices to one side and take some steps to address our urgent housing need.\n\nThere are some indications that it is preparing to do just that. The communities minister, Don Foster, has hinted that George Osborne, Chancellor of the Exchequer, may introduce more flexibility to the current cap on the amount that local authorities can borrow against their housing stock debt. Evidence shows that 60,000 extra new homes could be built over the next five years if the cap were lifted, increasing GDP by 0.6%.\n\nMinisters should also look at creating greater certainty in the rental environment, which would have a significant impact on the ability of registered providers to fund new developments from revenues.\n\nBut it is not just down to the government. While these measures would be welcome in the short term, we must face up to the fact that the existing £4.5bn programme of grants to fund new affordable housing, set to expire in 2015, is unlikely to be extended beyond then. The Labour party has recently announced that it will retain a large part of the coalition's spending plans if it returns to power. The housing sector needs to accept that we are very unlikely to ever return to the era of large-scale public grants. We need to adjust to this changing climate.\n\nWhile the government's commitment to long-term funding may have changed, the very pressing need for more affordable housing is real and is not going away.",
       "sort_order": 5,
-      "passage_number": 4,
-      "type": "reading"
+      "passage_type": "reading",
+      "type": "reading",
+      "passage_number": 4
     },
     {
       "id": "b4374d5b-74ec-5aaa-815f-3240b17bce48",
@@ -87,8 +78,9 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "Emerging in the late Sixties and reaching a peak in the Seventies, Land Art was one of a range of new forms, including Body Art, Performance Art, Action Art and Installation Art, which pushed art beyond the traditional confines of the studio and gallery. Rather than portraying landscape, land artists used the physical substance of the land itself as their medium.\n\nThe British land art, typified by Richard Long's piece, was not only more domestically scaled, but a lot quirkier than its American counterpart. Indeed, while you might assume that an exhibition of Land Art would consist only of records of works rather than the works themselves, Long's photograph of his work is the work. Since his \"action\" is in the past, the photograph is its sole embodiment.\n\nThat might seem rather an obscure point, but it sets the tone for an exhibition that contains a lot of black-and-white photographs and relatively few natural objects.\n\nLong is Britain's best-known Land Artist and his Stone Circle, a perfect ring of purplish rocks from Portishead beach laid out on the gallery floor, represents the elegant, rarefied side of the form. The Boyle Family, on the other hand, stand for its dirty, urban aspect. Comprising artists Mark Boyle and Joan Hills and their children, they recreated random sections of the British landscape on gallery walls. Their Olaf Street Study, a square of brick-strewn waste ground, is one of the few works here to embrace the commonplaceness that characterises most of our experience of the landscape most of the time.\n\nParks feature, particularly in the earlier works, such as John Hilliard's very funny Across the Park, in which a long-haired stroller is variously smiled at by a pretty girl and unwittingly assaulted in a sequence of images that turn out to be different parts of the same photograph.\n\nGenerally however British land artists preferred to get away from towns, gravitating towards landscapes that are traditionally considered beautiful such as the Lake District or the Wiltshire Downs. While it probably wasn't apparent at the time, much of this work is permeated by a spirit of romantic escapism that the likes of Wordsworth would have readily understood. Derek Jarman's yellow-tinted film Towards Avebury, a collection of long, mostly still shots of the Wiltshire landscape, evokes a tradition of English landscape painting stretching from Samuel Palmer to Paul Nash.\n\nIn the case of Hamish Fulton, you can't help feeling that the Scottish artist has simply found a way of making his love of walking pay. A typical work, such as Seven Days, consists of a single beautiful black-and-white photograph taken on an epic walk, with the mileage and number of days taken listed beneath. British Land Art as shown in this well selected, but relatively modestly scaled exhibition wasn't about imposing on the landscape, more a kind of landscape-orientated light conceptual art created passing through. It had its origins in the great outdoors, but the results were as gallery-bound as the paintings of Turner and Constable.",
       "sort_order": 6,
-      "passage_number": 5,
-      "type": "reading_part_b"
+      "passage_type": "reading_part_b",
+      "type": "reading_part_b",
+      "passage_number": 5
     }
   ],
   "questions": [
@@ -102,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "denied",
+          "value": "A",
           "content": "denied"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "concluded",
+          "value": "B",
           "content": "concluded"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "doubted",
+          "value": "C",
           "content": "doubted"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "ensured",
+          "value": "D",
           "content": "ensured"
         }
       ],
@@ -131,8 +123,8 @@
       "sort_order": 1,
       "answer": "B",
       "question_number": 1,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "fe060b00-501f-5f97-80c6-a7cb95891b32",
@@ -144,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "protective",
+          "value": "A",
           "content": "protective"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "dangerous",
+          "value": "B",
           "content": "dangerous"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "sufficient",
+          "value": "C",
           "content": "sufficient"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "troublesome",
+          "value": "D",
           "content": "troublesome"
         }
       ],
@@ -173,8 +165,8 @@
       "sort_order": 2,
       "answer": "A",
       "question_number": 2,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "45ece1c8-329c-5aaf-9b0c-cf201064b457",
@@ -186,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Instead",
+          "value": "A",
           "content": "Instead"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "However",
+          "value": "B",
           "content": "However"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Likewise",
+          "value": "C",
           "content": "Likewise"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Therefore",
+          "value": "D",
           "content": "Therefore"
         }
       ],
@@ -215,8 +207,8 @@
       "sort_order": 3,
       "answer": "C",
       "question_number": 3,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "3afa9b52-315d-5e9c-97fc-33b72e165e97",
@@ -228,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "indicator",
+          "value": "A",
           "content": "indicator"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "objective",
+          "value": "B",
           "content": "objective"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "origin",
+          "value": "C",
           "content": "origin"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "example",
+          "value": "D",
           "content": "example"
         }
       ],
@@ -257,8 +249,8 @@
       "sort_order": 4,
       "answer": "A",
       "question_number": 4,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "a9c7c611-990f-5989-b366-3e747864f164",
@@ -270,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "impact",
+          "value": "A",
           "content": "impact"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "relevance",
+          "value": "B",
           "content": "relevance"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "assistance",
+          "value": "C",
           "content": "assistance"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "concern",
+          "value": "D",
           "content": "concern"
         }
       ],
@@ -299,8 +291,8 @@
       "sort_order": 5,
       "answer": "D",
       "question_number": 5,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "284b21dc-f190-5c50-bf77-ecaf43a2c720",
@@ -312,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "in terms of",
+          "value": "A",
           "content": "in terms of"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "in case of",
+          "value": "B",
           "content": "in case of"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "in favor of",
+          "value": "C",
           "content": "in favor of"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "in respects of",
+          "value": "D",
           "content": "in respects of"
         }
       ],
@@ -341,8 +333,8 @@
       "sort_order": 6,
       "answer": "A",
       "question_number": 6,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "4e7548db-6ee3-578b-8129-317bf4268860",
@@ -354,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "measures",
+          "value": "A",
           "content": "measures"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "determines",
+          "value": "B",
           "content": "determines"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "equals",
+          "value": "C",
           "content": "equals"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "modifies",
+          "value": "D",
           "content": "modifies"
         }
       ],
@@ -383,8 +375,8 @@
       "sort_order": 7,
       "answer": "C",
       "question_number": 7,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "7faeae94-1164-5fae-b224-69bdbcb002f1",
@@ -396,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "in essence",
+          "value": "A",
           "content": "in essence"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "in contrast",
+          "value": "B",
           "content": "in contrast"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "in turn",
+          "value": "C",
           "content": "in turn"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "in part",
+          "value": "D",
           "content": "in part"
         }
       ],
@@ -425,8 +417,8 @@
       "sort_order": 8,
       "answer": "C",
       "question_number": 8,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "e4eeb8be-1f00-5d99-8019-11eed31626e3",
@@ -438,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "complicated",
+          "value": "A",
           "content": "complicated"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "conservative",
+          "value": "B",
           "content": "conservative"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "variable",
+          "value": "C",
           "content": "variable"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "straightforward",
+          "value": "D",
           "content": "straightforward"
         }
       ],
@@ -467,8 +459,8 @@
       "sort_order": 9,
       "answer": "D",
       "question_number": 9,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "e3ad617d-8b01-5d08-a07e-8d374401a6d3",
@@ -480,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "so",
+          "value": "A",
           "content": "so"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "while",
+          "value": "B",
           "content": "while"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "since",
+          "value": "C",
           "content": "since"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "unless",
+          "value": "D",
           "content": "unless"
         }
       ],
@@ -509,8 +501,8 @@
       "sort_order": 10,
       "answer": "B",
       "question_number": 10,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "086782b4-300e-55b9-9e5f-c5c8f99c96e7",
@@ -522,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "shape",
+          "value": "A",
           "content": "shape"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "spirit",
+          "value": "B",
           "content": "spirit"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "balance",
+          "value": "C",
           "content": "balance"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "taste",
+          "value": "D",
           "content": "taste"
         }
       ],
@@ -551,8 +543,8 @@
       "sort_order": 11,
       "answer": "A",
       "question_number": 11,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "e92a1113-deeb-5952-a399-807817c59cba",
@@ -564,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "start",
+          "value": "A",
           "content": "start"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "qualify",
+          "value": "B",
           "content": "qualify"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "retire",
+          "value": "C",
           "content": "retire"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "stay",
+          "value": "D",
           "content": "stay"
         }
       ],
@@ -593,8 +585,8 @@
       "sort_order": 12,
       "answer": "B",
       "question_number": 12,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "348562b7-7507-5632-b0ed-928a1dc0db81",
@@ -606,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "strange",
+          "value": "A",
           "content": "strange"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "changeable",
+          "value": "B",
           "content": "changeable"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "normal",
+          "value": "C",
           "content": "normal"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "constant",
+          "value": "D",
           "content": "constant"
         }
       ],
@@ -635,8 +627,8 @@
       "sort_order": 13,
       "answer": "C",
       "question_number": 13,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "3132c05e-404a-5208-a6c8-04a62d4e93a4",
@@ -648,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "option",
+          "value": "A",
           "content": "option"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "reason",
+          "value": "B",
           "content": "reason"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "opportunity",
+          "value": "C",
           "content": "opportunity"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "tendency",
+          "value": "D",
           "content": "tendency"
         }
       ],
@@ -677,8 +669,8 @@
       "sort_order": 14,
       "answer": "D",
       "question_number": 14,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "24489621-4838-54eb-b452-201b41627c20",
@@ -690,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "employed",
+          "value": "A",
           "content": "employed"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "pictured",
+          "value": "B",
           "content": "pictured"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "imitated",
+          "value": "C",
           "content": "imitated"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "monitored",
+          "value": "D",
           "content": "monitored"
         }
       ],
@@ -719,8 +711,8 @@
       "sort_order": 15,
       "answer": "B",
       "question_number": 15,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "7db94059-d5cd-5606-9c6b-23ab632fb38f",
@@ -732,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "compared",
+          "value": "A",
           "content": "compared"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "combined",
+          "value": "B",
           "content": "combined"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "settled",
+          "value": "C",
           "content": "settled"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "associated",
+          "value": "D",
           "content": "associated"
         }
       ],
@@ -761,8 +753,8 @@
       "sort_order": 16,
       "answer": "D",
       "question_number": 16,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "be304574-0e8f-5f8b-973d-fccc3123aa15",
@@ -774,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Even",
+          "value": "A",
           "content": "Even"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Still",
+          "value": "B",
           "content": "Still"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Yet",
+          "value": "C",
           "content": "Yet"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Only",
+          "value": "D",
           "content": "Only"
         }
       ],
@@ -803,8 +795,8 @@
       "sort_order": 17,
       "answer": "A",
       "question_number": 17,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "35582ce5-7c8b-576c-b736-4597c750ec83",
@@ -816,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "despised",
+          "value": "A",
           "content": "despised"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "corrected",
+          "value": "B",
           "content": "corrected"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "ignored",
+          "value": "C",
           "content": "ignored"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "grounded",
+          "value": "D",
           "content": "grounded"
         }
       ],
@@ -845,8 +837,8 @@
       "sort_order": 18,
       "answer": "D",
       "question_number": 18,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "931f41ad-0226-5c50-9302-957fcb66c826",
@@ -858,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "discussions",
+          "value": "A",
           "content": "discussions"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "businesses",
+          "value": "B",
           "content": "businesses"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "policies",
+          "value": "C",
           "content": "policies"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "studies",
+          "value": "D",
           "content": "studies"
         }
       ],
@@ -887,8 +879,8 @@
       "sort_order": 19,
       "answer": "C",
       "question_number": 19,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "435f2cec-4275-5a02-a27e-d3d280b2f077",
@@ -900,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "for",
+          "value": "A",
           "content": "for"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "against",
+          "value": "B",
           "content": "against"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "with",
+          "value": "C",
           "content": "with"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "without",
+          "value": "D",
           "content": "without"
         }
       ],
@@ -929,8 +921,8 @@
       "sort_order": 20,
       "answer": "B",
       "question_number": 20,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "958e0232-96c7-5c40-979e-c595a7218e10",
@@ -942,37 +934,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "A big house.",
+          "value": "A",
           "content": "A big house."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "A special tour.",
+          "value": "B",
           "content": "A special tour."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "A stylish car.",
+          "value": "C",
           "content": "A stylish car."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "A rich meal.",
+          "value": "D",
           "content": "A rich meal."
         }
       ],
       "correct_answer": "B",
       "explanation": "【精准定位】定位至第二段第四至五句：“It is far better to spend money on experiences, say Ms Dunn and Mr Norton, like interesting trips, unique meals or even going to the cinema.”\n【命题解密】考查事实细节。邓恩与诺顿明确建议与其购买汽车豪宅，不如把钱花在难忘的经历上，比如有趣的旅行（interesting trips）或独特的餐食。[B]项“A special tour（一次特别的旅行）”精准同义替换interesting trips，故选[B]。\n【错项排除】[A] A big house与[C] A stylish car属于上句明确批判满意度会快速消退的物质消费（fancy cars and extravagant homes）；[D] A rich meal偷换了unique meals（独特的餐饮体验），rich强调油腻丰盛/昂贵而非独特记忆。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 21,
       "answer": "B",
       "question_number": 21,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "b27dd00d-8f50-5876-96de-0828c089977c",
@@ -984,37 +976,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "critical",
+          "value": "A",
           "content": "critical"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "supportive",
+          "value": "B",
           "content": "supportive"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "sympathetic",
+          "value": "C",
           "content": "sympathetic"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "ambiguous",
+          "value": "D",
           "content": "ambiguous"
         }
       ],
       "correct_answer": "A",
       "explanation": "【精准定位】定位至第三段第二句：“It seems most people would be better off if they could shorten their commutes to work, spend more time with friends and family and less of it watching television (something the average American spends a whopping two months a year doing, and is hardly jollier for it).”\n【命题解密】考查观点态度。作者用a whopping（惊人的、高达）形容美国人每年耗在看电视上的时间长达两个月，并指出他们却并未因此更快乐（hardly jollier for it），建议少看电视以增加幸福感。字里行间体现作者对沉迷看电视的明确批评态度，故选[A] critical。\n【错项排除】[B] supportive（支持的）完全相反；[C] sympathetic（同情的）误解了hardly jollier的批评语气；[D] ambiguous（模棱两可的）忽略了作者明确的建议倾向。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 22,
       "answer": "A",
       "question_number": 22,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "37839295-9353-5e12-9f0f-016dcf69126c",
@@ -1026,37 +1018,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "consumers are sometimes irrational",
+          "value": "A",
           "content": "consumers are sometimes irrational"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "popularity usually comes after quality",
+          "value": "B",
           "content": "popularity usually comes after quality"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "marketing tricks are often effective",
+          "value": "C",
           "content": "marketing tricks are often effective"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "rarity generally increases pleasure",
+          "value": "D",
           "content": "rarity generally increases pleasure"
         }
       ],
       "correct_answer": "D",
       "explanation": "【精准定位】定位至第三段第三至四句：“...and luxuries are most enjoyable when they are consumed sparingly. This is apparently the reason McDonald's restricts the availability of its popular McRib — a marketing trick that has turned the pork sandwich into an object of obsession.”\n【命题解密】考查例证题。麦当劳刻意限制烤汁猪排堡供应期的案例紧承上句论点“适度节制消费奢侈品时才最令人愉悦”，旨在论证“稀缺性通常能增强愉悦体验”，故选[D] rarity generally increases pleasure。\n【错项排除】[A]项“消费者不理智”曲解顾客的痴迷；[B]项“流行源于品质”原文未谈及产品品质；[C]项“营销技巧常有效”过度泛化，且McRib案例重在揭示“限量稀缺提升快感”这一心理规律而非赞颂营销。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 23,
       "answer": "D",
       "question_number": 23,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "560c686e-741e-5c45-827a-df55a7121773",
@@ -1068,37 +1060,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "has left much room for readers' criticism",
+          "value": "A",
           "content": "has left much room for readers' criticism"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "may prove to be a worthwhile purchase",
+          "value": "B",
           "content": "may prove to be a worthwhile purchase"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "has predicted a wider income gap in the US",
+          "value": "C",
           "content": "has predicted a wider income gap in the US"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "may give its readers a sense of achievement",
+          "value": "D",
           "content": "may give its readers a sense of achievement"
         }
       ],
       "correct_answer": "B",
       "explanation": "【精准定位】定位至第四段末两句：“Not everyone will agree with the authors' policy ideas... But most people will come away from this book believing it was money well spent.”\n【命题解密】考查推理细节。末句借助But强烈转折指出，尽管并非人人都会赞同书中具体的政策建议，但绝大多数读者读完《快乐金钱》后都会认为“这钱花得很值”（money well spent），故选[B] may prove to be a worthwhile purchase。\n【错项排除】[A]项“为读者批评留下很大空间”将Not everyone will agree夸大；[C]项“预测美国收入差距扩大”无中生有，前文只对比了富国与穷国；[D]项“给读者带来成就感”张冠李戴了读者对书中如何花钱获得满足感的认知。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 24,
       "answer": "B",
       "question_number": 24,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ca84105c-0599-54e4-a76a-153666e6c28c",
@@ -1110,37 +1102,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "balance feeling good and spending money",
+          "value": "A",
           "content": "balance feeling good and spending money"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "spend large sums of money won in lotteries",
+          "value": "B",
           "content": "spend large sums of money won in lotteries"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "obtain lasting satisfaction from money spent",
+          "value": "C",
           "content": "obtain lasting satisfaction from money spent"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "become more reasonable in spending on luxuries",
+          "value": "D",
           "content": "become more reasonable in spending on luxuries"
         }
       ],
       "correct_answer": "C",
       "explanation": "【精准定位】通读全文主旨，首段引出中奖能否带来“lasting feelings of fulfilment（持久的满足感）”，第二至四段介绍两位学者提出的科学花钱方法并高度评价该书值得买。\n【命题解密】考查主旨大意。全文自始至终探讨的核心议题是如何更明智地花钱以获得长期的幸福与满足感，故选[C] obtain lasting satisfaction from money spent。\n【错项排除】[A]项“平衡快乐感与花钱”曲解末段“快乐感与替别人花钱的关联”；[B]项“如何花掉彩票巨奖”仅是首段引子；[D]项“更理性购买奢侈品”属于第三段细节之一，无法概括全篇。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 25,
       "answer": "C",
       "question_number": 25,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c077feae-4c61-5ebd-aa26-cb9176208bab",
@@ -1152,37 +1144,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "our self-ratings are unrealistically high",
+          "value": "A",
           "content": "our self-ratings are unrealistically high"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "illusory superiority is a baseless effect",
+          "value": "B",
           "content": "illusory superiority is a baseless effect"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "our need for leadership is unnatural",
+          "value": "C",
           "content": "our need for leadership is unnatural"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "self-enhancing strategies are ineffective",
+          "value": "D",
           "content": "self-enhancing strategies are ineffective"
         }
       ],
       "correct_answer": "A",
       "explanation": "【精准定位】定位至第一段第三句：“Social psychologists have amassed oceans of research into what they call the 'above average effect', or 'illusory superiority', and shown that, for example, 70% of us rate ourselves as above average in leadership, 93% in driving and 85% at getting on well with others — all obviously statistical impossibilities.”\n【命题解密】考查事实细节。高达70%、93%和85%的人自认为高于平均水平，这在统计学上是不可能的，证明人们普遍存在“虚幻的优越感”，自我评价高得脱离实际，故选[A] our self-ratings are unrealistically high。\n【错项排除】[B]项将“统计上不可能”歪曲为该心理学效应没有根据（baseless）；[C]项将70%自认为领导力超常曲解为对领导力的需求不正常；[D]项“自我美化策略无效”与文中人们借此维持自信的事实相悖。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 26,
       "answer": "A",
       "question_number": 26,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "562914d4-088b-50bb-adc5-01a0c2677ec5",
@@ -1194,37 +1186,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "rapid matching",
+          "value": "A",
           "content": "rapid matching"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "conscious choice",
+          "value": "B",
           "content": "conscious choice"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "intuitive response",
+          "value": "C",
           "content": "intuitive response"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "automatic self-defence",
+          "value": "D",
           "content": "automatic self-defence"
         }
       ],
       "correct_answer": "C",
       "explanation": "【精准定位】定位至第三段第二句：“Visual recognition, reads the study, is 'an automatic psychological process, occurring rapidly and intuitively with little or no apparent conscious deliberation'.”\n【命题解密】考查事实细节。研究报告明文定义“视觉识别”是一种快速、凭借直觉、几乎没有有意识思考的自发心理过程。intuitive response（直觉反应）精准对应intuitively，故选[C]。\n【错项排除】[A]项rapid matching将心理反应偷换为机械配对；[B]项conscious choice与little or no apparent conscious deliberation彻底相反；[D]项automatic self-defence拼凑了automatic与第二段对批评作防卫反应（defensive）。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 27,
       "answer": "C",
       "question_number": 27,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "021f1bdc-b579-5be9-8c90-8160276bbf8f",
@@ -1236,37 +1228,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "underestimate their insecurities",
+          "value": "A",
           "content": "underestimate their insecurities"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "believe in their attractiveness",
+          "value": "B",
           "content": "believe in their attractiveness"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "cover up their depressions",
+          "value": "C",
           "content": "cover up their depressions"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "oversimplify their illusions",
+          "value": "D",
           "content": "oversimplify their illusions"
         }
       ],
       "correct_answer": "B",
       "explanation": "【精准定位】定位至第四段第二至三句：“In fact, those who thought that the images higher up the attractiveness scale were real directly corresponded with those who showed other markers for having higher self-esteem.”\n【命题解密】考查事实细节。Epley的实验结果显示，越是将被显著美化的照片当作真实自我的人，其自尊水平（higher self-esteem）的其他测量指标也越高，即自尊心较强的人往往深信自己极具魅力，故选[B] believe in their attractiveness。\n【错项排除】[A]项与原文否定“并非为了弥补不安全感（make up for profound insecurities）”相悖；[C]项曲解末句“抑郁的人不会自我美化”；[D]项将“不是个人妄想”篡改为过度简化幻觉。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 28,
       "answer": "B",
       "question_number": 28,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "fe2e5928-ce45-53c6-b338-b4cd59f2443d",
@@ -1278,37 +1270,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "instinctively",
+          "value": "A",
           "content": "instinctively"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "occasionally",
+          "value": "B",
           "content": "occasionally"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "particularly",
+          "value": "C",
           "content": "particularly"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "aggressively",
+          "value": "D",
           "content": "aggressively"
         }
       ],
       "correct_answer": "A",
       "explanation": "【精准定位】定位至第五段第一句：“Knowing the results of Epley's study, it makes sense that many people hate photographs of themselves viscerally — on one level, they don't even recognise the person in the picture as themselves.”\n【命题解密】考查词义推断。前文指出视觉识图是瞬间自发且靠直觉的无意识心理过程，所以当人们看到未经美化的真实照片时，由于不认识那个不如想象中漂亮的人，会由衷、本能地排斥讨厌自己的照片。viscerally意为“发自内心/本能地”，与[A] instinctively完全同义，故选[A]。\n【错项排除】[B] occasionally（偶尔）；[C] particularly（尤其）；[D] aggressively（攻击性地/极力地）均不能与前文的无意识直觉反应呼应。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 29,
       "answer": "A",
       "question_number": 29,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "b78f7600-b58a-5842-a18f-db7c5d3e8310",
@@ -1320,37 +1312,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "present their dishonest profiles",
+          "value": "A",
           "content": "present their dishonest profiles"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "define their traditional lifestyles",
+          "value": "B",
           "content": "define their traditional lifestyles"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "share their intellectual pursuits",
+          "value": "C",
           "content": "share their intellectual pursuits"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "withhold their unflattering sides",
+          "value": "D",
           "content": "withhold their unflattering sides"
         }
       ],
       "correct_answer": "D",
       "explanation": "【精准定位】定位至第五段第二至三句：“Facebook, therefore, is a self-enhancer's paradise, where people can share only the most flattering photos, the cream of their wit, style, beauty, intellect and lifestyles. It's not that people's profiles are dishonest... 'but they portray an idealised version of themselves.'”\n【命题解密】考查细节推断。在Facebook上，人们可以只分享最奉承美化的照片以及机智、品位和生活方式中最精彩的部分，亦即可以筛选隐藏自己平庸、不讨喜的一面，从而构建理想化的个人形象，故选[D] withhold their unflattering sides。\n【错项排除】[A]项与下句明文否定“It's not that people's profiles are dishonest”直接矛盾；[B]项“定义传统生活方式”无中生有；[C]项把才智精华偷换为学术/知识追求且以偏概全。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 30,
       "answer": "D",
       "question_number": 30,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a51d825e-44ee-5ade-81df-d0b352b0ed0d",
@@ -1362,37 +1354,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "ease the competition of man vs. machine",
+          "value": "A",
           "content": "ease the competition of man vs. machine"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "highlight machines' threat to human jobs",
+          "value": "B",
           "content": "highlight machines' threat to human jobs"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "provoke a painful technological revolution",
+          "value": "C",
           "content": "provoke a painful technological revolution"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "outmode our current economic structure",
+          "value": "D",
           "content": "outmode our current economic structure"
         }
       ],
       "correct_answer": "B",
       "explanation": "【精准定位】定位至第一段第一句：“The concept of man versus machine is at least as old as the industrial revolution, but this phenomenon tends to be most acutely felt during economic downturns and fragile recoveries.”\n【命题解密】考查事实细节。人机竞争虽历史悠久，但在经济下行与脆弱复苏期间这种感受最为剧烈尖锐，也就是说经济衰退会凸显机器取代人类工作的紧迫威胁，故选[B] highlight machines' threat to human jobs。\n【错项排除】[A] ease（缓和）与most acutely felt相反；[C]项颠倒因果，是既有技术加剧失业而非衰退引发技术革命；[D]项将“被机器淘汰的岗位”与“重塑经济结构”混为一谈。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 31,
       "answer": "B",
       "question_number": 31,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "53ba190a-e9f6-5ec0-8e77-a09feda0d31b",
@@ -1404,37 +1396,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "technology is diminishing man's job opportunities",
+          "value": "A",
           "content": "technology is diminishing man's job opportunities"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "automation is accelerating technological development",
+          "value": "B",
           "content": "automation is accelerating technological development"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "certain jobs will remain intact after automation",
+          "value": "C",
           "content": "certain jobs will remain intact after automation"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "man will finally win the race against machine",
+          "value": "D",
           "content": "man will finally win the race against machine"
         }
       ],
       "correct_answer": "A",
       "explanation": "【精准定位】定位至第二段第一至二句：“When there is rapid improvement in the price and performance of technology, jobs that were once thought to be immune from automation suddenly become threatened. This argument has attracted a lot of attention, via the success of the book Race Against the Machine...”\n【命题解密】考查人物观点。《与机器赛跑》的两位作者主张：随着技术价格下降和性能飞跃，连过去认为不受自动化影响的工作也突然岌岌可危，即技术正在不断蚕食减少人类的就业机会，故选[A] technology is diminishing man's job opportunities。\n【错项排除】[B]项颠倒了技术提升与自动化的关系；[C]项与“曾被认为不受影响的工作也受到威胁”相反；[D]项错将书名Race Against the Machine理解为人会赢得竞赛，而书作者重在警示就业缩水。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 32,
       "answer": "A",
       "question_number": 32,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e7c8fbdd-05dc-57a7-b94d-ec983baee0ab",
@@ -1446,37 +1438,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "performed by innovative minds",
+          "value": "A",
           "content": "performed by innovative minds"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "scripted with an individual style",
+          "value": "B",
           "content": "scripted with an individual style"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "standardized without a clear target",
+          "value": "C",
           "content": "standardized without a clear target"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "designed against human creativity",
+          "value": "D",
           "content": "designed against human creativity"
         }
       ],
       "correct_answer": "D",
       "explanation": "【精准定位】定位至第四段第一至二句：“Hagel says we have designed jobs in the U.S. that tend to be 'tightly scripted' and 'highly standardized' ones that leave no room for 'individual initiative or creativity'.”\n【命题解密】考查人物观点。Hagel一针见血地指出美国工作岗位被设计得高度脚本化、高度标准化，完全没有留给个人主动性与创造力的空间，故选[D] designed against human creativity。\n【错项排除】[A]项与不留创造力空间相反；[B]项将scripted与individual杂糅，曲解了限制个性的严格脚本；[C]项把a giant target sign（令工人变成被机器替代的大靶子）偷换为工作缺乏清晰目标。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 33,
       "answer": "D",
       "question_number": 33,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "2b56a8c1-55df-5a85-9ebf-db130a0cfc37",
@@ -1488,37 +1480,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the predictability of machine behavior in practice",
+          "value": "A",
           "content": "the predictability of machine behavior in practice"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the formula for how work is conducted efficiently",
+          "value": "B",
           "content": "the formula for how work is conducted efficiently"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the ways machines replace human labor in modern times",
+          "value": "C",
           "content": "the ways machines replace human labor in modern times"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the necessity of human involvement in the workplace",
+          "value": "D",
           "content": "the necessity of human involvement in the workplace"
         }
       ],
       "correct_answer": "D",
       "explanation": "【精准定位】定位至第六段（末段）第一至三句：“As Hagel notes, Brynjolfsson and McAfee indeed touched on this point in their book. We need to reframe race against the machine as race with the machine. In other words, we need to look at the ways in which machines can augment human labor rather than replace it.”\n【命题解密】考查事实细节。末段首句“this point”虽承接前文，但随后两句直接阐述两位作者书中触及的观点：我们需要寻找机器“增强”而非替代人类劳动的方法，将人与机器的对抗重塑为人机协作，肯定了工作场所中人类参与的不可替代性，故选[D] the necessity of human involvement in the workplace。\n【错项排除】[A]与[B]项属于第五段Hagel本人论述内容，并非末段Brynjolfsson与McAfee书中观点；[C]项与原文“增强人类劳动而不是替代它（rather than replace it）”完全相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 34,
       "answer": "D",
       "question_number": 34,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "65bdca81-b9e7-57a0-8536-ce63c9301ba1",
@@ -1530,37 +1522,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "How to Innovate Our Work Practices?",
+          "value": "A",
           "content": "How to Innovate Our Work Practices?"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Machines Will Replace Human Labor",
+          "value": "B",
           "content": "Machines Will Replace Human Labor"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Can We Win the Race Against Machines?",
+          "value": "C",
           "content": "Can We Win the Race Against Machines?"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Economic Downturns Stimulate Innovations",
+          "value": "D",
           "content": "Economic Downturns Stimulate Innovations"
         }
       ],
       "correct_answer": "C",
       "explanation": "【精准定位】综合全文脉络，第一、二段提出机器在衰退期吞噬就业岗位引出《与机器赛跑》的焦虑，第三至五段借Hagel指出问题根源在于僵化的工作设计而非技术本身，末段点明应当重塑工作制度与模式、与机器共舞。\n【命题解密】考查文章标题。全文围绕“人类能否在这场与机器的角逐中胜出”这一核心悬念层层剥茧并给出制度创新之道，故选[C] Can We Win the Race Against Machines?。\n【错项排除】[A]项仅指末段一句总结，无法涵盖前五段背景探讨；[B]项“机器将取代人类”只代表第二段担忧，违背末段人机协作主旨；[D]项偏离全文人机就业主题。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 35,
       "answer": "C",
       "question_number": 35,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "0de3a9cb-cd30-5a8c-9cad-5d9d88cfb7f3",
@@ -1572,37 +1564,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "has attracted much attention",
+          "value": "A",
           "content": "has attracted much attention"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "has lost its real value in economy",
+          "value": "B",
           "content": "has lost its real value in economy"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "shoulders too much responsibility",
+          "value": "C",
           "content": "shoulders too much responsibility"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "involves certain political factors",
+          "value": "D",
           "content": "involves certain political factors"
         }
       ],
       "correct_answer": "D",
       "explanation": "【精准定位】定位至第二段末句：“But perhaps the most significant reason is that the issue has always been so politically charged.”\n【命题解密】考查事实细节。在探讨政府谈论基础设施时为何很少提及住房行业的原因时，作者最后强调最关键的症结在于该议题向来具有极强的政治敏感性（politically charged），即住房行业牵涉某些政治因素，故选[D] involves certain political factors。\n【错项排除】[A]项与首段seldom mentioned及第二段hard to shove for attention相反；[B]项曲解第二段第二句“未能有效传达自身对经济增长的真实价值”，不等于失去价值；[C]项将to some extent... must shoulder the blame（在某种程度上应负一定责任）过度引申为承担太多责任。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 36,
       "answer": "D",
       "question_number": 36,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "3e6064a7-5f7d-59ba-b898-1ce2429ff9a4",
@@ -1614,37 +1606,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "suffered government biases",
+          "value": "A",
           "content": "suffered government biases"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "increased its home supply",
+          "value": "B",
           "content": "increased its home supply"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "offered spending opportunities",
+          "value": "C",
           "content": "offered spending opportunities"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "disappointed the government",
+          "value": "D",
           "content": "disappointed the government"
         }
       ],
       "correct_answer": "A",
       "explanation": "【精准定位】定位至第四段第一至二句：“The comprehensive spending review offers an opportunity for the government to help rectify this. It needs to put historical prejudices to one side and take some steps to address our urgent housing need.”\n【命题解密】考查细节推断。作者呼吁政府利用综合开支审查的契机“把历史偏见（historical prejudices）放到一边”来纠正住房紧缺局面，由此可推知经济适用房长期以来遭受了政府的偏见，故选[A] suffered government biases。\n【错项排除】[B]项与第三段not building enough new homes相悖；[C]项把“综合开支审查提供契机”误套在经济适用房上；[D]项错将民众对严峻房市的绝望（desperate）当作令政府失望。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 37,
       "answer": "A",
       "question_number": 37,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a3f06882-ace5-5327-a651-bcb38884191d",
@@ -1656,37 +1648,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "prepare to reduce housing stock debt",
+          "value": "A",
           "content": "prepare to reduce housing stock debt"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "release a lifted GDP growth forecast",
+          "value": "B",
           "content": "release a lifted GDP growth forecast"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "allow greater government debt for housing",
+          "value": "C",
           "content": "allow greater government debt for housing"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "stop local authorities from building homes",
+          "value": "D",
           "content": "stop local authorities from building homes"
         }
       ],
       "correct_answer": "C",
       "explanation": "【精准定位】定位至第五段第二至三句：“The communities minister, Don Foster, has hinted that George Osborne, Chancellor of the Exchequer, may introduce more flexibility to the current cap on the amount that local authorities can borrow against their housing stock debt.”\n【命题解密】考查事实细节。财政大臣George Osborne可能会对地方政府以住房存量债务为抵押的借款上限采取更大的灵活性（即放宽借贷上限），从而允许为住房建设举借更多政府债务，故选[C] allow greater government debt for housing。\n【错项排除】[A]项把“提高地方政府举债上限”曲解为“减少住房存量债务”；[B]项把raising GDP by 0.6%的预测数据安在Osborne身上且偷换了前提；[D]项与抬高上限以建6万套新房（build extra new homes）截然相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 38,
       "answer": "C",
       "question_number": 38,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f19c6b9b-534b-5026-a0a0-e8cb735e12eb",
@@ -1698,37 +1690,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "lower the costs of registered providers",
+          "value": "A",
           "content": "lower the costs of registered providers"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "relieve the ministers of responsibilities",
+          "value": "B",
           "content": "relieve the ministers of responsibilities"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "contribute to funding new developments",
+          "value": "C",
           "content": "contribute to funding new developments"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "lessen the impact of government interference",
+          "value": "D",
           "content": "lessen the impact of government interference"
         }
       ],
       "correct_answer": "C",
       "explanation": "【精准定位】定位至第六段：“Ministers should also look at creating greater certainty in the rental environment, which would have a significant impact on the ability of registered providers to fund new developments from revenues.”\n【命题解密】考查细节推断。若政府能为租房市场创造更大的确定性与稳定性，将对注册住房供应机构依靠营业收入为新建项目筹集资金（fund new developments）产生显著积极影响，故选[C] contribute to funding new developments。\n【错项排除】[A]项“降低成本”文中未提；[B]项“减轻大臣责任”与正文呼吁大臣积极作为（should also look at）相反；[D]项“减少政府干预影响”属于无中生有。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 39,
       "answer": "C",
       "question_number": 39,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "333aa60c-b2a0-557b-ac02-3a29e5d736ad",
@@ -1740,37 +1732,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "implement more policies to support housing",
+          "value": "A",
           "content": "implement more policies to support housing"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "stop generous funding to the housing sector",
+          "value": "B",
           "content": "stop generous funding to the housing sector"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "renew the affordable housing grants programme",
+          "value": "C",
           "content": "renew the affordable housing grants programme"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "review the need for large-scale public grants",
+          "value": "D",
           "content": "review the need for large-scale public grants"
         }
       ],
       "correct_answer": "B",
       "explanation": "【精准定位】定位至第七段第二至四句：“...we must face up to the fact that the existing £4.5bn programme of grants to fund new affordable housing, set to expire in 2015, is unlikely to be extended beyond then... The housing sector needs to accept that we are very unlikely to ever return to the era of large-scale public grants.”\n【命题解密】考查作者观点。作者明言2015年到期的45亿英镑保障房拨款计划届时不太可能续期，工党亦表明会沿用缩减计划，今后很难回到大规模公共财政拨款年代，即2015年后政府可能停止向住房部门提供慷慨资金支持，故选[B] stop generous funding to the housing sector。\n【错项排除】[A]项“实施更多政策支持”违背整段指出的单靠政府拨款已不可持续的基调；[C]项“延续拨款项目”与unlikely to be extended直接相反；[D]项“重新审查大规模拨款需求”与文中不再回到大规模公共拨款时代的定论相悖。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 40,
       "answer": "B",
       "question_number": 40,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "143e03d1-ee7e-5188-bec3-f83f5ee4bda0",
@@ -1782,55 +1774,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "originates from a long walk that the artist took.",
+          "value": "A",
           "content": "originates from a long walk that the artist took."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "illustrates a kind of landscape-orientated light conceptual art.",
+          "value": "B",
           "content": "illustrates a kind of landscape-orientated light conceptual art."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "reminds people of the English landscape painting tradition.",
+          "value": "C",
           "content": "reminds people of the English landscape painting tradition."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "represents the elegance of the British land art.",
+          "value": "D",
           "content": "represents the elegance of the British land art."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "depicts the ordinary side of the British land art.",
+          "value": "E",
           "content": "depicts the ordinary side of the British land art."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "embodies a romantic escape into the Scottish outdoors.",
+          "value": "F",
           "content": "embodies a romantic escape into the Scottish outdoors."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "contains images from different parts of the same photograph.",
+          "value": "G",
           "content": "contains images from different parts of the same photograph."
         }
       ],
       "correct_answer": "D",
       "explanation": "【精准定位】定位至第四段首句：“Long is Britain's best-known Land Artist and his Stone Circle, a perfect ring of purplish rocks from Portishead beach laid out on the gallery floor, represents the elegant, rarefied side of the form.”\n【命题解密】考查多项对应。理查德·朗的作品《石环》（Stone Circle）在画廊地面用紫色卵石摆出完美圆环，明确代表着英国大地艺术优雅高洁的一面。选项[D]“represents the elegance of the British land art”精准对应原文 elegant, rarefied side of the form，故选[D]。\n【错项排除】[B]项指展览尾段对英国大地艺术总体特征的概括；[E]项对应博伊尔家族的《奥拉夫街研究》，与《石环》相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 41,
       "answer": "D",
       "question_number": 41,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "22f4a07a-efab-5799-8e68-8e5c91c74210",
@@ -1842,55 +1834,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "originates from a long walk that the artist took.",
+          "value": "A",
           "content": "originates from a long walk that the artist took."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "illustrates a kind of landscape-orientated light conceptual art.",
+          "value": "B",
           "content": "illustrates a kind of landscape-orientated light conceptual art."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "reminds people of the English landscape painting tradition.",
+          "value": "C",
           "content": "reminds people of the English landscape painting tradition."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "represents the elegance of the British land art.",
+          "value": "D",
           "content": "represents the elegance of the British land art."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "depicts the ordinary side of the British land art.",
+          "value": "E",
           "content": "depicts the ordinary side of the British land art."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "embodies a romantic escape into the Scottish outdoors.",
+          "value": "F",
           "content": "embodies a romantic escape into the Scottish outdoors."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "contains images from different parts of the same photograph.",
+          "value": "G",
           "content": "contains images from different parts of the same photograph."
         }
       ],
       "correct_answer": "E",
       "explanation": "【精准定位】定位至第四段第二至末句：“The Boyle Family, on the other hand, stand for its dirty, urban aspect... Their Olaf Street Study, a square of brick-strewn waste ground, is one of the few works here to embrace the commonplaceness that characterises most of our experience of the landscape most of the time.”\n【命题解密】考查多项对应。与朗的优雅风格相反，博伊尔家族代表脏乱世俗的城市风貌，其作品《奥拉夫街研究》（Olaf Street Study）以散落砖块的荒地拥抱日常生活中随处可见的平凡庸常（commonplaceness）。选项[E]“depicts the ordinary side of the British land art”精准对应原文，故选[E]。\n【错项排除】[D]项属于上句《石环》；[C]项和[F]项均属于后文对浪漫逃离或英国风景画传统的描述。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 42,
       "answer": "E",
       "question_number": 42,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8cd96e13-770d-58b4-8425-99e2be99c874",
@@ -1902,55 +1894,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "originates from a long walk that the artist took.",
+          "value": "A",
           "content": "originates from a long walk that the artist took."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "illustrates a kind of landscape-orientated light conceptual art.",
+          "value": "B",
           "content": "illustrates a kind of landscape-orientated light conceptual art."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "reminds people of the English landscape painting tradition.",
+          "value": "C",
           "content": "reminds people of the English landscape painting tradition."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "represents the elegance of the British land art.",
+          "value": "D",
           "content": "represents the elegance of the British land art."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "depicts the ordinary side of the British land art.",
+          "value": "E",
           "content": "depicts the ordinary side of the British land art."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "embodies a romantic escape into the Scottish outdoors.",
+          "value": "F",
           "content": "embodies a romantic escape into the Scottish outdoors."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "contains images from different parts of the same photograph.",
+          "value": "G",
           "content": "contains images from different parts of the same photograph."
         }
       ],
       "correct_answer": "G",
       "explanation": "【精准定位】定位至第五段：“Parks feature, particularly in the earlier works, such as John Hilliard's very funny Across the Park, in which a long-haired stroller is variously smiled at by a pretty girl and unwittingly assaulted in a sequence of images that turn out to be different parts of the same photograph.”\n【命题解密】考查多项对应。约翰·希利亚德的作品《穿越公园》（Across the Park）通过一组连续画面讲述一位长发散步者的遭遇，而这些图像实则切分自同一张完整照片的不同部位（different parts of the same photograph）。选项[G]与之原词复现，故选[G]。\n【错项排除】[A]项“源自一次长途步行”易因stroller（散步者）误导干扰，但作品核心在于同一张照片的局部剪裁拼贴，长途步行属于第45题的《七天》。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 43,
       "answer": "G",
       "question_number": 43,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "0922751f-ab5c-5c7c-a103-97dcee1444cc",
@@ -1962,55 +1954,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "originates from a long walk that the artist took.",
+          "value": "A",
           "content": "originates from a long walk that the artist took."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "illustrates a kind of landscape-orientated light conceptual art.",
+          "value": "B",
           "content": "illustrates a kind of landscape-orientated light conceptual art."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "reminds people of the English landscape painting tradition.",
+          "value": "C",
           "content": "reminds people of the English landscape painting tradition."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "represents the elegance of the British land art.",
+          "value": "D",
           "content": "represents the elegance of the British land art."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "depicts the ordinary side of the British land art.",
+          "value": "E",
           "content": "depicts the ordinary side of the British land art."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "embodies a romantic escape into the Scottish outdoors.",
+          "value": "F",
           "content": "embodies a romantic escape into the Scottish outdoors."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "contains images from different parts of the same photograph.",
+          "value": "G",
           "content": "contains images from different parts of the same photograph."
         }
       ],
       "correct_answer": "C",
       "explanation": "【精准定位】定位至第六段末句：“Derek Jarman's yellow-tinted film Towards Avebury, a collection of long, mostly still shots of the Wiltshire landscape, evokes a tradition of English landscape painting stretching from Samuel Palmer to Paul Nash.”\n【命题解密】考查多项对应。德里克·贾曼的黄色调影像作品《前往埃夫伯里》（Towards Avebury）捕捉威尔特郡风光，唤起了从塞缪尔·帕尔默延续至保罗·纳什的英国风景画传统（evokes a tradition of English landscape painting）。选项[C]“reminds people of the English landscape painting tradition”准确对应，故选[C]。\n【错项排除】[F]项“向苏格兰荒野的浪漫逃离”拼凑了第六段“romantic escapism”（指湖区/威尔特郡，非苏格兰）与第七段“Scottish artist”（Hamish Fulton），属于跨段拼凑干扰。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 44,
       "answer": "C",
       "question_number": 44,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "2834ee96-b228-51a0-94a3-041d421066cb",
@@ -2022,56 +2014,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "originates from a long walk that the artist took.",
+          "value": "A",
           "content": "originates from a long walk that the artist took."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "illustrates a kind of landscape-orientated light conceptual art.",
+          "value": "B",
           "content": "illustrates a kind of landscape-orientated light conceptual art."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "reminds people of the English landscape painting tradition.",
+          "value": "C",
           "content": "reminds people of the English landscape painting tradition."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "represents the elegance of the British land art.",
+          "value": "D",
           "content": "represents the elegance of the British land art."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "depicts the ordinary side of the British land art.",
+          "value": "E",
           "content": "depicts the ordinary side of the British land art."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "embodies a romantic escape into the Scottish outdoors.",
+          "value": "F",
           "content": "embodies a romantic escape into the Scottish outdoors."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "contains images from different parts of the same photograph.",
+          "value": "G",
           "content": "contains images from different parts of the same photograph."
         }
       ],
       "correct_answer": "A",
       "explanation": "【精准定位】定位至第七段第一至二句：“In the case of Hamish Fulton, you can't help feeling that the Scottish artist has simply found a way of making his love of walking pay. A typical work, such as Seven Days, consists of a single beautiful black-and-white photograph taken on an epic walk, with the mileage and number of days taken listed beneath.”\n【命题解密】考查多项对应。苏格兰艺术家哈米什·富尔顿把对徒步的热爱融入创作，其代表作《七天》（Seven Days）正是将一次长途史诗般徒步中拍摄的黑白摄影配以里程与天数记录而成。选项[A]“originates from a long walk that the artist took”契合an epic walk，故选[A]。\n【错项排除】[B]项“说明以风景为导向的轻概念艺术”出自末句，评价的是整场英国大地艺术展的总体特质，而非《七天》单件作品，属于以偏概全干扰。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 45,
       "answer": "A",
       "question_number": 45,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:26.213Z"
+  ]
 }

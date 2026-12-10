@@ -6,22 +6,8 @@
     "year": 2017,
     "exam_type": "real",
     "duration_minutes": 75,
-    "total_score": 60.0,
-    "pass_score": 36.0,
-    "is_published": true,
-    "created_at": "2026-10-09T15:07:11.336494+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "total_score": 60,
+    "pass_score": 36
   },
   "passages": [
     {
@@ -32,6 +18,7 @@
       "title": "Section I: Use of English",
       "content": "People have speculated for centuries about a future without work. Today is no different, with academics, writers, and activists once again [1] that technology is replacing human workers. Some imagine that the coming work-free world will be defined by [2]: A few wealthy people will own all the capital, and the masses will struggle in an impoverished wasteland.\n\nA different and not mutually exclusive [3] holds that the future will be a wasteland of a different sort, one [4] by purposelessness: Without jobs to give their lives [5], people will simply become lazy and depressed. [6], today's unemployed don't seem to be having a great time. One Gallup poll found that 20 percent of Americans who have been unemployed for at least a year report having depression, double the rate for [7] Americans. Also, some research suggests that the [8] for rising rates of mortality, mental-health problems, and addiction [9] poorly-educated, middle-aged people is a shortage of well-paid jobs. Perhaps this is why many [10] the agonizing dullness of a jobless future.\n\nBut it doesn't [11] follow from findings like these that a world without work would be filled with unease. Such visions are based on the [12] of being unemployed in a society built on the concept of employment. In the [13] of work, a society designed with other ends in mind could [14] strikingly different circumstances for the future of labor and leisure. Today, the [15] of work may be a bit overblown. \"Many jobs are boring, degrading, unhealthy, and a waste of human potential,\" says John Danaher, a lecturer at the National University of Ireland in Galway.\n\nThese days, because leisure time is relatively [16] for most workers, people use their free time to counterbalance the intellectual and emotional [17] of their jobs. \"When I come home from a hard day's work, I often feel [18],\" Danaher says, adding, \"In a world in which I don't have to work, I might feel rather different\" — perhaps different enough to throw himself [19] a hobby or a passion project with the intensity usually reserved for [20] matters.",
       "sort_order": 1,
+      "passage_type": "cloze",
       "type": "cloze",
       "passage_number": 1
     },
@@ -43,6 +30,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "Every Saturday morning, at 9 am, more than 50,000 runners set off to run 5km around their local park. The Parkrun phenomenon began with a dozen friends and has inspired 400 events in the UK and more abroad. Events are free, staffed by thousands of volunteers. Runners range from four years old to grandparents; their times range from Andrew Baddeley's world record 13 minutes 48 seconds up to an hour.\n\nParkrun is succeeding where London's Olympic \"legacy\" is failing. Ten years ago on Monday, it was announced that the Games of the 30th Olympiad would be in London. Planning documents pledged that the great legacy of the Games would be to lever a nation of sport lovers away from their couches. The population would be fitter, healthier and produce more winners. It has not happened. The number of adults doing weekly sport did rise, by nearly 2 million in the run-up to 2012 — but the general population was growing faster. Worse, the numbers are now falling at an accelerating rate. The opposition claims primary school pupils doing at least two hours of sport a week have nearly halved. Obesity has risen among adults and children. Official retrospections continue as to why London 2012 failed to \"inspire a generation.\" The success of Parkrun offers answers.\n\nParkrun is not a race but a time trial: Your only competitor is the clock. The ethos welcomes anybody. There is as much joy over a puffed-out first-timer being clapped over the line as there is about top talent shining. The Olympic bidders, by contrast, wanted to get more people doing sport and to produce more elite athletes. The dual aim was mixed up: The stress on success over taking part was intimidating for newcomers.\n\nIndeed, there is something a little absurd in the state getting involved in the planning of such a fundamentally \"grassroots\" concept as community sports associations. If there is a role for government, it should really be getting involved in providing common goods — making sure there is space for playing fields and the money to pave tennis and netball courts, and encouraging the provision of all these activities in schools. But successive governments have presided over selling green spaces, squeezing money from local authorities and declining attention on sport in education. Instead of wordy, worthy strategies, future governments need to do more to provide the conditions for sport to thrive. Or at least not make them worse.",
       "sort_order": 2,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 1
     },
@@ -54,6 +42,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "With so much focus on children's use of screens, it's easy for parents to forget about their own screen use. \"Tech is designed to really suck you in,\" says Jenny Radesky in her study of digital play, \"and digital products are there to promote maximal engagement. It makes it hard to disengage, and leads to a lot of bleed-over into the family routine.\"\n\nRadesky has studied the use of mobile phones and tablets at mealtimes by giving mother-child pairs a food-testing exercise. She found that mothers who used devices during the exercise started 20 per cent fewer verbal and 39 per cent fewer nonverbal interactions with their children. During a separate observation, she saw that phones became a source of tension in the family. Parents would be looking at their emails while the children would be making excited bids for their attention.\n\nInfants are wired to look at parents' faces to try to understand their world, and if those faces are blank and unresponsive — as they often are when absorbed in a device — it can be extremely disconcerting for the children. Radesky cites the \"still face experiment\" devised by developmental psychologist Ed Tronick in the 1970s. In it, a mother is asked to interact with her child in a normal way before putting on a blank expression and not giving them any visual social feedback: The child becomes increasingly distressed as she tries to capture her mother's attention. \"Parents don't have to be exquisitely present at all times, but there needs to be a balance and parents need to be responsive and sensitive to a child's verbal or nonverbal expressions of an emotional need,\" says Radesky.\n\nOn the other hand, Tronick himself is concerned that the worries about kids' use of screens are born out of an \"oppressive ideology that demands that parents should always be interacting\" with their children: \"It's based on a somewhat fantasised, very white, very upper-middle-class ideology that says if you're failing to expose your child to 30,000 words you are neglecting them.\" Tronick believes that just because a child isn't learning from the screen doesn't mean there's no value to it — particularly if it gives parents time to have a shower, do housework or simply have a break from their child. Parents, he says, can get a lot out of using their devices to speak to a friend or get some work out of the way. This can make them feel happier, which lets them be more available to their child the rest of the time.",
       "sort_order": 3,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 2
     },
@@ -65,6 +54,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "Today, widespread social pressure to immediately go to college in conjunction with increasingly high expectations in a fast-moving world often causes students to completely overlook the possibility of taking a gap year. After all, if everyone you know is going to college in the fall, it seems silly to stay back a year, doesn't it? And after going to school for 12 years, it doesn't feel natural to spend a year doing something that isn't academic.\n\nBut while this may be true, it's not a good enough reason to condemn gap years. There's always a constant fear of falling behind everyone else on the socially perpetuated \"race to the finish line,\" whether that be toward graduate school, medical school or a lucrative career. But despite common misconceptions, a gap year does not hinder the success of academic pursuits — in fact, it probably enhances it.\n\nStudies from the United States and Australia show that students who take a gap year are generally better prepared for and perform better in college than those who do not. Rather than pulling students back, a gap year pushes them ahead by preparing them for independence, new responsibilities and environmental changes — all things that first-year students often struggle with the most. Gap year experiences can lessen the blow when it comes to adjusting to college and being thrown into a brand new environment, making it easier to focus on academics and activities rather than acclimation blunders.\n\nIf you're not convinced of the inherent value in taking a year off to explore interests, then consider its financial impact on future academic choices. According to the National Center for Education Statistics, nearly 80 percent of college students end up changing their majors at least once. This isn't surprising, considering the basic mandatory high school curriculum leaves students with a poor understanding of the vast academic possibilities that await them in college. Many students find themselves listing one major on their college applications, but switching to another after taking college classes. It's not necessarily a bad thing, but depending on the school, it can be costly to make up credits after switching too late in the game. At Boston College, for example, you would have to complete an extra year were you to switch to the nursing school from another department. Taking a gap year to figure things out initially can help prevent stress and save money later on.",
       "sort_order": 4,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 3
     },
@@ -76,6 +66,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "Though often viewed as a problem for western states, the growing frequency of wildfires is a national concern because of its impact on federal tax dollars, says Professor Max Moritz, a specialist in fire ecology and management.\n\nIn 2015, the US Forest Service for the first time spent more than half of its $5.5 billion annual budget fighting fires — nearly double the percentage it spent on such efforts 20 years ago. In effect, fewer federal funds today are going towards the agency's other work — such as forest conservation, watershed and cultural resources management, and infrastructure upkeep — that affect the lives of all Americans.\n\nAnother nationwide concern is whether public funds from other agencies are going into construction in fire-prone districts. As Moritz puts it, how often are federal dollars building homes that are likely to be lost to a wildfire?\n\n\"It's already a huge problem from a public expenditure perspective for the whole country,\" he says. \"We need to take a magnifying glass to that. Like, 'Wait a minute, is this OK?' Do we want instead to redirect those funds to concentrate on lower-hazard parts of the landscape?\"\n\nSuch a view would require a corresponding shift in the way US society today views fire, researchers say.\n\nFor one thing, conversations about wildfires need to be more inclusive. Over the past decade, the focus has been on climate change — how the warming of the Earth from greenhouse gases is leading to conditions that worsen fires.\n\nWhile climate is a key element, Moritz says, it shouldn't come at the expense of the rest of the equation.\n\n\"The human systems and the landscapes we live on are linked, and the interactions go both ways,\" he says. Failing to recognize that, he notes, leads to \"an overly simplified view of what the solutions might be. Our perception of the problem and of what the solution is becomes very limited.\"\n\nAt the same time, people continue to treat fire as an event that needs to be wholly controlled and unleashed only out of necessity, says Professor Balch at the University of Colorado. But acknowledging fire's inevitable presence in human life is an attitude crucial to developing the laws, policies, and practices that make it as safe as possible, she says.\n\n\"We've disconnected ourselves from living with fire,\" Balch says. \"It is really important to understand and try and tease out what is the human connection with fire today.\"",
       "sort_order": 5,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 4
     },
@@ -87,6 +78,7 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "The decline in American manufacturing is a common refrain, particularly from Donald Trump. \"We don't make anything anymore,\" he told Fox News, while defending his own made-in-Mexico clothing line.\n\nWithout question, manufacturing has taken a significant hit during recent decades, and further trade deals raise questions about whether new shocks could hit manufacturing. But there is also a different way to look at the data.\n\nAcross the country, factory owners are now grappling with a new challenge: Instead of having too many workers, they may end up with too few. Despite trade competition and outsourcing, American manufacturing still needs to replace tens of thousands of retiring boomers every year. Millennials may not be that interested in taking their place. Other industries are recruiting them with similar or better pay.\n\nFor factory owners, it all adds up to stiff competition for workers — and upward pressure on wages. \"They're harder to find and they have job offers,\" says Jay Dunwell, president of Wolverine Coil Spring, a family-owned firm, \"They may be coming [into the workforce], but they've been plucked by other industries that are also doing as well as manufacturing.\" Mr. Dunwell has begun bringing high school juniors to the factory so they can get exposed to its culture.\n\nAt RoMan Manufacturing, a maker of electrical transformers and welding equipment that his father cofounded in 1980, Robert Roth keeps a close eye on the age of his nearly 200 workers. Five are retiring this year. Mr. Roth has three community-college students enrolled in a work-placement program, with a starting wage of $13 an hour that rises to $17 after two years.\n\nAt a worktable inside the transformer plant, young Jason Stenquist looks flustered by the copper coils he's trying to assemble and the arrival of two visitors. It's his first week on the job. Asked about his choice of career, he says at high school he considered medical school before switching to electrical engineering. \"I love working with tools. I love creating,\" he says.\n\nBut to win over these young workers, manufacturers have to clear another major hurdle: parents, who lived through the worst US economic downturn since the Great Depression, telling them to avoid the factory. Millennials \"remember their father and mother both were laid off. They blame it on the manufacturing recession,\" says Birgit Klohs, chief executive of The Right Place, a business development agency for western Michigan.\n\nThese concerns aren't misplaced: Employment in manufacturing has fallen from 17 million in 1970 to 12 million in 2015. When the recovery began, worker shortages first appeared in the high-skilled trades. Now shortages are appearing at the mid-skill levels.\n\n\"The gap is between the jobs that take no skills and those that require a lot of skill,\" says Rob Spohr, a business professor at Montcalm Community College. \"There're enough people to fill the jobs at McDonalds and other places where you don't need to have much skill. It's that gap in between, and that's where the problem is.\"\n\nJulie Parks of Grand Rapids Community College points to another key to luring Millennials into manufacturing: a work/life balance. While their parents were content to work long hours, young people value flexibility. \"Overtime is not attractive to this generation. They really want to live their lives,\" she says.",
       "sort_order": 6,
+      "passage_type": "reading_part_b",
       "type": "reading_part_b",
       "passage_number": 5
     }
@@ -96,1982 +88,1981 @@
       "id": "f763dad3-0558-574d-8527-7f9c8f0737bc",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 1,
-      "sort_order": 1,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [1] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "boasting",
+          "value": "A",
           "content": "boasting"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "denying",
+          "value": "B",
           "content": "denying"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "warning",
+          "value": "C",
           "content": "warning"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "ensuring",
+          "value": "D",
           "content": "ensuring"
         }
       ],
-      "answer": "C",
       "correct_answer": "C",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］动词词义辨析与上下文语义逻辑。\n［精准定位］定位至首段第二句：Today is no different, with academics, writers, and activists once again [1] that technology is replacing human workers.\n［解题思路］首句提出几个世纪以来人们一直在推测“没有工作的未来”，第二句借助“Today is no different”延续悲观警示，随后指出富人垄断资本、大众挣扎在贫困中。因此学者、作家等再次“警告（warning）”技术正在取代人类工人，符合语义，故选[C]。\n［错项排除］[A] boasting（自夸、吹嘘）、[B] denying（否认）与后文严峻危机描述相悖；[D] ensuring（确保、担保）与负面社会景象不搭。",
-      "analysis": "［考点提炼］动词词义辨析与上下文语义逻辑。\n［精准定位］定位至首段第二句：Today is no different, with academics, writers, and activists once again [1] that technology is replacing human workers.\n［解题思路］首句提出几个世纪以来人们一直在推测“没有工作的未来”，第二句借助“Today is no different”延续悲观警示，随后指出富人垄断资本、大众挣扎在贫困中。因此学者、作家等再次“警告（warning）”技术正在取代人类工人，符合语义，故选[C]。\n［错项排除］[A] boasting（自夸、吹嘘）、[B] denying（否认）与后文严峻危机描述相悖；[D] ensuring（确保、担保）与负面社会景象不搭。"
+      "points": 0.5,
+      "sort_order": 1,
+      "answer": "C",
+      "question_number": 1,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "38e2c754-4044-5f58-b5db-0edbde7e4f53",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 2,
-      "sort_order": 2,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [2] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "inequality",
+          "value": "A",
           "content": "inequality"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "instability",
+          "value": "B",
           "content": "instability"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "unreliability",
+          "value": "C",
           "content": "unreliability"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "uncertainty",
+          "value": "D",
           "content": "uncertainty"
         }
       ],
-      "answer": "A",
       "correct_answer": "A",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］名词辨析与冒号释义照应。\n［精准定位］定位至首段末句：Some imagine that the coming work-free world will be defined by [2]: A few wealthy people will own all the capital, and the masses will struggle in an impoverished wasteland.\n［解题思路］冒号后面具体阐释了空格词的内涵：少数富人占有全部资本，广大民众在贫穷荒原中苦苦挣扎。这正是极度贫富分化与社会“不平等（inequality）”的直观写照，故选[A]。\n［错项排除］[B] instability（不稳定）、[C] unreliability（不可靠）与[D] uncertainty（不确定性）均未切中“少数人掌握财富而多数人贫困”的对比核心。",
-      "analysis": "［考点提炼］名词辨析与冒号释义照应。\n［精准定位］定位至首段末句：Some imagine that the coming work-free world will be defined by [2]: A few wealthy people will own all the capital, and the masses will struggle in an impoverished wasteland.\n［解题思路］冒号后面具体阐释了空格词的内涵：少数富人占有全部资本，广大民众在贫穷荒原中苦苦挣扎。这正是极度贫富分化与社会“不平等（inequality）”的直观写照，故选[A]。\n［错项排除］[B] instability（不稳定）、[C] unreliability（不可靠）与[D] uncertainty（不确定性）均未切中“少数人掌握财富而多数人贫困”的对比核心。"
+      "points": 0.5,
+      "sort_order": 2,
+      "answer": "A",
+      "question_number": 2,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "658c86d9-f0c8-50be-a6b8-07d8caed6340",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 3,
-      "sort_order": 3,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [3] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "policy",
+          "value": "A",
           "content": "policy"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "guideline",
+          "value": "B",
           "content": "guideline"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "resolution",
+          "value": "C",
           "content": "resolution"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "prediction",
+          "value": "D",
           "content": "prediction"
         }
       ],
-      "answer": "D",
       "correct_answer": "D",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］名词辨析与上下文语义呼应。\n［精准定位］定位至第二段首句：A different and not mutually exclusive [3] holds that the future will be a wasteland of a different sort...\n［解题思路］第一段介绍了关于无工作未来的一种设想（Some imagine...），本段紧承其后引出另一种与前者并不互斥的对未来的“预测（prediction）”，即人们将陷入漫无目的的空虚生活，故选[D]。\n［错项排除］[A] policy（政策）、[B] guideline（准则）与[C] resolution（决议）均属于官方或机构文书范畴，脱离了社会发展趋势探讨语境。",
-      "analysis": "［考点提炼］名词辨析与上下文语义呼应。\n［精准定位］定位至第二段首句：A different and not mutually exclusive [3] holds that the future will be a wasteland of a different sort...\n［解题思路］第一段介绍了关于无工作未来的一种设想（Some imagine...），本段紧承其后引出另一种与前者并不互斥的对未来的“预测（prediction）”，即人们将陷入漫无目的的空虚生活，故选[D]。\n［错项排除］[A] policy（政策）、[B] guideline（准则）与[C] resolution（决议）均属于官方或机构文书范畴，脱离了社会发展趋势探讨语境。"
+      "points": 0.5,
+      "sort_order": 3,
+      "answer": "D",
+      "question_number": 3,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "e2e39a39-04d4-5ec5-ab1d-c304b9a4b77b",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 4,
-      "sort_order": 4,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [4] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "characterized",
+          "value": "A",
           "content": "characterized"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "divided",
+          "value": "B",
           "content": "divided"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "balanced",
+          "value": "C",
           "content": "balanced"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "measured",
+          "value": "D",
           "content": "measured"
         }
       ],
-      "answer": "A",
       "correct_answer": "A",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］过去分词固定搭配与后置定语。\n［精准定位］定位至第二段首句后半句：...one [4] by purposelessness: Without jobs to give their lives [5]...\n［解题思路］one 指代前文的 wasteland，此处需要动词被动形式构成“以无目的性为特征的荒原”。be characterized by... 为高频固定搭配，意为“具有……特征、以……为特点”，故选[A]。\n［错项排除］[B] divided（被划分）、[C] balanced（被平衡）与[D] measured（被衡量）均不能与 by purposelessness 搭配描述荒原的精神特征。",
-      "analysis": "［考点提炼］过去分词固定搭配与后置定语。\n［精准定位］定位至第二段首句后半句：...one [4] by purposelessness: Without jobs to give their lives [5]...\n［解题思路］one 指代前文的 wasteland，此处需要动词被动形式构成“以无目的性为特征的荒原”。be characterized by... 为高频固定搭配，意为“具有……特征、以……为特点”，故选[A]。\n［错项排除］[B] divided（被划分）、[C] balanced（被平衡）与[D] measured（被衡量）均不能与 by purposelessness 搭配描述荒原的精神特征。"
+      "points": 0.5,
+      "sort_order": 4,
+      "answer": "A",
+      "question_number": 4,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "3af4870c-332e-5bfa-85b9-86f407f05ee5",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 5,
-      "sort_order": 5,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [5] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "wisdom",
+          "value": "A",
           "content": "wisdom"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "meaning",
+          "value": "B",
           "content": "meaning"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "glory",
+          "value": "C",
           "content": "glory"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "freedom",
+          "value": "D",
           "content": "freedom"
         }
       ],
-      "answer": "B",
       "correct_answer": "B",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］名词搭配与上下文因果关系。\n［精准定位］定位至第二段首句冒号后：Without jobs to give their lives [5], people will simply become lazy and depressed.\n［解题思路］前文强调该荒原的特征是“purposelessness（漫无目的）”，紧接着具体阐明原因：没有工作来赋予生命“意义（meaning）”，人们就会变得懒散而沮丧。give one's life meaning 完美对应 purposelessness，故选[B]。\n［错项排除］[A] wisdom（智慧）、[C] glory（荣耀）与[D] freedom（自由）均不能精准回应前文的“漫无目的与精神空虚”。",
-      "analysis": "［考点提炼］名词搭配与上下文因果关系。\n［精准定位］定位至第二段首句冒号后：Without jobs to give their lives [5], people will simply become lazy and depressed.\n［解题思路］前文强调该荒原的特征是“purposelessness（漫无目的）”，紧接着具体阐明原因：没有工作来赋予生命“意义（meaning）”，人们就会变得懒散而沮丧。give one's life meaning 完美对应 purposelessness，故选[B]。\n［错项排除］[A] wisdom（智慧）、[C] glory（荣耀）与[D] freedom（自由）均不能精准回应前文的“漫无目的与精神空虚”。"
+      "points": 0.5,
+      "sort_order": 5,
+      "answer": "B",
+      "question_number": 5,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "0418ce17-8bee-51fb-ab47-487699e4053a",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 6,
-      "sort_order": 6,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [6] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Instead",
+          "value": "A",
           "content": "Instead"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Indeed",
+          "value": "B",
           "content": "Indeed"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Thus",
+          "value": "C",
           "content": "Thus"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Nevertheless",
+          "value": "D",
           "content": "Nevertheless"
         }
       ],
-      "answer": "B",
       "correct_answer": "B",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］逻辑副词与例证顺承。\n［精准定位］定位至第二段第二句句首：[6], today's unemployed don't seem to be having a great time.\n［解题思路］前一句论断失去工作会使人沮丧，本句接着以“当今失业人群过得并不愉快”及民调中失业者高抑郁率的事例加以佐证，属于语意递进与确认。Indeed（的确、事实上）承前作实证补充，故选[B]。\n［错项排除］[A] Instead（相反）和[D] Nevertheless（然而）表转折对比；[C] Thus（因此）表因果，前句预测与当下现实不构成因果关系。",
-      "analysis": "［考点提炼］逻辑副词与例证顺承。\n［精准定位］定位至第二段第二句句首：[6], today's unemployed don't seem to be having a great time.\n［解题思路］前一句论断失去工作会使人沮丧，本句接着以“当今失业人群过得并不愉快”及民调中失业者高抑郁率的事例加以佐证，属于语意递进与确认。Indeed（的确、事实上）承前作实证补充，故选[B]。\n［错项排除］[A] Instead（相反）和[D] Nevertheless（然而）表转折对比；[C] Thus（因此）表因果，前句预测与当下现实不构成因果关系。"
+      "points": 0.5,
+      "sort_order": 6,
+      "answer": "B",
+      "question_number": 6,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "f0f7bea7-50a5-518a-b4d7-71c137f7949b",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 7,
-      "sort_order": 7,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [7] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "rich",
+          "value": "A",
           "content": "rich"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "urban",
+          "value": "B",
           "content": "urban"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "working",
+          "value": "C",
           "content": "working"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "educated",
+          "value": "D",
           "content": "educated"
         }
       ],
-      "answer": "C",
       "correct_answer": "C",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］形容词辨析与对照组对比。\n［精准定位］定位至第二段第三句：...20 percent of Americans who have been unemployed for at least a year report having depression, double the rate for [7] Americans.\n［解题思路］统计对比必然在“长期失业群体（unemployed）”与“在职群体（working）”之间展开：长期失业美国人的抑郁比例是在职美国人的两倍，对比鲜明合理，故选[C]。\n［错项排除］[A] rich（富有的）、[B] urban（城市的）与[D] educated（受过教育的）均未与“unemployed（失业的）”构成同一维度的精确对照组。",
-      "analysis": "［考点提炼］形容词辨析与对照组对比。\n［精准定位］定位至第二段第三句：...20 percent of Americans who have been unemployed for at least a year report having depression, double the rate for [7] Americans.\n［解题思路］统计对比必然在“长期失业群体（unemployed）”与“在职群体（working）”之间展开：长期失业美国人的抑郁比例是在职美国人的两倍，对比鲜明合理，故选[C]。\n［错项排除］[A] rich（富有的）、[B] urban（城市的）与[D] educated（受过教育的）均未与“unemployed（失业的）”构成同一维度的精确对照组。"
+      "points": 0.5,
+      "sort_order": 7,
+      "answer": "C",
+      "question_number": 7,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "1408d81c-af08-58b2-acc7-d657d7858694",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 8,
-      "sort_order": 8,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [8] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "explanation",
+          "value": "A",
           "content": "explanation"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "requirement",
+          "value": "B",
           "content": "requirement"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "compensation",
+          "value": "C",
           "content": "compensation"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "substitute",
+          "value": "D",
           "content": "substitute"
         }
       ],
-      "answer": "A",
       "correct_answer": "A",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］名词辨析与介词搭配。\n［精准定位］定位至第二段第四句：Also, some research suggests that the [8] for rising rates of mortality, mental-health problems, and addiction... is a shortage of well-paid jobs.\n［解题思路］句干为主系表结构“……的原因/解释是高薪工作短缺”。the explanation for... 意为“对……的解释、原因”，符合科学研究阐释社会现象因果的语境，故选[A]。\n［错项排除］[B] requirement（要求）、[C] compensation（补偿）与[D] substitute（替代品）代入后语义逻辑均荒谬不通。",
-      "analysis": "［考点提炼］名词辨析与介词搭配。\n［精准定位］定位至第二段第四句：Also, some research suggests that the [8] for rising rates of mortality, mental-health problems, and addiction... is a shortage of well-paid jobs.\n［解题思路］句干为主系表结构“……的原因/解释是高薪工作短缺”。the explanation for... 意为“对……的解释、原因”，符合科学研究阐释社会现象因果的语境，故选[A]。\n［错项排除］[B] requirement（要求）、[C] compensation（补偿）与[D] substitute（替代品）代入后语义逻辑均荒谬不通。"
+      "points": 0.5,
+      "sort_order": 8,
+      "answer": "A",
+      "question_number": 8,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "d9f9aebe-b7cc-577b-a081-24ec7f1f2eb3",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 9,
-      "sort_order": 9,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [9] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "under",
+          "value": "A",
           "content": "under"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "beyond",
+          "value": "B",
           "content": "beyond"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "alongside",
+          "value": "C",
           "content": "alongside"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "among",
+          "value": "D",
           "content": "among"
         }
       ],
-      "answer": "D",
       "correct_answer": "D",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］介词辨析与群体范围。\n［精准定位］定位至第二段第四句：...rising rates of mortality, mental-health problems, and addiction [9] poorly-educated, middle-aged people...\n［解题思路］此处表示死亡率、心理健康问题和成瘾比例上升发生在受教育程度较低的中年人这一群体之中。among（在……群体当中）精准引出统计适用范围，故选[D]。\n［错项排除］[A] under（在……下面）、[B] beyond（超出）与[C] alongside（在……旁边）均无法用于指代某类人口中的问题分布。",
-      "analysis": "［考点提炼］介词辨析与群体范围。\n［精准定位］定位至第二段第四句：...rising rates of mortality, mental-health problems, and addiction [9] poorly-educated, middle-aged people...\n［解题思路］此处表示死亡率、心理健康问题和成瘾比例上升发生在受教育程度较低的中年人这一群体之中。among（在……群体当中）精准引出统计适用范围，故选[D]。\n［错项排除］[A] under（在……下面）、[B] beyond（超出）与[C] alongside（在……旁边）均无法用于指代某类人口中的问题分布。"
+      "points": 0.5,
+      "sort_order": 9,
+      "answer": "D",
+      "question_number": 9,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "04a97c0b-fd91-5855-b288-863e00031cb6",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 10,
-      "sort_order": 10,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [10] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "leave behind",
+          "value": "A",
           "content": "leave behind"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "make up",
+          "value": "B",
           "content": "make up"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "worry about",
+          "value": "C",
           "content": "worry about"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "set aside",
+          "value": "D",
           "content": "set aside"
         }
       ],
-      "answer": "C",
       "correct_answer": "C",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］动词短语搭配与句意总结。\n［精准定位］定位至第二段末句：Perhaps this is why many [10] the agonizing dullness of a jobless future.\n［解题思路］上文列举了当今失业者的高抑郁率和健康危机，本句总结指出：或许正是由于这些现实惨象，才使得许多人对无工作未来的煎熬乏味感到“担忧/焦虑（worry about）”，故选[C]。\n［错项排除］[A] leave behind（遗留、抛下）、[B] make up（弥补、编造）与[D] set aside（留出、搁置）均与面对悲观预期的心理感受不符。",
-      "analysis": "［考点提炼］动词短语搭配与句意总结。\n［精准定位］定位至第二段末句：Perhaps this is why many [10] the agonizing dullness of a jobless future.\n［解题思路］上文列举了当今失业者的高抑郁率和健康危机，本句总结指出：或许正是由于这些现实惨象，才使得许多人对无工作未来的煎熬乏味感到“担忧/焦虑（worry about）”，故选[C]。\n［错项排除］[A] leave behind（遗留、抛下）、[B] make up（弥补、编造）与[D] set aside（留出、搁置）均与面对悲观预期的心理感受不符。"
+      "points": 0.5,
+      "sort_order": 10,
+      "answer": "C",
+      "question_number": 10,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "b7ddd3df-acec-5e02-b9b3-ca7afe85c235",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 11,
-      "sort_order": 11,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [11] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "statistically",
+          "value": "A",
           "content": "statistically"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "occasionally",
+          "value": "B",
           "content": "occasionally"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "necessarily",
+          "value": "C",
           "content": "necessarily"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "economically",
+          "value": "D",
           "content": "economically"
         }
       ],
-      "answer": "C",
       "correct_answer": "C",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］副词辨析与逻辑推导批判。\n［解题思路］第三段首句以转折连词 But 开启对前文悲观预测的反驳：“但这并不[11]（必然）能从这类调查发现中推导出来（But it doesn't necessarily follow from findings like these...）”。not necessarily follow 为经典学术驳论句型，否定“前提数据”到“无工作必将充满焦虑”之间的必然因果推导，故选［C］。\n［错项排除］［A］statistically（在统计学上）、［B］occasionally（偶尔）与［D］economically（在经济层面）均偏离“对逻辑推演必然性提出质疑”的严谨语境。",
-      "analysis": "［考点提炼］副词辨析与逻辑推导批判。\n［解题思路］第三段首句以转折连词 But 开启对前文悲观预测的反驳：“但这并不[11]（必然）能从这类调查发现中推导出来（But it doesn't necessarily follow from findings like these...）”。not necessarily follow 为经典学术驳论句型，否定“前提数据”到“无工作必将充满焦虑”之间的必然因果推导，故选［C］。\n［错项排除］［A］statistically（在统计学上）、［B］occasionally（偶尔）与［D］economically（在经济层面）均偏离“对逻辑推演必然性提出质疑”的严谨语境。"
+      "points": 0.5,
+      "sort_order": 11,
+      "answer": "C",
+      "question_number": 11,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "b3e90116-f227-5e7a-bd03-0a45fe4888f3",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 12,
-      "sort_order": 12,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [12] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "chances",
+          "value": "A",
           "content": "chances"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "downsides",
+          "value": "B",
           "content": "downsides"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "benefits",
+          "value": "C",
           "content": "benefits"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "principles",
+          "value": "D",
           "content": "principles"
         }
       ],
-      "answer": "B",
       "correct_answer": "B",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］名词语义辨析与情感色彩。\n［精准定位］定位至第三段第二句：Such visions are based on the [12] of being unemployed in a society built on the concept of employment.\n［解题思路］前文将失去工作的未来描绘为抑郁、无意义的荒原，本句剖析这种悲观预言产生的根源：它是基于在“以雇佣为核心概念”的社会里失去工作的“弊端/负面影响（downsides）”，故选[B]。\n［错项排除］[A] chances（机会）、[C] benefits（益处）与[D] principles（原则）均无法匹配前文失业所带来的痛楚图景。",
-      "analysis": "［考点提炼］名词语义辨析与情感色彩。\n［精准定位］定位至第三段第二句：Such visions are based on the [12] of being unemployed in a society built on the concept of employment.\n［解题思路］前文将失去工作的未来描绘为抑郁、无意义的荒原，本句剖析这种悲观预言产生的根源：它是基于在“以雇佣为核心概念”的社会里失去工作的“弊端/负面影响（downsides）”，故选[B]。\n［错项排除］[A] chances（机会）、[C] benefits（益处）与[D] principles（原则）均无法匹配前文失业所带来的痛楚图景。"
+      "points": 0.5,
+      "sort_order": 12,
+      "answer": "B",
+      "question_number": 12,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "3c6a6a18-2bd5-5acf-9c4d-5cd97eb3c143",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 13,
-      "sort_order": 13,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [13] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "absence",
+          "value": "A",
           "content": "absence"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "height",
+          "value": "B",
           "content": "height"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "face",
+          "value": "C",
           "content": "face"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "course",
+          "value": "D",
           "content": "course"
         }
       ],
-      "answer": "A",
       "correct_answer": "A",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］介词短语固定搭配。\n［精准定位］定位至第三段第三句句首：In the [13] of work, a society designed with other ends in mind could [14] strikingly different circumstances...\n［解题思路］本句设想如果在一个“没有工作（In the absence of work）”的社会里重新规划社会目标，劳动与闲暇的前景将会截然不同。in the absence of 意为“在缺乏……、没有……的情况下”，呼应全文主线 a future without work，故选[A]。\n［错项排除］[B] height（顶点）、[C] face（面对）与[D] course（过程）搭配此处均逻辑不通。",
-      "analysis": "［考点提炼］介词短语固定搭配。\n［精准定位］定位至第三段第三句句首：In the [13] of work, a society designed with other ends in mind could [14] strikingly different circumstances...\n［解题思路］本句设想如果在一个“没有工作（In the absence of work）”的社会里重新规划社会目标，劳动与闲暇的前景将会截然不同。in the absence of 意为“在缺乏……、没有……的情况下”，呼应全文主线 a future without work，故选[A]。\n［错项排除］[B] height（顶点）、[C] face（面对）与[D] course（过程）搭配此处均逻辑不通。"
+      "points": 0.5,
+      "sort_order": 13,
+      "answer": "A",
+      "question_number": 13,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "65fbeafe-9514-53fe-afd3-d9295cfafa7c",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 14,
-      "sort_order": 14,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [14] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "disturb",
+          "value": "A",
           "content": "disturb"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "restore",
+          "value": "B",
           "content": "restore"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "exclude",
+          "value": "C",
           "content": "exclude"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "yield",
+          "value": "D",
           "content": "yield"
         }
       ],
-      "answer": "D",
       "correct_answer": "D",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］动词辨析与上下文语义。\n［精准定位］定位至第三段第三句：...a society designed with other ends in mind could [14] strikingly different circumstances for the future of labor and leisure.\n［解题思路］主语为“以其他目标为基础设计的社会”，宾语为“截然不同的劳动与闲暇环境”。yield 意为“产生、带来、孕育（结果或环境）”，契合“全新制度设计催生全新面貌”的逻辑，故选[D]。\n［错项排除］[A] disturb（打扰）、[B] restore（恢复过去状态，与 different 冲突）与[C] exclude（排斥）均脱离语境。",
-      "analysis": "［考点提炼］动词辨析与上下文语义。\n［精准定位］定位至第三段第三句：...a society designed with other ends in mind could [14] strikingly different circumstances for the future of labor and leisure.\n［解题思路］主语为“以其他目标为基础设计的社会”，宾语为“截然不同的劳动与闲暇环境”。yield 意为“产生、带来、孕育（结果或环境）”，契合“全新制度设计催生全新面貌”的逻辑，故选[D]。\n［错项排除］[A] disturb（打扰）、[B] restore（恢复过去状态，与 different 冲突）与[C] exclude（排斥）均脱离语境。"
+      "points": 0.5,
+      "sort_order": 14,
+      "answer": "D",
+      "question_number": 14,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "0f127eab-104a-53f8-899c-3b393354d479",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 15,
-      "sort_order": 15,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [15] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "model",
+          "value": "A",
           "content": "model"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "practice",
+          "value": "B",
           "content": "practice"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "virtue",
+          "value": "C",
           "content": "virtue"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "hardship",
+          "value": "D",
           "content": "hardship"
         }
       ],
-      "answer": "C",
       "correct_answer": "C",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］名词辨析与褒贬反转。\n［精准定位］定位至第三段第四至五句：Today, the [15] of work may be a bit overblown. \"Many jobs are boring, degrading, unhealthy, and a waste of human potential,\" says John Danaher...\n［解题思路］紧接其后的引语指出许多工作枯燥乏味、贬低人格且浪费潜能，由此反推本句核心观点：当今社会对工作所谓“美德/正面价值（virtue）”的吹捧未免有些言过其实（overblown），故选[C]。\n［错项排除］[A] model（模式）、[B] practice（做法）与[D] hardship（艰苦）均不构成后文批判“把工作吹得太神圣”的对立靶点。",
-      "analysis": "［考点提炼］名词辨析与褒贬反转。\n［精准定位］定位至第三段第四至五句：Today, the [15] of work may be a bit overblown. \"Many jobs are boring, degrading, unhealthy, and a waste of human potential,\" says John Danaher...\n［解题思路］紧接其后的引语指出许多工作枯燥乏味、贬低人格且浪费潜能，由此反推本句核心观点：当今社会对工作所谓“美德/正面价值（virtue）”的吹捧未免有些言过其实（overblown），故选[C]。\n［错项排除］[A] model（模式）、[B] practice（做法）与[D] hardship（艰苦）均不构成后文批判“把工作吹得太神圣”的对立靶点。"
+      "points": 0.5,
+      "sort_order": 15,
+      "answer": "C",
+      "question_number": 15,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "253f5a6e-b123-59c5-b24d-74dc03b96aa7",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 16,
-      "sort_order": 16,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [16] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "tricky",
+          "value": "A",
           "content": "tricky"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "lengthy",
+          "value": "B",
           "content": "lengthy"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "mysterious",
+          "value": "C",
           "content": "mysterious"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "scarce",
+          "value": "D",
           "content": "scarce"
         }
       ],
-      "answer": "D",
       "correct_answer": "D",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］形容词辨析与转折常识。\n［精准定位］定位至第四段首句：These days, because leisure time is relatively [16] for most workers, people use their free time to counterbalance...\n［解题思路］对于当今大多数上班族而言，闲暇时间相对“稀缺（scarce）”，因此只能利用有限的空闲时间去抵消工作耗损。scarce 与后文假如不需要工作（in which I don't have to work）就有充裕精力形成对比，故选[D]。\n［错项排除］[A] tricky（棘手的）、[B] lengthy（冗长的）与[C] mysterious（神秘的）均违背当代工薪阶层闲暇有限的事实。",
-      "analysis": "［考点提炼］形容词辨析与转折常识。\n［精准定位］定位至第四段首句：These days, because leisure time is relatively [16] for most workers, people use their free time to counterbalance...\n［解题思路］对于当今大多数上班族而言，闲暇时间相对“稀缺（scarce）”，因此只能利用有限的空闲时间去抵消工作耗损。scarce 与后文假如不需要工作（in which I don't have to work）就有充裕精力形成对比，故选[D]。\n［错项排除］[A] tricky（棘手的）、[B] lengthy（冗长的）与[C] mysterious（神秘的）均违背当代工薪阶层闲暇有限的事实。"
+      "points": 0.5,
+      "sort_order": 16,
+      "answer": "D",
+      "question_number": 16,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "38dfb385-b854-5466-b598-af892f64df03",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 17,
-      "sort_order": 17,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [17] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "demands",
+          "value": "A",
           "content": "demands"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "standards",
+          "value": "B",
           "content": "standards"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "qualities",
+          "value": "C",
           "content": "qualities"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "threats",
+          "value": "D",
           "content": "threats"
         }
       ],
-      "answer": "A",
       "correct_answer": "A",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］名词辨析与上下文呼应。\n［精准定位］定位至第四段首句：...people use their free time to counterbalance the intellectual and emotional [17] of their jobs.\n［解题思路］下句提到下班后感到筋疲力尽，可知工作对人智力与情感产生了高强度消耗与负担，demands 意为“（对精力、能力等的）严苛要求、消耗”，精准搭配 counterbalance，故选[A]。\n［错项排除］[B] standards（标准）、[C] qualities（品质）与[D] threats（威胁）均不能与智力、情感上的日常耗竭形成对应。",
-      "analysis": "［考点提炼］名词辨析与上下文呼应。\n［精准定位］定位至第四段首句：...people use their free time to counterbalance the intellectual and emotional [17] of their jobs.\n［解题思路］下句提到下班后感到筋疲力尽，可知工作对人智力与情感产生了高强度消耗与负担，demands 意为“（对精力、能力等的）严苛要求、消耗”，精准搭配 counterbalance，故选[A]。\n［错项排除］[B] standards（标准）、[C] qualities（品质）与[D] threats（威胁）均不能与智力、情感上的日常耗竭形成对应。"
+      "points": 0.5,
+      "sort_order": 17,
+      "answer": "A",
+      "question_number": 17,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "42846f10-9a38-5d36-bdde-3d86178e8a43",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 18,
-      "sort_order": 18,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [18] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "ignored",
+          "value": "A",
           "content": "ignored"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "tired",
+          "value": "B",
           "content": "tired"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "confused",
+          "value": "C",
           "content": "confused"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "starved",
+          "value": "D",
           "content": "starved"
         }
       ],
-      "answer": "B",
       "correct_answer": "B",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］形容词词义辨析与日常工作状态语境。\n［精准定位］定位至第四段第二句：\"When I come home from a hard day's work, I often feel [18],\" Danaher says...\n［解题思路］句中明确给出场景线索“from a hard day's work（辛苦工作一天回到家后）”，并与后半句“在不必工作的世界里，我的感受也许会大不相同”形成今昔对比。辛苦劳作一天后人最常感到的生理状态是“疲惫的、劳累的”，故选［B］tired。\n［错项排除］［A］ignored 意为“被忽视的”，与繁重工作后的体力消耗无直接联系；［C］confused 意为“困惑的，糊涂的”，不能呼应 a hard day's work 造成的身心疲劳；［D］starved 意为“饥饿的”，原文聚焦工作的脑力和情绪消耗，而非饮食饥饱。",
-      "analysis": "［考点提炼］形容词词义辨析与日常工作状态语境。\n［精准定位］定位至第四段第二句：\"When I come home from a hard day's work, I often feel [18],\" Danaher says...\n［解题思路］句中明确给出场景线索“from a hard day's work（辛苦工作一天回到家后）”，并与后半句“在不必工作的世界里，我的感受也许会大不相同”形成今昔对比。辛苦劳作一天后人最常感到的生理状态是“疲惫的、劳累的”，故选［B］tired。\n［错项排除］［A］ignored 意为“被忽视的”，与繁重工作后的体力消耗无直接联系；［C］confused 意为“困惑的，糊涂的”，不能呼应 a hard day's work 造成的身心疲劳；［D］starved 意为“饥饿的”，原文聚焦工作的脑力和情绪消耗，而非饮食饥饱。"
+      "points": 0.5,
+      "sort_order": 18,
+      "answer": "B",
+      "question_number": 18,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "2fc7a793-5c81-5ebf-89f2-97023dcaa695",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 19,
-      "sort_order": 19,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [19] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "off",
+          "value": "A",
           "content": "off"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "against",
+          "value": "B",
           "content": "against"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "behind",
+          "value": "C",
           "content": "behind"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "into",
+          "value": "D",
           "content": "into"
         }
       ],
-      "answer": "D",
       "correct_answer": "D",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］动词短语固定搭配。\n［精准定位］定位至第四段末句：...perhaps different enough to throw himself [19] a hobby or a passion project...\n［解题思路］throw oneself into sth. 是英语中极其地道的固定搭配，意为“全身心投入某项事业或爱好”。句意指在无需工作的世界里，人们会满腔热情地投身于兴趣爱好之中，故选[D]。\n［错项排除］[A] throw off（摆脱、脱掉）、[B] throw against（摔向）与[C] throw behind（支持、落后）均无“全神贯注投入爱好”的搭配用法。",
-      "analysis": "［考点提炼］动词短语固定搭配。\n［精准定位］定位至第四段末句：...perhaps different enough to throw himself [19] a hobby or a passion project...\n［解题思路］throw oneself into sth. 是英语中极其地道的固定搭配，意为“全身心投入某项事业或爱好”。句意指在无需工作的世界里，人们会满腔热情地投身于兴趣爱好之中，故选[D]。\n［错项排除］[A] throw off（摆脱、脱掉）、[B] throw against（摔向）与[C] throw behind（支持、落后）均无“全神贯注投入爱好”的搭配用法。"
+      "points": 0.5,
+      "sort_order": 19,
+      "answer": "D",
+      "question_number": 19,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "02d7be36-110a-5aab-a0ae-46fdc7acc221",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "41a93ab4-42d0-55f2-a56b-9d03890f58c4",
-      "question_number": 20,
-      "sort_order": 20,
-      "question_type": "cloze_item",
+      "category_id": "ky2",
       "q_type": "cloze_item",
       "stem": "Choose the best option for blank [20] in the passage:",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "technological",
+          "value": "A",
           "content": "technological"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "professional",
+          "value": "B",
           "content": "professional"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "educational",
+          "value": "C",
           "content": "educational"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "interpersonal",
+          "value": "D",
           "content": "interpersonal"
         }
       ],
-      "answer": "B",
       "correct_answer": "B",
-      "score": 0.5,
-      "points": 0.5,
       "explanation": "［考点提炼］形容词对比与文章主旨收束。\n［精准定位］...perhaps different enough to throw himself [19] a hobby or a passion project with the intensity usually reserved for [20] matters.\n［解题思路］后文将业余爱好（a hobby or a passion project）与以往仅用于工作事务的专注强度进行对比，这里指通常留给“职业/工作（professional）”事务的心力强度，收束全文关于劳动与闲暇转换的讨论，故选[B]。\n［错项排除］[A] technological（技术的）、[C] educational（教育的）与[D] interpersonal（人际的）均脱离了“职业工作 vs 业余爱好”的对比框架。",
-      "analysis": "［考点提炼］形容词对比与文章主旨收束。\n［精准定位］...perhaps different enough to throw himself [19] a hobby or a passion project with the intensity usually reserved for [20] matters.\n［解题思路］后文将业余爱好（a hobby or a passion project）与以往仅用于工作事务的专注强度进行对比，这里指通常留给“职业/工作（professional）”事务的心力强度，收束全文关于劳动与闲暇转换的讨论，故选[B]。\n［错项排除］[A] technological（技术的）、[C] educational（教育的）与[D] interpersonal（人际的）均脱离了“职业工作 vs 业余爱好”的对比框架。"
+      "points": 0.5,
+      "sort_order": 20,
+      "answer": "B",
+      "question_number": 20,
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "c413129c-78ed-5902-9eb4-4c73ce2ede0d",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "516d19f4-d2a3-5afa-85ac-c0c4f2421ce1",
-      "question_number": 21,
-      "sort_order": 21,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "According to Paragraph 1, Parkrun has ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "created many jobs",
+          "value": "A",
           "content": "created many jobs"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "gained great popularity",
+          "value": "B",
           "content": "gained great popularity"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "become an official festival",
+          "value": "C",
           "content": "become an official festival"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "strengthened community ties",
+          "value": "D",
           "content": "strengthened community ties"
         }
       ],
-      "answer": "B",
       "correct_answer": "B",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］事实细节题（第一段）。\n［精准定位］定位至第一段第一至二句：“Every Saturday morning, at 9 am, more than 50,000 runners set off to run 5km around their local park. The Parkrun phenomenon began with a dozen friends and has inspired 400 events in the UK and more abroad.”\n［解题思路］首段开篇指出每逢周六早晨都有逾五万名跑者参加 Parkrun，该活动从十几个朋友发起，发展至在英国及海外催生出400多场赛事。这充分证明“公园跑”活动已获得广泛普及与极大欢迎，故选 [B] gained great popularity。\n［错项排除］[A] created many jobs（创造了许多就业岗位）与末句“staffed by thousands of volunteers（由数千名志愿者义务支持）”矛盾；[C] become an official festival（成为官方节日）属无中生有；[D] strengthened community ties（加强了社区纽带）并非首段数据直接陈述的事实。",
-      "analysis": "［考点提炼］事实细节题（第一段）。\n［精准定位］定位至第一段第一至二句：“Every Saturday morning, at 9 am, more than 50,000 runners set off to run 5km around their local park. The Parkrun phenomenon began with a dozen friends and has inspired 400 events in the UK and more abroad.”\n［解题思路］首段开篇指出每逢周六早晨都有逾五万名跑者参加 Parkrun，该活动从十几个朋友发起，发展至在英国及海外催生出400多场赛事。这充分证明“公园跑”活动已获得广泛普及与极大欢迎，故选 [B] gained great popularity。\n［错项排除］[A] created many jobs（创造了许多就业岗位）与末句“staffed by thousands of volunteers（由数千名志愿者义务支持）”矛盾；[C] become an official festival（成为官方节日）属无中生有；[D] strengthened community ties（加强了社区纽带）并非首段数据直接陈述的事实。"
+      "points": 2,
+      "sort_order": 21,
+      "answer": "B",
+      "question_number": 21,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c6dd7f77-4390-5e92-81af-f2e9e60acbbb",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "516d19f4-d2a3-5afa-85ac-c0c4f2421ce1",
-      "question_number": 22,
-      "sort_order": 22,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "The author believes that London's Olympic \"legacy\" has failed to ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "boost population growth",
+          "value": "A",
           "content": "boost population growth"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "improve the city's image",
+          "value": "B",
           "content": "improve the city's image"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "increase sport hours in schools",
+          "value": "C",
           "content": "increase sport hours in schools"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "promote sport participation",
+          "value": "D",
           "content": "promote sport participation"
         }
       ],
-      "answer": "D",
       "correct_answer": "D",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］事实细节题（第二段）。\n［解题思路］第二段第二句指出，申奥规划文件曾承诺奥运会遗产将把民众从沙发上拉起来积极锻炼（lever a nation of sport lovers away from their couches），并激励一代人（\"inspire a generation\" / 第3段 wanted to get more people doing sport）；但随后作者指出成年人每周参加运动的比例加速下滑，可见伦敦奥运并未成功促进大众体育参与（promote sport participation）。\n［错项排除］[A]项曲解了文中人口更健康强壮的愿景；[B]项城市形象并非文章讨论的遗产指标；[C]项学校运动时间减半是现状而非奥运承诺的目标。",
-      "analysis": "［考点提炼］事实细节题（第二段）。\n［解题思路］第二段第二句指出，申奥规划文件曾承诺奥运会遗产将把民众从沙发上拉起来积极锻炼（lever a nation of sport lovers away from their couches），并激励一代人（\"inspire a generation\" / 第3段 wanted to get more people doing sport）；但随后作者指出成年人每周参加运动的比例加速下滑，可见伦敦奥运并未成功促进大众体育参与（promote sport participation）。\n［错项排除］[A]项曲解了文中人口更健康强壮的愿景；[B]项城市形象并非文章讨论的遗产指标；[C]项学校运动时间减半是现状而非奥运承诺的目标。"
+      "points": 2,
+      "sort_order": 22,
+      "answer": "D",
+      "question_number": 22,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ef0ea473-3ce8-5cff-a52b-fb3254587682",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "516d19f4-d2a3-5afa-85ac-c0c4f2421ce1",
-      "question_number": 23,
-      "sort_order": 23,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "Parkrun is different from Olympic games in that it ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "aims at discovering talents",
+          "value": "A",
           "content": "aims at discovering talents"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "focuses on mass competition",
+          "value": "B",
           "content": "focuses on mass competition"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "does not emphasize elitism",
+          "value": "C",
           "content": "does not emphasize elitism"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "does not attract first-timers",
+          "value": "D",
           "content": "does not attract first-timers"
         }
       ],
-      "answer": "C",
       "correct_answer": "C",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］对比细节题（第三段）。\n［解题思路］第三段指出奥运会将大众参与与培养精英混为一谈，过分强调获胜与精英主义（The stress on success over taking part was intimidating for newcomers）。与此形成鲜明对比的是，Parkrun 欢迎所有普通跑者，并不追求少数精英成绩，即不强调精英主义（does not emphasize elitism）。\n［错项排除］[A]项发现人才属于奥运体系的追求；[B]项聚焦大众比赛与 Parkrun 不设门槛、重在参与的理念相违背；[D]项与第三段明确提到的欢迎“气喘吁吁的新手（a puffed-out first-timer being clapped over the line）”相矛盾。",
-      "analysis": "［考点提炼］对比细节题（第三段）。\n［解题思路］第三段指出奥运会将大众参与与培养精英混为一谈，过分强调获胜与精英主义（The stress on success over taking part was intimidating for newcomers）。与此形成鲜明对比的是，Parkrun 欢迎所有普通跑者，并不追求少数精英成绩，即不强调精英主义（does not emphasize elitism）。\n［错项排除］[A]项发现人才属于奥运体系的追求；[B]项聚焦大众比赛与 Parkrun 不设门槛、重在参与的理念相违背；[D]项与第三段明确提到的欢迎“气喘吁吁的新手（a puffed-out first-timer being clapped over the line）”相矛盾。"
+      "points": 2,
+      "sort_order": 23,
+      "answer": "C",
+      "question_number": 23,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "750b56ea-a1b4-5a37-9425-12e9938a25ac",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "516d19f4-d2a3-5afa-85ac-c0c4f2421ce1",
-      "question_number": 24,
-      "sort_order": 24,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "With regard to mass sports, the author holds that governments should ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "increase funds for sports clubs",
+          "value": "A",
           "content": "increase funds for sports clubs"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "invest in public sports facilities",
+          "value": "B",
           "content": "invest in public sports facilities"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "organize \"grassroots\" sports events",
+          "value": "C",
           "content": "organize \"grassroots\" sports events"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "supervise local sports associations",
+          "value": "D",
           "content": "supervise local sports associations"
         }
       ],
-      "answer": "B",
       "correct_answer": "B",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］作者观点题（第四段）。\n［精准定位］定位至第四段第二句：“If there is a role for government, it should really be getting involved in providing common goods — making sure there is space for playing fields and the money to pave tennis and netball courts, and encouraging the provision of all these activities in schools.”\n［解题思路］作者明确指出政府应当扮演提供公共产品（common goods）的角色——确保有场地建设运动场、拨款修筑网球和无板篮球场（playing fields / courts）。这实质上就是在呼吁政府投资公共体育设施，故选 [B] invest in public sports facilities。\n［错项排除］[A] increase funds for sports clubs（增加对体育俱乐部的资金）将公共场地偷换为私人或协会俱乐部；[C] organize \"grassroots\" sports events（组织草根赛事）与首句批评政府插手草根组织规划（something a little absurd in the state getting involved in the planning of... \"grassroots\" concept）相悖；[D] supervise local sports associations（监督地方体育协会）同首句背道而驰。",
-      "analysis": "［考点提炼］作者观点题（第四段）。\n［精准定位］定位至第四段第二句：“If there is a role for government, it should really be getting involved in providing common goods — making sure there is space for playing fields and the money to pave tennis and netball courts, and encouraging the provision of all these activities in schools.”\n［解题思路］作者明确指出政府应当扮演提供公共产品（common goods）的角色——确保有场地建设运动场、拨款修筑网球和无板篮球场（playing fields / courts）。这实质上就是在呼吁政府投资公共体育设施，故选 [B] invest in public sports facilities。\n［错项排除］[A] increase funds for sports clubs（增加对体育俱乐部的资金）将公共场地偷换为私人或协会俱乐部；[C] organize \"grassroots\" sports events（组织草根赛事）与首句批评政府插手草根组织规划（something a little absurd in the state getting involved in the planning of... \"grassroots\" concept）相悖；[D] supervise local sports associations（监督地方体育协会）同首句背道而驰。"
+      "points": 2,
+      "sort_order": 24,
+      "answer": "B",
+      "question_number": 24,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "26b482b9-19ba-5d44-bb4d-6b2e75c535a1",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "516d19f4-d2a3-5afa-85ac-c0c4f2421ce1",
-      "question_number": 25,
-      "sort_order": 25,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "The author's attitude to what UK governments have done for sports is ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "critical",
+          "value": "A",
           "content": "critical"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "tolerant",
+          "value": "B",
           "content": "tolerant"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "uncertain",
+          "value": "C",
           "content": "uncertain"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "sympathetic",
+          "value": "D",
           "content": "sympathetic"
         }
       ],
-      "answer": "A",
       "correct_answer": "A",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］观点态度题（全文综合）。\n［精准定位］全文通过对比民间草根赛事 Parkrun 的兴盛与伦敦奥运会“遗产”在大众体育领域的落空，直指历届英国政府的问题（第四段：“Instead of wordy, worthy strategies, future governments need to do more to provide the conditions for sport to thrive. Or at least not make them worse.”）。\n［解题思路］作者一方面批判奥运重精英、轻参与的失策，另一方面批评历届政府出售绿地、削减地方财政且减少学校体育关注，直言政府与其空谈冠冕堂皇的战略，不如切实改善场地设施或至少别让情况更糟。全文对英国政府体育政策持明确批评态度（critical），故选 [A]。\n［错项排除］[B] tolerant（宽容的）、[C] uncertain（不确定的）与 [D] sympathetic（同情的）均未能体现作者对政府卖地裁撤预算、只做空洞战略的严厉指责。",
-      "analysis": "［考点提炼］观点态度题（全文综合）。\n［精准定位］全文通过对比民间草根赛事 Parkrun 的兴盛与伦敦奥运会“遗产”在大众体育领域的落空，直指历届英国政府的问题（第四段：“Instead of wordy, worthy strategies, future governments need to do more to provide the conditions for sport to thrive. Or at least not make them worse.”）。\n［解题思路］作者一方面批判奥运重精英、轻参与的失策，另一方面批评历届政府出售绿地、削减地方财政且减少学校体育关注，直言政府与其空谈冠冕堂皇的战略，不如切实改善场地设施或至少别让情况更糟。全文对英国政府体育政策持明确批评态度（critical），故选 [A]。\n［错项排除］[B] tolerant（宽容的）、[C] uncertain（不确定的）与 [D] sympathetic（同情的）均未能体现作者对政府卖地裁撤预算、只做空洞战略的严厉指责。"
+      "points": 2,
+      "sort_order": 25,
+      "answer": "A",
+      "question_number": 25,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a1d07ff3-9a6e-5541-8940-14eddaf52d9b",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "d8609a07-d0bf-51b0-a4fa-5973dda0757b",
-      "question_number": 26,
-      "sort_order": 26,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "According to Jenny Radesky, digital products are designed to ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "absorb user attention",
+          "value": "A",
           "content": "absorb user attention"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "increase work efficiency",
+          "value": "B",
           "content": "increase work efficiency"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "simplify routine matters",
+          "value": "C",
           "content": "simplify routine matters"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "better interpersonal relations",
+          "value": "D",
           "content": "better interpersonal relations"
         }
       ],
-      "answer": "A",
       "correct_answer": "A",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］事实细节题（第一段）。\n［解题思路］第一段第二句引述 Jenny Radesky 指出：\"Tech is designed to really suck you in... and digital products are there to promote maximal engagement.\" 其中 suck you in 与 promote maximal engagement 直接等同于吸引并占用用户的注意力（absorb user attention）。\n［错项排除］[B]提高工作效率、[C]简化日常事务、[D]改善人际关系均为日常宣传用语，与 Radesky 所批评的产品利用算法深度吸取用户注意力的负面机制相反。",
-      "analysis": "［考点提炼］事实细节题（第一段）。\n［解题思路］第一段第二句引述 Jenny Radesky 指出：\"Tech is designed to really suck you in... and digital products are there to promote maximal engagement.\" 其中 suck you in 与 promote maximal engagement 直接等同于吸引并占用用户的注意力（absorb user attention）。\n［错项排除］[B]提高工作效率、[C]简化日常事务、[D]改善人际关系均为日常宣传用语，与 Radesky 所批评的产品利用算法深度吸取用户注意力的负面机制相反。"
+      "points": 2,
+      "sort_order": 26,
+      "answer": "A",
+      "question_number": 26,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ff4843dc-b2f0-516c-b003-d1e9fb0e50b6",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "d8609a07-d0bf-51b0-a4fa-5973dda0757b",
-      "question_number": 27,
-      "sort_order": 27,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "Radesky's food-testing exercise shows that mothers' use of devices ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "takes away babies' appetite",
+          "value": "A",
           "content": "takes away babies' appetite"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "distracts children's attention",
+          "value": "B",
           "content": "distracts children's attention"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "slows down babies' verbal development",
+          "value": "C",
           "content": "slows down babies' verbal development"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "reduces mother-child communication",
+          "value": "D",
           "content": "reduces mother-child communication"
         }
       ],
-      "answer": "D",
       "correct_answer": "D",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］事实细节题（第二段）。\n［精准定位］定位至第二段第一至二句：“Radesky has studied the use of mobile phones and tablets at mealtimes by giving mother-child pairs a food-testing exercise. She found that mothers who used devices during the exercise started 20 per cent fewer verbal and 39 per cent fewer nonverbal interactions with their children.”\n［解题思路］实验明确表明在食物测试期间使用电子设备的母亲，与子女之间发起的口头互动减少20%，非口头互动减少39%，直接证实母亲使用电子设备会显著减少母子间的沟通交流，故选 [D] reduces mother-child communication。\n［错项排除］[A] takes away babies' appetite（夺走婴儿食欲）将食物测试（food-testing exercise）场景无中生有延伸为食欲问题；[B] distracts children's attention（分散儿童注意力）与第三句孩子正努力争夺母亲注意力（children would be making excited bids for their attention）方向相反；[C] slows down babies' verbal development（延缓婴儿语言发育）把口头互动减少过度拔高为发育迟缓。",
-      "analysis": "［考点提炼］事实细节题（第二段）。\n［精准定位］定位至第二段第一至二句：“Radesky has studied the use of mobile phones and tablets at mealtimes by giving mother-child pairs a food-testing exercise. She found that mothers who used devices during the exercise started 20 per cent fewer verbal and 39 per cent fewer nonverbal interactions with their children.”\n［解题思路］实验明确表明在食物测试期间使用电子设备的母亲，与子女之间发起的口头互动减少20%，非口头互动减少39%，直接证实母亲使用电子设备会显著减少母子间的沟通交流，故选 [D] reduces mother-child communication。\n［错项排除］[A] takes away babies' appetite（夺走婴儿食欲）将食物测试（food-testing exercise）场景无中生有延伸为食欲问题；[B] distracts children's attention（分散儿童注意力）与第三句孩子正努力争夺母亲注意力（children would be making excited bids for their attention）方向相反；[C] slows down babies' verbal development（延缓婴儿语言发育）把口头互动减少过度拔高为发育迟缓。"
+      "points": 2,
+      "sort_order": 27,
+      "answer": "D",
+      "question_number": 27,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "04fa0c38-3b0d-508d-ba2a-bd1535d2b7be",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "d8609a07-d0bf-51b0-a4fa-5973dda0757b",
-      "question_number": 28,
-      "sort_order": 28,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "Radesky cites the \"still face experiment\" to show that ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "it is easy for children to get used to blank expressions",
+          "value": "A",
           "content": "it is easy for children to get used to blank expressions"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "verbal expressions are unnecessary for emotional exchange",
+          "value": "B",
           "content": "verbal expressions are unnecessary for emotional exchange"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "parents need to respond to children's emotional needs",
+          "value": "C",
           "content": "parents need to respond to children's emotional needs"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "children are insensitive to changes in their parents' mood",
+          "value": "D",
           "content": "children are insensitive to changes in their parents' mood"
         }
       ],
-      "answer": "C",
       "correct_answer": "C",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］例证目的题（第三段）。\n［精准定位］定位至第三段第二至四句：“Radesky cites the 'still face experiment' devised by developmental psychologist Ed Tronick in the 1970s. In it, a mother is asked to interact with her child in a normal way before putting on a blank expression and not giving them any visual social feedback: The child becomes increasingly distressed as she tries to capture her mother's attention. 'Parents don't have to be exquisitely present at all times, but there needs to be a balance and parents need to be responsive and sensitive to a child's verbal or nonverbal expressions of an emotional need,' says Radesky.”\n［解题思路］在“静止脸实验”中，母亲摆出毫无回应的表情，导致孩子在努力吸引母亲注意的过程中愈发焦虑痛苦（becomes increasingly distressed）；拉德斯基紧随其后得出结论：父母必须对孩子口头或非口头的情感需求保持敏感和回应，故选 [C] parents need to respond to children's emotional needs。\n［错项排除］[A] it is easy for children to get used to blank expressions 与孩子日益痛苦（increasingly distressed）直接相反；[B] verbal expressions are unnecessary for emotional exchange 曲解实验本身测试非言语视觉反馈的设计，也违背末句需兼顾 verbal or nonverbal expressions 的论述；[D] children are insensitive to changes in their parents' mood 同样与孩子反应强烈相悖。",
-      "analysis": "［考点提炼］例证目的题（第三段）。\n［精准定位］定位至第三段第二至四句：“Radesky cites the 'still face experiment' devised by developmental psychologist Ed Tronick in the 1970s. In it, a mother is asked to interact with her child in a normal way before putting on a blank expression and not giving them any visual social feedback: The child becomes increasingly distressed as she tries to capture her mother's attention. 'Parents don't have to be exquisitely present at all times, but there needs to be a balance and parents need to be responsive and sensitive to a child's verbal or nonverbal expressions of an emotional need,' says Radesky.”\n［解题思路］在“静止脸实验”中，母亲摆出毫无回应的表情，导致孩子在努力吸引母亲注意的过程中愈发焦虑痛苦（becomes increasingly distressed）；拉德斯基紧随其后得出结论：父母必须对孩子口头或非口头的情感需求保持敏感和回应，故选 [C] parents need to respond to children's emotional needs。\n［错项排除］[A] it is easy for children to get used to blank expressions 与孩子日益痛苦（increasingly distressed）直接相反；[B] verbal expressions are unnecessary for emotional exchange 曲解实验本身测试非言语视觉反馈的设计，也违背末句需兼顾 verbal or nonverbal expressions 的论述；[D] children are insensitive to changes in their parents' mood 同样与孩子反应强烈相悖。"
+      "points": 2,
+      "sort_order": 28,
+      "answer": "C",
+      "question_number": 28,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "fd487e28-3307-5f48-9e96-23b5acd2227e",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "d8609a07-d0bf-51b0-a4fa-5973dda0757b",
-      "question_number": 29,
-      "sort_order": 29,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "The oppressive ideology mentioned by Tronick requires parents to ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "protect kids from exposure to wild fantasies",
+          "value": "A",
           "content": "protect kids from exposure to wild fantasies"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "teach their kids at least 30,000 words a year",
+          "value": "B",
           "content": "teach their kids at least 30,000 words a year"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "remain concerned about kids' use of screens",
+          "value": "C",
           "content": "remain concerned about kids' use of screens"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "ensure constant interaction with their children",
+          "value": "D",
           "content": "ensure constant interaction with their children"
         }
       ],
-      "answer": "D",
       "correct_answer": "D",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］事实细节题（第四段）。\n［解题思路］第四段第一句指出，Tronick 担心人们对屏幕的焦虑源于一种“压制性的意识形态”，这种意识形态要求父母必须时刻与孩子保持互动（an oppressive ideology that demands that parents should always be interacting with their children）。D项正是对此句的精确同义转述。\n［错项排除］[A]保护孩子免受无边幻想影响与原文无涉；[B]将词汇量要求歪曲为具体年教学任务；[C]对屏幕保持关注是该意识形态带来的表现而非其内在要求。",
-      "analysis": "［考点提炼］事实细节题（第四段）。\n［解题思路］第四段第一句指出，Tronick 担心人们对屏幕的焦虑源于一种“压制性的意识形态”，这种意识形态要求父母必须时刻与孩子保持互动（an oppressive ideology that demands that parents should always be interacting with their children）。D项正是对此句的精确同义转述。\n［错项排除］[A]保护孩子免受无边幻想影响与原文无涉；[B]将词汇量要求歪曲为具体年教学任务；[C]对屏幕保持关注是该意识形态带来的表现而非其内在要求。"
+      "points": 2,
+      "sort_order": 29,
+      "answer": "D",
+      "question_number": 29,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "cd97b415-532d-59e1-b5a3-d3ecde49697c",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "d8609a07-d0bf-51b0-a4fa-5973dda0757b",
-      "question_number": 30,
-      "sort_order": 30,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "According to Tronick, kids' use of screens may ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "make their parents more creative",
+          "value": "A",
           "content": "make their parents more creative"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "give their parents some free time",
+          "value": "B",
           "content": "give their parents some free time"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "help them with their homework",
+          "value": "C",
           "content": "help them with their homework"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "help them become more attentive",
+          "value": "D",
           "content": "help them become more attentive"
         }
       ],
-      "answer": "B",
       "correct_answer": "B",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］事实细节题（第四段）。\n［解题思路］第四段第二句指出：Tronick 认为即使孩子没从屏幕学到东西，这也不意味着毫无价值，特别是如果这能给父母一些洗澡、做家务或短暂休息的时间（gives parents time to have a shower, do housework or simply have a break from their child）。这明确说明孩子的屏幕时间能给父母带来自由支配的空闲时间（give their parents some free time）。\n［错项排除］[A]让父母更有创造力属于无中生有；[C]帮助孩子写作业未在文中提及；[D]帮助孩子更专注与科技吸睛现象相悖。",
-      "analysis": "［考点提炼］事实细节题（第四段）。\n［解题思路］第四段第二句指出：Tronick 认为即使孩子没从屏幕学到东西，这也不意味着毫无价值，特别是如果这能给父母一些洗澡、做家务或短暂休息的时间（gives parents time to have a shower, do housework or simply have a break from their child）。这明确说明孩子的屏幕时间能给父母带来自由支配的空闲时间（give their parents some free time）。\n［错项排除］[A]让父母更有创造力属于无中生有；[C]帮助孩子写作业未在文中提及；[D]帮助孩子更专注与科技吸睛现象相悖。"
+      "points": 2,
+      "sort_order": 30,
+      "answer": "B",
+      "question_number": 30,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "399792d1-04b4-524f-bfdf-a48e669df59c",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "d9f62b4b-cb34-5a1b-b630-ead091abc8fd",
-      "question_number": 31,
-      "sort_order": 31,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "One of the reasons for high-school graduates not taking a gap year is that ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "they think it academically misleading",
+          "value": "A",
           "content": "they think it academically misleading"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "they have a lot of fun to expect in college",
+          "value": "B",
           "content": "they have a lot of fun to expect in college"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "it feels strange to do differently from others",
+          "value": "C",
           "content": "it feels strange to do differently from others"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "it seems worthless to take off-campus courses",
+          "value": "D",
           "content": "it seems worthless to take off-campus courses"
         }
       ],
-      "answer": "C",
       "correct_answer": "C",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］事实细节题（第一段）。\n［解题思路］第一段最后两句指出：如果身边所有认识的人秋季都要去上大学，休学一年就会显得很奇怪，且在连续读了12年书之后休学一年感觉很不自然（doesn't feel natural / seems silly）。这表明与他人步调不一致会让人感到异样与不自在（it feels strange to do differently from others）。\n［错项排除］[A]学术误导性并非首段所述的高中生心理；[B]期待大学乐趣不是休学理由；[D]校外课程无中生有。",
-      "analysis": "［考点提炼］事实细节题（第一段）。\n［解题思路］第一段最后两句指出：如果身边所有认识的人秋季都要去上大学，休学一年就会显得很奇怪，且在连续读了12年书之后休学一年感觉很不自然（doesn't feel natural / seems silly）。这表明与他人步调不一致会让人感到异样与不自在（it feels strange to do differently from others）。\n［错项排除］[A]学术误导性并非首段所述的高中生心理；[B]期待大学乐趣不是休学理由；[D]校外课程无中生有。"
+      "points": 2,
+      "sort_order": 31,
+      "answer": "C",
+      "question_number": 31,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "0d06041a-e982-5273-97cd-05ebffc8bf60",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "d9f62b4b-cb34-5a1b-b630-ead091abc8fd",
-      "question_number": 32,
-      "sort_order": 32,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "Studies from the US and Australia imply that taking a gap year helps ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "relieve freshmen of pressures",
+          "value": "A",
           "content": "relieve freshmen of pressures"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "lower risks in choosing careers",
+          "value": "B",
           "content": "lower risks in choosing careers"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "ease freshmen's financial burdens",
+          "value": "C",
           "content": "ease freshmen's financial burdens"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "keep students from being unrealistic",
+          "value": "D",
           "content": "keep students from being unrealistic"
         }
       ],
-      "answer": "A",
       "correct_answer": "A",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］事实细节题（第三段）。\n［解题思路］第三段指出：美澳的研究表明经历间隔年的学生在独立、承担新责任和适应环境变化方面准备更充分，这正是大一新生最感到挣扎的事情，且间隔年可以减轻适应大学生活的打击（lessen the blow when it comes to adjusting to college）。这直接说明间隔年有助于缓解大一新生的压力（relieve freshmen of pressures）。\n［错项排除］[B]降低择业风险与大一适应无关；[C]减轻经济负担与第四段节约学费混淆；[D]防止不切实际并非研究强调的核心益处。",
-      "analysis": "［考点提炼］事实细节题（第三段）。\n［解题思路］第三段指出：美澳的研究表明经历间隔年的学生在独立、承担新责任和适应环境变化方面准备更充分，这正是大一新生最感到挣扎的事情，且间隔年可以减轻适应大学生活的打击（lessen the blow when it comes to adjusting to college）。这直接说明间隔年有助于缓解大一新生的压力（relieve freshmen of pressures）。\n［错项排除］[B]降低择业风险与大一适应无关；[C]减轻经济负担与第四段节约学费混淆；[D]防止不切实际并非研究强调的核心益处。"
+      "points": 2,
+      "sort_order": 32,
+      "answer": "A",
+      "question_number": 32,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "9a1b1c30-14d7-56ca-96fa-90a11eb4a529",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "d9f62b4b-cb34-5a1b-b630-ead091abc8fd",
-      "question_number": 33,
-      "sort_order": 33,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "The word \"acclimation\" (Para. 3) is closest in meaning to ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "motivation",
+          "value": "A",
           "content": "motivation"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "application",
+          "value": "B",
           "content": "application"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "competition",
+          "value": "C",
           "content": "competition"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "adaptation",
+          "value": "D",
           "content": "adaptation"
         }
       ],
-      "answer": "D",
       "correct_answer": "D",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］词义猜测题（第三段）。\n［解题思路］根据第三段末句上下文，间隔年能让学生适应新环境（adjusting to college and being thrown into a brand-new environment），从而把精力集中在学业与活动上，而不是因为适应不良而犯错（rather than acclimation blunders）。因此 acclimation 意为“适应”，与 adaptation 同义。\n［错项排除］[A]动力（motivation）、[B]应用/申请（application）、[C]竞争（competition）均无法与适应大学新环境的语境吻合。",
-      "analysis": "［考点提炼］词义猜测题（第三段）。\n［解题思路］根据第三段末句上下文，间隔年能让学生适应新环境（adjusting to college and being thrown into a brand-new environment），从而把精力集中在学业与活动上，而不是因为适应不良而犯错（rather than acclimation blunders）。因此 acclimation 意为“适应”，与 adaptation 同义。\n［错项排除］[A]动力（motivation）、[B]应用/申请（application）、[C]竞争（competition）均无法与适应大学新环境的语境吻合。"
+      "points": 2,
+      "sort_order": 33,
+      "answer": "D",
+      "question_number": 33,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "269d7810-ce3e-5aeb-981c-d256153c4aad",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "d9f62b4b-cb34-5a1b-b630-ead091abc8fd",
-      "question_number": 34,
-      "sort_order": 34,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "A gap year may save money for students by helping them ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "switch to another college",
+          "value": "A",
           "content": "switch to another college"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "decide on the right major",
+          "value": "B",
           "content": "decide on the right major"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "avoid academic failures",
+          "value": "C",
           "content": "avoid academic failures"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "establish long-term goals",
+          "value": "D",
           "content": "establish long-term goals"
         }
       ],
-      "answer": "B",
       "correct_answer": "B",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］因果细节题（第四段）。\n［精准定位］定位至第四段第二至六句：“According to the National Center for Education Statistics, nearly 80 percent of college students end up changing their majors at least once... Many students find themselves listing one major on their college applications, but switching to another after taking college classes... it can be costly to make up credits after switching too late in the game. At Boston College, for example, you would have to complete an extra year were you to switch to the nursing school from another department. Taking a gap year to figure things out initially can help prevent stress and save money later on.”\n［解题思路］末段指出近80%的大学生至少转过一次专业，如果在大学后期换专业可能需要花高昂代价补修学分（比如波士顿学院转至护理学院需多读一年）。间隔年让学生提前想清楚自己真正适合的学科方向，从而选定正确专业、省下后续巨额学费，故选 [B] decide on the right major。\n［错项排除］[A] switch to another college（转学到另一所大学）偷换原文 change their majors（更换专业）；[C] avoid academic failures（避免学业挂科失败）无中生有；[D] establish long-term goals（确立长远目标）过于宽泛，未落脚于第四段省钱的直接机制——避免转专业。",
-      "analysis": "［考点提炼］因果细节题（第四段）。\n［精准定位］定位至第四段第二至六句：“According to the National Center for Education Statistics, nearly 80 percent of college students end up changing their majors at least once... Many students find themselves listing one major on their college applications, but switching to another after taking college classes... it can be costly to make up credits after switching too late in the game. At Boston College, for example, you would have to complete an extra year were you to switch to the nursing school from another department. Taking a gap year to figure things out initially can help prevent stress and save money later on.”\n［解题思路］末段指出近80%的大学生至少转过一次专业，如果在大学后期换专业可能需要花高昂代价补修学分（比如波士顿学院转至护理学院需多读一年）。间隔年让学生提前想清楚自己真正适合的学科方向，从而选定正确专业、省下后续巨额学费，故选 [B] decide on the right major。\n［错项排除］[A] switch to another college（转学到另一所大学）偷换原文 change their majors（更换专业）；[C] avoid academic failures（避免学业挂科失败）无中生有；[D] establish long-term goals（确立长远目标）过于宽泛，未落脚于第四段省钱的直接机制——避免转专业。"
+      "points": 2,
+      "sort_order": 34,
+      "answer": "B",
+      "question_number": 34,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "3eb46b03-8b14-5905-b3e1-0d0869973bf0",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "d9f62b4b-cb34-5a1b-b630-ead091abc8fd",
-      "question_number": 35,
-      "sort_order": 35,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "The most suitable title for this text would be ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "In Favor of the Gap Year",
+          "value": "A",
           "content": "In Favor of the Gap Year"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "The ABCs of the Gap Year",
+          "value": "B",
           "content": "The ABCs of the Gap Year"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "The Gap Year Comes Back",
+          "value": "C",
           "content": "The Gap Year Comes Back"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The Gap Year: A Dilemma",
+          "value": "D",
           "content": "The Gap Year: A Dilemma"
         }
       ],
-      "answer": "A",
       "correct_answer": "A",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］主旨大意题（全文综合）。\n［解题思路］全文从高中生对间隔年的普遍忽视切入，第二段旗帜鲜明地驳斥了反对间隔年的错误观念，第三、四段系统论证间隔年对学业准备、心理适应和专业选择的巨大益处，通篇洋溢着对间隔年的坚定支持，最佳标题为《支持间隔年》（In Favor of the Gap Year）。\n［错项排除］[B]间隔年常识未能体现作者强烈的论证与支持立场；[C]间隔年卷土重来与首段指出人们普遍忽视间隔年的现状不符；[D]两难困境曲解了作者坚决支持的态度。",
-      "analysis": "［考点提炼］主旨大意题（全文综合）。\n［解题思路］全文从高中生对间隔年的普遍忽视切入，第二段旗帜鲜明地驳斥了反对间隔年的错误观念，第三、四段系统论证间隔年对学业准备、心理适应和专业选择的巨大益处，通篇洋溢着对间隔年的坚定支持，最佳标题为《支持间隔年》（In Favor of the Gap Year）。\n［错项排除］[B]间隔年常识未能体现作者强烈的论证与支持立场；[C]间隔年卷土重来与首段指出人们普遍忽视间隔年的现状不符；[D]两难困境曲解了作者坚决支持的态度。"
+      "points": 2,
+      "sort_order": 35,
+      "answer": "A",
+      "question_number": 35,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "2f22b13c-13f3-5965-9773-70355058acde",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "eca54e9d-3479-5641-bf79-3606e655ca4f",
-      "question_number": 36,
-      "sort_order": 36,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "More frequent wildfires have become a national concern because in 2015 they ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "consumed a record-high percentage of budget",
+          "value": "A",
           "content": "consumed a record-high percentage of budget"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "severely damaged the ecology of western states",
+          "value": "B",
           "content": "severely damaged the ecology of western states"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "caused a huge rise of infrastructure expenditure",
+          "value": "C",
           "content": "caused a huge rise of infrastructure expenditure"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "exhausted unprecedented management efforts",
+          "value": "D",
           "content": "exhausted unprecedented management efforts"
         }
       ],
-      "answer": "A",
       "correct_answer": "A",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］因果细节题（第一、二段）。\n［精准定位］定位至第一段与第二段第一句：“...the growing frequency of wildfires is a national concern because of its impact on federal tax dollars, says Professor Max Moritz, a specialist in fire ecology and management. In 2015, the US Forest Service for the first time spent more than half of its $5.5 billion annual budget fighting fires — nearly double the percentage it spent on such efforts 20 years ago.”\n［解题思路］野火频发之所以成为全美关切，关键在于对联邦税收的挤压：2015年美国林务局首次将55亿美元年度预算的过半数额（几乎是20年前占比的两倍）用于扑救山火，耗费了创纪录高比例的财政预算，故选 [A] consumed a record-high percentage of budget。\n［错项排除］[B] severely damaged the ecology of western states 利用第一段 western states 与 ecology 等碎片信息拼凑干扰，脱离“影响联邦税收成为全国关切”的主干；[C] caused a huge rise of infrastructure expenditure 与第二段末句“fewer federal funds today are going towards... infrastructure upkeep”正好相反；[D] exhausted unprecedented management efforts 利用第二段 for the first time、efforts 与 management 等词捏造“消耗史无前例的管理力度”，曲解原意。",
-      "analysis": "［考点提炼］因果细节题（第一、二段）。\n［精准定位］定位至第一段与第二段第一句：“...the growing frequency of wildfires is a national concern because of its impact on federal tax dollars, says Professor Max Moritz, a specialist in fire ecology and management. In 2015, the US Forest Service for the first time spent more than half of its $5.5 billion annual budget fighting fires — nearly double the percentage it spent on such efforts 20 years ago.”\n［解题思路］野火频发之所以成为全美关切，关键在于对联邦税收的挤压：2015年美国林务局首次将55亿美元年度预算的过半数额（几乎是20年前占比的两倍）用于扑救山火，耗费了创纪录高比例的财政预算，故选 [A] consumed a record-high percentage of budget。\n［错项排除］[B] severely damaged the ecology of western states 利用第一段 western states 与 ecology 等碎片信息拼凑干扰，脱离“影响联邦税收成为全国关切”的主干；[C] caused a huge rise of infrastructure expenditure 与第二段末句“fewer federal funds today are going towards... infrastructure upkeep”正好相反；[D] exhausted unprecedented management efforts 利用第二段 for the first time、efforts 与 management 等词捏造“消耗史无前例的管理力度”，曲解原意。"
+      "points": 2,
+      "sort_order": 36,
+      "answer": "A",
+      "question_number": 36,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "b48d13e9-b664-5847-aa89-bceb0e768776",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "eca54e9d-3479-5641-bf79-3606e655ca4f",
-      "question_number": 37,
-      "sort_order": 37,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "Moritz calls for the use of \"a magnifying glass\" to ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "avoid the redirection of federal money",
+          "value": "A",
           "content": "avoid the redirection of federal money"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "find wildfire-free parts of the landscape",
+          "value": "B",
           "content": "find wildfire-free parts of the landscape"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "raise more funds for fire-prone areas",
+          "value": "C",
           "content": "raise more funds for fire-prone areas"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "guarantee safer spending of public funds",
+          "value": "D",
           "content": "guarantee safer spending of public funds"
         }
       ],
-      "answer": "D",
       "correct_answer": "D",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］例证目的与隐喻理解题（第三、四段）。\n［解题思路］第三段指出另一个令人担忧的问题是公共资金是否被用于火灾高发区的建设（building homes that are likely to be lost to a wildfire）；第四段 Moritz 进一步质疑并提出是否应该用“放大镜”审视资金花费的去向，并将其引导至低风险区域。这表明使用“放大镜”旨在更严格地审查和确保公共资金支出的安全性与合理性（guarantee safer spending of public funds）。\n［错项排除］[A]与原文引导资金重定向的主张相反；[B]寻找无野火区域过于字面化；[C]为易发区募集更多资金与重定向至低风险区的主张背道而驰。",
-      "analysis": "［考点提炼］例证目的与隐喻理解题（第三、四段）。\n［解题思路］第三段指出另一个令人担忧的问题是公共资金是否被用于火灾高发区的建设（building homes that are likely to be lost to a wildfire）；第四段 Moritz 进一步质疑并提出是否应该用“放大镜”审视资金花费的去向，并将其引导至低风险区域。这表明使用“放大镜”旨在更严格地审查和确保公共资金支出的安全性与合理性（guarantee safer spending of public funds）。\n［错项排除］[A]与原文引导资金重定向的主张相反；[B]寻找无野火区域过于字面化；[C]为易发区募集更多资金与重定向至低风险区的主张背道而驰。"
+      "points": 2,
+      "sort_order": 37,
+      "answer": "D",
+      "question_number": 37,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f1cd8c5e-5a05-54f3-bf8c-670acdbdd8ee",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "eca54e9d-3479-5641-bf79-3606e655ca4f",
-      "question_number": 38,
-      "sort_order": 38,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "While admitting that climate is a key element, Moritz notes that ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "public debates have not settled yet",
+          "value": "A",
           "content": "public debates have not settled yet"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "a shift in the view of fire has taken place",
+          "value": "B",
           "content": "a shift in the view of fire has taken place"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "other factors should not be overlooked",
+          "value": "C",
           "content": "other factors should not be overlooked"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "fire-fighting conditions are improving",
+          "value": "D",
           "content": "fire-fighting conditions are improving"
         }
       ],
-      "answer": "C",
       "correct_answer": "C",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］观点细节题（第六、七段）。\n［解题思路］第六段指出过去十年讨论只聚焦于气候变化；第七段 Moritz 明确指出：虽然气候是关键要素，但不应以牺牲该复杂问题中的其他所有因素为代价（it shouldn't come at the expense of the rest of the equation）。这直接表明不能忽视其他因素（other factors should not be overlooked）。\n［错项排除］[A]公开辩论尚未平息并非 Moritz 的重点；[B]野火观念转变已经发生与后文呼吁转变观念相悖；[D]消防条件正在改善与前文野火加剧的事实相悖。",
-      "analysis": "［考点提炼］观点细节题（第六、七段）。\n［解题思路］第六段指出过去十年讨论只聚焦于气候变化；第七段 Moritz 明确指出：虽然气候是关键要素，但不应以牺牲该复杂问题中的其他所有因素为代价（it shouldn't come at the expense of the rest of the equation）。这直接表明不能忽视其他因素（other factors should not be overlooked）。\n［错项排除］[A]公开辩论尚未平息并非 Moritz 的重点；[B]野火观念转变已经发生与后文呼吁转变观念相悖；[D]消防条件正在改善与前文野火加剧的事实相悖。"
+      "points": 2,
+      "sort_order": 38,
+      "answer": "C",
+      "question_number": 38,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "eecc91d0-d9f1-54e9-a25b-de280d7d4ce2",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "eca54e9d-3479-5641-bf79-3606e655ca4f",
-      "question_number": 39,
-      "sort_order": 39,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "The overly simplified view Moritz mentions is a result of failing to ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "discover the fundamental makeup of nature",
+          "value": "A",
           "content": "discover the fundamental makeup of nature"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "explore the mechanism of the human systems",
+          "value": "B",
           "content": "explore the mechanism of the human systems"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "understand the interrelations of man and nature",
+          "value": "C",
           "content": "understand the interrelations of man and nature"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "maximize the role of landscape in human life",
+          "value": "D",
           "content": "maximize the role of landscape in human life"
         }
       ],
-      "answer": "C",
       "correct_answer": "C",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］因果细节题（第八段）。\n［精准定位］定位至第八段：“'The human systems and the landscapes we live on are linked, and the interactions go both ways,' he says. Failing to recognize that, he notes, leads to 'an overly simplified view of what the solutions might be.'”\n［解题思路］莫里茨明确指出，人类社会系统与我们居住的自然景观之间紧密关联且存在双向互动（linked, and the interactions go both ways）；未能认识到这一点（that），正是导致解决方案过于片面简单化（an overly simplified view）的原因。选项 [C] understand the interrelations of man and nature 正是对人景双向关联的规范概括，故选 [C]。\n［错项排除］[A] discover the fundamental makeup of nature（发现自然的根本构成）、[B] explore the mechanism of the human systems（探索人类系统运作机制）与[D] maximize the role of landscape in human life（最大化自然景观的作用）均割裂了“人与自然双向互动（interrelations）”的核心关联。",
-      "analysis": "［考点提炼］因果细节题（第八段）。\n［精准定位］定位至第八段：“'The human systems and the landscapes we live on are linked, and the interactions go both ways,' he says. Failing to recognize that, he notes, leads to 'an overly simplified view of what the solutions might be.'”\n［解题思路］莫里茨明确指出，人类社会系统与我们居住的自然景观之间紧密关联且存在双向互动（linked, and the interactions go both ways）；未能认识到这一点（that），正是导致解决方案过于片面简单化（an overly simplified view）的原因。选项 [C] understand the interrelations of man and nature 正是对人景双向关联的规范概括，故选 [C]。\n［错项排除］[A] discover the fundamental makeup of nature（发现自然的根本构成）、[B] explore the mechanism of the human systems（探索人类系统运作机制）与[D] maximize the role of landscape in human life（最大化自然景观的作用）均割裂了“人与自然双向互动（interrelations）”的核心关联。"
+      "points": 2,
+      "sort_order": 39,
+      "answer": "C",
+      "question_number": 39,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "da1b1f33-5767-58d7-8dc9-7af2ec00219e",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "eca54e9d-3479-5641-bf79-3606e655ca4f",
-      "question_number": 40,
-      "sort_order": 40,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "Professor Balch points out that fire is something man should ________.",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "do away with",
+          "value": "A",
           "content": "do away with"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "come to terms with",
+          "value": "B",
           "content": "come to terms with"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "pay a price for",
+          "value": "C",
           "content": "pay a price for"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "keep away from",
+          "value": "D",
           "content": "keep away from"
         }
       ],
-      "answer": "B",
       "correct_answer": "B",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］人物观点题（第九、十段）。\n［精准定位］定位至第九段末尾与第十段：“...says Professor Balch at the University of Colorado. But acknowledging fire's inevitable presence in human life is an attitude crucial to developing the laws, policies, and practices that make it as safe as possible, she says. 'We've disconnected ourselves from living with fire,' Balch says. 'It is really important to understand and try and tease out what is the human connection with fire today.'”\n［解题思路］科罗拉多大学鲍尔奇教授指出，人类习惯把火看作必须彻底控制之物，从而割裂了“与火共存（living with fire）”的联系；实际上承认火在人类生活中不可避免的存在至关重要。come to terms with 意为“与……妥协/共存、学会面对并接受现实”，准确契合 Balch 倡导与火理性共存的观点，故选 [B]。\n［错项排除］[A] do away with（废除、彻底消灭）对应人们过去“wholly controlled”的错误态度；[C] pay a price for（为……付出代价）偏离题意；[D] keep away from（远离）与重新梳理人与火之联系（tease out what is the human connection with fire）相悖。",
-      "analysis": "［考点提炼］人物观点题（第九、十段）。\n［精准定位］定位至第九段末尾与第十段：“...says Professor Balch at the University of Colorado. But acknowledging fire's inevitable presence in human life is an attitude crucial to developing the laws, policies, and practices that make it as safe as possible, she says. 'We've disconnected ourselves from living with fire,' Balch says. 'It is really important to understand and try and tease out what is the human connection with fire today.'”\n［解题思路］科罗拉多大学鲍尔奇教授指出，人类习惯把火看作必须彻底控制之物，从而割裂了“与火共存（living with fire）”的联系；实际上承认火在人类生活中不可避免的存在至关重要。come to terms with 意为“与……妥协/共存、学会面对并接受现实”，准确契合 Balch 倡导与火理性共存的观点，故选 [B]。\n［错项排除］[A] do away with（废除、彻底消灭）对应人们过去“wholly controlled”的错误态度；[C] pay a price for（为……付出代价）偏离题意；[D] keep away from（远离）与重新梳理人与火之联系（tease out what is the human connection with fire）相悖。"
+      "points": 2,
+      "sort_order": 40,
+      "answer": "B",
+      "question_number": 40,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e3a646cd-f356-58b6-a412-c857031e157a",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "ff3e00e5-4c95-5977-85b6-b0f6979d6428",
-      "question_number": 41,
-      "sort_order": 41,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "Match Jay Dunwell with the statement that reflects his/her view (A-G):",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "says that he switched to electrical engineering because he loves working with tools.",
+          "value": "A",
           "content": "says that he switched to electrical engineering because he loves working with tools."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "points out that there are enough people to fill the jobs that don't need much skill.",
+          "value": "B",
           "content": "points out that there are enough people to fill the jobs that don't need much skill."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "points out that the US doesn't manufacture anything anymore.",
+          "value": "C",
           "content": "points out that the US doesn't manufacture anything anymore."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "believes that it is important to keep a close eye on the age of his workers.",
+          "value": "D",
           "content": "believes that it is important to keep a close eye on the age of his workers."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "says that for factory owners, workers are harder to find because of stiff competition.",
+          "value": "E",
           "content": "says that for factory owners, workers are harder to find because of stiff competition."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "points out that a work/life balance can attract young people into manufacturing.",
+          "value": "F",
           "content": "points out that a work/life balance can attract young people into manufacturing."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "says that the manufacturing recession is to blame for the lay-off of the young people's parents.",
+          "value": "G",
           "content": "says that the manufacturing recession is to blame for the lay-off of the young people's parents."
         }
       ],
-      "answer": "E",
       "correct_answer": "E",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］人物观点匹配题（第四段）。\n［精准定位］定位至第四段：“For factory owners, it all adds up to stiff competition for workers — and upward pressure on wages. 'They're harder to find and they have job offers,' says Jay Dunwell, president of Wolverine Coil Spring, a family-owned firm, 'They may be coming [into the workforce], but they've been plucked by other industries that are also doing as well as manufacturing.'”\n［解题思路］Wolverine Coil Spring 总裁杰伊·邓韦尔谈及工厂主的用工处境时直言，其他发展同样良好的行业正把新生代劳动力招揽一空，由于对工人的激烈竞争（stiff competition for workers），工人更加难寻且工资水涨船高。选项 [E]“says that for factory owners, workers are harder to find because of stiff competition”精确复现原文，故选 [E]。\n［错项排除］段落同时提到其尝试邀请高中生参观工厂，但核心观点在于同行与跨行业抢人大战导致雇主招工难，与 [B] 无需技能岗位或 [D] 关注员工年龄无关（[D] 对应第五段 Robert Roth）。",
-      "analysis": "［考点提炼］人物观点匹配题（第四段）。\n［精准定位］定位至第四段：“For factory owners, it all adds up to stiff competition for workers — and upward pressure on wages. 'They're harder to find and they have job offers,' says Jay Dunwell, president of Wolverine Coil Spring, a family-owned firm, 'They may be coming [into the workforce], but they've been plucked by other industries that are also doing as well as manufacturing.'”\n［解题思路］Wolverine Coil Spring 总裁杰伊·邓韦尔谈及工厂主的用工处境时直言，其他发展同样良好的行业正把新生代劳动力招揽一空，由于对工人的激烈竞争（stiff competition for workers），工人更加难寻且工资水涨船高。选项 [E]“says that for factory owners, workers are harder to find because of stiff competition”精确复现原文，故选 [E]。\n［错项排除］段落同时提到其尝试邀请高中生参观工厂，但核心观点在于同行与跨行业抢人大战导致雇主招工难，与 [B] 无需技能岗位或 [D] 关注员工年龄无关（[D] 对应第五段 Robert Roth）。"
+      "points": 2,
+      "sort_order": 41,
+      "answer": "E",
+      "question_number": 41,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "9de4e2ad-fb75-568e-8330-a1c2e53a20a4",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "ff3e00e5-4c95-5977-85b6-b0f6979d6428",
-      "question_number": 42,
-      "sort_order": 42,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "Match Jason Stenquist with the statement that reflects his/her view (A-G):",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "says that he switched to electrical engineering because he loves working with tools.",
+          "value": "A",
           "content": "says that he switched to electrical engineering because he loves working with tools."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "points out that there are enough people to fill the jobs that don't need much skill.",
+          "value": "B",
           "content": "points out that there are enough people to fill the jobs that don't need much skill."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "points out that the US doesn't manufacture anything anymore.",
+          "value": "C",
           "content": "points out that the US doesn't manufacture anything anymore."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "believes that it is important to keep a close eye on the age of his workers.",
+          "value": "D",
           "content": "believes that it is important to keep a close eye on the age of his workers."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "says that for factory owners, workers are harder to find because of stiff competition.",
+          "value": "E",
           "content": "says that for factory owners, workers are harder to find because of stiff competition."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "points out that a work/life balance can attract young people into manufacturing.",
+          "value": "F",
           "content": "points out that a work/life balance can attract young people into manufacturing."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "says that the manufacturing recession is to blame for the lay-off of the young people's parents.",
+          "value": "G",
           "content": "says that the manufacturing recession is to blame for the lay-off of the young people's parents."
         }
       ],
-      "answer": "A",
       "correct_answer": "A",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］人物观点匹配题（第六段）。\n［精准定位］定位至第六段：“At a worktable inside the transformer plant, young Jason Stenquist looks flustered by the copper coils he's trying to assemble... Asked about his choice of career, he says at high school he considered medical school before switching to electrical engineering. 'I love working with tools. I love creating,' he says.”\n［解题思路］变压器工厂的年轻工人杰森·斯滕奎斯特在组装铜线圈时接受采访，谈及自己的职业选择：他在高中时原本考虑过医学院，后来改学电气工程（switching to electrical engineering），因为他热爱用工具亲手创造（love working with tools）。选项 [A]“says that he switched to electrical engineering because he loves working with tools”精准对应原文，故选 [A]。\n［错项排除］[F] 提及工作生活平衡吸引年轻人，出自末段 Julie Parks；[C] 为首段 Donald Trump 言论，均与 Stenquist 无关。",
-      "analysis": "［考点提炼］人物观点匹配题（第六段）。\n［精准定位］定位至第六段：“At a worktable inside the transformer plant, young Jason Stenquist looks flustered by the copper coils he's trying to assemble... Asked about his choice of career, he says at high school he considered medical school before switching to electrical engineering. 'I love working with tools. I love creating,' he says.”\n［解题思路］变压器工厂的年轻工人杰森·斯滕奎斯特在组装铜线圈时接受采访，谈及自己的职业选择：他在高中时原本考虑过医学院，后来改学电气工程（switching to electrical engineering），因为他热爱用工具亲手创造（love working with tools）。选项 [A]“says that he switched to electrical engineering because he loves working with tools”精准对应原文，故选 [A]。\n［错项排除］[F] 提及工作生活平衡吸引年轻人，出自末段 Julie Parks；[C] 为首段 Donald Trump 言论，均与 Stenquist 无关。"
+      "points": 2,
+      "sort_order": 42,
+      "answer": "A",
+      "question_number": 42,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ab788497-cfd1-5278-ab1f-d9759082904b",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "ff3e00e5-4c95-5977-85b6-b0f6979d6428",
-      "question_number": 43,
-      "sort_order": 43,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "Match Birgit Klohs with the statement that reflects his/her view (A-G):",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "says that he switched to electrical engineering because he loves working with tools.",
+          "value": "A",
           "content": "says that he switched to electrical engineering because he loves working with tools."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "points out that there are enough people to fill the jobs that don't need much skill.",
+          "value": "B",
           "content": "points out that there are enough people to fill the jobs that don't need much skill."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "points out that the US doesn't manufacture anything anymore.",
+          "value": "C",
           "content": "points out that the US doesn't manufacture anything anymore."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "believes that it is important to keep a close eye on the age of his workers.",
+          "value": "D",
           "content": "believes that it is important to keep a close eye on the age of his workers."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "says that for factory owners, workers are harder to find because of stiff competition.",
+          "value": "E",
           "content": "says that for factory owners, workers are harder to find because of stiff competition."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "points out that a work/life balance can attract young people into manufacturing.",
+          "value": "F",
           "content": "points out that a work/life balance can attract young people into manufacturing."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "says that the manufacturing recession is to blame for the lay-off of the young people's parents.",
+          "value": "G",
           "content": "says that the manufacturing recession is to blame for the lay-off of the young people's parents."
         }
       ],
-      "answer": "G",
       "correct_answer": "G",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］人物观点匹配题（第七段）。\n［精准定位］定位至第七段：“But to win over these young workers, manufacturers have to clear another major hurdle: parents... telling them to avoid the factory. Millennials 'remember their father and mother both were laid off. They blame it on the manufacturing recession,' says Birgit Klohs, chief executive of The Right Place, a business development agency for western Michigan.”\n［解题思路］经济发展机构负责人伯吉特·克洛斯指出，吸引年轻人的另一大障碍来自经历过大萧条以来最严重衰退的父母辈；千禧一代记得父母双双遭到解雇（father and mother both were laid off），并将此归咎于制造业衰退（blame it on the manufacturing recession）。选项 [G]“says that the manufacturing recession is to blame for the lay-off of the young people's parents”完整同义复现其核心论断，故选 [G]。\n［错项排除］[C] 提及美国不再制造任何东西系首段特朗普观点；[D] 关注员工年龄为 RoMan Manufacturing 负责人 Robert Roth 的做法。",
-      "analysis": "［考点提炼］人物观点匹配题（第七段）。\n［精准定位］定位至第七段：“But to win over these young workers, manufacturers have to clear another major hurdle: parents... telling them to avoid the factory. Millennials 'remember their father and mother both were laid off. They blame it on the manufacturing recession,' says Birgit Klohs, chief executive of The Right Place, a business development agency for western Michigan.”\n［解题思路］经济发展机构负责人伯吉特·克洛斯指出，吸引年轻人的另一大障碍来自经历过大萧条以来最严重衰退的父母辈；千禧一代记得父母双双遭到解雇（father and mother both were laid off），并将此归咎于制造业衰退（blame it on the manufacturing recession）。选项 [G]“says that the manufacturing recession is to blame for the lay-off of the young people's parents”完整同义复现其核心论断，故选 [G]。\n［错项排除］[C] 提及美国不再制造任何东西系首段特朗普观点；[D] 关注员工年龄为 RoMan Manufacturing 负责人 Robert Roth 的做法。"
+      "points": 2,
+      "sort_order": 43,
+      "answer": "G",
+      "question_number": 43,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c301ce3f-a194-59a3-9caf-b16dfc7da154",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "ff3e00e5-4c95-5977-85b6-b0f6979d6428",
-      "question_number": 44,
-      "sort_order": 44,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "Match Rob Spohr with the statement that reflects his/her view (A-G):",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "says that he switched to electrical engineering because he loves working with tools.",
+          "value": "A",
           "content": "says that he switched to electrical engineering because he loves working with tools."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "points out that there are enough people to fill the jobs that don't need much skill.",
+          "value": "B",
           "content": "points out that there are enough people to fill the jobs that don't need much skill."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "points out that the US doesn't manufacture anything anymore.",
+          "value": "C",
           "content": "points out that the US doesn't manufacture anything anymore."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "believes that it is important to keep a close eye on the age of his workers.",
+          "value": "D",
           "content": "believes that it is important to keep a close eye on the age of his workers."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "says that for factory owners, workers are harder to find because of stiff competition.",
+          "value": "E",
           "content": "says that for factory owners, workers are harder to find because of stiff competition."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "points out that a work/life balance can attract young people into manufacturing.",
+          "value": "F",
           "content": "points out that a work/life balance can attract young people into manufacturing."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "says that the manufacturing recession is to blame for the lay-off of the young people's parents.",
+          "value": "G",
           "content": "says that the manufacturing recession is to blame for the lay-off of the young people's parents."
         }
       ],
-      "answer": "B",
       "correct_answer": "B",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］人物观点匹配题（第九段）。\n［精准定位］定位至第九段：“'The gap is between the jobs that take no skills and those that require a lot of skill,' says Rob Spohr, a business professor at Montcalm Community College. 'There're enough people to fill the jobs at McDonalds and other places where you don't need to have much skill. It's that gap in between, and that's where the problem is.'”\n［解题思路］蒙特卡姆社区学院商学教授罗布·施波尔一针见血地指出，制造业真正短缺的是中等技能岗位：像麦当劳等不需要太多技能的工作（where you don't need to have much skill），有足够多的人手去填补（enough people to fill the jobs）。选项 [B]“points out that there are enough people to fill the jobs that don't need much skill”与原文几乎一字不差，故选 [B]。\n［错项排除］[D] believes that it is important to keep a close eye on the age of his workers 出自第五段 Robert Roth；[E] 讨论行业抢人竞争出自 Jay Dunwell。",
-      "analysis": "［考点提炼］人物观点匹配题（第九段）。\n［精准定位］定位至第九段：“'The gap is between the jobs that take no skills and those that require a lot of skill,' says Rob Spohr, a business professor at Montcalm Community College. 'There're enough people to fill the jobs at McDonalds and other places where you don't need to have much skill. It's that gap in between, and that's where the problem is.'”\n［解题思路］蒙特卡姆社区学院商学教授罗布·施波尔一针见血地指出，制造业真正短缺的是中等技能岗位：像麦当劳等不需要太多技能的工作（where you don't need to have much skill），有足够多的人手去填补（enough people to fill the jobs）。选项 [B]“points out that there are enough people to fill the jobs that don't need much skill”与原文几乎一字不差，故选 [B]。\n［错项排除］[D] believes that it is important to keep a close eye on the age of his workers 出自第五段 Robert Roth；[E] 讨论行业抢人竞争出自 Jay Dunwell。"
+      "points": 2,
+      "sort_order": 44,
+      "answer": "B",
+      "question_number": 44,
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "3f53f515-d79f-5131-9ecd-ca6c508633b6",
       "exam_id": "68de78c3-98c6-507b-9a1e-566833a7f00b",
       "passage_id": "ff3e00e5-4c95-5977-85b6-b0f6979d6428",
-      "question_number": 45,
-      "sort_order": 45,
-      "question_type": "reading_item",
+      "category_id": "ky2",
       "q_type": "reading_item",
       "stem": "Match Julie Parks with the statement that reflects his/her view (A-G):",
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "says that he switched to electrical engineering because he loves working with tools.",
+          "value": "A",
           "content": "says that he switched to electrical engineering because he loves working with tools."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "points out that there are enough people to fill the jobs that don't need much skill.",
+          "value": "B",
           "content": "points out that there are enough people to fill the jobs that don't need much skill."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "points out that the US doesn't manufacture anything anymore.",
+          "value": "C",
           "content": "points out that the US doesn't manufacture anything anymore."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "believes that it is important to keep a close eye on the age of his workers.",
+          "value": "D",
           "content": "believes that it is important to keep a close eye on the age of his workers."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "says that for factory owners, workers are harder to find because of stiff competition.",
+          "value": "E",
           "content": "says that for factory owners, workers are harder to find because of stiff competition."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "points out that a work/life balance can attract young people into manufacturing.",
+          "value": "F",
           "content": "points out that a work/life balance can attract young people into manufacturing."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "says that the manufacturing recession is to blame for the lay-off of the young people's parents.",
+          "value": "G",
           "content": "says that the manufacturing recession is to blame for the lay-off of the young people's parents."
         }
       ],
-      "answer": "F",
       "correct_answer": "F",
-      "score": 2.0,
-      "points": 2.0,
       "explanation": "［考点提炼］人物观点匹配题（第十段）。\n［精准定位］定位至第十段（末段）：“Julie Parks of Grand Rapids Community College points to another key to luring Millennials into manufacturing: a work/life balance. While their parents were content to work long hours, young people value flexibility. 'Overtime is not attractive to this generation. They really want to live their lives,' she says.”\n［解题思路］大急流城社区学院的朱莉·帕克斯指出吸引千禧一代进入制造业的另一把钥匙在于工作与生活的平衡（a work/life balance）——与乐于加班的父辈不同，年轻一代重视工作灵活性、追求好好享受生活。选项 [F]“points out that a work/life balance can attract young people into manufacturing”精准对应原文，故选 [F]。\n［错项排除］文中未提及 Parks 讨论技能鸿沟（Rob Spohr）或跨界转行（Jason Stenquist），故精准匹配 [F]。",
-      "analysis": "［考点提炼］人物观点匹配题（第十段）。\n［精准定位］定位至第十段（末段）：“Julie Parks of Grand Rapids Community College points to another key to luring Millennials into manufacturing: a work/life balance. While their parents were content to work long hours, young people value flexibility. 'Overtime is not attractive to this generation. They really want to live their lives,' she says.”\n［解题思路］大急流城社区学院的朱莉·帕克斯指出吸引千禧一代进入制造业的另一把钥匙在于工作与生活的平衡（a work/life balance）——与乐于加班的父辈不同，年轻一代重视工作灵活性、追求好好享受生活。选项 [F]“points out that a work/life balance can attract young people into manufacturing”精准对应原文，故选 [F]。\n［错项排除］文中未提及 Parks 讨论技能鸿沟（Rob Spohr）或跨界转行（Jason Stenquist），故精准匹配 [F]。"
+      "points": 2,
+      "sort_order": 45,
+      "answer": "F",
+      "question_number": 45,
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:22.178Z"
+  ]
 }

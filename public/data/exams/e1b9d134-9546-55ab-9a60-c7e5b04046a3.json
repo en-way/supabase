@@ -7,21 +7,7 @@
     "exam_type": "real",
     "duration_minutes": 75,
     "total_score": 50,
-    "pass_score": 30,
-    "is_published": true,
-    "created_at": "2026-10-02T14:12:25.356941+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 40
-      }
-    ],
-    "passages": [
-      {
-        "count": 5
-      }
-    ]
+    "pass_score": 30
   },
   "passages": [
     {
@@ -32,6 +18,7 @@
       "title": "Section I: Use of English",
       "content": "Comparisons were drawn between the development of television in the 20th century and the diffusion of printing in the 15th and 16th centuries. Yet much had happened [1]. As was discussed before, it was not [2] the 19th century that the newspaper became the dominant pre-electronic [3], following in the wake of the pamphlet and the book and in the [4] of the periodical. It was during the same time that the communications revolution [5] up, beginning with transport, the railway, and leading [6] through the telegraph, the telephone, radio, and motion pictures [7] the 20th-century world of the motor car and the airplane. Not everyone sees that process in [8]. It is important to do so.\n\nIt is generally recognized, [9], that the introduction of the computer in the early 20th century, [10] by the invention of the integrated circuit during the 1960s, radically changed the process, [11] its impact on the media was not immediately [12]. As time went by, computers became smaller and more powerful, and they became \"personal\" too, as well as [13], with display becoming sharper and storage [14] increasing. They were thought of, like people, [15] generations, with the distance between generations much [16].\n\nIt was within the computer age that the term \"information society\" began to be widely used to describe the [17] within which we now live. The communications revolution has [18] both work and leisure and how we think and feel both about place and time, but there have been [19] views about its economic, political, social and cultural implications. \"Benefits\" have been weighed [20] \"harmful\" outcomes. And generalizations have proved difficult.",
       "sort_order": 1,
+      "passage_type": "cloze",
       "type": "cloze",
       "passage_number": 1
     },
@@ -43,6 +30,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "If you intend using humor in your talk to make people smile, you must know how to identify shared experiences and problems. Your humor must be relevant to the audience and should help to show them that you are one of them or that you understand their situation and are in sympathy with their point of view. Depending on whom you are addressing, the problems will be different. If you are talking to a group of managers, you may refer to the disorganized methods of their secretaries; alternatively if you are addressing secretaries, you may want to comment on their disorganized bosses.\n\nHere is an example, which I heard at a nurses' convention, of a story which works well because the audience all shared the same view of doctors. A man arrives in heaven and is being shown around by St. Peter. He sees wonderful accommodations, beautiful gardens, sunny weather, and so on. Everyone is very peaceful, polite and friendly until, waiting in a line for lunch, the new arrival is suddenly pushed aside by a man in a white coat, who rushes to the head of the line, grabs his food and stomps over to a table by himself. \"Who is that?\" the new arrival asked St. Peter. \"Oh, that's God,\" came the reply, \"but sometimes he thinks he's a doctor.\"\n\nIf you are part of the group which you are addressing, you will be in a position to know the experiences and problems which are common to all of you and it'll be appropriate for you to make a passing remark about the inedible canteen food or the chairman's notorious bad taste in ties. With other audiences you mustn't attempt to cut in with humor as they will resent an outsider making disparaging remarks about their canteen or their chairman. You will be on safer ground if you stick to scapegoats like the Post Office or the telephone system.\n\nIf you feel awkward being humorous, you must practice so that it becomes more natural. Include a few casual and apparently off-the-cuff remarks which you can deliver in a relaxed and unforced manner. Often it's the delivery which causes the audience to smile, so speak slowly and remember that a raised eyebrow or an unbelieving look may help to show that you are making a light-hearted remark.\n\nLook for the humor. It often comes from the unexpected. A twist on a familiar quote \"If at first you don't succeed, give up\" or a play on words or on a situation. Search for exaggeration and understatements. Look at your talk and pick out a few words or sentences which you can turn about and inject with humor.",
       "sort_order": 2,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 1
     },
@@ -54,6 +42,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "Since the dawn of human ingenuity, people have devised ever more cunning tools to cope with work that is dangerous, boring, burdensome, or just plain nasty. That compulsion has resulted in robotics—the science of conferring various human capabilities on machines. And if scientists have yet to create the mechanical version of science fiction, they have begun to come close.\n\nAs a result, the modern world is increasingly populated by intelligent gizmos whose presence we barely notice but whose universal existence has removed much human labor. Our factories hum to the rhythm of robot assembly arms. Our banking is done at automated teller terminals that thank us with mechanical politeness for the transaction. Our subway trains are controlled by relentless robo-drivers. And thanks to the continual miniaturization of electronics and micro-mechanics, there are already robot systems that can perform some kind of brain and bone surgery with submillimeter accuracy—far greater precision than highly skilled physicians can achieve with their hands alone.\n\nBut if robots are to reach the next stage of laborsaving utility, they will have to operate with less human supervision and be able to make at least a few decisions for themselves—goals that pose a real challenge. \"While we know how to tell a robot to handle a specific error,\" says Dave Lavery, manager of a robotics program at NASA, \"we can't yet give a robot enough 'common sense' to reliably interact with a dynamic world.\"\n\nIndeed the quest for true artificial intelligence has produced very mixed results. Despite a spell of initial optimism in the 1960s and 1970s when it appeared that transistor circuits and microprocessors might be able to copy the action of the human brain by the year 2010, researchers lately have begun to extend that forecast by decades if not centuries.\n\nWhat they found, in attempting to model thought, is that the human brain's roughly one hundred billion nerve cells are much more talented—and human perception far more complicated—than previously imagined. They have built robots that can recognize the error of a machine panel by a fraction of a millimeter in a controlled factory environment. But the human mind can glimpse a rapidly changing scene and immediately disregard the 98 percent that is irrelevant, instantaneously focusing on the monkey at the side of a winding forest road or the single suspicious face in a big crowd. The most advanced computer systems on Earth can't approach that kind of ability, neuroscientists think, and they'll be hard pressed to do so in the next couple of decades. \"There is a kind of perception which is very easy for human beings to do,\" says Michael Sipser, a mathematician at the Massachusetts Institute of Technology. \"Robots can't do it at all and we don't know quite how we do it.\"",
       "sort_order": 3,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 2
     },
@@ -65,6 +54,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "Could the bad old days of economic decline be about to return? Since OPEC agreed to supply-cuts in March, the price of crude oil has jumped to almost $26 a barrel, up from less than $10 last December. This near-tripling of oil prices calls up scary memories of the 1973 oil shock, when prices quadrupled, and 1979-1980, when they also almost tripled. Both previous shocks resulted in double-digit inflation and global economic decline. So where are the headlines warning of gloom and doom this time?\n\nThe oil price was given another push up this week when Iraq suspended oil exports. Strengthening economic growth, at the same time as winter grips the northern hemisphere, could push the price higher still in the short term.\n\nYet there are good reasons to expect the economic consequences now to be less severe than in the 1970s. In most countries the cost of crude oil now accounts for a smaller share of the price of petrol than it did in the 1970s. In Europe, taxes account for up to four-fifths of the retail price, so even quite big changes in the price of crude have a more muted effect on pump prices than in the past.\n\nRich economies are also less dependent on oil than they were, and so less sensitive to swings in the oil price. Energy conservation, a shift to other fuels and a decline in the importance of heavy, energy-intensive industries have reduced oil consumption. Software, consultancy and mobile telephones use far less oil than steel or car production. For each dollar of GDP (in constant prices) rich economies now use nearly 50% less oil than in 1973. The OECD estimates in its latest Economic Outlook that, if oil prices averaged $22 a barrel for a full year, compared with $13 in 1998, this would increase the oil import bill in rich economies by only 0.25%-0.5% of GDP. That is less than one-quarter of the income loss in 1974 or 1980. On the other hand, oil-importing emerging economies—to which heavy industry has shifted—have become more energy-intensive, and so could be more seriously squeezed.\n\nOne more reason not to lose sleep over the rise in oil prices is that, unlike the rises in the 1970s, it has not occurred against the background of general commodity-price inflation and global excess demand. A sizable portion of the world is only just emerging from economic decline. The Economist's commodity price index is broadly unchanging from a year ago. In 1973 commodity prices jumped by 70%, and in 1979 by almost 30%.",
       "sort_order": 4,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 3
     },
@@ -76,6 +66,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "The Supreme Court's decisions on physician-assisted suicide carry important implications for how medicine seeks to relieve dying patients of pain and suffering.\n\nAlthough it ruled that there is no constitutional right to physician-assisted suicide, the Court in effect supported the medical principle of \"double effect,\" a centuries-old moral principle holding that an action having two effects—a good one that is intended and a harmful one that is foreseen—is permissible if the actor intends only the good effect.\n\nDoctors have used that principle in recent years to justify using high doses of morphine to control terminally ill patients' pain, even though increasing dosages will eventually kill the patient.\n\nNancy Dubler, director of Montefiore Medical Center, contends that the principle will shield doctors who \"until now have very, very strongly insisted that they could not give patients sufficient medication to control their pain if that might hasten death.\"\n\nGeorge Annas, chair of the health law department at Boston University, maintains that, as long as a doctor prescribes a drug for a legitimate medical purpose, the doctor has done nothing illegal even if the patient uses the drug to hasten death. \"It's like surgery,\" he says. \"We don't call those deaths homicides because the doctors didn't intend to kill their patients, although they risked their death. If you're a physician, you can risk your patient's suicide as long as you don't intend their suicide.\"\n\nOn another level, many in the medical community acknowledge that the assisted-suicide debate has been fueled in part by the despair of patients for whom modern medicine has prolonged the physical agony of dying.\n\nJust three weeks before the Court's ruling on physician-assisted suicide, the National Academy of Science (NAS) released a two-volume report, Approaching Death: Improving Care at the End of Life. It identifies the undertreatment of pain and the aggressive use of \"ineffectual and forced medical procedures that may prolong and even dishonor the period of dying\" as the twin problems of end-of-life care.\n\nThe profession is taking steps to require young doctors to train in hospices, to test knowledge of aggressive pain management therapies, to develop a Medicare billing code for hospital-based care, and to develop new standards for assessing and treating pain at the end of life.\n\nAnnas says lawyers can play a key role in insisting that these well-meaning medical initiatives translate into better care. \"Large numbers of physicians seem unconcerned with the pain their patients are needlessly and predictably suffering, to the extent that it constitutes 'systematic patient abuse'.\" He says medical licensing boards \"must make it clear... that painful deaths are presumptively ones that are incompetently managed and should result in license suspension.\"",
       "sort_order": 5,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 4
     }
@@ -91,26 +82,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "between",
+          "value": "A",
           "content": "between"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "before",
+          "value": "B",
           "content": "before"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "since",
+          "value": "C",
           "content": "since"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "later",
+          "value": "D",
           "content": "later"
         }
       ],
@@ -120,6 +111,7 @@
       "sort_order": 1,
       "answer": "A",
       "question_number": 1,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -132,26 +124,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "after",
+          "value": "A",
           "content": "after"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "by",
+          "value": "B",
           "content": "by"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "during",
+          "value": "C",
           "content": "during"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "until",
+          "value": "D",
           "content": "until"
         }
       ],
@@ -161,6 +153,7 @@
       "sort_order": 2,
       "answer": "D",
       "question_number": 2,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -173,26 +166,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "means",
+          "value": "A",
           "content": "means"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "method",
+          "value": "B",
           "content": "method"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "medium",
+          "value": "C",
           "content": "medium"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "measure",
+          "value": "D",
           "content": "measure"
         }
       ],
@@ -202,6 +195,7 @@
       "sort_order": 3,
       "answer": "C",
       "question_number": 3,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -214,26 +208,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "process",
+          "value": "A",
           "content": "process"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "company",
+          "value": "B",
           "content": "company"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "light",
+          "value": "C",
           "content": "light"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "form",
+          "value": "D",
           "content": "form"
         }
       ],
@@ -243,6 +237,7 @@
       "sort_order": 4,
       "answer": "B",
       "question_number": 4,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -255,26 +250,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "gathered",
+          "value": "A",
           "content": "gathered"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "speeded",
+          "value": "B",
           "content": "speeded"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "worked",
+          "value": "C",
           "content": "worked"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "picked",
+          "value": "D",
           "content": "picked"
         }
       ],
@@ -284,6 +279,7 @@
       "sort_order": 5,
       "answer": "B",
       "question_number": 5,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -296,26 +292,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "on",
+          "value": "A",
           "content": "on"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "out",
+          "value": "B",
           "content": "out"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "over",
+          "value": "C",
           "content": "over"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "off",
+          "value": "D",
           "content": "off"
         }
       ],
@@ -325,6 +321,7 @@
       "sort_order": 6,
       "answer": "A",
       "question_number": 6,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -337,26 +334,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "of",
+          "value": "A",
           "content": "of"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "for",
+          "value": "B",
           "content": "for"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "in",
+          "value": "C",
           "content": "in"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "with",
+          "value": "D",
           "content": "with"
         }
       ],
@@ -366,6 +363,7 @@
       "sort_order": 7,
       "answer": "D",
       "question_number": 7,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -378,26 +376,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "concept",
+          "value": "A",
           "content": "concept"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "dimension",
+          "value": "B",
           "content": "dimension"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "effect",
+          "value": "C",
           "content": "effect"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "perspective",
+          "value": "D",
           "content": "perspective"
         }
       ],
@@ -407,6 +405,7 @@
       "sort_order": 8,
       "answer": "D",
       "question_number": 8,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -419,26 +418,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "indeed",
+          "value": "A",
           "content": "indeed"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "hence",
+          "value": "B",
           "content": "hence"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "however",
+          "value": "C",
           "content": "however"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "therefore",
+          "value": "D",
           "content": "therefore"
         }
       ],
@@ -448,6 +447,7 @@
       "sort_order": 9,
       "answer": "C",
       "question_number": 9,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -460,26 +460,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "brought by",
+          "value": "A",
           "content": "brought by"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "followed by",
+          "value": "B",
           "content": "followed by"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "stimulated by",
+          "value": "C",
           "content": "stimulated by"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "characterized by",
+          "value": "D",
           "content": "characterized by"
         }
       ],
@@ -489,6 +489,7 @@
       "sort_order": 10,
       "answer": "B",
       "question_number": 10,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -501,26 +502,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "unless",
+          "value": "A",
           "content": "unless"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "since",
+          "value": "B",
           "content": "since"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "lest",
+          "value": "C",
           "content": "lest"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "although",
+          "value": "D",
           "content": "although"
         }
       ],
@@ -530,6 +531,7 @@
       "sort_order": 11,
       "answer": "D",
       "question_number": 11,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -542,26 +544,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "apparent",
+          "value": "A",
           "content": "apparent"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "desirable",
+          "value": "B",
           "content": "desirable"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "negative",
+          "value": "C",
           "content": "negative"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "plausible",
+          "value": "D",
           "content": "plausible"
         }
       ],
@@ -571,6 +573,7 @@
       "sort_order": 12,
       "answer": "A",
       "question_number": 12,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -583,26 +586,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "institutional",
+          "value": "A",
           "content": "institutional"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "universal",
+          "value": "B",
           "content": "universal"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "fundamental",
+          "value": "C",
           "content": "fundamental"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "instrumental",
+          "value": "D",
           "content": "instrumental"
         }
       ],
@@ -612,6 +615,7 @@
       "sort_order": 13,
       "answer": "A",
       "question_number": 13,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -624,26 +628,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "ability",
+          "value": "A",
           "content": "ability"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "capability",
+          "value": "B",
           "content": "capability"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "capacity",
+          "value": "C",
           "content": "capacity"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "faculty",
+          "value": "D",
           "content": "faculty"
         }
       ],
@@ -653,6 +657,7 @@
       "sort_order": 14,
       "answer": "C",
       "question_number": 14,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -665,26 +670,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "by means of",
+          "value": "A",
           "content": "by means of"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "in terms of",
+          "value": "B",
           "content": "in terms of"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "with regard to",
+          "value": "C",
           "content": "with regard to"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "in line with",
+          "value": "D",
           "content": "in line with"
         }
       ],
@@ -694,6 +699,7 @@
       "sort_order": 15,
       "answer": "B",
       "question_number": 15,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -706,26 +712,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "deeper",
+          "value": "A",
           "content": "deeper"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "fewer",
+          "value": "B",
           "content": "fewer"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "nearer",
+          "value": "C",
           "content": "nearer"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "smaller",
+          "value": "D",
           "content": "smaller"
         }
       ],
@@ -735,6 +741,7 @@
       "sort_order": 16,
       "answer": "D",
       "question_number": 16,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -747,26 +754,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "context",
+          "value": "A",
           "content": "context"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "range",
+          "value": "B",
           "content": "range"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "scope",
+          "value": "C",
           "content": "scope"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "territory",
+          "value": "D",
           "content": "territory"
         }
       ],
@@ -776,6 +783,7 @@
       "sort_order": 17,
       "answer": "A",
       "question_number": 17,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -788,26 +796,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "regarded",
+          "value": "A",
           "content": "regarded"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "impressed",
+          "value": "B",
           "content": "impressed"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "influenced",
+          "value": "C",
           "content": "influenced"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "effected",
+          "value": "D",
           "content": "effected"
         }
       ],
@@ -817,6 +825,7 @@
       "sort_order": 18,
       "answer": "C",
       "question_number": 18,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -829,26 +838,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "competitive",
+          "value": "A",
           "content": "competitive"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "controversial",
+          "value": "B",
           "content": "controversial"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "distracting",
+          "value": "C",
           "content": "distracting"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "irrational",
+          "value": "D",
           "content": "irrational"
         }
       ],
@@ -858,6 +867,7 @@
       "sort_order": 19,
       "answer": "B",
       "question_number": 19,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -870,26 +880,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "above",
+          "value": "A",
           "content": "above"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "upon",
+          "value": "B",
           "content": "upon"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "against",
+          "value": "C",
           "content": "against"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "with",
+          "value": "D",
           "content": "with"
         }
       ],
@@ -899,6 +909,7 @@
       "sort_order": 20,
       "answer": "C",
       "question_number": 20,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -911,26 +922,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "take advantage of different kinds of audience",
+          "value": "A",
           "content": "take advantage of different kinds of audience"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "make fun of the disorganized people",
+          "value": "B",
           "content": "make fun of the disorganized people"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "address different problems to different people",
+          "value": "C",
           "content": "address different problems to different people"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "show sympathy for your listeners",
+          "value": "D",
           "content": "show sympathy for your listeners"
         }
       ],
@@ -940,6 +951,7 @@
       "sort_order": 21,
       "answer": "C",
       "question_number": 21,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -952,26 +964,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "impolite to new arrivals",
+          "value": "A",
           "content": "impolite to new arrivals"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "very conscious of their godlike role",
+          "value": "B",
           "content": "very conscious of their godlike role"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "entitled to some privileges",
+          "value": "C",
           "content": "entitled to some privileges"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "very busy even during lunch hours",
+          "value": "D",
           "content": "very busy even during lunch hours"
         }
       ],
@@ -981,6 +993,7 @@
       "sort_order": 22,
       "answer": "B",
       "question_number": 22,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -993,26 +1006,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "have benefited many people",
+          "value": "A",
           "content": "have benefited many people"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "are the focus of public attention",
+          "value": "B",
           "content": "are the focus of public attention"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "are an inappropriate subject for humor",
+          "value": "C",
           "content": "are an inappropriate subject for humor"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "have often been the laughing stock",
+          "value": "D",
           "content": "have often been the laughing stock"
         }
       ],
@@ -1022,6 +1035,7 @@
       "sort_order": 23,
       "answer": "D",
       "question_number": 23,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1034,26 +1048,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "in well-worded language",
+          "value": "A",
           "content": "in well-worded language"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "as awkwardly as possible",
+          "value": "B",
           "content": "as awkwardly as possible"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "in exaggerated statements",
+          "value": "C",
           "content": "in exaggerated statements"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "as casually as possible",
+          "value": "D",
           "content": "as casually as possible"
         }
       ],
@@ -1063,6 +1077,7 @@
       "sort_order": 24,
       "answer": "D",
       "question_number": 24,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1075,26 +1090,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Use Humor Effectively",
+          "value": "A",
           "content": "Use Humor Effectively"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Various Kinds of Humor",
+          "value": "B",
           "content": "Various Kinds of Humor"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Add Humor to Speech",
+          "value": "C",
           "content": "Add Humor to Speech"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Different Humor Strategies",
+          "value": "D",
           "content": "Different Humor Strategies"
         }
       ],
@@ -1104,6 +1119,7 @@
       "sort_order": 25,
       "answer": "A",
       "question_number": 25,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1116,26 +1132,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the use of machines to produce science fiction",
+          "value": "A",
           "content": "the use of machines to produce science fiction"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the wide use of machines in manufacturing industry",
+          "value": "B",
           "content": "the wide use of machines in manufacturing industry"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the invention of tools for difficult and dangerous work",
+          "value": "C",
           "content": "the invention of tools for difficult and dangerous work"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the elite's cunning tackling of dangerous and boring tasks",
+          "value": "D",
           "content": "the elite's cunning tackling of dangerous and boring tasks"
         }
       ],
@@ -1145,6 +1161,7 @@
       "sort_order": 26,
       "answer": "C",
       "question_number": 26,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1157,26 +1174,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "programs",
+          "value": "A",
           "content": "programs"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "experts",
+          "value": "B",
           "content": "experts"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "devices",
+          "value": "C",
           "content": "devices"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "creatures",
+          "value": "D",
           "content": "creatures"
         }
       ],
@@ -1186,6 +1203,7 @@
       "sort_order": 27,
       "answer": "C",
       "question_number": 27,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1198,26 +1216,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "fulfill delicate tasks like performing brain surgery",
+          "value": "A",
           "content": "fulfill delicate tasks like performing brain surgery"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "interact with human beings verbally",
+          "value": "B",
           "content": "interact with human beings verbally"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "have a little common sense",
+          "value": "C",
           "content": "have a little common sense"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "respond independently to a changing world",
+          "value": "D",
           "content": "respond independently to a changing world"
         }
       ],
@@ -1227,6 +1245,7 @@
       "sort_order": 28,
       "answer": "D",
       "question_number": 28,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1239,26 +1258,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "make a few decisions for themselves",
+          "value": "A",
           "content": "make a few decisions for themselves"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "deal with some errors with human intervention",
+          "value": "B",
           "content": "deal with some errors with human intervention"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "improve factory environments",
+          "value": "C",
           "content": "improve factory environments"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "cultivate human creativity",
+          "value": "D",
           "content": "cultivate human creativity"
         }
       ],
@@ -1268,6 +1287,7 @@
       "sort_order": 29,
       "answer": "B",
       "question_number": 29,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1280,26 +1300,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "expected to copy human brain in internal structure",
+          "value": "A",
           "content": "expected to copy human brain in internal structure"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "able to perceive abnormalities in a dynamic environment",
+          "value": "B",
           "content": "able to perceive abnormalities in a dynamic environment"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "far less able than human brain in focusing on relevant information",
+          "value": "C",
           "content": "far less able than human brain in focusing on relevant information"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "best used in a controlled factory environment",
+          "value": "D",
           "content": "best used in a controlled factory environment"
         }
       ],
@@ -1309,6 +1329,7 @@
       "sort_order": 30,
       "answer": "C",
       "question_number": 30,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1321,26 +1342,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "global inflation",
+          "value": "A",
           "content": "global inflation"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "reduction in supply",
+          "value": "B",
           "content": "reduction in supply"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "fast growth in world economy",
+          "value": "C",
           "content": "fast growth in world economy"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Iraq's suspension of oil exports",
+          "value": "D",
           "content": "Iraq's suspension of oil exports"
         }
       ],
@@ -1350,6 +1371,7 @@
       "sort_order": 31,
       "answer": "B",
       "question_number": 31,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1362,26 +1384,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "price of crude rises",
+          "value": "A",
           "content": "price of crude rises"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "commodity prices rise",
+          "value": "B",
           "content": "commodity prices rise"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "consumption rises",
+          "value": "C",
           "content": "consumption rises"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "oil taxes rise",
+          "value": "D",
           "content": "oil taxes rise"
         }
       ],
@@ -1391,6 +1413,7 @@
       "sort_order": 32,
       "answer": "D",
       "question_number": 32,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1432,6 +1455,7 @@
       "sort_order": 33,
       "answer": "D",
       "question_number": 33,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1444,26 +1468,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "oil price shocks are less shocking now",
+          "value": "A",
           "content": "oil price shocks are less shocking now"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "inflation seems irrelevant to oil-price shocks",
+          "value": "B",
           "content": "inflation seems irrelevant to oil-price shocks"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "energy conservation can keep down the oil prices",
+          "value": "C",
           "content": "energy conservation can keep down the oil prices"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the price rise of crude leads to the shrinking of heavy industry",
+          "value": "D",
           "content": "the price rise of crude leads to the shrinking of heavy industry"
         }
       ],
@@ -1473,6 +1497,7 @@
       "sort_order": 34,
       "answer": "A",
       "question_number": 34,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1485,26 +1510,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "optimistic",
+          "value": "A",
           "content": "optimistic"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "sensitive",
+          "value": "B",
           "content": "sensitive"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "gloomy",
+          "value": "C",
           "content": "gloomy"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "scared",
+          "value": "D",
           "content": "scared"
         }
       ],
@@ -1514,6 +1539,7 @@
       "sort_order": 35,
       "answer": "A",
       "question_number": 35,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1526,26 +1552,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "doctors used to increase drug dosages to control their patients' pain",
+          "value": "A",
           "content": "doctors used to increase drug dosages to control their patients' pain"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "it is still illegal for doctors to help the dying end their lives",
+          "value": "B",
           "content": "it is still illegal for doctors to help the dying end their lives"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the Supreme Court strongly opposes physician-assisted suicide",
+          "value": "C",
           "content": "the Supreme Court strongly opposes physician-assisted suicide"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "patients have no constitutional right to commit suicide",
+          "value": "D",
           "content": "patients have no constitutional right to commit suicide"
         }
       ],
@@ -1555,6 +1581,7 @@
       "sort_order": 36,
       "answer": "B",
       "question_number": 36,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1567,26 +1594,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Doctors will be held guilty if they risk their patients' lives.",
+          "value": "A",
           "content": "Doctors will be held guilty if they risk their patients' lives."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Modern medicine has helped terminally ill patients live without pain.",
+          "value": "B",
           "content": "Modern medicine has helped terminally ill patients live without pain."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "The Court ruled that high-dosage pain-relieving medication is justified.",
+          "value": "C",
           "content": "The Court ruled that high-dosage pain-relieving medication is justified."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "A doctor's medication is no longer justified by the principle of double effect.",
+          "value": "D",
           "content": "A doctor's medication is no longer justified by the principle of double effect."
         }
       ],
@@ -1596,6 +1623,7 @@
       "sort_order": 37,
       "answer": "C",
       "question_number": 37,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1608,26 +1636,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "prolonged medical procedures",
+          "value": "A",
           "content": "prolonged medical procedures"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "inadequate treatment of pain",
+          "value": "B",
           "content": "inadequate treatment of pain"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "systematic drug abuse",
+          "value": "C",
           "content": "systematic drug abuse"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "insufficient hospital care",
+          "value": "D",
           "content": "insufficient hospital care"
         }
       ],
@@ -1637,6 +1665,7 @@
       "sort_order": 38,
       "answer": "B",
       "question_number": 38,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1649,26 +1678,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Bold",
+          "value": "A",
           "content": "Bold"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Harmful",
+          "value": "B",
           "content": "Harmful"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Careless",
+          "value": "C",
           "content": "Careless"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Desperate",
+          "value": "D",
           "content": "Desperate"
         }
       ],
@@ -1678,6 +1707,7 @@
       "sort_order": 39,
       "answer": "A",
       "question_number": 39,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1690,26 +1720,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "manage their patients incompetently",
+          "value": "A",
           "content": "manage their patients incompetently"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "give patients more medicine than needed",
+          "value": "B",
           "content": "give patients more medicine than needed"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "reduce drug dosages for their patients",
+          "value": "C",
           "content": "reduce drug dosages for their patients"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "prolong the needless suffering of the patients",
+          "value": "D",
           "content": "prolong the needless suffering of the patients"
         }
       ],
@@ -1719,8 +1749,8 @@
       "sort_order": 40,
       "answer": "D",
       "question_number": 40,
+      "question_type": "multiple_choice",
       "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:37.859Z"
+  ]
 }

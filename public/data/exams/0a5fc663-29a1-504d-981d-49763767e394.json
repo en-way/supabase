@@ -6,22 +6,8 @@
     "year": 2023,
     "exam_type": "real",
     "duration_minutes": 75,
-    "total_score": 60.0,
-    "pass_score": 36.0,
-    "is_published": true,
-    "created_at": "2026-10-09T15:07:11.336494+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "total_score": 60,
+    "pass_score": 36
   },
   "passages": [
     {
@@ -32,7 +18,7 @@
       "title": "Section I: Use of English",
       "content": "Here's a common scenario that any number of entrepreneurs face today: you're the CEO of a small business, and though you're making a nice [1], you need to find a way to take it to the next level. What you need to do is [2] growth by establishing a growth team. A growth team is made up of members from different departments within your company, and it harnesses the power of collaboration to focus [3] on finding ways to grow.\n\nLet's look at a real-world [4]. Prior to forming a growth team, the software company BitTorrent had 50 employees working in the [5] departments of engineering, marketing and product development. This brought them good results until 2012, when their growth plateaued. The [6] was that too many customers were using the basic, free version of their product. And [7] improvements to the premium, paid version, few people were making the upgrade.\n\nThings changed, [8], when an innovative project-marketing manager came aboard, [9] a growth team and sparked the kind of [10] perspective they needed. By looking at engineering issues from a marketing point of view, it became clear that the [11] of upgrades wasn't due to a quality issue. Most customers were simply unaware of the premium version and what it offered.\n\nArmed with this [12], the marketing and engineering teams joined forces to raise awareness by prominently [13] the premium version to users of the free version. [14], upgrades skyrocketed, and revenue increased by 92 percent.\n\nBut in order for your growth team to succeed, it needs to have a strong leader. It needs someone who can [15] the interdisciplinary team and keep them on course for improvement. This leader will [16] the target area, set clear goals and establish a time frame for the [17] of these goals.\n\nThe growth leader is also [18] for keeping the team focused on moving forward and steering them clear of distractions. [19] attractive new ideas can be distracting, the team leader must recognize when these ideas don't [20] the current goal and need to be put on the back burner.",
       "sort_order": 1,
-      "passage_type": null,
+      "passage_type": "cloze",
       "type": "cloze",
       "passage_number": 1
     },
@@ -44,7 +30,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "In the quest for the perfect lawn, homeowners across the country are taking a shortcut—and it is the environment that is paying the price. About eight million square metres of plastic grass is sold each year but opposition has now spread to the highest gardening circles. The Chelsea Flower Show has banned fake grass from this year's event, declaring it to be not part of its ethos. The Royal Horticultural Society (RHS), which runs the annual show in west London, says it has introduced the ban because of the damage plastic grass does to the environment and biodiversity.\n\nEd Horne, of the RHS, said: \"We launched our sustainability strategy last year and fake grass is just not in line with our ethos and views on plastic. We recommend using real grass because of its environmental benefits, which include supporting wildlife, alleviating flooding and cooling the environment.\"\n\nThe RHS's decision comes as campaigners try to raise awareness of the problems fake grass causes. A Twitter account, which claims to \"cut through the greenwash\" of artificial grass, already has more than 20,000 followers. It is trying to encourage people to sign two petitions, one calling for a ban on the sale of plastic grass and another calling for an \"ecological damage\" tax on such lawns. They have gathered 7,276 and 11,282 signatures.\n\nHowever, supporters of fake grass point out that there is also an environmental impact with natural lawns, which need mowing and therefore usually consume electricity or petrol. The industry also points out that real grass requires considerable amounts of water, weed killer or other treatments and that people who lay fake grass tend to use their garden more. The industry also claims that people who lay fake grass spend an average of £500 on trees or shrubs for their garden, which provides habitat for insects.\n\nIn response to another petition last year about banning fake lawns, which gathered 30,000 signatures, the government responded that it has \"no plans to ban the use of artificial grass.\"\n\nIt added: \"We prefer to help people and organizations make the right choice rather than legislating on such matters. However, the use of artificial grass must comply with the legal and policy safeguards in place to protect biodiversity and ensure sustainable drainage, while measures such as the strengthened biodiversity duty should serve to encourage public authorities to consider sustainable alternatives.\"",
       "sort_order": 2,
-      "passage_type": null,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 1
     },
@@ -56,7 +42,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "It's easy to dismiss as absurd the federal government's ideas for plugging the chronic funding gap of our national parks. Can anyone really think it's a good idea to allow Amazon deliveries to your tent in Yosemite or food trucks to line up under the redwood trees at Sequoia National Park?\n\nBut the government is right about one thing: U.S. national parks are in crisis. Collectively, they have a maintenance backlog of more than $12 billion. Roads, trails, restrooms, visitor centers and other infrastructure are crumbling.\n\nBut privatizing and commercializing the campgrounds would not be a cure-all. Campgrounds are a tiny portion of the overall infrastructure backlog, and businesses in the parks hand over, on average, only about 5% of their revenues to the National Park Service.\n\nMoreover, increased privatization would certainly undercut one of the major reasons why 300 million visitors come to the parks each year: to enjoy nature and get a break from the commercial drumbeat that overwhelms daily life.\n\nThe real problem is that the parks have been chronically starved of funding. We conducted a comprehensive survey examining how U.S. residents view their national parks, and we found that Americans place a very high value on them—whether or not they actually visit them. The peer-reviewed economic survey of 700 U.S. taxpayers, conducted by mail and internet, also found that people would be willing to pay a significant amount of money to make sure the parks and their programs are kept intact. Some 81% of respondents said they would be willing to pay additional taxes for the next 10 years to avoid any cuts to the national parks.\n\nThe national parks provide great value to U.S. residents both as places to escape and as symbols of nature. On top of this, they produce value from their extensive educational programs, their positive impact on the climate through carbon sequestration, their contribution to our cultural and artistic life, and of course through tourism. The parks also help keep America's past alive, working with thousands of local jurisdictions around the country to protect historical sites—including Ellis Island and Gettysburg—and to bring the stories of these places to life.\n\nThe parks do all this on a shoestring. Congress allocates only $3 billion a year to the national park system—an amount that has been flat since 2001 (in inflation-adjusted dollars) with the exception of a onetime boost in 2009 as part of the Obama stimulus package. Meanwhile, the number of annual visitors has increased by more than 50% since 1980, and now stands at 330 million visitors per year.",
       "sort_order": 3,
-      "passage_type": null,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 2
     },
@@ -68,7 +54,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "The Internet may be changing merely what we remember, not our capacity to do so, suggests Columbia University psychology professor Betsy Sparrow. In 2011, Sparrow led a study in which participants were asked to record 40 factoids in a computer (\"an ostrich's eye is bigger than its brain,\" for example). Half of the participants were told the information would be erased, while the other half were told it would be saved. Guess what? The latter group made no effort to recall the information when quizzed on it later, because they knew they could find it on their computers. In the same study, a group was asked to remember both the information and the folders it was stored in. They didn't remember the information, but they remembered how to find the folders. In other words, human memory is not deteriorating but \"adapting to new communications technology,\" Sparrow says.\n\nIn a very practical way, the Internet is becoming an external hard drive for our memories, a process known as \"cognitive offloading.\" Traditionally, this role was fulfilled by data banks, libraries, and other humans. Your father may never remember birthdays because your mother does, for instance. Some worry that this is having a destructive effect on society, but Sparrow sees an upside. Perhaps, she suggests, the trend will change our approach to learning from a focus on individual facts and memorization to an emphasis on more conceptual thinking—something that is not available on the Internet. \"I personally have never seen all that much intellectual value in memorizing things,\" Sparrow says, adding that we haven't lost our ability to do it.\n\nStill other experts say it's too soon to understand how the Internet affects our brains. \"There is no experimental evidence showing that it interferes with our ability to focus, for instance,\" wrote psychologists Christopher Chabris and Daniel J. Simons. And surfing the web exercised the brain more than reading did among computer-savvy older adults in a 2008 study involving 24 participants at the Semel Institute for Neuroscience and Human Behavior at the University of California, Los Angeles.\n\n\"There may be costs associated with our increased reliance on the Internet, but I'd have to imagine that overall the benefits are going to outweigh those costs,\" observes psychology professor Benjamin Storm. \"It seems pretty clear that memory is changing, but is it changing for the better? At this point, we don't know.\"",
       "sort_order": 4,
-      "passage_type": null,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 3
     },
@@ -80,7 +66,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "Teenagers are paradoxical. That's a mild and detached way of saying something that parents often express with considerably stronger language. But the paradox is scientific as well as personal. In adolescence, helpless and dependent children who have relied on grown-ups for just about everything become independent people who can take care of themselves and help each other. At the same time, once cheerful and compliant children become rebellious teenage risk-takers.\n\nA new study published in the journal Child Development, by Eveline Crone of the University of Leiden and colleagues, suggests that the positive and negative sides of teenagers go hand in hand. The study is part of a new wave of thinking about adolescence. For a long time, scientists and policy makers concentrated on the idea that teenagers were a problem that needed to be solved. The new work emphasizes that adolescence is a time of opportunity as well as risk.\n\nThe researchers studied \"prosocial\" and rebellious traits in more than 200 children and young adults, ranging from 11 to 28 years old. The participants filled out questionnaires about how often they did things that were altruistic and positive, like sacrificing their own interests to help a friend, or rebellious and negative, like getting drunk or staying out late.\n\nOther studies have shown that rebellious behavior increases as you become a teenager and then fades away as you grow older. But the new study shows that, interestingly, the same pattern holds for prosocial behavior. Teenagers were more likely than younger children or adults to report that they did things like unselfishly help a friend.\n\nMost significantly, there was a positive correlation between prosociality and rebelliousness. The teenagers who were more rebellious were also more likely to help others. The good and bad sides of adolescence seem to develop together.\n\nIs there some common factor that underlies these apparently contradictory developments? One idea is that teenage behavior is related to what researchers call \"reward sensitivity.\" Decision-making always involves balancing rewards and risks, benefits and costs. \"Reward sensitivity\" measures how much reward it takes to outweigh risk.\n\nTeenagers are particularly sensitive to social rewards—winning the game, impressing a new friend, getting that boy to notice you. Reward sensitivity, like prosocial behavior and risk-taking, seems to go up in adolescence and then down again as we age. Somehow, when you hit 30, the chance that something exciting and new will happen at that party just doesn't seem to outweigh the effort of getting up off the couch.",
       "sort_order": 5,
-      "passage_type": null,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 4
     },
@@ -92,7 +78,7 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "Net-Zero Rules Set to Send Cost of New Homes and Extensions Soaring\n\n[I] New building regulations aimed at improving energy efficiency are set to increase the price of new homes, as well as those of extensions and loft conversions on existing ones.\n\n[II] The rules, which came into effect on Wednesday in England, are part of government plans to reduce the UK's carbon emissions to net zero by 2050. They set new standards for ventilation, energy efficiency and heating, and state that new residential buildings must have charging points for electric vehicles.\n\n[III] The moves are the most significant change to building regulations in years, and industry experts say they will inevitably lead to higher prices at a time when a shortage of materials and high labour costs are already driving up bills.\n\n[IV] Brian Berry, chief executive of the Federation of Master Builders, says the measures will require new materials, testing methods, products and systems to be installed. \"All this comes at an increased cost during a time when prices are already sky high. Inevitably, consumers will have to pay more,\" he says.\n\n[V] Gareth Belsham, of surveyors Naismiths, says people who are upgrading, or extending their home, will be directly affected. \"The biggest changes relate to heating and insulation,\" he explains. \"There are new rules concerning the amount of glazing used in extensions, and any new windows or doors must be highly insulated.\"\n\n[VI] Windows and doors will have to adhere to higher standards, while there are new limits on the amount of glazing you can have to reduce unwanted heat from the sun.\n\n[VII] Thomas Goodman, of MyJobQuote, says this will bring in new restrictions for extensions. \"Glazing on windows, doors and roof lights must cover no more than 25% of the floor area to prevent heat loss,\" he says.\n\n[VIII] As the rules came into effect last Wednesday, property developers were rushing to file plans just before the deadline. Any plans submitted before that date are considered to be under the previous rules, and can go ahead as long as work starts before 15 June next year.\n\n[IX] Builders which have costed projects, but have not filed the paperwork, may need to go back and submit fresh estimates, says Marcus Jefford of Build Aviator.\n\n[X] Materials prices are already up 25% in the last two years. How much overall prices will increase as a result of the rule changes is not clear. \"Whilst admirable in their intentions, they will add to the cost of housebuilding at a time when many already feel that they are priced out of homeownership,\" says Jonathan Rolande of the National Association of Property Buyers. \"An average extension will probably see around £3,000 additional cost thanks to the new regs.\"\n\n[XI] John Kelly, a construction lawyer at Freeths law firm, believes prices will eventually come down. But not in the immediate future. \"As the marketplace adapts to the new requirements, and the technologies that support them, the scaling up of these technologies will eventually bring costs down, but in the short term, we will all have to pay the price of the necessary transition,\" he says.\n\n[XII] However, the long-term effects of the changes will be more comfortable and energy-efficient homes, adds Andrew Mellor, of PRP architects. \"Homeowners will probably recoup that cost over time in energy bill savings. It will obviously be very volatile at the moment, but they will have that benefit over time.\"",
       "sort_order": 6,
-      "passage_type": null,
+      "passage_type": "reading_part_b",
       "type": "reading_part_b",
       "passage_number": 5
     }
@@ -108,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "purchase",
+          "value": "A",
           "content": "purchase"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "profit",
+          "value": "B",
           "content": "profit"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "connection",
+          "value": "C",
           "content": "connection"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "bet",
+          "value": "D",
           "content": "bet"
         }
       ],
@@ -137,6 +123,7 @@
       "sort_order": 1,
       "answer": "B",
       "question_number": 1,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -149,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "define",
+          "value": "A",
           "content": "define"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "predict",
+          "value": "B",
           "content": "predict"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "prioritize",
+          "value": "C",
           "content": "prioritize"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "appreciate",
+          "value": "D",
           "content": "appreciate"
         }
       ],
@@ -178,6 +165,7 @@
       "sort_order": 2,
       "answer": "C",
       "question_number": 2,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -190,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "exclusively",
+          "value": "A",
           "content": "exclusively"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "temporarily",
+          "value": "B",
           "content": "temporarily"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "potentially",
+          "value": "C",
           "content": "potentially"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "initially",
+          "value": "D",
           "content": "initially"
         }
       ],
@@ -219,6 +207,7 @@
       "sort_order": 3,
       "answer": "A",
       "question_number": 3,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -231,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "experiment",
+          "value": "A",
           "content": "experiment"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "proposal",
+          "value": "B",
           "content": "proposal"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "debate",
+          "value": "C",
           "content": "debate"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "example",
+          "value": "D",
           "content": "example"
         }
       ],
@@ -260,6 +249,7 @@
       "sort_order": 4,
       "answer": "D",
       "question_number": 4,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -272,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "identical",
+          "value": "A",
           "content": "identical"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "marginal",
+          "value": "B",
           "content": "marginal"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "provisional",
+          "value": "C",
           "content": "provisional"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "traditional",
+          "value": "D",
           "content": "traditional"
         }
       ],
@@ -301,6 +291,7 @@
       "sort_order": 5,
       "answer": "D",
       "question_number": 5,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -313,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "rumor",
+          "value": "A",
           "content": "rumor"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "secret",
+          "value": "B",
           "content": "secret"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "myth",
+          "value": "C",
           "content": "myth"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "problem",
+          "value": "D",
           "content": "problem"
         }
       ],
@@ -342,6 +333,7 @@
       "sort_order": 6,
       "answer": "D",
       "question_number": 6,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -354,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "despite",
+          "value": "A",
           "content": "despite"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "unlike",
+          "value": "B",
           "content": "unlike"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "through",
+          "value": "C",
           "content": "through"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "besides",
+          "value": "D",
           "content": "besides"
         }
       ],
@@ -383,6 +375,7 @@
       "sort_order": 7,
       "answer": "A",
       "question_number": 7,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -395,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "moreover",
+          "value": "A",
           "content": "moreover"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "however",
+          "value": "B",
           "content": "however"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "therefore",
+          "value": "C",
           "content": "therefore"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "again",
+          "value": "D",
           "content": "again"
         }
       ],
@@ -424,6 +417,7 @@
       "sort_order": 8,
       "answer": "B",
       "question_number": 8,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -436,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "inspected",
+          "value": "A",
           "content": "inspected"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "created",
+          "value": "B",
           "content": "created"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "expanded",
+          "value": "C",
           "content": "expanded"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "reformed",
+          "value": "D",
           "content": "reformed"
         }
       ],
@@ -465,6 +459,7 @@
       "sort_order": 9,
       "answer": "B",
       "question_number": 9,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -477,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "cultural",
+          "value": "A",
           "content": "cultural"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "objective",
+          "value": "B",
           "content": "objective"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "fresh",
+          "value": "C",
           "content": "fresh"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "personal",
+          "value": "D",
           "content": "personal"
         }
       ],
@@ -506,6 +501,7 @@
       "sort_order": 10,
       "answer": "C",
       "question_number": 10,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -518,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "end",
+          "value": "A",
           "content": "end"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "burden",
+          "value": "B",
           "content": "burden"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "lack",
+          "value": "C",
           "content": "lack"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "decrease",
+          "value": "D",
           "content": "decrease"
         }
       ],
@@ -547,6 +543,7 @@
       "sort_order": 11,
       "answer": "C",
       "question_number": 11,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -559,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "policy",
+          "value": "A",
           "content": "policy"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "suggestion",
+          "value": "B",
           "content": "suggestion"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "purpose",
+          "value": "C",
           "content": "purpose"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "insight",
+          "value": "D",
           "content": "insight"
         }
       ],
@@ -588,6 +585,7 @@
       "sort_order": 12,
       "answer": "D",
       "question_number": 12,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -600,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "contributing",
+          "value": "A",
           "content": "contributing"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "allocating",
+          "value": "B",
           "content": "allocating"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "promoting",
+          "value": "C",
           "content": "promoting"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "transferring",
+          "value": "D",
           "content": "transferring"
         }
       ],
@@ -629,6 +627,7 @@
       "sort_order": 13,
       "answer": "C",
       "question_number": 13,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -641,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "As a result",
+          "value": "A",
           "content": "As a result"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "At any rate",
+          "value": "B",
           "content": "At any rate"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "By the way",
+          "value": "C",
           "content": "By the way"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "In a sense",
+          "value": "D",
           "content": "In a sense"
         }
       ],
@@ -670,6 +669,7 @@
       "sort_order": 14,
       "answer": "A",
       "question_number": 14,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -682,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "unite",
+          "value": "A",
           "content": "unite"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "finance",
+          "value": "B",
           "content": "finance"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "follow",
+          "value": "C",
           "content": "follow"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "choose",
+          "value": "D",
           "content": "choose"
         }
       ],
@@ -711,6 +711,7 @@
       "sort_order": 15,
       "answer": "A",
       "question_number": 15,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -723,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "share",
+          "value": "A",
           "content": "share"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "identify",
+          "value": "B",
           "content": "identify"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "divide",
+          "value": "C",
           "content": "divide"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "broaden",
+          "value": "D",
           "content": "broaden"
         }
       ],
@@ -752,6 +753,7 @@
       "sort_order": 16,
       "answer": "B",
       "question_number": 16,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -764,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "announcement",
+          "value": "A",
           "content": "announcement"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "assessment",
+          "value": "B",
           "content": "assessment"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "adjustment",
+          "value": "C",
           "content": "adjustment"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "accomplishment",
+          "value": "D",
           "content": "accomplishment"
         }
       ],
@@ -793,6 +795,7 @@
       "sort_order": 17,
       "answer": "D",
       "question_number": 17,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -805,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "famous",
+          "value": "A",
           "content": "famous"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "responsible",
+          "value": "B",
           "content": "responsible"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "available",
+          "value": "C",
           "content": "available"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "respectable",
+          "value": "D",
           "content": "respectable"
         }
       ],
@@ -834,6 +837,7 @@
       "sort_order": 18,
       "answer": "B",
       "question_number": 18,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -846,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Before",
+          "value": "A",
           "content": "Before"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Once",
+          "value": "B",
           "content": "Once"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "While",
+          "value": "C",
           "content": "While"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Unless",
+          "value": "D",
           "content": "Unless"
         }
       ],
@@ -875,6 +879,7 @@
       "sort_order": 19,
       "answer": "C",
       "question_number": 19,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -887,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "serve",
+          "value": "A",
           "content": "serve"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "limit",
+          "value": "B",
           "content": "limit"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "summarize",
+          "value": "C",
           "content": "summarize"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "alter",
+          "value": "D",
           "content": "alter"
         }
       ],
@@ -916,6 +921,7 @@
       "sort_order": 20,
       "answer": "A",
       "question_number": 20,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -928,36 +934,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "is harmful to the environment",
+          "value": "A",
           "content": "is harmful to the environment"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "is a hot topic in gardening circles",
+          "value": "B",
           "content": "is a hot topic in gardening circles"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "is overpraised in the annual show",
+          "value": "C",
           "content": "is overpraised in the annual show"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "is ruining the view of west London",
+          "value": "D",
           "content": "is ruining the view of west London"
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］细节事实题（机构态度观点定位）。\n［精准定位］根据题干关键词 RHS 及 plastic grass 定位至第一段末句及第二段。文中明确指出皇家园艺学会（RHS）禁止人造草坪参加切尔西花展，原因正是塑料草坪对环境与生物多样性造成破坏（the damage plastic grass does to the environment and biodiversity / fake grass is just not in line with our ethos）。由此可知 RHS 认为塑料草坪对环境有害，故［A］is harmful to the environment 正确。\n［错项排除］［B］园艺界热点话题偏离禁令背后的实质批判；［C］在花展中被过度赞美与“已遭官方禁止参展”直接相反；［D］毁坏伦敦西部景观属于偷换概念，RHS 是从生态与生物多样性层面抵制，而非仅仅抱怨视觉景观。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 21,
       "answer": "A",
       "question_number": 21,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "dcf71bac-37e8-5096-90af-fd6953671a24",
@@ -969,36 +976,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "disappointment with the RHS",
+          "value": "A",
           "content": "disappointment with the RHS"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "resistance to fake grass use",
+          "value": "B",
           "content": "resistance to fake grass use"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "anger over the proposed tax",
+          "value": "C",
           "content": "anger over the proposed tax"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "concern about real grass supply",
+          "value": "D",
           "content": "concern about real grass supply"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］细节事实题（行为动机与态度定位）。\n［精准定位］根据题干关键词 petitions 与 Paragraph 3 定位至第三段。该段指出，宣传反对人造草坪的活动者发起两份请愿书——分别呼吁“禁止出售塑料草坪”以及“对此类草坪征收生态破坏税”，且目前已征集大量签名。这种明确寻求禁售和征税的做法直接揭示了环保活动人士对使用人造草坪的抵制，故［B］resistance to fake grass use 正确。\n［错项排除］［A］对 RHS 感到失望与文意相反，请愿活动恰恰与 RHS 的禁展立场站在同一阵线；［C］对拟议征税感到愤怒正反颠倒，税收是请愿者主动呼吁出台的惩罚举措；［D］对天然草坪供应的担忧属无中生有。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 22,
       "answer": "B",
       "question_number": 22,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "d4276f57-a143-57de-a0fe-839d9cda9c10",
@@ -1010,36 +1018,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the necessity to lower the costs of fake grass",
+          "value": "A",
           "content": "the necessity to lower the costs of fake grass"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the disadvantages of growing real grass",
+          "value": "B",
           "content": "the disadvantages of growing real grass"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the way to take care of artificial lawns",
+          "value": "C",
           "content": "the way to take care of artificial lawns"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the challenges of insect habitat protection",
+          "value": "D",
           "content": "the challenges of insect habitat protection"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］细节事实题（立场论据定位）。\n［精准定位］根据题干关键词 Paragraph 4 与 supporters of fake grass 定位至第四段。该段开篇以 However 转折引出人造草坪支持者的反驳理由：天然草坪同样会带来环境影响（environmental impact with natural lawns），因为它们需要割草机修剪进而消耗电力或汽油，还需要耗费大量水资源、除草剂及其他化学护理（considerable amounts of water, weed killer or other treatments）。可见他们指出了种植天然草坪的缺点，故［B］the disadvantages of growing real grass 正确。\n［错项排除］［A］降低人造草坪成本在第四段未曾涉及；［C］护理人造草坪的方法属于偏离话题；［D］昆虫栖息地保护的挑战与第四段末句“铺人造草坪者平均花 500 英镑种树灌木，反而为昆虫提供了栖息地”矛盾。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 23,
       "answer": "B",
       "question_number": 23,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "d7f1bdc3-aaa5-585d-a946-758bd816de56",
@@ -1051,36 +1060,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Urge legislation to restrict its use.",
+          "value": "A",
           "content": "Urge legislation to restrict its use."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Take measures to guarantee its quality.",
+          "value": "B",
           "content": "Take measures to guarantee its quality."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Remind its users to obey existing rules.",
+          "value": "C",
           "content": "Remind its users to obey existing rules."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Replace it with sustainable alternatives.",
+          "value": "D",
           "content": "Replace it with sustainable alternatives."
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］细节理解题（官方回应与政策导向）。\n［精准定位］根据题干关键词 government 与 artificial grass 定位至最后两段。第五段首先明确政府回应称“目前无计划立法禁止人造草坪”；第六段进一步补充：政府更倾向于引导民众自主作出正确选择而非强制立法，“不过人造草坪的使用必须遵守现行旨在保护生物多样性及确保可持续排水的法律与政策保障条款（must comply with the legal and policy safeguards in place）”。可见政府虽不禁售，但会提醒并要求使用者遵守现行规定，故［C］Remind its users to obey existing rules 正确。\n［错项排除］［A］推动立法限制与第五段“no plans to ban”及第六段“rather than legislating”相悖；［B］确保人造草坪质量未在文中出现；［D］强行以替代品取代与“不强制立法、仅鼓励公共机构考虑”的温和政策不符。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 24,
       "answer": "C",
       "question_number": 24,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ef17a714-ee83-5d96-8746-2d6643be283f",
@@ -1092,36 +1102,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "is being improved continuously",
+          "value": "A",
           "content": "is being improved continuously"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "has seen a market share decline",
+          "value": "B",
           "content": "has seen a market share decline"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "is becoming increasingly affordable",
+          "value": "C",
           "content": "is becoming increasingly affordable"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "has been a controversial product",
+          "value": "D",
           "content": "has been a controversial product"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］主旨推断题（全文争议脉络梳理）。\n［精准定位］纵览全文，首段与第二段介绍切尔西花展和 RHS 严厉抨击并封杀塑料草坪；第三段描述网络活动者征集万人签名要求禁售征税；第四段则展示行业与支持者辩称真草坪耗水耗电且人造草坪业主也栽树护虫；第五、六段呈现政府不加禁止但重申合规的折中回应。由此可见，人造草坪在业内与社会层面引发剧烈分歧，是一种颇具争议的产品，故［D］has been a controversial product 正确。\n［错项排除］［A］产品不断改进未在原文着墨；［B］市场份额下滑与首段每年仍卖出约 800 万平方米的表述不符；［C］变得愈发便宜未有提及。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 25,
       "answer": "D",
       "question_number": 25,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8a009fe7-c112-5a5f-967b-d811e21aedb1",
@@ -1133,36 +1144,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Decline of business profits.",
+          "value": "A",
           "content": "Decline of business profits."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Inadequate commercialization.",
+          "value": "B",
           "content": "Inadequate commercialization."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Lack of transportation services.",
+          "value": "C",
           "content": "Lack of transportation services."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Poorly maintained infrastructure.",
+          "value": "D",
           "content": "Poorly maintained infrastructure."
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］细节事实题（困境梳理定位）。\n［精准定位］根据题干提问美国国家公园面临的问题，定位至第二段。该段明确指出美国国家公园正陷入危机，累积了高达逾 120 亿美元的维护积压账目（a maintenance backlog of more than $12 billion），道路、步道、洗手间、游客中心及其他各类基础设施正在坍塌毁坏（crumbling）。可见核心困境在于基础设施维护严重不足、破败不堪，故［D］Poorly maintained infrastructure 正确。\n［错项排除］［A］商业利润下滑在第三段仅提及公园内商业企业上交约 5% 收入，并非企业利润下降；［B］商业化程度不够恰恰是作者批判的政府错误思路，而非实际根源；［C］缺少交通服务偷换了“道路（Roads）破损”的概念。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 26,
       "answer": "D",
       "question_number": 26,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e8fbe148-fb83-54f1-8345-cead875ce715",
@@ -1174,36 +1186,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "spoil visitor experience",
+          "value": "A",
           "content": "spoil visitor experience"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "help preserve nature",
+          "value": "B",
           "content": "help preserve nature"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "bring operational pressure",
+          "value": "C",
           "content": "bring operational pressure"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "boost visits to parks",
+          "value": "D",
           "content": "boost visits to parks"
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］观点细节与因果推断题。\n［精准定位］根据题干关键词 privatization of the campgrounds 定位至第四段末句。文中明确反驳营地商业化与私有化提议，指出扩大私有化必将破坏每年吸引 3 亿游客前来的主要初衷之一（undercut one of the major reasons...）——即让人们亲近自然并暂时远离充斥日常生活的喧嚣商业气息（get a break from the commercial drumbeat）。这说明过度商业私有化将败坏并破坏游客的自然体验，故［A］spoil visitor experience 正确。\n［错项排除］［B］有助于保护自然违背公园去商业化初衷；［C］带来运营压力及［D］大幅推高入园人数在第四段均未提及。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 27,
       "answer": "A",
       "question_number": 27,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ea785cdd-0e4c-537b-8ee5-d637fcd24cdd",
@@ -1215,36 +1228,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "go to the national parks on a regular basis",
+          "value": "A",
           "content": "go to the national parks on a regular basis"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "advocate a bigger budget for the national parks",
+          "value": "B",
           "content": "advocate a bigger budget for the national parks"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "agree to pay extra for the national parks",
+          "value": "C",
           "content": "agree to pay extra for the national parks"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "support the national parks' recent reforms",
+          "value": "D",
           "content": "support the national parks' recent reforms"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］细节事实题（民意调查数据定位）。\n［精准定位］根据题干关键词 Paragraph 5 与 respondents in the survey 定位至经同行评审的 700 名美国纳税人调查。调查显示，绝大多数民众高度重视国家公园，且愿意拿出可观资金确保公园体系完好保留；具体而言，约 81% 的受访者表示未来 10 年愿意额外缴纳附加税（willing to pay additional taxes），以避免对国家公园削减预算。这直接印证大多数受访者同意为国家公园多掏费用，故［C］agree to pay extra for the national parks 正确。\n［错项排除］［A］定期游览国家公园与文中强调“无论本人是否实际去参观（whether or not they actually visit them）都珍视其价值”相悖；［B］呼吁扩大财政预算虽接近态度但不如直接“自愿多缴税款”贴合受访者具体表态；［D］支持近期商业改革恰恰是全文极力批评的对象。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 28,
       "answer": "C",
       "question_number": 28,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "7fcc348f-df57-5e97-8a4c-cc19d3dcfdfb",
@@ -1256,36 +1270,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "lead the way in tourism",
+          "value": "A",
           "content": "lead the way in tourism"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "have historical significance",
+          "value": "B",
           "content": "have historical significance"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "sponsor research on climate",
+          "value": "C",
           "content": "sponsor research on climate"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "provide an income for the locals",
+          "value": "D",
           "content": "provide an income for the locals"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］细节事实题（公园多重价值梳理）。\n［精准定位］根据题干关键词 national parks are valuable 定位至倒数第二段。该段在说明公园既是精神避风港与自然象征外，着重指出它们还携手全美成千上万地方管辖区保护历史遗迹（protect historical sites—including Ellis Island and Gettysburg），让美国的历史故事鲜活留存（keep America's past alive）。可见国家公园具备极其重要的历史保存价值，故［B］have historical significance 正确。\n［错项排除］［A］引领旅游业发展过度拔高（原文仅客观列举旅游创收与多种公益产出并行）；［C］资助气候研究将原文“公园通过碳汇对气候产生积极影响（positive impact on the climate through carbon sequestration）”篡改为“资助科研”；［D］为当地人创造收入偷换了“与各地协作保护古迹”的语意。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 29,
       "answer": "B",
       "question_number": 29,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "aefd0e74-939f-5ae6-a570-abc604fc6e63",
@@ -1297,36 +1312,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "is able to cope with staff shortages",
+          "value": "A",
           "content": "is able to cope with staff shortages"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "is able to meet visitors' demands",
+          "value": "B",
           "content": "is able to meet visitors' demands"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "is in need of a new pricing policy",
+          "value": "C",
           "content": "is in need of a new pricing policy"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "is in need of a funding increase",
+          "value": "D",
           "content": "is in need of a funding increase"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］主旨推断题（根源揭示与政策呼吁）。\n［精准定位］结合全文主线及第五段 The real problem is that the parks have been chronically starved of funding 与末段（第七段）The parks do all this on a shoestring 可知：国家公园长期经费拮据，国会每年仅拨款 30 亿美元（且自 2001 年起计入通胀后基本停滞，仅 2009 年有一笔一次性刺激拨款），与此同时年均游客人次却较 1980 年猛增超 50% 至 3.3 亿。由此可明确得出结论，国家公园体系亟需增加财政拨款，故［D］is in need of a funding increase 正确。\n［错项排除］［A］应对人手短缺与［B］满足游客需求均与资源见肘现状不符；［C］需要制定新定价政策偏离主题，全文批判靠商业开发变现，主张解决公共拨款长期不足问题。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 30,
       "answer": "D",
       "question_number": 30,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ac5badd6-5b37-5218-9661-e32e46a3c373",
@@ -1338,36 +1354,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "analyze information in detail",
+          "value": "A",
           "content": "analyze information in detail"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "collect information efficiently",
+          "value": "B",
           "content": "collect information efficiently"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "switch its focus of memory",
+          "value": "C",
           "content": "switch its focus of memory"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "extend its memory duration",
+          "value": "D",
           "content": "extend its memory duration"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］细节事实题（实验结论定位）。\n［精准定位］根据题干关键词 Sparrow's study 与 human brain 定位至第一段。实验中，以为电脑会保存 40 条冷知识的那组受试者事后回忆不起信息内容，却能清楚记住文件存放路径与文件夹名称（They didn't remember the information, but they remembered how to find the folders）。Sparrow 据此得出结论：人类记忆并未退化，而是转而记忆寻找信息的渠道。这表明在互联网时代，人脑正在切换记忆关注的重点，故［C］switch its focus of memory 正确。\n［错项排除］［A］详尽分析信息（将 factoids 偷换为深入分析）与［B］高效搜集信息均非该实验观察到的记忆存储偏移结论；［D］延长记忆时长与受试者记不住具体知识点正好相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 31,
       "answer": "C",
       "question_number": 31,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "454d83ec-a71b-5c33-af70-7c22d9a8ef69",
@@ -1379,36 +1396,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "helps us identify false information",
+          "value": "A",
           "content": "helps us identify false information"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "keeps our memory from failing",
+          "value": "B",
           "content": "keeps our memory from failing"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "enables us to classify trivial facts",
+          "value": "C",
           "content": "enables us to classify trivial facts"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "lessens our memory burdens",
+          "value": "D",
           "content": "lessens our memory burdens"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］细节事实题（核心概念释义定位）。\n［精准定位］根据题干关键词 cognitive offloading 定位至第二段首二句。文中指出，在非常实际的意义上，互联网正在成为人类记忆的“外接硬盘（an external hard drive for our memories）”，即所谓的“认知卸载（cognitive offloading）”；过去这一外包分担角色通常由数据库、图书馆以及配偶等他人替我们记琐事（如妻子帮丈夫记生日）来承担。可见“认知卸载”把死记硬背的存储任务外包出去，从而切实减轻了人脑的记忆负担，故［D］lessens our memory burdens 正确。\n［错项排除］［A］帮助甄别虚假信息未在文中体现；［B］防止记忆力衰退曲解了“并非记忆坏掉，而是外包存储”的客观说明；［C］使我们能对琐碎事实归类将“文件夹存储位置记忆”混同为对零散知识本身加以分类。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 32,
       "answer": "D",
       "question_number": 32,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "6db047af-4a1d-556b-9843-18b9170f9fa4",
@@ -1420,36 +1438,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "It may reform our learning approach.",
+          "value": "A",
           "content": "It may reform our learning approach."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It may impact our society negatively.",
+          "value": "B",
           "content": "It may impact our society negatively."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "It may enhance our adaptability to technology.",
+          "value": "C",
           "content": "It may enhance our adaptability to technology."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "It may interfere with our conceptual thinking.",
+          "value": "D",
           "content": "It may interfere with our conceptual thinking."
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］人物观点题（积极前景推论）。\n［精准定位］根据题干询问 Sparrow 对互联网积极一面的看法，定位至第二段中间部分（but Sparrow sees an upside）。Sparrow 提出，借助认知卸载这一趋势，人类的学习方式或许将迎来变革：从过去聚焦零散事实与死记硬背（from a focus on individual facts and memorization），转向更加注重培养概念性思维能力（to an emphasis on more conceptual thinking）。这直接支持互联网将改革我们的学习方式，故［A］It may reform our learning approach 正确。\n［错项排除］［B］对社会产生负面影响实为担心者的观点（Some worry that...），Sparrow 对此持积极态度；［C］提升人类对技术的适应力把“记忆本身正在适应新传播技术（adapting to new communications technology）”篡改为对技术普遍适应能力的提高；［D］干扰概念性思维正好与 Sparrow 主张“更重视概念思维”完全反向。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 33,
       "answer": "A",
       "question_number": 33,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "0946f686-e2e5-5593-8f07-8f4c09bae484",
@@ -1461,36 +1480,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "requires further academic research",
+          "value": "A",
           "content": "requires further academic research"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "is most studied in older adults",
+          "value": "B",
           "content": "is most studied in older adults"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "is reflected in our reading speed",
+          "value": "C",
           "content": "is reflected in our reading speed"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "depends on our web-surfing habits",
+          "value": "D",
           "content": "depends on our web-surfing habits"
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］段落主旨与态度推断题。\n［精准定位］根据题干关键词 Paragraph 3 及 how the Internet affects our brains 定位至第三、四段。第三段开篇明确点出“还有其他专家认为，现在要弄清互联网如何影响我们的大脑还为时过早（it's too soon to understand how the Internet affects our brains）”；第四段（末段）末句亦作总结：“似乎很明显记忆正在发生改变，但究竟是在变好还是变坏？在现阶段，我们还不得而知（At this point, we don't know）”。这清晰表明该问题仍需进一步的学术研究，故［A］requires further academic research 正确。\n［错项排除］［B］在老年人中最常被研究以偏概全（2008 年那项研究只是受试群体之一）；［C］体现在阅读速度中及［D］取决于上网习惯均属无中生有。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 34,
       "answer": "A",
       "question_number": 34,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ef8e4191-67a1-5aca-b7f9-60cb4e73c643",
@@ -1502,36 +1522,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "our reliance on the Internet will be costly",
+          "value": "A",
           "content": "our reliance on the Internet will be costly"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the Internet is weakening our memory",
+          "value": "B",
           "content": "the Internet is weakening our memory"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "memory exercise is a must for our brains",
+          "value": "C",
           "content": "memory exercise is a must for our brains"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "our ability to focus declines with age",
+          "value": "D",
           "content": "our ability to focus declines with age"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］观点态度与排除法推理（两位学者共同否认的立场）。\n［精准定位］综合评估 Sparrow 与 Storm 的全部论述：第一段结尾 Sparrow 明确指出“human memory is not deteriorating（人类记忆力并未衰退）”，第二段末补充说明人类“haven't lost our ability to do it（并未丧失记忆能力）”；末段 Storm 则乐观认为“overall the benefits are going to outweigh those costs（总体上利大于弊）”，且记忆只是在改变形式而非确定变差。由此可见，两位学者都绝不认同“互联网正在削弱我们的记忆力”，故［B］the Internet is weakening our memory 正确。\n［错项排除］［A］依赖互联网会有代价是 Storm 亲自承认的前提（There may be costs）；［C］大脑必须锻炼记忆与［D］专注力随年龄下滑均非二人探讨与否定的核心分歧。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 35,
       "answer": "B",
       "question_number": 35,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "eaf4e867-acd4-54cf-8617-409130b3e417",
@@ -1543,36 +1564,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "develop opposite personality traits",
+          "value": "A",
           "content": "develop opposite personality traits"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "see the world in an unreasonable way",
+          "value": "B",
           "content": "see the world in an unreasonable way"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "have fond memories of their past",
+          "value": "C",
           "content": "have fond memories of their past"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "show affection for their parents",
+          "value": "D",
           "content": "show affection for their parents"
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］细节事实题（首段核心矛盾特征）。\n［精准定位］根据题干关键词 Paragraph 1 与 growing into adolescence 定位至第一段。文章开篇点明“Teenagers are paradoxical（青少年充满矛盾）”，随后具体阐释这一双重反差：一方面原本无助且事事依赖成人的孩子变得更加独立、能够自理并互助（independent people）；但与此同时，昔日开朗顺从的孩子却又摇身一变成叛逆爱冒险的少年（rebellious teenage risk-takers）。正负特质并存表明步入青春期的孩子趋于发展出截然相反的性格特征，故［A］develop opposite personality traits 正确。\n［错项排除］［B］以不合理方式看世界属于无依据的主观贬低；［C］怀念美好过去及［D］向父母表达爱意均偏离首段对“依赖向独立兼叛逆转型”的剖析。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 36,
       "answer": "A",
       "question_number": 36,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "9f39aa89-1fd7-5aff-bf7d-b13444bce87e",
@@ -1584,36 +1606,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "explores teenagers' social responsibilities",
+          "value": "A",
           "content": "explores teenagers' social responsibilities"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "examines teenagers' emotional problems",
+          "value": "B",
           "content": "examines teenagers' emotional problems"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "provides a new insight into adolescence",
+          "value": "C",
           "content": "provides a new insight into adolescence"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "highlights negative adolescent behavior",
+          "value": "D",
           "content": "highlights negative adolescent behavior"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］细节理解题（研究视角突破定位）。\n［精准定位］根据题干关键词 Paragraph 2 与 Crone's study 定位至第二段。该段首先指明该研究属于看待青春期新思潮的一部分（a new wave of thinking）；接着与长期以来的传统认知做对比：过去科学家与决策者总把青少年视作“需要解决的麻烦”，而 Crone 的新研究强调青春期“既是充满风险也是蕴含机遇的时期（a time of opportunity as well as risk）”。显然该研究打破成见，提供了认识青春期的全新视角，故［C］provides a new insight into adolescence 正确。\n［错项排除］［A］探索青少年社会责任以偏概全，下文调查涵盖助人与叛逆两方面；［B］审视青少年情绪问题及［D］突出消极叛逆行为恰是传统旧观念的局限所在，并非克罗恩研究的突破点。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 37,
       "answer": "C",
       "question_number": 37,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "07b01303-3a27-55db-a4ef-e8d22b922bf2",
@@ -1625,36 +1648,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "It results from the wish to cooperate.",
+          "value": "A",
           "content": "It results from the wish to cooperate."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It is cultivated through education.",
+          "value": "B",
           "content": "It is cultivated through education."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "It is subject to family influence.",
+          "value": "C",
           "content": "It is subject to family influence."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "It tends to peak in adolescence.",
+          "value": "D",
           "content": "It tends to peak in adolescence."
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］细节事实题（实验主要发现定位）。\n［精准定位］根据题干关键词 Crone's study 与 prosocial behavior 定位至第四段。文中提到既有研究表明叛逆行为随青春期升高并在成年后消退；紧接着 Crone 的新研究显示，令人惊讶的是，亲社会行为遵循完全相同的变化模式（the same pattern holds for prosocial behavior）——青少年比幼童或成年人更倾向于报告自己做过无私助友之举。这表明亲社会行为往往在青春期达到峰值，故［D］It tends to peak in adolescence 正确。\n［错项排除］［A］源于合作愿望、［B］通过教育培养及［C］受家庭影响在第四段对正相关性与变化曲线的论述中均未曾提及。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 38,
       "answer": "D",
       "question_number": 38,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c01fb7d7-5c7f-5565-8e54-0b01a0541e6c",
@@ -1666,36 +1690,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "overstress their influence on others",
+          "value": "A",
           "content": "overstress their influence on others"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "care a lot about social recognition",
+          "value": "B",
           "content": "care a lot about social recognition"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "become anxious about their future",
+          "value": "C",
           "content": "become anxious about their future"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "endeavor to live a joyful life",
+          "value": "D",
           "content": "endeavor to live a joyful life"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］细节推断题（行为动机深度剖析）。\n［精准定位］根据题干关键词 last two paragraphs 与 teenagers 定位至最后两段。倒数第二段归因于“回报敏感性（reward sensitivity）”，末段首句更是直言青少年“对社会性回报尤为敏感（particularly sensitive to social rewards）”，如赢得比赛、给新朋友留下好印象、吸引心仪异性注意等。这鲜明说明青少年非常看重来自同伴和周围人的社会认可，故［B］care a lot about social recognition 正确。\n［错项排除］［A］过度强调自己对他人的影响混淆因果，青少年是在意他人评价与认可而非高估自身影响力；［C］对未来感到焦虑及［D］努力过快乐生活均偏离“对社交赞赏敏感度峰值”的主题。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 39,
       "answer": "B",
       "question_number": 39,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "fffa6286-825d-5895-b23c-db20f73a5d01",
@@ -1707,36 +1732,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Why teenagers are self-contradictory.",
+          "value": "A",
           "content": "Why teenagers are self-contradictory."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Why teenagers are risk-sensitive.",
+          "value": "B",
           "content": "Why teenagers are risk-sensitive."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "How teenagers develop prosociality.",
+          "value": "C",
           "content": "How teenagers develop prosociality."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "How teenagers become independent.",
+          "value": "D",
           "content": "How teenagers become independent."
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］主旨大意题（全篇行文脉络总结）。\n［精准定位］文章首段即开门见山提出“Teenagers are paradoxical”的核心谜题：青少年同时展现无私独立与叛逆冒险的两面；第二至五段引用 Crone 团队对 200 多名青少年的调查，实证亲社会行为与叛逆行径竟呈正相关；最后两段从心理学机制“社交回报敏感度”揭示二者共存并随年龄回落的内在原因。全文始终围绕“青少年为何自我矛盾”层层解密，故［A］Why teenagers are self-contradictory 正确。\n［错项排除］［B］为何青少年对风险敏感仅涉及最后两段的解释概念，且文中重在说明他们看重社交回报压倒风险而非单纯怕风险；［C］如何培养亲社会性及［D］如何变得独立均以偏概全。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 40,
       "answer": "A",
       "question_number": 40,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "461cc50c-2e84-5a7e-acd2-3942e5e1ad7d",
@@ -1748,54 +1774,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The rise of home prices is a temporary matter.",
+          "value": "A",
           "content": "The rise of home prices is a temporary matter."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Builders possibly need to submit new estimates of their projects.",
+          "value": "B",
           "content": "Builders possibly need to submit new estimates of their projects."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "There will be specific limits on home extensions to prevent heat loss.",
+          "value": "C",
           "content": "There will be specific limits on home extensions to prevent heat loss."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The new rules will take home prices to an even higher level.",
+          "value": "D",
           "content": "The new rules will take home prices to an even higher level."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Many people feel that home prices are already beyond what they can afford.",
+          "value": "E",
           "content": "Many people feel that home prices are already beyond what they can afford."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "The new rules will affect people whose home extensions include new windows or doors.",
+          "value": "F",
           "content": "The new rules will affect people whose home extensions include new windows or doors."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "The rule changes will benefit homeowners eventually.",
+          "value": "G",
           "content": "The rule changes will benefit homeowners eventually."
         }
       ],
       "correct_answer": "D",
       "explanation": "［定位/考点］人名观点匹配（Brian Berry）。\n［解题思路］根据题干人名 Brian Berry 定位至原文第四段。身为建筑商联合会（Federation of Master Builders）首席执行官，Brian Berry 明确指出节能新规将要求安装新材料、新检测方法、新产品与新系统，而此时本就面临物价居高不下的局面（prices are already sky high），由此必然导致消费者不得不支付更高费用（consumers will have to pay more）。选项［D］The new rules will take home prices to an even higher level（新规将把房价推升至更高水平）精准概括其观点。\n［错项排除］注意区分第十段 Jonathan Rolande 认为很多人感觉房价本就超出负担能力（对应［E］），而 Berry 着重阐述新规在原本高物价基础上“进一步加价（increased cost / pay more）”，故选［D］。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 41,
       "answer": "D",
       "question_number": 41,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "bad16475-78b9-5935-9d2b-c0ba975f45e7",
@@ -1807,54 +1834,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The rise of home prices is a temporary matter.",
+          "value": "A",
           "content": "The rise of home prices is a temporary matter."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Builders possibly need to submit new estimates of their projects.",
+          "value": "B",
           "content": "Builders possibly need to submit new estimates of their projects."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "There will be specific limits on home extensions to prevent heat loss.",
+          "value": "C",
           "content": "There will be specific limits on home extensions to prevent heat loss."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The new rules will take home prices to an even higher level.",
+          "value": "D",
           "content": "The new rules will take home prices to an even higher level."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Many people feel that home prices are already beyond what they can afford.",
+          "value": "E",
           "content": "Many people feel that home prices are already beyond what they can afford."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "The new rules will affect people whose home extensions include new windows or doors.",
+          "value": "F",
           "content": "The new rules will affect people whose home extensions include new windows or doors."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "The rule changes will benefit homeowners eventually.",
+          "value": "G",
           "content": "The rule changes will benefit homeowners eventually."
         }
       ],
       "correct_answer": "F",
       "explanation": "［定位/考点］人名观点匹配（Gareth Belsham）。\n［解题思路］根据题干人名 Gareth Belsham 定位至原文第五段。作为测量师事务所 Naismiths 的代表，Belsham 指出正在翻新或扩建住宅的业主（upgrading, or extending their home）将直接受到冲击：新规最大变动涉及供暖与隔热，针对扩建中的玻璃用量做出新规定，且所有新装门窗必须达到高度隔热标准（any new windows or doors must be highly insulated）。选项［F］The new rules will affect people whose home extensions include new windows or doors 严丝合缝。\n［错项排除］第七段 Thomas Goodman 同样讨论扩建限制，但他明确规定玻璃覆盖地面面积不得超 25% 以防热量流失（对应［C］），不可与专论新装门窗隔热要求的 Belsham 混淆。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 42,
       "answer": "F",
       "question_number": 42,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "b0caf21a-8dfc-5056-a61c-e87cca9a1ab5",
@@ -1866,54 +1894,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The rise of home prices is a temporary matter.",
+          "value": "A",
           "content": "The rise of home prices is a temporary matter."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Builders possibly need to submit new estimates of their projects.",
+          "value": "B",
           "content": "Builders possibly need to submit new estimates of their projects."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "There will be specific limits on home extensions to prevent heat loss.",
+          "value": "C",
           "content": "There will be specific limits on home extensions to prevent heat loss."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The new rules will take home prices to an even higher level.",
+          "value": "D",
           "content": "The new rules will take home prices to an even higher level."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Many people feel that home prices are already beyond what they can afford.",
+          "value": "E",
           "content": "Many people feel that home prices are already beyond what they can afford."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "The new rules will affect people whose home extensions include new windows or doors.",
+          "value": "F",
           "content": "The new rules will affect people whose home extensions include new windows or doors."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "The rule changes will benefit homeowners eventually.",
+          "value": "G",
           "content": "The rule changes will benefit homeowners eventually."
         }
       ],
       "correct_answer": "B",
       "explanation": "［定位/考点］人名观点匹配（Marcus Jefford）。\n［解题思路］根据题干人名 Marcus Jefford 定位至原文第九段。供职于 Build Aviator 的 Jefford 指出，那些此前已经完成了项目造价核算但尚未赶在截止日期前提交备案手续的建筑商（Builders which have costed projects, but have not filed the paperwork），受新规生效影响，或许不得不回过头去重新计算并递交最新的造价估算（go back and submit fresh estimates）。选项［B］Builders possibly need to submit new estimates of their projects 精准对应。\n［错项排除］第八段虽提及开发商赶在新规前递交规划方案，但针对未备案建筑商需“重提交新预算”的具体论述专属于第九段 Marcus Jefford。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 43,
       "answer": "B",
       "question_number": 43,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e4ac3b7b-2ba3-5ee1-9574-8d9a19129aaf",
@@ -1925,54 +1954,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The rise of home prices is a temporary matter.",
+          "value": "A",
           "content": "The rise of home prices is a temporary matter."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Builders possibly need to submit new estimates of their projects.",
+          "value": "B",
           "content": "Builders possibly need to submit new estimates of their projects."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "There will be specific limits on home extensions to prevent heat loss.",
+          "value": "C",
           "content": "There will be specific limits on home extensions to prevent heat loss."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The new rules will take home prices to an even higher level.",
+          "value": "D",
           "content": "The new rules will take home prices to an even higher level."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Many people feel that home prices are already beyond what they can afford.",
+          "value": "E",
           "content": "Many people feel that home prices are already beyond what they can afford."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "The new rules will affect people whose home extensions include new windows or doors.",
+          "value": "F",
           "content": "The new rules will affect people whose home extensions include new windows or doors."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "The rule changes will benefit homeowners eventually.",
+          "value": "G",
           "content": "The rule changes will benefit homeowners eventually."
         }
       ],
       "correct_answer": "A",
       "explanation": "［定位/考点］人名观点匹配（John Kelly）。\n［解题思路］根据题干人名 John Kelly 定位至原文第十一段。建筑法律师 John Kelly 明确表示，房价最终一定会降下来（prices will eventually come down），只是短期内不会立竿见影；因为随着市场不断适应新规要求及配套支持技术实现规模化普及（scaling up of these technologies），长期来看建筑成本终将回落，眼下涨价只是必然经历的过渡阶段（short term... necessary transition）。选项［A］The rise of home prices is a temporary matter 精确契合。\n［错项排除］切勿与末段 Andrew Mellor 的“房主最终能从节能省电中回本受益”（对应［G］）混淆：Kelly 谈的是“技术规模化令房价/成本回落”，Mellor 谈的是“房主从长远电费节省中获益”。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 44,
       "answer": "A",
       "question_number": 44,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ff6681b8-5356-5093-9758-9e3f848fa695",
@@ -1984,58 +2014,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The rise of home prices is a temporary matter.",
+          "value": "A",
           "content": "The rise of home prices is a temporary matter."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Builders possibly need to submit new estimates of their projects.",
+          "value": "B",
           "content": "Builders possibly need to submit new estimates of their projects."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "There will be specific limits on home extensions to prevent heat loss.",
+          "value": "C",
           "content": "There will be specific limits on home extensions to prevent heat loss."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The new rules will take home prices to an even higher level.",
+          "value": "D",
           "content": "The new rules will take home prices to an even higher level."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Many people feel that home prices are already beyond what they can afford.",
+          "value": "E",
           "content": "Many people feel that home prices are already beyond what they can afford."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "The new rules will affect people whose home extensions include new windows or doors.",
+          "value": "F",
           "content": "The new rules will affect people whose home extensions include new windows or doors."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "The rule changes will benefit homeowners eventually.",
+          "value": "G",
           "content": "The rule changes will benefit homeowners eventually."
         }
       ],
       "correct_answer": "G",
       "explanation": "［定位/考点］人名观点匹配（Andrew Mellor）。\n［解题思路］根据题干人名 Andrew Mellor 定位至原文最后一段（第十二段）。PRP 建筑事务所的 Mellor 指出，建筑新规的长远效应将是打造更加舒适且节能环保的住宅，虽然当下建造成本存在剧烈波动，但随着时间推移，房主极可能通过省下的能源账单收回改造成本并收获长远益处（recoup that cost over time in energy bill savings... have that benefit over time）。选项［G］The rule changes will benefit homeowners eventually 高度概括其立场。\n［错项排除］前段 John Kelly 聚焦房价成本自身的“短期上扬→长期下降”（对应［A］），而 Mellor 聚焦新规最终给“房主群体（homeowners）”带来的居住体验与电费实惠。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 45,
       "answer": "G",
       "question_number": 45,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:12.854Z",
-  "title": "2023年全国硕士研究生招生考试英语（二）真题",
-  "total_score": 60.0,
-  "pass_score": 36.0
+  ]
 }

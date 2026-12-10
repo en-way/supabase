@@ -7,21 +7,7 @@
     "exam_type": "real",
     "duration_minutes": 75,
     "total_score": 60,
-    "pass_score": 36,
-    "is_published": true,
-    "created_at": "2026-10-02T14:12:25.356941+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "pass_score": 36
   },
   "passages": [
     {
@@ -32,6 +18,7 @@
       "title": "Section I: Use of English",
       "content": "In 1924 America's National Research Council sent two engineers to supervise a series of experiments at a telephone-parts factory called the Hawthorne Plant near Chicago. It hoped they would learn how shop-floor lighting [1] workers' productivity. Instead, the studies ended [2] giving their name to the \"Hawthorne effect\", the extremely influential idea that the very [3] of being experimented upon changed subjects' behavior.\n\nThe idea arose because of the [4] behavior of the women in the plant. According to [5] of the experiments, their hourly output rose when lighting was increased, but also when it was dimmed. It did not [6] what was done in the experiment; [7] something was changed, productivity rose. A(n) [8] that they were being experimented upon seemed to be [9] to alter workers' behavior [10] itself.\n\nAfter several decades, the same data were [11] to econometric analysis. The Hawthorne experiments had another surprise in store. [12] the descriptions on record, no systematic [13] was found that levels of productivity were related to changes in lighting.\n\nIt turns out that the peculiar way of conducting the experiments may have led to [14] interpretations of what happened. [15], lighting was always changed on a Sunday. When work started again on Monday, output [16] rose compared with the previous Saturday and [17] to rise for the next couple of days. [18], a comparison with data for weeks when there was no experimentation showed that output always went up on Mondays. Workers [19] to be diligent for the first few days of the week in any case, before [20] a plateau and then slackening off. This suggests that the alleged \"Hawthorne effect\" is hard to pin down.",
       "sort_order": 1,
+      "passage_type": "cloze",
       "type": "cloze",
       "passage_number": 1
     },
@@ -43,6 +30,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "Of all the changes that have taken place in English-language newspapers during the past quarter-century, perhaps the most far-reaching has been the inexorable decline in the scope and seriousness of their arts coverage.\n\nIt is difficult to the point of impossibility for the average reader under the age of forty to imagine a time when high-quality arts criticism could be found in most big-city newspapers. Yet a considerable number of the most significant collections of criticism published in the 20th century consisted in large part of newspaper reviews. To read such books today is to marvel at the fact that their learned contents were once deemed suitable for publication in general-circulation dailies.\n\nWe are even farther removed from the unfocused newspaper reviews published in England between the turn of the 20th century and the eve of World War II, at a time when newsprint was dirt-cheap and stylish arts criticism was considered an ornament to the publications in which it appeared. In those far-off days, it was taken for granted that the critics of major papers would write in detail and at length about the events they covered. Theirs was a serious business, and even those reviewers who wore their learning lightly, like George Bernard Shaw and Ernest Newman, could be trusted to know what they were about. These men believed in journalism as a calling, and were proud to be published in the daily press. \"So few authors have brains enough or literary gift enough to keep their own end up in journalism,\" Newman wrote, \"that I am tempted to define 'journalism' as 'a term of contempt applied by writers who are not read to writers who are'.\"\n\nUnfortunately, these critics are virtually forgotten. Neville Cardus, who wrote for the Manchester Guardian from 1917 until shortly before his death in 1975, is now known solely as a writer of essays on the game of cricket. During his lifetime, though, he was also one of England's foremost classical-music critics, and a stylist so widely admired that his Autobiography (1947) became a best-seller. He was knighted in 1967, the first music critic to be so honored. Yet only one of his books is now in print, and his vast body of writings on music is unknown save to specialists.\n\nIs there any chance that Cardus's criticism will enjoy a revival? The prospect seems remote. Journalistic tastes had changed long before his death, and postmodern readers have little use for the richly upholstered Vicwardian prose in which he specialized. Moreover, the amateur tradition in music criticism has been in headlong retreat.",
       "sort_order": 2,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 1
     },
@@ -54,6 +42,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "Over the past decade, thousands of patents have been granted for what are called business methods. Amazon.com received one for its \"one-click\" online payment system. Merrill Lynch got legal protection for an asset allocation strategy. One inventor patented a technique for lifting a box.\n\nNow the nation's top patent court appears completely ready to scale back on business-method patents, which have been controversial ever since they were first authorized 10 years ago. In a move that has intellectual-property lawyers abuzz, the U.S. Court of Appeals for the Federal Circuit said it would use a particular case to conduct a broad review of business-method patents. In re Bilski, as the case is known, is \"a very big deal,\" says Dennis D. Crouch of the University of Missouri School of Law. It \"has the potential to eliminate an entire class of patents.\"\n\nCurbs on business-method claims would be a dramatic about-face, because it was the Federal Circuit itself that introduced such patents with its 1998 decision in the so-called State Street Bank case, approving a patent on a way of pooling mutual-fund assets. That ruling produced an explosion in business-method patent filings, initially by emerging internet companies trying to stake out exclusive rights to specific types of online transactions. Later, more established companies raced to add such patents to their files, if only as a defensive move against rivals that might beat them to the punch. In 2005, IBM noted in a court filing that it had been issued more than 300 business-method patents, despite the fact that it questioned the legal basis for granting them. Similarly, some Wall Street investment firms armed themselves with patents for financial products, even as they took positions in court cases opposing the practice.\n\nThe Bilski case involves a claimed patent on a method for hedging risk in the energy market. The Federal Circuit issued an unusual order stating that the case would be heard by all 12 of the court's judges, rather than a typical panel of three, and that one issue it wants to evaluate is whether it should \"reconsider\" its State Street Bank ruling.\n\nThe Federal Circuit's action comes in the wake of a series of recent decisions by the Supreme Court that has narrowed the scope of protections for patent holders. Last April, for example, the justices signaled that too many patents were being upheld for \"inventions\" that are obvious. The judges on the Federal Circuit are \"reacting to the anti-patent trend at the Supreme Court,\" says Harold C. Wegner, a patent attorney and professor at George Washington University Law School.",
       "sort_order": 3,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 2
     },
@@ -65,6 +54,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "In his book The Tipping Point, Malcolm Gladwell argues that \"social epidemics\" are driven in large part by the actions of a tiny minority of special individuals, often called influentials, who are unusually informed, persuasive, or well connected. The idea is intuitively compelling, but it doesn't explain how ideas actually spread.\n\nThe supposed importance of influentials derives from a plausible-sounding but largely untested theory called the \"two-step flow of communication\": Information flows from the media to the influentials and from them to everyone else. Marketers have embraced the two-step flow because it suggests that if they can just find and influence the influentials, those select people will do most of the work for them. The theory also seems to explain the sudden and unexpected popularity of certain looks, brands, or neighborhoods. In many such cases, a cursory search for causes finds that some small group of people was wearing, promoting, or developing whatever it is before anyone else paid attention. Anecdotal evidence of this kind fits nicely with the idea that only certain special people can drive trends.\n\nIn their recent work, however, some researchers have come up with the finding that influentials have far less impact on social epidemics than is generally supposed. In fact, they don't seem to be required at all.\n\nThe researchers' argument stems from a simple observation about social influence: With the exception of a few celebrities like Oprah Winfrey—whose outsize presence is primarily a function of media, not interpersonal, influence—even the most influential members of a population simply don't interact with that many others. Yet it is precisely these non-celebrity influentials who, according to the two-step-flow theory, are supposed to drive social epidemics, by influencing their friends and colleagues directly. For a social epidemic to occur, however, each person so affected must then influence his or her own acquaintances, who must in turn influence theirs, and so on; and just how many others pay attention to each of these people has little to do with the initial influential. If people in the network just two degrees removed from the initial influential prove resistant, for example, the cascade of change won't propagate very far or affect many people.\n\nBuilding on this basic truth about interpersonal influence, the researchers studied the dynamics of social influence by conducting thousands of computer simulations of populations, manipulating a number of variables relating to people's ability to influence others and their tendency to be influenced. They found that the principal requirement for what is called \"global cascades\"—the widespread propagation of influence through networks—is the presence not of a few influentials but, rather, of a critical mass of easily influenced people.",
       "sort_order": 4,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 3
     },
@@ -76,6 +66,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "Bankers have been blaming themselves for their troubles in public. Behind the scenes, they have been taking aim at someone else: the accounting standard-setters. Their rules, moan the banks, have forced them to report enormous losses, and it's just not fair. These rules say they must value some assets at the price a third party would pay, not the price managers and regulators would like them to fetch.\n\nUnfortunately, banks' lobbying now seems to be working. The details may be unknowable, but the independence of standard-setters, essential to the proper functioning of capital markets, is being compromised. And, unless banks carry toxic assets at prices that attract buyers, reviving the banking system will be difficult.\n\nAfter a bruising encounter with Congress, America's Financial Accounting Standards Board (FASB) rushed through rule changes. These gave banks more freedom to use models to value illiquid assets and more flexibility in recognizing losses on long-term assets in their income statements. Bob Herz, the FASB's chairman, cried out against those who \"question our motives.\" Yet bank shares rose and the changes enhance what one lobbying group politely calls \"the use of judgment by management.\"\n\nEuropean ministers instantly demanded that the International Accounting Standards Board (IASB) do likewise. The IASB says it does not want to act without overall planning, but the pressure to fold when it completes its reconstruction of rules later this year is strong. Charlie McCreevy, a European commissioner, warned the IASB that it did \"not live in a political vacuum\" but \"in the real world\" and that Europe could yet develop different rules.\n\nIt was banks that were on the wrong planet, with accounts that vastly overvalued assets. Today they argue that market prices overstate losses, because they largely reflect the temporary illiquidity of markets, not the likely extent of bad debts. The truth will not be known for years. But banks' shares trade below their book value, suggesting that investors are skeptical. And dead markets partly reflect the paralysis of banks which will not sell assets for fear of booking losses, yet are reluctant to buy all those supposed bargains.\n\nTo get the system working again, losses must be recognized and dealt with. America's new plan to buy up toxic assets will not work unless banks mark assets to levels which buyers find attractive. Successful markets require independent and even combative standard-setters. The FASB and IASB have been exactly that, cleaning up rules on stock options and pensions, for example, against hostility from special interests. But by giving in to critics now they are inviting pressure to make more concessions.",
       "sort_order": 5,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 4
     },
@@ -87,6 +78,7 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "Ordering Skeleton (6-choose-5; Fixed paragraph: [E] = 5th; 1 distractor):\n[41] → [42] → [43] → [44] → [E] → [45]\n\n[A] The first and more important is the consumer's growing preference for eating out; the consumption of food and drink in places other than homes has risen from about 32 percent of total consumption in 1995 to 35 percent in 2000 and is expected to approach 38 percent by 2005. This development is boosting wholesale demand from the food service segment by 4 to 5 percent a year across Europe, compared with growth in retail demand of 1 to 2 percent. Meanwhile, as the recession is looming large, people are getting anxious. They tend to keep a tighter hold on their purse and consider eating at home a realistic alternative.\n\n[B] Retail sales of food and drink in Europe's largest markets are at a standstill, leaving European grocery retailers hungry for opportunities to grow. Most leading retailers have already tried e-commerce, with limited success, and expansion abroad. But almost all have ignored the big, profitable opportunity in their own backyard: the wholesale food and drink trade, which appears to be just the kind of market retailers need.\n\n[C] Will such variations bring about a change in the overall structure of the food and drink market? Definitely not. The functioning of the market is based on flexible trends dominated by potential buyers. In other words, it is up to the buyer, rather than the seller, to decide what to buy. At any rate, this change will ultimately be acclaimed by an ever-growing number of both domestic and international consumers, regardless of how long the current consumer pattern will take hold.\n\n[D] All in all, this clearly seems to be a market in which big retailers could profitably apply their gigantic scale, existing infrastructure, and proven skills in the management of product ranges, logistics, and marketing intelligence. Retailers that master the intricacies of wholesaling in Europe may well expect to rake in substantial profits thereby. At least, that is how it looks as a whole. Closer inspection reveals important differences among the biggest national markets, especially in their customer segments and wholesale structures as well as the competitive dynamics of individual food and drink categories. Big retailers must understand these differences before they can identify the segments of European wholesaling in which their particular abilities might unseat smaller but entrenched competitors. New skills and unfamiliar business models are needed, too.\n\n[E] Despite variations in detail, wholesale markets in the countries that have been closely examined—France, Germany, Italy and Spain—are made out of the same building blocks. Demand comes mainly from two sources: independent mom-and-pop grocery stores and, especially, the food service segment to which casual dining, catering, and vending companies belong. Overall, wholesale and retail markets are growing at the same sluggish pace: 1 to 2 percent a year in the countries examined. But these figures, when added together, mask two opposing trends.\n\n[F] For example, wholesale food and drink sales came to $268 billion in France, Germany, Italy, Spain, and the United Kingdom in 2000—more than 40 percent of retail sales. Moreover, average overall margins are higher in wholesale than in retail; wholesale demand from the food service sector is growing quickly as more Europeans eat out more often; and changes in the competitive dynamics of this fragmented industry are at last making it feasible for wholesalers to consolidate.\n\n[G] However, none of these requirements should deter large retailers (and even some large food producers and existing wholesalers) from trying their hand, for those that master the intricacies of wholesaling in Europe stand to reap considerable gains.",
       "sort_order": 6,
+      "passage_type": "reading_part_b",
       "type": "reading_part_b",
       "passage_number": 5
     }
@@ -102,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "affected",
+          "value": "A",
           "content": "affected"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "achieved",
+          "value": "B",
           "content": "achieved"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "extracted",
+          "value": "C",
           "content": "extracted"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "restored",
+          "value": "D",
           "content": "restored"
         }
       ],
@@ -131,7 +123,7 @@
       "sort_order": 1,
       "answer": "A",
       "question_number": 1,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -144,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "at",
+          "value": "A",
           "content": "at"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "up",
+          "value": "B",
           "content": "up"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "with",
+          "value": "C",
           "content": "with"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "off",
+          "value": "D",
           "content": "off"
         }
       ],
@@ -173,7 +165,7 @@
       "sort_order": 2,
       "answer": "B",
       "question_number": 2,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -186,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "truth",
+          "value": "A",
           "content": "truth"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "sight",
+          "value": "B",
           "content": "sight"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "act",
+          "value": "C",
           "content": "act"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "proof",
+          "value": "D",
           "content": "proof"
         }
       ],
@@ -215,7 +207,7 @@
       "sort_order": 3,
       "answer": "C",
       "question_number": 3,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -228,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "controversial",
+          "value": "A",
           "content": "controversial"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "perplexing",
+          "value": "B",
           "content": "perplexing"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "mischievous",
+          "value": "C",
           "content": "mischievous"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "ambiguous",
+          "value": "D",
           "content": "ambiguous"
         }
       ],
@@ -257,7 +249,7 @@
       "sort_order": 4,
       "answer": "B",
       "question_number": 4,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -270,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "requirements",
+          "value": "A",
           "content": "requirements"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "explanations",
+          "value": "B",
           "content": "explanations"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "accounts",
+          "value": "C",
           "content": "accounts"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "assessments",
+          "value": "D",
           "content": "assessments"
         }
       ],
@@ -299,7 +291,7 @@
       "sort_order": 5,
       "answer": "C",
       "question_number": 5,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -312,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "conclude",
+          "value": "A",
           "content": "conclude"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "matter",
+          "value": "B",
           "content": "matter"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "indicate",
+          "value": "C",
           "content": "indicate"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "work",
+          "value": "D",
           "content": "work"
         }
       ],
@@ -341,7 +333,7 @@
       "sort_order": 6,
       "answer": "B",
       "question_number": 6,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -354,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "as far as",
+          "value": "A",
           "content": "as far as"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "for fear that",
+          "value": "B",
           "content": "for fear that"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "in case that",
+          "value": "C",
           "content": "in case that"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "so long as",
+          "value": "D",
           "content": "so long as"
         }
       ],
@@ -383,7 +375,7 @@
       "sort_order": 7,
       "answer": "D",
       "question_number": 7,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -396,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "awareness",
+          "value": "A",
           "content": "awareness"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "expectation",
+          "value": "B",
           "content": "expectation"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "sentiment",
+          "value": "C",
           "content": "sentiment"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "illusion",
+          "value": "D",
           "content": "illusion"
         }
       ],
@@ -425,7 +417,7 @@
       "sort_order": 8,
       "answer": "A",
       "question_number": 8,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -438,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "suitable",
+          "value": "A",
           "content": "suitable"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "excessive",
+          "value": "B",
           "content": "excessive"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "enough",
+          "value": "C",
           "content": "enough"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "abundant",
+          "value": "D",
           "content": "abundant"
         }
       ],
@@ -467,7 +459,7 @@
       "sort_order": 9,
       "answer": "C",
       "question_number": 9,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -509,7 +501,7 @@
       "sort_order": 10,
       "answer": "D",
       "question_number": 10,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -522,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "compared",
+          "value": "A",
           "content": "compared"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "shown",
+          "value": "B",
           "content": "shown"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "subjected",
+          "value": "C",
           "content": "subjected"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "conveyed",
+          "value": "D",
           "content": "conveyed"
         }
       ],
@@ -551,7 +543,7 @@
       "sort_order": 11,
       "answer": "C",
       "question_number": 11,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -564,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Contrary to",
+          "value": "A",
           "content": "Contrary to"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Consistent with",
+          "value": "B",
           "content": "Consistent with"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Parallel with",
+          "value": "C",
           "content": "Parallel with"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Peculiar to",
+          "value": "D",
           "content": "Peculiar to"
         }
       ],
@@ -593,7 +585,7 @@
       "sort_order": 12,
       "answer": "A",
       "question_number": 12,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -606,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "evidence",
+          "value": "A",
           "content": "evidence"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "guidance",
+          "value": "B",
           "content": "guidance"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "implication",
+          "value": "C",
           "content": "implication"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "source",
+          "value": "D",
           "content": "source"
         }
       ],
@@ -635,7 +627,7 @@
       "sort_order": 13,
       "answer": "A",
       "question_number": 13,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -648,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "disputable",
+          "value": "A",
           "content": "disputable"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "enlightening",
+          "value": "B",
           "content": "enlightening"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "reliable",
+          "value": "C",
           "content": "reliable"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "misleading",
+          "value": "D",
           "content": "misleading"
         }
       ],
@@ -677,7 +669,7 @@
       "sort_order": 14,
       "answer": "D",
       "question_number": 14,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -690,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "In contrast",
+          "value": "A",
           "content": "In contrast"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "For example",
+          "value": "B",
           "content": "For example"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "In consequence",
+          "value": "C",
           "content": "In consequence"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "As usual",
+          "value": "D",
           "content": "As usual"
         }
       ],
@@ -719,7 +711,7 @@
       "sort_order": 15,
       "answer": "B",
       "question_number": 15,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -732,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "duly",
+          "value": "A",
           "content": "duly"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "accidentally",
+          "value": "B",
           "content": "accidentally"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "unpredictably",
+          "value": "C",
           "content": "unpredictably"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "suddenly",
+          "value": "D",
           "content": "suddenly"
         }
       ],
@@ -761,7 +753,7 @@
       "sort_order": 16,
       "answer": "A",
       "question_number": 16,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -774,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "failed",
+          "value": "A",
           "content": "failed"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "ceased",
+          "value": "B",
           "content": "ceased"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "started",
+          "value": "C",
           "content": "started"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "continued",
+          "value": "D",
           "content": "continued"
         }
       ],
@@ -803,7 +795,7 @@
       "sort_order": 17,
       "answer": "D",
       "question_number": 17,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -816,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Therefore",
+          "value": "A",
           "content": "Therefore"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Furthermore",
+          "value": "B",
           "content": "Furthermore"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "However",
+          "value": "C",
           "content": "However"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Meanwhile",
+          "value": "D",
           "content": "Meanwhile"
         }
       ],
@@ -845,7 +837,7 @@
       "sort_order": 18,
       "answer": "C",
       "question_number": 18,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -858,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "attempted",
+          "value": "A",
           "content": "attempted"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "tended",
+          "value": "B",
           "content": "tended"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "chose",
+          "value": "C",
           "content": "chose"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "intended",
+          "value": "D",
           "content": "intended"
         }
       ],
@@ -887,7 +879,7 @@
       "sort_order": 19,
       "answer": "B",
       "question_number": 19,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -900,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "breaking",
+          "value": "A",
           "content": "breaking"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "climbing",
+          "value": "B",
           "content": "climbing"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "surpassing",
+          "value": "C",
           "content": "surpassing"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "hitting",
+          "value": "D",
           "content": "hitting"
         }
       ],
@@ -929,7 +921,7 @@
       "sort_order": 20,
       "answer": "D",
       "question_number": 20,
-      "type": "cloze_item",
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -942,37 +934,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "arts criticism has disappeared from big-city newspapers",
+          "value": "A",
           "content": "arts criticism has disappeared from big-city newspapers"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "English-language newspapers used to carry more arts reviews",
+          "value": "B",
           "content": "English-language newspapers used to carry more arts reviews"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "high-quality newspapers retain a large body of readers",
+          "value": "C",
           "content": "high-quality newspapers retain a large body of readers"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "young readers doubt the suitability of criticism",
+          "value": "D",
           "content": "young readers doubt the suitability of criticism"
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］第一段指出，英语报纸中艺术报道的范围和严肃性不可遏制的衰落趋势。第二段指出，过去在大多数都市报纸上都能够读到高品质的艺术评论；20世纪出版的重要艺术评论文集里报纸评论占据大半。可见，英文报纸过去常刊载更多的艺术评论，［B］正确。・o\n[B] English-language newspapers used to carry more\narts reviews LCJ high-quality newspapers retain a large body of readers [C]高品质的报纸留住大批读者on dailies登在日报上\n\n［命题解密］［B］ carry more arts reviews 概括 in most big-city newspapers, consisted in large part of newspaper reviews 所描绘的曾经情形、且体现 difficult to the point of impossibility to imagine 所表明的现在相反状况：曾经报纸上艺术评论数量大、范围广，今日读者简直难以想象。\n［A］对第二段①句 It's difficult to the point of impossibility... arts criticism could be found in most\nbig-city newspapers断章取义，实际上该句意为“如今读者很难想象昔日报刊评论之盛况”。另外，回顾首段亦可发现，艺术评论只是decline （衰落），而非disappear （消亡），选项夸大其词。［C］将首两段中English-language newspapers. . . decline, reader, high-quality 与惯有认知（报纸品质高则读者多）糅杂，错误推出“低质量报纸衰落，髙质量报纸却留住了大部分读者”。但文章实际聚焦的是“新闻评论的质量”,并未提及“报纸的质量”。［D］将第二段③句人们对（昔日）将高质量评论发表在日报上表示赞叹（marvel at）,改为与之完全相悖的怀疑（doubt）。\n［技巧总结］本题就跨段今昔对比设置推理题，考査学生归纳槪括细节信息的能力。针对这类“题干仅限定信息搜索范围、却没有提示方向的关键词”的细节题，考生可：①根据选项中的时态标识和名词标识定位原文对应位置；②比对选项与原文，找到决定选项正误的关键词：正确项多为对原文信息的概括总结或同义改写，而干扰项则常常在原文信息的基础上强加关联或篡改语义。如本题，先由选项时态，得知着眼过去，而［C］、［D］则说明当前情况，以此将各项定位到原文对应位后发现，选项中的disappeared, more, retain, doubt构成了判断正误的关键，仔细比对这些词与其原文细节的异同，即可发现［A］、［C］、［D］均在不同程度上偏离了原文含义，只有［B］符合原文信息H",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 21,
       "answer": "B",
       "question_number": 21,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "6ae9e610-044c-5446-8ac7-304ca0fa9295",
@@ -984,37 +976,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "free themes",
+          "value": "A",
           "content": "free themes"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "casual style",
+          "value": "B",
           "content": "casual style"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "elaborate layout",
+          "value": "C",
           "content": "elaborate layout"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "radical viewpoints",
+          "value": "D",
           "content": "radical viewpoints"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］根据题干中时间关键词before World War II迅速定位到第三段首句。本句承接上段指出，与现在截然不同的是，二战前报纸评论涵盖的内容非常广泛，包罗万象，故［A］为正确项。War II were characterized by.。\n\n［命题解密］有多种方法猜测unfocused 一词在文中的含义：（1）构词法，un否定前缀+ focused“集中的”；（2）首段中较远的呼应。decline in the scope and seriousness暗示过去的艺术报道范围广泛，风格严肃。［A］中free是基于unfocused在文中含义的同义替换。\n［B］源自段中stylish,但该词指评论的文体十分讲究、华丽，并非\"随意\"。且Theirs was a serious\nbusiness也表明评论家们严肃认真，而非选项中\"随意的\"。［C］elaborate虽涵盖②句in detail and at length之意，但“layout（布局）”却偏离文段焦点“艺术评论的内容和风格”。［D］将serious business误解为“评论家的观点很激进”，但serious指“工作态度”问题，与其所持观点无关。\n［技巧总结］本题就二战前英国报纸评论的细节特点设问，实则考査理解关键抽象词在文中具体含义的能力。解答此类题一般：①先从文中寻找选项来源词；②找到来源词后，先结合上下文仔细揣摩其含义,再与选项进行比对。注意：正确项不得与其他表明事物特征的内容相悖。具体到本题：四项分别对应文中 unfocused、stylish、in detail and at length/ornament>serious,各项均由两部分组成（形容词表特征，名词指向特征的载体），选择正确项时K仅要确保选项所言特点在文中有凭据，还需甄别该特点所修饰的对象是否符合原文，如［B］与serious相悖；［D］对seriousness推导过度；[C]elaborate虽然符合文意，但其所修饰的layout却与原文聚焦的“内容”不符。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 22,
       "answer": "A",
       "question_number": 22,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "148aeae2-c2a0-5452-b7d5-bbc9842f669c",
@@ -1026,37 +1018,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "It is writers' duty to fulfill journalistic goals.",
+          "value": "A",
           "content": "It is writers' duty to fulfill journalistic goals."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It is contemptible for writers to be journalists.",
+          "value": "B",
           "content": "It is contemptible for writers to be journalists."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Writers are likely to be tempted into journalism.",
+          "value": "C",
           "content": "Writers are likely to be tempted into journalism."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Not all writers are capable of journalistic writing.",
+          "value": "D",
           "content": "Not all writers are capable of journalistic writing."
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］第三段⑤句指出，Newman认为“能拥有足够的智慧和文学天赋从事新闻写作的作家很少”，又从③④句可知Shaw和Newman被当作那个时代评论家的典型代表，二人观点接近，故［D］正确。most probably agree on?说法？\n\n［命题解密］[D]同义改写第三段末句 So few authors have brains enough or literary gift enough to. . . in journalism„ Not all 和 So few 同义,capable 概括了 have brains enough or literary gift enougho\n[A]干扰源自 Theirs was a serious business^know what they were about,但该内容实际上强调评论\n家将其工作当做一种严肃的事业”并非“实现新闻工作的目标是作家的职责\"，选项将一种\"主观意愿（believe in）M 偷换成了 \"客观要求（duty）”。[B]是对第三段末句 define ' journalism，as ' a term of contempt...,的断章取义，结合上文可知，该内容是“平庸作家对新闻写作者的嘲讽”，而非“Newman观点”。[C]利用段中tempted捏造干扰，但实际上Newman认为“新闻写作门槛极高，能胜任者寥塞无几”，因此很多作家实际非但不会被这一职业吸引，反而可能望而却步。\n［技巧总结］本题就文中人物观点设问，在确定人物观点时，需注意：①直接引语以及诸如thinks, believes, contends 等转述动词是传达人物观点的重要标志;②人物观点中还可能嵌套他人观点，应加以区分。如本题：第三段③句开始引入Shaw和Newman,但④⑤句才将二者作为主语（These men, Newman），且带有believed in, wrote等观点标识词，故应成为分析的重点：对比后发现，[D]和体现Newman观点的重点信息（第三段⑤句前半句）一•致，故正确。[A]duty、[C]tempted into均偏离文意。\n[B]利用第三段⑤句末的嘲讽表述捏造干扰，但结合该句前半句及上文可知，选项违背Newman观点。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 23,
       "answer": "D",
       "question_number": 23,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "9e80887f-86a8-56f2-903f-d5343201be46",
@@ -1068,37 +1060,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "His music criticism may not appeal to readers today.",
+          "value": "A",
           "content": "His music criticism may not appeal to readers today."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "His reputation as a music critic has long been in dispute.",
+          "value": "B",
           "content": "His reputation as a music critic has long been in dispute."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "His style caters largely to modern specialists.",
+          "value": "C",
           "content": "His style caters largely to modern specialists."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "His writings fail to follow the amateur tradition.",
+          "value": "D",
           "content": "His writings fail to follow the amateur tradition."
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］第四段提到：卡达斯的大量音乐评论作品除了专业人士之外，现在已无人知晓。第五段\n③句进而明确指出，后现代的读者不再需要卡达斯所擅长的华丽散文了。［A］符合文意。\n\n［命题解密］［A］not appeal to readers today 对应末段③句 postmodern readers have little use for ... o\n［B］将四段②句 is now known solely as a writer of essays on the game of cricket 误解为其\"饱受争议”，但该句实际强调卡达斯作为\"严肃音乐评论家”的声誉已\"被遗忘了”。［C］将his vast body of writings on\nmusic is unknown save to specialists*4卡达斯音乐评论除专业人士外鲜有人知”的“客观情况”篡改为卡达斯主观上\"迎合专业人士\"。［D］fail to follow the amateur tradition与第五段末句\"音乐评论业余传统迅速衰落（乃卡达斯式音乐评论难以复兴的另一原因），即卡达斯式音乐评论遵循着业余传统”相悖。\n［技巧总结］本题考查最后两段具体信息。解题时：①以Cardus为中心，从选项切入角度出发，寻找原文以该角度阐述的内容；②以选项提及的其他对象为中心，找准原文中其与Cardus的真正关联。具体到本题:若以Cardus为中心，即可分别以中心词music criticism、reputation、style、writings为切入点，但发现仅有reputation这一角度可提供明确的判断依据（原文是“被遗忘”，选项是“处于争议中”）；随后再从其他对象出发，即readers today、modern specialists、amateur tradition,再次回到文中寻找相关内容，即可发现caters to和fail to follow均不符合这些对象在原文中与Cardus的关联，最后确定正确项［A］。•空周真题蔽解丛\n25. What would be the best title for the text?\n25.本文最好的题目是什么？\n[A] Newspapers of the Good Old Days\n［A］报纸令人追忆的美好时代",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 24,
       "answer": "A",
       "question_number": 24,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "53d82b25-01fb-519b-9428-a841ed06577c",
@@ -1110,37 +1102,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Newspapers of the Good Old Days",
+          "value": "A",
           "content": "Newspapers of the Good Old Days"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "The Lost Horizon in Newspapers",
+          "value": "B",
           "content": "The Lost Horizon in Newspapers"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Mournful Decline of Journalism",
+          "value": "C",
           "content": "Mournful Decline of Journalism"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Prominent Critics in Memory",
+          "value": "D",
           "content": "Prominent Critics in Memory"
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］本文开篇直陈主旨：英文报纸艺术报道已“不可遏止”地衰落了。第二、三段追述往昔艺术评论曾盛极一时的情况。最后两段从一位辉煌时期代表评论家的角度再次论证这一趋势，明确复兴前景渺茫的事实。文章通篇都在传达一个信息：艺术评论正逐渐从报纸上消失。［B］为最合适的标题。\n\n［命题解密］［B］以Horizon（知识、兴趣的范围）喻指\"艺术评论\"，指向主题词arts coverage; Lost（无法恢复的）则概括了全文陈述的趋势inexorable decline/headlong retreat0\n［A］中the Good Old Days源自文中第二、三段对“过去辉煌”的追溯.未涉及文章实际着意凸显的“衰微现状”;且原文论述的中心在于“艺术评论”而非更大范围的“报纸”。［C］亦将主题词arts criticism\n偷换成更大范围的journalism。［D］源自最后两段对Cardus的追忆，但对Cardus的遗忘只是用以论证艺术评论衰落的论据，并非全文主旨。\n［技巧总结］标题题历来是各类题型中的难点，需要回顾各段主要内容，然后对整篇主题予以概括和提炼，且需牢记:①标题作为全文概括，有两点必须说清：“文章论述对象是什么”，以及“该对象发生了什么”;②以偏概全（仅截取文中某一部分加以概括）和扩大外延是常用的干扰手段。具体到解题：回顾各段的议论中心词：arts coverage（—段）、arts criticism, newspaper reviews（二、三段）、critics（四段）、Cardus's criticism, music criticism（五段），可归纳本文主题为\"艺术评论\"；随后纵观篇章布局可发现，对过去报纸评论美好时光的冋顾和对卡达斯在世时的种种成就的缅怀，都是为了衬托一种\"衰落之势\"（inexorable decline/difficult （. . . to imagine）/farther removed from/virtually forgotten/headlong retreat） o只有［B］全面准确地涵盖这两点，其他项要么扩大论述对象外延（［A］、［C］的Newspapers和Journalism），要么以偏概全（［D］只概括了最后两段内容）。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 25,
       "answer": "B",
       "question_number": 25,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8e77bc21-2629-5f9e-95ad-5d14895a772a",
@@ -1152,37 +1144,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "their limited value to businesses",
+          "value": "A",
           "content": "their limited value to businesses"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "their connection with asset allocation",
+          "value": "B",
           "content": "their connection with asset allocation"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the possible restriction on their granting",
+          "value": "C",
           "content": "the possible restriction on their granting"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the controversy over their authorization",
+          "value": "D",
           "content": "the controversy over their authorization"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］根据题干have recently aroused concern定位至第二段①②句（Now>has... abuzz），此两句明确指出知识产权律师议论纷纷的原因是：最高专利法庭将广泛复审商业方法专利，并已准备好削减此类专利数量。可见商业方法专利最近引发争议是因为它们的授予很有可能要受到限制，［C］正确。\n\n［命题解密］题干+正确项［C］符合第二段①②句暗含的因果逻辑：最高专利法庭准备限制商业方法专利的授予f该类专利引发关注。the possible restriction同义改写①句appears... scale backo\n［A］从“首段暗含的作者对商业方法专利授予过多的不认同态度（what are called... ）n和“第二段权\n威当局拟对这类专利进行限制”中捕风捉影，但“反对其过滥”不等于“所有的商业方法专利价值有限”；其次首段表明企业争相申请这类专利，可见它们“对企业来说相当重要”。［B］由首段③句中asset allocation而来，但该句仅为“过去10年来无数商业方法专利被授予”的一个例子，不涉及“新近商业方法专利何以引争议”。［D］将第二段①句中时间“自10年前”偷换成“最近”，将多年以来存在的争议说成是“新近引发关注”。\n［技巧总结］以“铺垫过去现象（昔）-说明如今情况（今）”方式开篇的文章，命题人或“聚焦过去”，或\"直接进入对当前情况的考査”。解题时应仔细审题，首先从宏观上判断考点聚焦的是过去还是当前，然后排除题干聚焦之外的内容，再对剩余选项进行细节方面的过滤。本题题干recently表明考査点落于“今日之变”，根据时间词Over the past decade（第一段）和Now（第二段）判定题眼在第二段。则最先排除与过去情况相关的［B］和［D］。②句has...abuzz（使得……议论纷纷）表明：最高法院新举措招致人们的关注，由此追索其举措具体内容，不难锁定［C］,该内容也与首段对过去情况的铺垫暗合，预示全文将就这一新变化展开论述。注:scale back on的含义可以借助下文的 eliminate an entire class of patents, curbs on...推断。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 26,
       "answer": "C",
       "question_number": 26,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "45457347-fc78-5a23-872e-3d73b621c00b",
@@ -1194,37 +1186,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Its ruling complies with the court decisions.",
+          "value": "A",
           "content": "Its ruling complies with the court decisions."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "It involves a very big business transaction.",
+          "value": "B",
           "content": "It involves a very big business transaction."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "It has been dismissed by the Federal Circuit.",
+          "value": "C",
           "content": "It has been dismissed by the Federal Circuit."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "It may change the legal practices in the U.S.",
+          "value": "D",
           "content": "It may change the legal practices in the U.S."
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］第二段④句指出比尔斯基案可能导致一整类专利的撤销。换而言之，该案可能会改变美国现有的法律实践，［D］正确。\n[B] It involves a very big business transaction.\n\n［命题解密］正确项［D］是第二段④句的同义改写。\n［A］利用第二段②句“将利用一项特别案例，即比尔斯基案，来对商业方法专利展开广泛复审”、第四\n段②句“联邦巡回法庭将由全体12名法官听审，而非惯常的3人组”以及第三和第五段的ruling和decision编造选项，而文中ruling实为\"道富银行案”；并且根据第四段②句中would be heard可推知比尔斯基案尚未作出终审判决。［B］由第二段③句中a very big deal而来，但文中deal并非指其本义“商业交易，而是表ZK意义重大的事，非常重要的事”。[C]中has been dismissed表明判决结果，与第四段②句中would be heard（即将听审，尚未作岀判决）相矛盾。\n［技巧总结］Which of the following is true of...为细节推理题的典型提问方式，此类题的解答步骤有：一、根据考查对象迅速定位；二、分析选项内容及措辞：含有may或表示可能性的副词，同时内容涉及\"较大的影响力\"（不具备较大意义或影响力的内容不会成为命题人着眼的对象），很可能为正确项，确认该项与主题是否契合。解答本题时，首先根据the Bilski case迅速定位至第二段③④句；然后通过选项措辞及内容，判断\n[D]可能正确；再根据文章主题:the bilski case为文中例子，旨在说明文章主题，而文章主题为第二段①\n句：（十年来授予无数商业方法专利，）现在美国专利法庭意欲缩减商业方法专利数量（对其采取限制措施），今昔变化凸显美国专利相关法律实践或遭改变，最终确定选项。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 27,
       "answer": "D",
       "question_number": 27,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "61936c47-02aa-5ed2-be24-6eef11c0ecd4",
@@ -1236,37 +1228,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "loss of goodwill",
+          "value": "A",
           "content": "loss of goodwill"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "increase of hostility",
+          "value": "B",
           "content": "increase of hostility"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "change of attitude",
+          "value": "C",
           "content": "change of attitude"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "enhancement of dignity",
+          "value": "D",
           "content": "enhancement of dignity"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］被考词所在句（第三段①句）实为因果句：1998年引入商业方法专利并使之合法化的是联邦巡回法院，而现在要控制此类专利的也是它，故法院此次举措预示对专利态度的巨大转变,［C］符合文意。probably means・2&第三段第一行中\"about-face”一词的含义最可能是。\n\n［命题解密］正确项［C］ change of attitude是对第三段①句内在逻辑关系（对比：Curbs VS introduced/ approving）的合理判断。\n［A］实与［B］语义重复，均因about-face字面含义“翻脸\"而来，不可能同时正确，故排除。［D］dignity\n利用about-face中face“脸面”设置干扰，但文中about-face与“脸面，尊严”毫无关系。\n［技巧总结］词汇题不考查猜词或认词能力，而是考査是否理解文章，因此，破解关键就隐藏在上下文中。考査词汇或短语附近往往有一些提示词，通常会以同义词或者反义词的形式出现。此外，还可以根据句间关系（因果、比较、否定、转折，并列等）来推断出作者想借它表达的意思。本题中about-face之前是curb\"控制\"，之后是introduced“引入”/approving\"赞同\"，很明显两者是对立关系，［[A]［B］［D］表达的都是同一性，而不是对立性，只有［C］能体现对立关系。其次，根据because可推知后一分句是前一分句的原因：限制商业方法专利申请是……，因为是法庭自己引入的此类申请；唯有［C］置入其中才能符合这一显性因果关联。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 28,
       "answer": "C",
       "question_number": 28,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "76db644f-a33a-585b-b828-8ae8cfdfd747",
@@ -1278,37 +1270,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "are immune to legal challenges",
+          "value": "A",
           "content": "are immune to legal challenges"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "are often unnecessarily issued",
+          "value": "B",
           "content": "are often unnecessarily issued"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "lower the esteem for patent holders",
+          "value": "C",
           "content": "lower the esteem for patent holders"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "increase the incidence of risks",
+          "value": "D",
           "content": "increase the incidence of risks"
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］第五段②句明确指出：最高法院大法官们认为过多无新意的“发明”被授予了专利。换而言之，作者想借最高法院法官们之言来说明太多商业方法专利的颁发实无必要。［B］正确。business-method patents・利。\n\n［命题解密］正确项［B］是对第五段②句的同义改写，其中often unnecessarily符合文中too many...too obvious暗含的语义；issued近义替代upheld。\n［A］明显与文意相悖：第二段④句“有可能撤销一整类专利（暗指商业方法专利）”、第三段①句“限制\n商业方法专利申请”、第五段③句“最高法院反（商业方法）专利趋势”深层暗示“商业方法专利已经受到法律质疑，将面临严重的法律威胁”。［C］从第五段②句“太多专利被授予无新意的发明”中过度推出“商业专利拉低了专利持有者本应得到的敬重”，而文中未就“专利所有者是否会因专利性质而有损身份”展开说明。［D］将第四段①句hedging risk（规避风险）偷换成“增加风险发生率”；且文中用以介绍比尔斯基案（涉及能源市场风险规避方法的专利）而非用以说明商业方法专利（的风险问题）。\n［技巧总结］针对末段的细节题，若题干不涉及任何具体信息或仅给出全文聚焦对象，实际上往往是主旨题,许多人能将正确项归为备选，但难点在辨别某些干扰项，故解答这类题目时，必须胸怀大局，联系全文先判断选项；随后再对其他项逐一分析，明确干扰来源及方式。本题针对文末两段设题，题干涉及“商业方法专利”，即全文论述对象，回顾全文，首段暗示此类专利有“滥发”之嫌，随后介绍专利法庭的新近举措以及法庭由“引入者f制约者”这一态度逆转，由此不难判断，作者认同“如此多的商业方法专利，实际上其中许多都名不副实”，选项中符合这一内容的是［B］；随后再对其余选项逐一分析，发现［A］背离主旨，而［C］和［D］均利用无关大局的细节编制干扰。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 29,
       "answer": "B",
       "question_number": 29,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "76362e96-2316-52d8-9039-859fe4937d9f",
@@ -1320,37 +1312,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "A looming threat to business-method patents.",
+          "value": "A",
           "content": "A looming threat to business-method patents."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Protection for business-method patent holders.",
+          "value": "B",
           "content": "Protection for business-method patent holders."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "A legal case regarding business-method patents.",
+          "value": "C",
           "content": "A legal case regarding business-method patents."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "A prevailing trend against business-method patents.",
+          "value": "D",
           "content": "A prevailing trend against business-method patents."
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］第一、二段引出现象（即全文主题）“最高专利法庭意欲减少商业方法专利的授予”；第三、四段评价现象“这是专利法庭的180度态度大逆转”；第五段分析现象原因“应最高法院反（商业方法）专利趋势而为”。由此可见，全文围绕“法庭准备对商业方法专利做出限制”展开论述，［A］正确。\n\n［命题解密］正确项［A］是对全文主题的最佳综合概括。其中looming对应文中appears ready to...would use . . . has the potential . . . would be ...所反映出来的\"逼近的，潜在的\"之意。\n［B］故意遗漏了主题关键词“限制”，全文论述的是“限制对商业方法专利持有人的保护”，而非“保护”\n本身。［C］错将细节当作主题,其次文中不仅仅讨论A legal case（ —个法律案例）而是讨论了 In re Bilski, State Street case（两个法律案例），而且对它们的论述都是为了证明商业方法专利面临威胁。［D］将“商业方法专利受到的威胁是，潜在的（potential） M，偷换为“普遍的（prevailing）w；最后两段虽然涉及法院的新举措,但该举措是对最高法院反专利趋势的一个回应，尚处于行动的初期，未到“普遍、占优势”的地步。\n［技巧总结］主旨题解题技巧在仔细辨别选项信息，尤其是选项与原文相关句的结构和词汇相似时，更要注意是否有关键词被偷换。这种干扰法往往利用考生时间紧，来不及细看，或不把选项读到底的倾向。如本题[D]项若不细读,很容易误选。但文中法院还未对相关案件做出明确裁决，因此商业方法专利受到的威胁和反对尚未\"普遍、盛行”。其次，贯穿全文表可能性的词语和将来时态（appears ready to・・・ would use ... has the potential ..・ would be ...）也说明了这一点。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 30,
       "answer": "A",
       "question_number": 30,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "5126dc52-2c1f-5845-971f-d5af07f4ebb8",
@@ -1362,37 +1354,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "analyze the consequences of social epidemics",
+          "value": "A",
           "content": "analyze the consequences of social epidemics"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "discuss influentials' function in spreading ideas",
+          "value": "B",
           "content": "discuss influentials' function in spreading ideas"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "exemplify people's intuitive response to social epidemics",
+          "value": "C",
           "content": "exemplify people's intuitive response to social epidemics"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "describe the essential characteristics of influentials",
+          "value": "D",
           "content": "describe the essential characteristics of influentials"
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］首段先介绍《引爆点》观点“社会流行潮由极少数有影响力人士推动”，随后予以否定：该观点并未解释观念的实际传播过程。推理可知，作者引用《引爆点》意在引发对“有影响力人士在观念实际传播过程中的作用”的深入探讨，［B］正确。\n\n［命题解密］正确项是对第一段中心议题的概括:influentials> spreading ideas分别对应关键词influentials、social epidemics $ function 对应 are driven. .. by 体现的推动作用。\n［A］将①句关注点由社会流行潮的“推动力量”偷换成“造成后果”。［C］将②句The idea is\nintuitively...所指“作者认为'有影响力人士推动社会流行潮，这一观点给人的直觉反应”（The idea指①句that从句）篡改为“人们对'社会流行潮'的直觉反应”（误解为The idea指代social epidemics） o ［D］将\n①句事实细节\"有影响人士的特点（informed, persuasive, or well connected）n等同于\"引用的整体目的\"。\n［技巧总结］命题人就“开篇引用”设置写作目的题间接考査“文章主题”。应首先分析开篇段句间逻辑、初步得出正确项；随后借下文（尤其是第二段首句、以及全文反复出现的关键词）进行检验、最终确定\n答案。如本题，由第一段逻辑“①句介绍《引爆点》中观点（有影响力人士是推动社会流行潮的主要力量）—②句做出否定评判”，大概推知作者意在讨论“有影响力人士在观念传播中的真实作用''，初步确定\n［B］。再粗略浏览后文（第二段首 The supposed importance of influentials...以及后文中 influentials 的多\n次出现）验证答案为［B］。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 31,
       "answer": "B",
       "question_number": 31,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "9a3e2b77-8f3b-5889-a17b-c30233efb6da",
@@ -1404,37 +1396,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "serves as a solution to marketing problems",
+          "value": "A",
           "content": "serves as a solution to marketing problems"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "has helped explain certain prevalent trends",
+          "value": "B",
           "content": "has helped explain certain prevalent trends"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "has won support from influentials",
+          "value": "C",
           "content": "has won support from influentials"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "requires solid evidence for its validity",
+          "value": "D",
           "content": "requires solid evidence for its validity"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］根据题干two-step-flow theory定位到第二段。该段①句指出，“两级流动理论”虽然听起来有道理，但很大程度上未经证实。可见，作者认为该理论的有效性有待证明，［D］正确。\n\n［命题解密］正确项［D］是第二段①句largely untested的反向同义表述，明确作者对两级流动理论的态度。\n［A］将②句所述对两级流动理论的看法“可以作为解决营销问题的方法”的持有者由“营销者”改为“本文作者”。［B］将③句seems to explain（似乎可以解释，暗含否定）偷换成has helped explain（已经有\n助于解释，暗含肯定），改变了作者态度。［C］将②句中“两级流动传播”理论的支持者由“营销人员”偷换成“有影响力人士”。\n［技巧总结］本题考查“作者对文中观点/理论的态度”,解题时需采用“点”（找出体现作者观点态度的关键词汇，多为形容词、副词，也可能是名词、动词）“面”（汇集散落于全段的暗示“观点”的词汇，理解段落甚至全文的脉络和情感）结合的方式加以把握。如本题可从三个角度解答：一、直接锁定第二段①句修饰•• two-step-flow theory\"的形容词plausible-sounding but largely untested,体味作者对该理论看法“有待验证”；二、概括第二段中seems to explain（似乎解释了 ）, Anecdotal evidence（传闻性证据）等词汇，提炼作者对该理论有效性的“怀疑、否定”；三、意识到本文整体上对Gladwell观点及其理论来源“两级流动传播理论”的批驳。[Q陞 their recent work, however, some researchers have come up with the finding that influentials have far less impact on social epidemics than is generally supposed. @ In fact, they don't seem to be required at all.然而，一些研究人员在近期研究中得出结论：有影响力人士对社会流行潮的影响远比人们通常认为的要小得多。事实上，他们似乎根本不是（社会流行潮）所必需的。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 32,
       "answer": "D",
       "question_number": 32,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "1f9100cb-12f5-5425-9d3b-4960231cdc9d",
@@ -1446,37 +1438,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the power of influence goes with social interactions",
+          "value": "A",
           "content": "the power of influence goes with social interactions"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "interpersonal links can be enhanced through the media",
+          "value": "B",
           "content": "interpersonal links can be enhanced through the media"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "influentials have more channels to reach the public",
+          "value": "C",
           "content": "influentials have more channels to reach the public"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "most celebrities enjoy wide media attention",
+          "value": "D",
           "content": "most celebrities enjoy wide media attention"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］第四段指出研究观察发现：除少数名人（这些人的影响力也是由媒体而不是人际交往带来的），即便最有影响力的人也不可能与（足以推动社会流行潮的）那么多人交往；社会流行潮的形成靠的是多级参与者通过与熟人交往而持续地、一层一层地将影响传递下去。可见，影响力随社会交往而产生，影响力大小与交往人数多少有关，［A］正确。\n\n［命题解密］正确项［A］是对第四段①句…presence is a function of ... not interpersonal, influence.. don't interact with..,③句...so affected... in turn influence...的合理概括。\n［B］将第四段①句涉及的观念传播的两种不同渠道“媒体”和“人际交往”杂糅在一起，将原文信息\n“个别名人的影响力会通过媒体得到加强、但一般有影响力人士的影响力来自人际交往”混杂为“人际关系通过媒体得到加强”。［C］将第四段①句所述可用媒体渠道与公众交流的主体由“少数名人”偷换成“有影响力人士”。［D］将第四段①句暗含信息“少数名人享有媒体的广泛关注”夸大为“大多数名人享有媒体的广泛关注”。\n［技巧总结］命题人设置\"人物观点+推理引申”混合题型，旨在考查学生把握句际关系，明辨关键信息的能力（该段所说研究发现关系繁复，且没有明显主旨句，极易成为命题点）。解题时，首先由选项关键词确定题目考查内容，定位原文；然后从段群大框架上把握论证结构、从而明确第四段主旨，以此作为大方向、将各个选项与原文信息具体比较、并进行推理，判断选项正误。如本题：首先根据 with social interactions, through the media, channels, media 判断题目考查影响传递渠道“社会交往”和“媒体”的作用，由此定位到第四段①句“例外情形：影响源自媒体而非人际交往；普遍情形：有影响力人士的人际交往影响不足以推动流行潮”，可知，影响力伴随人际交往产生，初步判断\n［A］正确。然后根据第四段首句The researchers' argument stems from...确定第三四段是\"观点一论\n据”的逻辑关系，第四段以“个人人际影响力的局限性”否定“有影响力人士在社会流行潮形成过程中所起到的巨大作用”，以此作为大方向将选项原文对比，发现［A］为基于①③句做出的正确推理。［B］、\n［C］、［D］均与①句细节不符，且与大方向无关，可排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 33,
       "answer": "A",
       "question_number": 33,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "1be28617-e24a-5111-aa7d-9275e6aeb370",
@@ -1488,37 +1480,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "stay outside the network of social influence",
+          "value": "A",
           "content": "stay outside the network of social influence"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "have little contact with the source of influence",
+          "value": "B",
           "content": "have little contact with the source of influence"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "are influenced and then influence others",
+          "value": "C",
           "content": "are influenced and then influence others"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "are influenced by the initial influential",
+          "value": "D",
           "content": "are influenced by the initial influential"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］第四段③句指出社会流行潮的形成条件：信息多级流动，即每一级参与者都必须将影响传递下去，而这些人（Mese people）的影响力与最初的有影响力人士并无多大关系。可见Mese people指信息传播的多级参与者，即已经受他人影响并将继续影响他人的人，［C］正确。refers to the ones who・那些的人。\n\n［命题解密］正确项［C］ are influenced and then influence others 对应 each. . . must influence his/her own acquaintance. . . must in turn influence theirs,体现社会流行潮形成的关键。CA］stay outside（处于 之外）干扰源自④句removed from（远离....），但文中意在说明“初始影响力人士两层级之外的人必须受到影响并影响他人才能将流行潮传播得更远”而非“远离社会影响网络之外”。［B］将 has little to do with the initial influential 的主语篡改为紧邻它的 these people,其主语实为从句结构 just how many others pay attention to each of these peopleo ［D］利用 each person so affected（must then influence his or her own acquaintances）设障，其中 so affected 指②句中 noncelebrity influentials... influencing their friends and colleagues directly,但 each person 与 these people 单复数不同，显然无法对应。\n［技巧总结］命题人借“代词指代”考查学生的句法知识，以及对句间关系、段落主旨的掌握程度。解题可采用思路为：一、借助逻辑词划分意群、圈定推断线索的搜索范围；二、利用句法知识捋清句内逻辑关系；三、借助意群主旨甚至段落主旨检验逻辑是否合理。如本题，首先以however为界将该段分为①②句、③④句两个意群，并把搜索范围锁定在these people所在的③④句意群。随后根据\"就近指代原则\"推断these people指代③句acquaintances） who must. .. and so on,并与④句people in the network直接相关，初步确定［C］正确。最后结合③④句意群主旨：社会流行潮的形成并非靠“两级流动”，而是靠“影响的层层扩散（多级流动）”，可确定these people体现了多级流动的关键“受到影响并继续传递影响的人”,确定［C］正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 34,
       "answer": "C",
       "question_number": 34,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "d6ca57ae-6342-5dab-94ce-f1f88dd3cf78",
@@ -1530,37 +1522,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The eagerness to be accepted.",
+          "value": "A",
           "content": "The eagerness to be accepted."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "The impulse to influence others.",
+          "value": "B",
           "content": "The impulse to influence others."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "The readiness to be influenced.",
+          "value": "C",
           "content": "The readiness to be influenced."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The inclination to rely on others.",
+          "value": "D",
           "content": "The inclination to rely on others."
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］由题干关键词the dynamics of social influence定位到第五段，此段首先介绍研究方式：其中具体操作为分析“影响他人的能力”和“被他人影响的倾向”相关变量，随即指出研究发现：影响得以广泛传播的最主要条件是大批易受影响人群的参与。可见，社会影响动态变化的关键要素是有很多人愿意受到影响（题干 essential element 对应②句 principal requirement） ,［C］正确。\n\n［命题解密］正确项［C］对应①句 tendency to be influenced、②句 easily influenced„\n［A］将“易受影响”过度解读为“渴望被接纳”。［B］将实验控制变量“影响他人的能力”偷换成“影响\n他人的冲动/愿望”。［D］将“易被他人影响的倾向”曲解为“倾向依赖他人”。\n［技巧总结］命题人借第五段所述“研究结论”考查“全文主旨”。解题时需要：一、提炼研究结论/发现，初步得出答案；二、利用全文论证结构找到文中各观点之间关系，检验答案是否符合其间关系。如本题，首先根据题干定位至第五段所关注研究的结论：①句介绍研究对象、研究方法、具体操作；\n②句才是研究结论句（found是观点表达词）,essential element对应principal requirement, critical,句子以not of... but, rather, of...取舍结构强调了社会影响动态变化中的重要因素a critical mass of easily influenced people.将四项与之相较，唯有［C］与之一致。最后，借助作者对Gladwell观点的反驳态度，可排除“强调影响他人能力”的［B］,以及与本文探讨对象无关的［A］、［D］。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 35,
       "answer": "C",
       "question_number": 35,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "01ff56d3-b2a4-5e74-8065-12e4cd7582d5",
@@ -1572,37 +1564,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "follow unfavorable asset evaluation rules",
+          "value": "A",
           "content": "follow unfavorable asset evaluation rules"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "collect payments from third parties",
+          "value": "B",
           "content": "collect payments from third parties"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "cooperate with the price managers",
+          "value": "C",
           "content": "cooperate with the price managers"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "reevaluate some of their assets",
+          "value": "D",
           "content": "reevaluate some of their assets"
         }
       ],
       "correct_answer": "A",
       "explanation": "［精准定位］第一段③句指出，银行抱怨会计准则迫使它们报告巨额损失，这不公平。由此可知，银・。行家抱怨的是于己不利的会计准则，④句紧而明确这些准则与资产评估相关，因此［A］正确。\n\n［命题解密］正确项［A］是③④句的综合概括。unfavorable 、asset evaluation 分别对应③句 not fair、\n④句 value some assetso\n［B］将④句文意“根据第三方愿意支付的价格来评估资产”偷换为了“从第三方收款”。［C］直接将④\n句 value at the price... not the price （managers. . . would like to...）断章取义为 price managers,即，将④句managers“银行管理者”偷换为price managers\"价格管理者”。［D］根据④句文意“准则要求银行按规定评估资产”过度推出“银行被迫重新评估资产”。\n［技巧总结］事实细节题的难点往往在于定位之后能否对信息有效过滤和提取，正确项常与段落主旨相关。解答时重在根据题干关键词和文中高频词推断信息关键点，最后找寻相匹配的选项。根据题干不难定位到③句，其中 Their rules have forced them to report enormous losses 为 moan（即complained）的内容，再借段中高频词standard.rules不难推测本段语义重点在Their rules,而［A］含有该关键词，且被负面词汇unfavorable修饰，符合“银行抱怨准则的约束”这一大逻辑，故正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 36,
       "answer": "A",
       "question_number": 36,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ca89a1b0-71f2-5281-a27f-f4aeb73a535a",
@@ -1614,37 +1606,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the diminishing role of management",
+          "value": "A",
           "content": "the diminishing role of management"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the revival of the banking system",
+          "value": "B",
           "content": "the revival of the banking system"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the banks' long-term asset losses",
+          "value": "C",
           "content": "the banks' long-term asset losses"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the weakening of its independence",
+          "value": "D",
           "content": "the weakening of its independence"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］第二段②句明确指出：会计准则的具体变更内容目前还不得而知，但准则变更这一实质性行为正在削弱准则制定者的独立性，第三段即以FASB修改准则予以说明，因此［D］正确。the FASB may result in・。\n[B] the revival of the banking system\n\n［命题解密］第三段介绍银行游说起效后FASB受到的影响，是对第二段作者观点（准则制定者独立性受损）的例证。［D］是对该观点的同义改写,weakening对应第二段②句的being compromisedo\n［A］将第三段末句enhance\"加强”反向篡改为diminishing\"削弱”。［B］将第二段末句“准则修改反而\n不利于银行系统复苏”反向曲解为“有利于银行系统复苏”。［C］将第三段②句“银行在认定长期资产损益时更具灵活性”断章取义为“导致银行长期资产损失”。\n［技巧总结］本题借作者观点题+因果细节题考查例证段服务对象。解题时，当发现无法在定位段找到应有的因果关联以及作者观点时，通常要将范围扩大到“段群”，从“段群关联”出发搜索因果关联，从“段群”中搜索作者观点。如本题，根据题干定位的第三段中并没说明FASB修改准则会带来的后果，也没有很明确的作者观点表达。顺而往上推至第二段，发现FASB实为standard-setters的下义词，借此可推断两段间可能为例证关联；同时也不难发现第二段充斥作者观点，②句明确提出了“银行游说工作奏效（即会计准则修改）的后果：削弱了准则制定者的独立性”。J",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 37,
       "answer": "D",
       "question_number": 37,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "71009667-520b-5d14-9631-cd2ea25d006d",
@@ -1656,37 +1648,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "keep away from political influences",
+          "value": "A",
           "content": "keep away from political influences"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "evade the pressure from their peers",
+          "value": "B",
           "content": "evade the pressure from their peers"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "act on their own in rule-setting",
+          "value": "C",
           "content": "act on their own in rule-setting"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "take gradual measures in reform",
+          "value": "D",
           "content": "take gradual measures in reform"
         }
       ],
       "correct_answer": "C",
       "explanation": "［精准定位］第四段①②句指出了 IASB的意图：不愿遵照欧洲各国部长指示，不愿像FASB那样仓促修改会计准则.意欲全盘考虑各方因素后再做修改；换言之JASB意图在会计准则的制定上保持独立，不受政治施压和业内同行的影响，故［C］正确。\n\n［命题解密］IASB's attempt to + 正确项［C］是对第四段①②句 European ministers instantly demanded... do likewise. The IASB says it does not want to act without overall planning，的合理解读。\n［A］利用③句political vacuum捏造出“IASB想避开政治影响”，但文意实为“IASB难以摆脱政治环\n境”，且用以表达McCreevy施压IASB的理由，文中无从得知1ASB有此企图。［B］将①句IASB面临“被要求效仿FASB修改会计准则\"的压力源头由\"政府（European ministers）\"偷换为\"同行（FASB）\"。［D］从②句does not want to act without overall planning过度推出\"IASB欲推行渐进式改革\"，而事实上无论是IASB还是FASB,都不愿在修改准则问题上妥协,IASB此言更多的是试图“缓兵”而已；同时McCreevy对IASB不满的落脚点也并非“修改准则快慢与否”，而只是“修改与否”。\n［技巧总结］针对人物引言的命题，由于引言往往并不直白，不是旁敲侧击便是话中有话，所以解题的关键在于透过字面挖掘人物的立场以及讲话的意图，其次要联系段落主旨，考虑该引言在段中的作用；引言字面的内容往往成为干扰的来源。本题针对段中McCreevy对IASB说的话设题，首先应确定其身份：由European commissioner和warn推知他和第三段中对FASB施压的国会官员角色类似，意图对IASB施压，令其修改准则。因此引言中的“1ASB并非处于政治真空，而是现实世界里”旨在暗示“保持纯粹独立性不现实，必须做出修改准则的妥协”，与第二段作者的判断相吻合。而题干具体考查“McCreevy反对IASB什么意图”，可反向推知“IASB不愿损失在修订准则方面的独立性”，［C］正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 38,
       "answer": "C",
       "question_number": 38,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c62dc5a7-cd68-55e4-944d-8c8a44b62641",
@@ -1698,37 +1690,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "misinterpreted market price indicators",
+          "value": "A",
           "content": "misinterpreted market price indicators"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "exaggerated the real value of their assets",
+          "value": "B",
           "content": "exaggerated the real value of their assets"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "neglected the likely existence of bad debts",
+          "value": "C",
           "content": "neglected the likely existence of bad debts"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "denied booking losses in their sale of assets",
+          "value": "D",
           "content": "denied booking losses in their sale of assets"
         }
       ],
       "correct_answer": "B",
       "explanation": "［精准定位］第五段首句借with直接明确了作者认为银行不切实际的原因：银行账目严重高估了其资产，因此［B］正确。\n\n［命题解密］正确项［B］是对第五段首句的同义改写，题干中的in that对应文中with（表“原因”），选项中 exaggerated the real value 对应文中 vastly overvalued。\n［A］将②句中reflect曲解为indicators,同时将③句“真相多年后才能知晓”直接定性为“misinterpreted（误解）”。［C］把②句the likely extent of bad debts（坏账可能达到的分量）偷换为\"坏账\n存在的可能性”。［D］将⑤句fear of booking losses（害怕将损失计入账目）偷换为“否认账面损失”。\n［技巧总结］本题同37题，又为作者观点题+因果细节题。不同的是，本题的解答很快能够根据定位信息而顺利完成。根据题干直接定位第五段①句，因果关联词in that直接对应with accounts that,由此只要找到与vastly overvalued assets相匹配的选项即可正确解题。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 39,
       "answer": "B",
       "question_number": 39,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "5259b5e5-d68b-5b57-ab70-47dd17e54380",
@@ -1740,37 +1732,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "satisfaction",
+          "value": "A",
           "content": "satisfaction"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "skepticism",
+          "value": "B",
           "content": "skepticism"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "objectiveness",
+          "value": "C",
           "content": "objectiveness"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "sympathy",
+          "value": "D",
           "content": "sympathy"
         }
       ],
       "correct_answer": "D",
       "explanation": "［精准定位］本文主题涉及“银行VS会计准则制定者”两方的对抗。第一段提到银行家们将矛头对准了会计准则制定者。第二段作者强调了准则制定者独立性的关键意义，暗示了对银行做法的不认同，第五、六段直接指出银行方的错误，表达出对弱势方的同情态度，［D］正确。\n\n［命题解密］正确项［D］表明了作者对制定者的同情态度，与文中Unfortunately、It was banks that were on the wrong planet所体现出的站位相契合。\n［A］与文章末段所暗含的“准则制定者FASB和IASB不应该由于重压就做出妥协，而应坚持维护\n独立性”不符。［B］与全文大方向不符；另外，虽然作者在末段表示了对准则制定者当前妥协或动摇的不满，但无法上升到“怀疑”。［C］即“以事实为判断依据”，但本文的说理主要基于“预期”而非“已经发生的事实”,第五段③句作者也承认“银行的说辞无法当即判断为错\"，因此不能算作客观。\n［技巧总结］末段的作者态度题通常是全文主旨题的变体，解答时除关注末段以外，还应快速浏览全文。一、体味词语的感情色彩揣摩作者态度，尤其是副词（如unfortunately, negatively, successfully, wisely, exactly）、情态动词（must, may, should）、虚拟语气、逻辑衔接词（but、even）等；二、全文涉及对立双方时，作者往往支持一方而反对另一方。如本题，本文涉及对立双方“银行VS准则制定者”，根据第五段的on the wrong planet（不切实际）可暂定作者对银行的反对态度，根据第二段的情感词unfortunately亦可大致推测作者对准则制定者的同情态度，正确项的最终敲定需对文意有整体把握。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 40,
       "answer": "D",
       "question_number": 40,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a2312d91-2b1c-58d0-8a2c-6e6f781409a3",
@@ -1782,55 +1774,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The first and more important is the rapid growth in consumer eating out, boosting wholesale food distribution over retail sales.",
+          "value": "A",
           "content": "The first and more important is the rapid growth in consumer eating out, boosting wholesale food distribution over retail sales."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Retail sales of food and drink in Europe's largest national markets are at best stagnant, forcing major supermarket chains to seek growth elsewhere.",
+          "value": "B",
           "content": "Retail sales of food and drink in Europe's largest national markets are at best stagnant, forcing major supermarket chains to seek growth elsewhere."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Most European countries have a grocery sector dominated by four or five giant retail conglomerates with immense purchasing leverage.",
+          "value": "C",
           "content": "Most European countries have a grocery sector dominated by four or five giant retail conglomerates with immense purchasing leverage."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Retailers that master this fragmented wholesale food industry will be exceptionally well placed to expand their operational margins across Europe.",
+          "value": "D",
           "content": "Retailers that master this fragmented wholesale food industry will be exceptionally well placed to expand their operational margins across Europe."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "This is not to say that traditional high-street food retailing will vanish, but its era of unchallenged profit expansion has closed.",
+          "value": "E",
           "content": "This is not to say that traditional high-street food retailing will vanish, but its era of unchallenged profit expansion has closed."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Wholesale food and drink distribution in Europe generates higher annual revenues and operating margins than mainstream retail markets.",
+          "value": "F",
           "content": "Wholesale food and drink distribution in Europe generates higher annual revenues and operating margins than mainstream retail markets."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "However, the structural shift towards wholesale services has not been straightforward for traditional supermarket operators.",
+          "value": "G",
           "content": "However, the structural shift towards wholesale services has not been straightforward for traditional supermarket operators."
         }
       ],
       "correct_answer": "B",
       "explanation": "41. 本题考核的知识点是：首段的作用\n［选项推测］文章首段的作用是交代背景，或引入主题，以备后文论述。其特点是内容相对独立完整，一般不会岀现与上文衔接的词语，而［C］such variations指代上文内容、［D］A11 in all表承上总结、［F］For example表承上例证,［G］However表承上转折，均体现选项与上文存在联系，可不做考虑。\n［答案敲定］由上文分析可知为首段备选项。\n［A］ 通过介绍“消费者两种相反就餐趋势”来反映“食品批发需求和零售需求的增长”，若作为首段，则下文必定对食品批发和零售（市场）进行比较分析，两者在全文地位同等重要，但纵观备选段落发现全\n文明显侧重论述“批发市场”，指出“批发市场前景广阔、有利可图”，［A］的内容与全文主旨不符；另外\n［A］中The first and more important省略了某名词，表明与上文存在一定衔接，不能作为首段，故排除。\n［B］ 先介绍“欧洲食品零售业陷入停滞、零售商多方努力仍成效甚微”的大背景，之后给出作者观点\n“零售商可转向食品饮料批发市场来寻求新发展”，内容上相对独立、完整，可以作为首段；这种“由背景引入观点”的行文是议论文较为常见的开篇方式，作者观点是全文论述中心，而剩余选项几乎全部围绕“批发市场有钱可赚、零售商应转至搞批发”展开，故［B］能够起到总领全文的作用，敲定为本题答案。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 41,
       "answer": "B",
       "question_number": 41,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f08bbf61-beb5-5c79-9650-c71cac547b1f",
@@ -1842,55 +1834,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The first and more important is the rapid growth in consumer eating out, boosting wholesale food distribution over retail sales.",
+          "value": "A",
           "content": "The first and more important is the rapid growth in consumer eating out, boosting wholesale food distribution over retail sales."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Retail sales of food and drink in Europe's largest national markets are at best stagnant, forcing major supermarket chains to seek growth elsewhere.",
+          "value": "B",
           "content": "Retail sales of food and drink in Europe's largest national markets are at best stagnant, forcing major supermarket chains to seek growth elsewhere."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Most European countries have a grocery sector dominated by four or five giant retail conglomerates with immense purchasing leverage.",
+          "value": "C",
           "content": "Most European countries have a grocery sector dominated by four or five giant retail conglomerates with immense purchasing leverage."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Retailers that master this fragmented wholesale food industry will be exceptionally well placed to expand their operational margins across Europe.",
+          "value": "D",
           "content": "Retailers that master this fragmented wholesale food industry will be exceptionally well placed to expand their operational margins across Europe."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "This is not to say that traditional high-street food retailing will vanish, but its era of unchallenged profit expansion has closed.",
+          "value": "E",
           "content": "This is not to say that traditional high-street food retailing will vanish, but its era of unchallenged profit expansion has closed."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Wholesale food and drink distribution in Europe generates higher annual revenues and operating margins than mainstream retail markets.",
+          "value": "F",
           "content": "Wholesale food and drink distribution in Europe generates higher annual revenues and operating margins than mainstream retail markets."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "However, the structural shift towards wholesale services has not been straightforward for traditional supermarket operators.",
+          "value": "G",
           "content": "However, the structural shift towards wholesale services has not been straightforward for traditional supermarket operators."
         }
       ],
       "correct_answer": "F",
       "explanation": "42. 本题考核的知识点是：上下文的衔接\n［选项推测］已经确定位置的［B］提出作者观点“食品饮料零售商可转向批发市场获利”，推知下文可能就该话题做岀具体说明。\n\n［答案敲定］由上文分析可知，［F］可能与［B］衔接。\n［F］先举例“欧洲国家食品饮料批发市场的销售额比零售额高出很多，即批发市场规模大、利润多”,与［B］中作者观点相契合;再进一步分析该市场有钱可赚的三点因素“利润高、需求大、易整合”,从而间\n接鼓励零售商加入其中，可见［F］是通过举例和说理的方式具体说明作者观点，故确定［F］为本题答案。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 42,
       "answer": "F",
       "question_number": 42,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "1aadf998-e327-5eda-a9a2-12e41785d4f7",
@@ -1902,55 +1894,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The first and more important is the rapid growth in consumer eating out, boosting wholesale food distribution over retail sales.",
+          "value": "A",
           "content": "The first and more important is the rapid growth in consumer eating out, boosting wholesale food distribution over retail sales."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Retail sales of food and drink in Europe's largest national markets are at best stagnant, forcing major supermarket chains to seek growth elsewhere.",
+          "value": "B",
           "content": "Retail sales of food and drink in Europe's largest national markets are at best stagnant, forcing major supermarket chains to seek growth elsewhere."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Most European countries have a grocery sector dominated by four or five giant retail conglomerates with immense purchasing leverage.",
+          "value": "C",
           "content": "Most European countries have a grocery sector dominated by four or five giant retail conglomerates with immense purchasing leverage."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Retailers that master this fragmented wholesale food industry will be exceptionally well placed to expand their operational margins across Europe.",
+          "value": "D",
           "content": "Retailers that master this fragmented wholesale food industry will be exceptionally well placed to expand their operational margins across Europe."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "This is not to say that traditional high-street food retailing will vanish, but its era of unchallenged profit expansion has closed.",
+          "value": "E",
           "content": "This is not to say that traditional high-street food retailing will vanish, but its era of unchallenged profit expansion has closed."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Wholesale food and drink distribution in Europe generates higher annual revenues and operating margins than mainstream retail markets.",
+          "value": "F",
           "content": "Wholesale food and drink distribution in Europe generates higher annual revenues and operating margins than mainstream retail markets."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "However, the structural shift towards wholesale services has not been straightforward for traditional supermarket operators.",
+          "value": "G",
           "content": "However, the structural shift towards wholesale services has not been straightforward for traditional supermarket operators."
         }
       ],
       "correct_answer": "D",
       "explanation": "43.本题考核的知识点是：上下文衔接+内容一致\n［选项推测］已经确定位置的［F］以例证和说理方式说明“食品饮料批发市场有利可图”，下文可能介绍这些零售商如何做才能获利。\n［答案敲定］由上文分析可知，［C］ ［D］可能与［F］衔接。\n［C］ 首句指代词such variations在单纯语义上可以回指［F］中changes in the... industry,但［C］由\n“这一变化”谈及市场结构和买卖关系，明显脱离了本文关键词“零售商/批发市场”，故排除。\n［D］ 首句先行总结上文“这显然是一个对大型零售商有利的市场”，与［F］主旨一致，指代词this...\nmarket可以回指［F］中this fragmented industry,即食品批发市场；［D］之后具体介绍零售商应如何做、满足哪些条件才能获利(Retailers that master... Big retailers must understand.. . are needed, too)，行文逻辑顺畅合理，故为本题答案。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 43,
       "answer": "D",
       "question_number": 43,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "2a7c5a8c-f4f9-586b-8425-52c7086d8634",
@@ -1962,55 +1954,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The first and more important is the rapid growth in consumer eating out, boosting wholesale food distribution over retail sales.",
+          "value": "A",
           "content": "The first and more important is the rapid growth in consumer eating out, boosting wholesale food distribution over retail sales."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Retail sales of food and drink in Europe's largest national markets are at best stagnant, forcing major supermarket chains to seek growth elsewhere.",
+          "value": "B",
           "content": "Retail sales of food and drink in Europe's largest national markets are at best stagnant, forcing major supermarket chains to seek growth elsewhere."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Most European countries have a grocery sector dominated by four or five giant retail conglomerates with immense purchasing leverage.",
+          "value": "C",
           "content": "Most European countries have a grocery sector dominated by four or five giant retail conglomerates with immense purchasing leverage."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Retailers that master this fragmented wholesale food industry will be exceptionally well placed to expand their operational margins across Europe.",
+          "value": "D",
           "content": "Retailers that master this fragmented wholesale food industry will be exceptionally well placed to expand their operational margins across Europe."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "This is not to say that traditional high-street food retailing will vanish, but its era of unchallenged profit expansion has closed.",
+          "value": "E",
           "content": "This is not to say that traditional high-street food retailing will vanish, but its era of unchallenged profit expansion has closed."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Wholesale food and drink distribution in Europe generates higher annual revenues and operating margins than mainstream retail markets.",
+          "value": "F",
           "content": "Wholesale food and drink distribution in Europe generates higher annual revenues and operating margins than mainstream retail markets."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "However, the structural shift towards wholesale services has not been straightforward for traditional supermarket operators.",
+          "value": "G",
           "content": "However, the structural shift towards wholesale services has not been straightforward for traditional supermarket operators."
         }
       ],
       "correct_answer": "G",
       "explanation": "44.本题考核的知识点是：逻辑衔接+代词指代\n［选项推测］已经确定位置的［D］指出“大型零售商需满足多个条件才能获利”，推测后文可能介绍零售商是否满足这些条件、可能遇到哪些问题，也可能介绍其他方面。\n［答案敲定］由上文分析可知，［G］可能与［D］衔接。\n［G］中 these requirements 可回指［D］中\"多个条件/要求”;［G］和［D］中 master the intricacies of\nwholesaling in Europe 复现，stand to reap considerable gains 近义替换 may well expect to rake in substantial profits,两段行文逻辑为：虽然零售商要获利需具备上述多个条件，但只要零售商满足“掌握欧洲批发业的复杂流程”这一首要条件就能赚取巨额利润.However体现的转折关系成立，故［G］正确。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 44,
       "answer": "G",
       "question_number": 44,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "2ae6e28f-e683-5318-8f19-3175dc8b5f2d",
@@ -2022,57 +2014,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "The first and more important is the rapid growth in consumer eating out, boosting wholesale food distribution over retail sales.",
+          "value": "A",
           "content": "The first and more important is the rapid growth in consumer eating out, boosting wholesale food distribution over retail sales."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Retail sales of food and drink in Europe's largest national markets are at best stagnant, forcing major supermarket chains to seek growth elsewhere.",
+          "value": "B",
           "content": "Retail sales of food and drink in Europe's largest national markets are at best stagnant, forcing major supermarket chains to seek growth elsewhere."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Most European countries have a grocery sector dominated by four or five giant retail conglomerates with immense purchasing leverage.",
+          "value": "C",
           "content": "Most European countries have a grocery sector dominated by four or five giant retail conglomerates with immense purchasing leverage."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Retailers that master this fragmented wholesale food industry will be exceptionally well placed to expand their operational margins across Europe.",
+          "value": "D",
           "content": "Retailers that master this fragmented wholesale food industry will be exceptionally well placed to expand their operational margins across Europe."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "This is not to say that traditional high-street food retailing will vanish, but its era of unchallenged profit expansion has closed.",
+          "value": "E",
           "content": "This is not to say that traditional high-street food retailing will vanish, but its era of unchallenged profit expansion has closed."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Wholesale food and drink distribution in Europe generates higher annual revenues and operating margins than mainstream retail markets.",
+          "value": "F",
           "content": "Wholesale food and drink distribution in Europe generates higher annual revenues and operating margins than mainstream retail markets."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "However, the structural shift towards wholesale services has not been straightforward for traditional supermarket operators.",
+          "value": "G",
           "content": "However, the structural shift towards wholesale services has not been straightforward for traditional supermarket operators."
         }
       ],
       "correct_answer": "A",
       "explanation": "45.本题考核的知识点是：上下文衔接\n［选项推测］已经给出位置的［E］末句提到“食品批发市场和零售市场虽然增长趋势相同，但却反映两种相反的趋势”，可推知下文很可能具体说明这两种相反趋势是什么。\n［答案敲定］由上文分析可知，［A］［C］［F］为本题备选项。\n［A］以Meanwhile为分界线，介绍“消费者两种相反就餐趋势”，并指出“消费者外出就餐增长趋势”\n促使食品批发需求明显增长、“消费者选择在家就餐的趋势”则促进零售需求，也即［A］通过介绍“消费者两种相反就餐趋势”来反映“食品批发需求和零售需求相同增长趋势背后的不同原因”，与［E］末句相契合，能够起到解释说明的作用，故敲定为本题答案。\n［C］ 首句such variations虽然复现［E］首句中的variations -词，但分析后发现［C］主要谈及“市场结\n构”和“买卖关系”（buyer/seller）,并未涉及本文关键词“零售商/批发市场”，可见［C］偏离文章主旨；另外\n［E］首句仅提到“欧洲各国的批发市场在细节上有所变化”，但并未具体说明有哪些变化之处，后文未再\n涉及variations,因此［C］若接在［E］后，such variations在［E］中无指代对象，故排除。\n［F］首句涉及数字和百分比，考生可能会误认为是对［E］末句\"增长率\"（growing at the same sluggish\npace）的具体说明，但［E］末句提及“批发市场和零售市场”，而［F］仅围绕“批发市场”展开说明，并未具体说明“零售市场”，与［E］不能衔接，故排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 45,
       "answer": "A",
       "question_number": 45,
-      "type": "reading_item",
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:31.649Z",
-  "title": "2010年全国硕士研究生入学统一考试英语（一）真题"
+  ]
 }

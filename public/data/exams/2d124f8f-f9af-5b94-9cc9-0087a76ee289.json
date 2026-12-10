@@ -6,22 +6,8 @@
     "year": 2012,
     "exam_type": "real",
     "duration_minutes": 75,
-    "total_score": 60.0,
-    "pass_score": 36,
-    "is_published": true,
-    "created_at": "2026-10-09T15:07:11.336494+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "total_score": 60,
+    "pass_score": 36
   },
   "passages": [
     {
@@ -32,8 +18,9 @@
       "title": "Section I: Use of English",
       "content": "Millions of Americans and foreigners see G.I. Joe as a mindless war toy, the symbol of American military adventurism, but that's not how it used to be. To the men and women who [1] in World War II and the people they liberated, the G.I. was the [2] man grown into hero, the poor farm kid torn away from his home, the guy who [3] all the burdens of battle, who slept in cold foxholes, who went without the [4] of food and shelter, who stuck it out and drove back the Nazi reign of murder. This was not a volunteer soldier, not someone well paid, [5] an average guy, up [6] the best trained, best equipped, fiercest, most brutal enemies seen in centuries.\n\nHis name isn't much. G.I. is just a military abbreviation [7] Government Issue, and it was on all of the articles [8] to soldiers. And Joe? A common name for a guy who never [9] it to the top. Joe Blow, Joe Palooka, Joe Magrac... a working class name. The United States has [10] had a president or vice-president or secretary of state Joe.\n\nG.I. Joe had a [11] career fighting German, Japanese, and Korean troops. He appears as a character, or a [12] of American personalities, in the 1945 movie The Story of G.I. Joe, based on the last days of war correspondent Ernie Pyle. Some of the soldiers Pyle [13] portrayed themselves in the film. Pyle was famous for covering the [14] side of the war, writing about the dirt-snow-and-mud soldiers, not how many miles were [15] or what towns were captured or liberated. His reports [16] the \"Willie\" cartoons of famed Stars and Stripes artist Bill Maulden. Both men [17] the dirt and exhaustion of war, the [18] of civilization that the soldiers shared with each other and the civilians: coffee, tobacco, whiskey, shelter, sleep. [19] Egypt, France, and a dozen more countries, G.I. Joe was any American soldier, [20] the most important person in their lives.",
       "sort_order": 1,
-      "passage_number": 1,
-      "type": "cloze"
+      "passage_type": "cloze",
+      "type": "cloze",
+      "passage_number": 1
     },
     {
       "id": "31689fc4-2725-5d74-a617-aed200eea0f4",
@@ -43,8 +30,9 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "Homework has never been terribly popular with students and even many parents, but in recent years it has been particularly scorned. School districts across the country, most recently Los Angeles Unified, are revising their thinking on this educational ritual. Unfortunately, L.A. Unified has produced an inflexible policy which mandates that with the exception of some advanced courses, homework may no longer count for more than 10% of a student's academic grade.\n\nThis rule is meant to address the difficulty that students from impoverished or chaotic homes might have in completing their homework. But the policy is unclear and contradictory. Certainly, no homework should be assigned that students cannot complete on their own or that they cannot do without expensive equipment. But if the district is essentially giving a pass to students who do not do their homework because of complicated family lives, it is going riskily close to the implication that standards need to be lowered for poor children.\n\nDistrict administrators say that homework will still be a part of schooling; teachers are allowed to assign as much of it as they want. But with homework counting for no more than 10% of their grades, students can easily skip half their homework and see very little difference on their report cards. Some students might do well on state tests without completing their homework, but what about the students who performed well on the tests and did their homework? It is quite possible that the homework helped. Yet rather than empowering teachers to find what works best for their students, the policy imposes a flat, across-the-board rule.\n\nAt the same time, the policy addresses none of the truly thorny questions about homework. If the district finds homework to be unimportant to its students' academic achievement, it should move to reduce or eliminate the assignments, not make them count for almost nothing. Conversely, if homework matters, it should account for a significant portion of the grade. Meanwhile, this policy does nothing to ensure that the homework students receive is meaningful or appropriate to their age and the subject, or that teachers are not assigning more than they are willing to review and correct.\n\nThe homework rules should be put on hold while the school board, which is responsible for setting educational policy, looks into the matter and conducts public hearings. It is not too late for L.A. Unified to do homework right.",
       "sort_order": 2,
-      "passage_number": 1,
-      "type": "reading"
+      "passage_type": "reading",
+      "type": "reading",
+      "passage_number": 1
     },
     {
       "id": "279ea384-fa7c-5f11-90cf-9d66120e1d65",
@@ -54,8 +42,9 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "Pretty in pink: adult women do not remember being so obsessed with the colour, yet it is pervasive in our young girls' lives. It is not that pink is intrinsically bad, but it is such a tiny slice of the rainbow and, though it may celebrate girlhood in one way, it also repeatedly and firmly fuses girls' identity to appearance. Then it presents that connection, even among two-year-olds, between girls as not only innocent but as evidence of innocence. Looking around, I despaired at the singular lack of imagination about girls' lives and interests.\n\nGirls' attraction to pink may seem unavoidable, somehow encoded in their DNA, but according to Jo Paoletti, an associate professor of American Studies, it is not. Children were not colour-coded at all until the early 20th century: in the era before domestic washing machines all babies wore white as a practical matter, since the only way of getting clothes clean was to boil them. What's more, both boys and girls wore what were thought of as gender-neutral dresses. When nursery colours were introduced, pink was actually considered the more masculine colour, a pastel version of red, which was associated with strength. Blue, with its intimations of the Virgin Mary, constancy and faithfulness, symbolised femininity. It was not until the mid-1980s, when amplifying age and sex differences became a dominant children's marketing strategy, that pink fully came into its own, when it began to seem inherently attractive to girls, part of what defined them as female, at least for the first few critical years.\n\nI had not realised how profoundly marketing trends dictated our perception of what is natural to kids, including our core beliefs about their psychological development. Take the toddler. I assumed that phase was something experts developed after years of research into children's behaviour: wrong. Turns out, according to Daniel Cook, a historian of childhood consumerism, it was popularised as a marketing trick by clothing manufacturers in the 1930s.\n\nTrade publications counselled department stores that, in order to increase sales, they should create a \"third stepping stone\" between infant wear and older kids' clothes. It was only after \"toddler\" became a common shoppers' term that it evolved into a broadly accepted developmental stage. Splitting kids, or adults, into ever-tinier categories has proved a sure-fire way to boost profits. And one of the easiest ways to segment a market is to magnify gender differences—or invent them where they did not previously exist.",
       "sort_order": 3,
-      "passage_number": 2,
-      "type": "reading"
+      "passage_type": "reading",
+      "type": "reading",
+      "passage_number": 2
     },
     {
       "id": "cd317e47-751b-5d4e-84b0-a755e8ee9cb8",
@@ -65,8 +54,9 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "In 2010, a federal judge shook America's biotech industry to its core. Companies had won patents for isolated DNA for decades—by 2005 some 20% of human genes were patented. But in March 2010 a judge ruled that genes were unpatentable. Executives were violently agitated. The Biotechnology Industry Organisation (BIO), a trade group, assured members that this was just a \"preliminary step\" in a longer battle.\n\nOn July 29th they were relieved, at least temporarily. A federal appeals court overturned the prior decision, ruling that Myriad Genetics could indeed hold patents to two genes that help forecast a woman's risk of breast cancer. The chief executive of Myriad, a company in Utah, said the ruling was a blessing to firms and patients alike.\n\nBut as companies continue their attempts at personalised medicine, the courts will remain rather busy. The Myriad case itself is probably not over. Critics make three main arguments against gene patents: a gene is a product of nature, so it may not be patented; gene patents suppress innovation rather than reward it; and patents' monopolies restrict access to genetic tests such as Myriad's. A growing number seem to agree. Last year a federal task-force urged reform for patents related to genetic tests. In October the Department of Justice filed a brief in the Myriad case, arguing that an isolated DNA molecule \"is no less a product of nature... than are cotton fibres that have been separated from cotton seeds.\"\n\nDespite the appeals court's decision, big questions remain unanswered. For example, it is unclear whether the sequencing of a whole genome violates the patents of individual genes within it. The case may yet reach the Supreme Court.\n\nAs the industry advances, however, other suits may have an even greater impact. Companies are unlikely to file many more patents for human DNA molecules—most are already patented or in the public domain. Firms are now studying how genes interact, looking for correlations that might be used to determine the causes of disease or predict a drug's efficacy. Companies are eager to win patents for \"connecting the dots,\" explains Hans Sauer, a lawyer for the BIO.\n\nTheir success may be determined by a suit related to this issue, brought by the Mayo Clinic, which the Supreme Court will hear in its next term. The BIO recently held a convention which included sessions to coach lawyers on the shifting landscape for patents. Each meeting was packed.",
       "sort_order": 4,
-      "passage_number": 3,
-      "type": "reading"
+      "passage_type": "reading",
+      "type": "reading",
+      "passage_number": 3
     },
     {
       "id": "cd048359-9eb2-5a7d-b14a-f5e01ca76930",
@@ -76,8 +66,9 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "The great recession may be over, but this era of high joblessness is probably beginning. Before it ends, it will likely change the life course and character of a generation of young adults. And ultimately, it is likely to reshape our politics, our culture, and the character of our society for years.\n\nNo one tries harder than the jobless to find silver linings in this national economic disaster. Many said that unemployment, while extremely painful, had improved them in some ways: they had become less materialistic and more financially prudent; they were more aware of the struggles of others. In limited respects, perhaps the recession will leave society better off. At the very least, it has awoken us from our national fever dream of easy riches and bigger houses, and put a necessary end to an era of reckless personal spending.\n\nBut for the most part, these benefits seem thin, uncertain, and far off. In The Moral Consequences of Economic Growth, the economic historian Benjamin Friedman argues that both inside and outside the U.S., lengthy periods of economic stagnation or decline have almost always left society more mean-spirited and less inclusive, and have usually stopped or reversed the advance of rights and freedoms. Anti-immigrant sentiment typically increases, as does conflict between races and classes.\n\nIncome inequality usually falls during a recession, but it has not shrunk in this one. Indeed, this period of economic weakness may reinforce class divides, and decrease opportunities to cross them—especially for young people. The research of Till Von Wachter, the economist at Columbia University, suggests that not all people graduating into a recession see their life chances dimmed: those with degrees from elite universities catch up fairly quickly to where they otherwise would have been if they had graduated in better times; it is the masses beneath them that are left behind.\n\nIn the Internet age, it is particularly easy to see the resentment that has always been hidden within American society. More difficult, in the moment, is discerning precisely how these lean times are affecting society's character. In many respects, the U.S. was more socially tolerant entering this recession than at any time in its history, and a variety of national polls on social conflict since then have shown mixed results. We will have to wait and see exactly how these hard times will reshape our social fabric. But they certainly will reshape it, and all the more so the longer they extend.",
       "sort_order": 5,
-      "passage_number": 4,
-      "type": "reading"
+      "passage_type": "reading",
+      "type": "reading",
+      "passage_number": 4
     },
     {
       "id": "bd9bf6f1-7548-56a2-a34f-798ce97444a1",
@@ -87,8 +78,9 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "\"Universal history, the history of what man has accomplished in this world, is at bottom the History of the Great Men who have worked here,\" wrote the Victorian sage Thomas Carlyle. Well, not any more it is not.\n\nSuddenly, Britain looks to have fallen out with its favorite historical form. This could be no more than a passing literary craze, but it also points to a broader truth about how we now approach the past: less concerned with learning from our forefathers and more interested in feeling their pain. Today, we want empathy, not inspiration.\n\nFrom the earliest days of the Renaissance, the writing of history meant recounting the exemplary lives of great men. In 1337, Petrarch began work on his rambling writing De Viris Illustribus—On Famous Men, highlighting the virtus (or virtue) of classical heroes. Petrarch celebrated their greatness in conquering fortune and rising to the top. This was the biographical tradition which Niccolò Machiavelli turned on its head. In The Prince, he championed cunning, ruthlessness, and boldness, rather than virtue, mercy and justice, as the skills of successful leaders.\n\nOver time, the attributes of greatness shifted. The Romantics commemorated the leading painters and authors of their day, stressing the uniqueness of the artist's personal experience rather than public glory. By contrast, the Victorian author Samuel Smiles wrote Self-Help as a catalogue of the worthy lives of engineers, industrialists and explorers. \"The valuable examples which they furnish of the power of self-help, of patient purpose, resolute working, and steadfast integrity, issuing in the formation of truly noble and manly character, exhibit,\" wrote Smiles, \"what it is in the power of each to accomplish for himself.\" His biographies of James Watt, Richard Arkwright and Josiah Wedgwood were held up as beacons to guide the working man through his difficult life.\n\nThis was all a bit bourgeois for Thomas Carlyle, who focused his biographies on the truly heroic lives of Martin Luther, Oliver Cromwell and Napoleon Bonaparte. These epochal figures represented lives hard to imitate, but to be acknowledged as possessing higher authority than mere mortals.\n\nNot everyone was convinced by such bombast. \"The history of all hitherto existing society is the history of class struggles,\" wrote Marx and Engels in The Communist Manifesto. For them, history did nothing, it possessed no immense wealth nor waged battles: \"It is man, real, living man who does all that.\" And history should be the story of the masses and their record of struggle. As such, it needed to appreciate the economic realities, the social contexts and power relations in which each epoch stood. For: \"Men make their own history, but they do not make it just as they please; they do not make it under circumstances chosen by themselves, but under circumstances directly found, given and transmitted from the past.\"\n\nThis was the tradition which revolutionised our appreciation of the past. In place of Thomas Carlyle, Britain nurtured Christopher Hill, EP Thompson and Eric Hobsbawm. History from below stood alongside biographies of great men. Whole new realms of understanding—from gender to race to cultural studies—were opened up as scholars unpicked the multiplicity of lost societies. And it transformed public history too: downstairs became just as fascinating as upstairs.",
       "sort_order": 6,
-      "passage_number": 5,
-      "type": "reading_part_b"
+      "passage_type": "reading_part_b",
+      "type": "reading_part_b",
+      "passage_number": 5
     }
   ],
   "questions": [
@@ -102,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "served",
+          "value": "A",
           "content": "served"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "performed",
+          "value": "B",
           "content": "performed"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "rebelled",
+          "value": "C",
           "content": "rebelled"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "betrayed",
+          "value": "D",
           "content": "betrayed"
         }
       ],
@@ -131,6 +123,7 @@
       "sort_order": 1,
       "answer": "A",
       "question_number": 1,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -143,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "actual",
+          "value": "A",
           "content": "actual"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "common",
+          "value": "B",
           "content": "common"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "special",
+          "value": "C",
           "content": "special"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "normal",
+          "value": "D",
           "content": "normal"
         }
       ],
@@ -172,6 +165,7 @@
       "sort_order": 2,
       "answer": "B",
       "question_number": 2,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -184,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "loaded",
+          "value": "A",
           "content": "loaded"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "eased",
+          "value": "B",
           "content": "eased"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "removed",
+          "value": "C",
           "content": "removed"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "bore",
+          "value": "D",
           "content": "bore"
         }
       ],
@@ -213,6 +207,7 @@
       "sort_order": 3,
       "answer": "D",
       "question_number": 3,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -225,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "necessities",
+          "value": "A",
           "content": "necessities"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "facilities",
+          "value": "B",
           "content": "facilities"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "commodities",
+          "value": "C",
           "content": "commodities"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "properties",
+          "value": "D",
           "content": "properties"
         }
       ],
@@ -254,6 +249,7 @@
       "sort_order": 4,
       "answer": "A",
       "question_number": 4,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -266,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "and",
+          "value": "A",
           "content": "and"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "nor",
+          "value": "B",
           "content": "nor"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "but",
+          "value": "C",
           "content": "but"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "hence",
+          "value": "D",
           "content": "hence"
         }
       ],
@@ -295,6 +291,7 @@
       "sort_order": 5,
       "answer": "C",
       "question_number": 5,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -307,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "for",
+          "value": "A",
           "content": "for"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "into",
+          "value": "B",
           "content": "into"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "from",
+          "value": "C",
           "content": "from"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "against",
+          "value": "D",
           "content": "against"
         }
       ],
@@ -336,6 +333,7 @@
       "sort_order": 6,
       "answer": "D",
       "question_number": 6,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -348,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "implying",
+          "value": "A",
           "content": "implying"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "meaning",
+          "value": "B",
           "content": "meaning"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "symbolizing",
+          "value": "C",
           "content": "symbolizing"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "claiming",
+          "value": "D",
           "content": "claiming"
         }
       ],
@@ -377,6 +375,7 @@
       "sort_order": 7,
       "answer": "B",
       "question_number": 7,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -389,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "handed out",
+          "value": "A",
           "content": "handed out"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "turned over",
+          "value": "B",
           "content": "turned over"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "brought back",
+          "value": "C",
           "content": "brought back"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "passed down",
+          "value": "D",
           "content": "passed down"
         }
       ],
@@ -418,6 +417,7 @@
       "sort_order": 8,
       "answer": "A",
       "question_number": 8,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -430,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "pushed",
+          "value": "A",
           "content": "pushed"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "got",
+          "value": "B",
           "content": "got"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "made",
+          "value": "C",
           "content": "made"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "managed",
+          "value": "D",
           "content": "managed"
         }
       ],
@@ -459,6 +459,7 @@
       "sort_order": 9,
       "answer": "C",
       "question_number": 9,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -471,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "ever",
+          "value": "A",
           "content": "ever"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "never",
+          "value": "B",
           "content": "never"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "either",
+          "value": "C",
           "content": "either"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "neither",
+          "value": "D",
           "content": "neither"
         }
       ],
@@ -500,6 +501,7 @@
       "sort_order": 10,
       "answer": "B",
       "question_number": 10,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -512,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "disguised",
+          "value": "A",
           "content": "disguised"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "disturbed",
+          "value": "B",
           "content": "disturbed"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "disputed",
+          "value": "C",
           "content": "disputed"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "distinguished",
+          "value": "D",
           "content": "distinguished"
         }
       ],
@@ -541,6 +543,7 @@
       "sort_order": 11,
       "answer": "D",
       "question_number": 11,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -553,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "company",
+          "value": "A",
           "content": "company"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "community",
+          "value": "B",
           "content": "community"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "collection",
+          "value": "C",
           "content": "collection"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "colony",
+          "value": "D",
           "content": "colony"
         }
       ],
@@ -582,6 +585,7 @@
       "sort_order": 12,
       "answer": "C",
       "question_number": 12,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -594,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "employed",
+          "value": "A",
           "content": "employed"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "appointed",
+          "value": "B",
           "content": "appointed"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "interviewed",
+          "value": "C",
           "content": "interviewed"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "questioned",
+          "value": "D",
           "content": "questioned"
         }
       ],
@@ -623,6 +627,7 @@
       "sort_order": 13,
       "answer": "C",
       "question_number": 13,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -635,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "human",
+          "value": "A",
           "content": "human"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "military",
+          "value": "B",
           "content": "military"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "political",
+          "value": "C",
           "content": "political"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "ethical",
+          "value": "D",
           "content": "ethical"
         }
       ],
@@ -664,6 +669,7 @@
       "sort_order": 14,
       "answer": "A",
       "question_number": 14,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -676,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "ruined",
+          "value": "A",
           "content": "ruined"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "commuted",
+          "value": "B",
           "content": "commuted"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "patrolled",
+          "value": "C",
           "content": "patrolled"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "gained",
+          "value": "D",
           "content": "gained"
         }
       ],
@@ -705,6 +711,7 @@
       "sort_order": 15,
       "answer": "D",
       "question_number": 15,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -717,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "paralleled",
+          "value": "A",
           "content": "paralleled"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "counteracted",
+          "value": "B",
           "content": "counteracted"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "duplicated",
+          "value": "C",
           "content": "duplicated"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "contradicted",
+          "value": "D",
           "content": "contradicted"
         }
       ],
@@ -746,6 +753,7 @@
       "sort_order": 16,
       "answer": "A",
       "question_number": 16,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -758,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "neglected",
+          "value": "A",
           "content": "neglected"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "emphasized",
+          "value": "B",
           "content": "emphasized"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "avoided",
+          "value": "C",
           "content": "avoided"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "admired",
+          "value": "D",
           "content": "admired"
         }
       ],
@@ -787,6 +795,7 @@
       "sort_order": 17,
       "answer": "B",
       "question_number": 17,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -799,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "stages",
+          "value": "A",
           "content": "stages"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "illusions",
+          "value": "B",
           "content": "illusions"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "fragments",
+          "value": "C",
           "content": "fragments"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "advances",
+          "value": "D",
           "content": "advances"
         }
       ],
@@ -828,6 +837,7 @@
       "sort_order": 18,
       "answer": "C",
       "question_number": 18,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -840,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "With",
+          "value": "A",
           "content": "With"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "To",
+          "value": "B",
           "content": "To"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Among",
+          "value": "C",
           "content": "Among"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Beyond",
+          "value": "D",
           "content": "Beyond"
         }
       ],
@@ -869,6 +879,7 @@
       "sort_order": 19,
       "answer": "B",
       "question_number": 19,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -881,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "on the contrary",
+          "value": "A",
           "content": "on the contrary"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "by this means",
+          "value": "B",
           "content": "by this means"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "from the outset",
+          "value": "C",
           "content": "from the outset"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "at that point",
+          "value": "D",
           "content": "at that point"
         }
       ],
@@ -910,6 +921,7 @@
       "sort_order": 20,
       "answer": "D",
       "question_number": 20,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -922,36 +934,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "is receiving more criticism",
+          "value": "A",
           "content": "is receiving more criticism"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "is gaining more preferences",
+          "value": "B",
           "content": "is gaining more preferences"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "is no longer an educational ritual",
+          "value": "C",
           "content": "is no longer an educational ritual"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "is not required for advanced courses",
+          "value": "D",
           "content": "is not required for advanced courses"
         }
       ],
       "correct_answer": "A",
       "explanation": "【命题解密】推理判断题。定位至第一段①句“Homework has never been terribly popular with students and even many parents, but in recent years it has been particularly scorned”。句中“has been particularly scorned（近年来尤其受到唾弃/受到指责）”与选项[A]“is receiving more criticism（正在受到更多批评）”构成同义替换，故选[A]。[B]项忽略否定词never，将文意彻底反向曲解；[C]项曲解②句“revising their thinking on this educational ritual”，学区只是在重新思考这一惯例，并未取消；[D]项与③句“with the exception of some advanced courses（高级课程除外）”完全相悖。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 21,
       "answer": "A",
       "question_number": 21,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "d0a7d759-dd38-50ef-b92f-cc70db74c393",
@@ -963,36 +976,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "tend to have moderate expectations for their education",
+          "value": "A",
           "content": "tend to have moderate expectations for their education"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "have asked for a different educational standard",
+          "value": "B",
           "content": "have asked for a different educational standard"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "may have problems finishing their homework",
+          "value": "C",
           "content": "may have problems finishing their homework"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "have voiced their complaints about homework",
+          "value": "D",
           "content": "have voiced their complaints about homework"
         }
       ],
       "correct_answer": "C",
       "explanation": "【命题解密】事实细节题。定位至第二段①句“This rule is meant to address the difficulty that students from impoverished or chaotic homes might have in completing their homework”。句中“the difficulty... in completing their homework（来自贫困或混乱家庭的学生在完成作业方面可能遇到的困难）”与选项[C]“may have problems finishing their homework”完美同义对应，故选[C]。[A]项无中生有推断贫困生期望不高；[B]项将第二段作者指出的新规危险倾向“降低对贫困生的要求”颠倒为学生主动要求；[D]项并未提及贫困生大发抱怨。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 22,
       "answer": "C",
       "question_number": 22,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ab1ba06f-3dc2-52ae-b6b3-6c068089d818",
@@ -1004,36 +1018,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "result in students’ indifference to their report cards",
+          "value": "A",
           "content": "result in students’ indifference to their report cards"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "undermine the authority of state tests",
+          "value": "B",
           "content": "undermine the authority of state tests"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "restrict teachers’ power in education",
+          "value": "C",
           "content": "restrict teachers’ power in education"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "discourage students from doing homework",
+          "value": "D",
           "content": "discourage students from doing homework"
         }
       ],
       "correct_answer": "D",
       "explanation": "【命题解密】推理判断题。定位至第三段②句“But with homework counting for no more than 10% of their grades, students can easily skip half their homework and see very little difference on their report cards”。作者指出，由于家庭作业在总分中占比极低，学生即使少做一半作业在成绩单上也看不出任何区别，这必然会严重挫伤学生完成作业的积极性。选项[D]“discourage students from doing homework（打击学生做作业的积极性）”是对此处文意的准确归纳，故选[D]。[A]项混淆very little difference与indifference（漠不关心）；[B]项无端引申州考权威性受损；[C]项将未能授权教师夸大为限制权力。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 23,
       "answer": "D",
       "question_number": 23,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "2ed2340a-f031-5063-948b-90a3e5c62d4d",
@@ -1045,36 +1060,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "it should be eliminated",
+          "value": "A",
           "content": "it should be eliminated"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "it counts much in schooling",
+          "value": "B",
           "content": "it counts much in schooling"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "it places extra burdens on teachers",
+          "value": "C",
           "content": "it places extra burdens on teachers"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "it is important for grades",
+          "value": "D",
           "content": "it is important for grades"
         }
       ],
       "correct_answer": "B",
       "explanation": "【命题解密】推理判断题。定位至第四段①至③句“the policy addresses none of the truly thorny questions about homework. If the district finds homework to be unimportant... it should move to reduce or eliminate... Conversely, if homework matters, it should account for a significant portion...”。作者借Conversely构成对称假设，批评学区新政既未承认作业重要，也未表明作业不重要，因而回避了“家庭作业在学校教育中究竟是否举足轻重”这一根本问题。选项[B]“whether it counts much in schooling（在学校教育中是否起重要作用）”精准概括了核心争论，故选[B]。[A]项仅是作业不重要假设下的举措；[C]项曲解了末句教师批改负担；[D]项将对学业成就的影响偷换为对成绩单本身。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 24,
       "answer": "B",
       "question_number": 24,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "31933366-0a55-5796-af00-01df890f22aa",
@@ -1086,36 +1102,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "A Faulty Approach to Homework",
+          "value": "A",
           "content": "A Faulty Approach to Homework"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "A Welcomed Policy for Poor Students",
+          "value": "B",
           "content": "A Welcomed Policy for Poor Students"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Thorny Questions about Homework",
+          "value": "C",
           "content": "Thorny Questions about Homework"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Wrong Interpretations of an Educational Policy",
+          "value": "D",
           "content": "Wrong Interpretations of an Educational Policy"
         }
       ],
       "correct_answer": "A",
       "explanation": "【命题解密】主旨大意题。全文首段引出洛杉矶联合学区针对家庭作业所推行的死板硬性政策（an inflexible policy）；第二至四段逐层剖析该政策的致命缺陷：以保护贫困生为名行降低标准之实、一刀切的限比打消学生积极性、回避了家庭作业是否重要的核心实质；尾段得出明确结论：新规应当叫停搁置。全文始终聚焦于批评学区处理作业的错误方式，选项[A]“A Faulty Approach to Homework（处理家庭作业的一个错误方法）”完美契合主旨并鲜明呈现作者的批判态度，故选[A]。[B]项与作者抨击新规伤害贫困生相悖；[C]项偏离了对学区政策的批判重心；[D]项将对政策本身的批判篡改为外界对政策的误解。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 25,
       "answer": "A",
       "question_number": 25,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e11c2827-4f65-55b6-9d43-02de42ebc444",
@@ -1127,36 +1144,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "cannot explain girls' lack of imagination",
+          "value": "A",
           "content": "cannot explain girls' lack of imagination"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "should not be associated with girls' innocence",
+          "value": "B",
           "content": "should not be associated with girls' innocence"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "should not be the sole representation of girlhood",
+          "value": "C",
           "content": "should not be the sole representation of girlhood"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "cannot influence girls' lives and interests",
+          "value": "D",
           "content": "cannot influence girls' lives and interests"
         }
       ],
       "correct_answer": "C",
       "explanation": "【命题解密】词句推断题。\n【精准定位】定位至首段②句“It is not that pink is intrinsically bad, but it is such a tiny slice of the rainbow and, though it may celebrate girlhood in one way, it also repeatedly and firmly fuses girls' identity to appearance”。\n作者以“七色彩虹中极小的一抹色彩”比喻粉色只是缤纷色彩中的一种，年轻女孩的生活与童年本应丰富多彩，不应让粉色成为女孩身份的唯一代表。[C]项“should not be the sole representation of girlhood（粉色不应成为少女时代的唯一代表）”准确传达了作者意图，故选[C]。\n【错项排除】[A]项“不能解释女孩想象力的匮乏”对应末句人们对女孩生活与兴趣缺乏想象力，偏离彩虹比喻本体；[B]项针对③句粉色被视为纯真证明，非“彩虹一小片”的喻义；[D]项“不能影响女孩的生活和兴趣”与首句“粉色充斥着年轻女孩的生活”相悖。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 26,
       "answer": "C",
       "question_number": 26,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a3b42679-4f93-50c2-80a8-569d6028b3b0",
@@ -1168,36 +1186,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Colours are encoded in girls' DNA.",
+          "value": "A",
           "content": "Colours are encoded in girls' DNA."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Blue used to be regarded as the colour for girls.",
+          "value": "B",
           "content": "Blue used to be regarded as the colour for girls."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "White is preferred by babies.",
+          "value": "C",
           "content": "White is preferred by babies."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Pink used to be a neutral colour in symbolising genders.",
+          "value": "D",
           "content": "Pink used to be a neutral colour in symbolising genders."
         }
       ],
       "correct_answer": "B",
       "explanation": "【命题解密】事实细节题。\n【精准定位】定位至第二段④⑤句“When nursery colours were introduced, pink was actually considered the more masculine colour... Blue, with its intimations of the Virgin Mary, constancy and faithfulness, symbolised femininity”。\n文中明确指出，当婴儿房颜色刚引入时，粉色其实被视为更具男子气概的颜色，而蓝色象征女性气质，即过去蓝色曾被视作女孩的颜色。[B]项“Blue used to be regarded as the colour for girls”与原文完全契合，故选[B]。\n【错项排除】[A]项与首句明确否定的“encoded in their DNA, it is not”直接相悖；[C]项曲解②句，婴儿穿白色是因为水煮漂洗的实际需要，而非婴儿偏爱；[D]项错把dress（gender-neutral dresses）张冠李戴给pink，文中明确说明pink曾被视为更偏男性的颜色（masculine colour），而非中性色。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 27,
       "answer": "B",
       "question_number": 27,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "89e9ba07-9ec6-535e-a8f7-5aa64df6ce79",
@@ -1234,11 +1253,12 @@
       ],
       "correct_answer": "B",
       "explanation": "【命题解密】事实细节题。\n【精准定位】定位至第三段①至③句“I had not realised how profoundly marketing trends dictated our perception of what is natural to kids, including our core beliefs about their psychological development. Take the toddler. I assumed that phase was something experts developed after years of research into children's behaviour: wrong. Turns out, according to Daniel Cook, a historian of childhood consumerism, it was popularised as a marketing trick by clothing manufacturers in the 1930s”。\n作者直白指出，商业营销趋势深刻支配了我们对儿童天性及心理发展的核心认知，甚至连“学步期（toddler）”也是1930年代服装制造商为促销发明的营销手段。[B]项“the marketing of products for children（针对儿童产品的市场营销）”精准对应，故选[B]。\n【错项排除】[A]项“对儿童天性的观察”只是受营销趋势支配的认知对象（what is natural to kids），并非原因；[C]项“对儿童行为的研究”在③句被作者以“wrong”明确否定；[D]项“儿童消费研究”偷换了童年消费主义历史学家Daniel Cook的身份背景。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 28,
       "answer": "B",
       "question_number": 28,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "781a2e31-b87a-5085-b7ac-bf7730aeb83d",
@@ -1250,36 +1270,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "classify consumers into smaller groups",
+          "value": "A",
           "content": "classify consumers into smaller groups"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "attach equal importance to different genders",
+          "value": "B",
           "content": "attach equal importance to different genders"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "focus on infant wear and older kids' clothes",
+          "value": "C",
           "content": "focus on infant wear and older kids' clothes"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "create some common shoppers' terms",
+          "value": "D",
           "content": "create some common shoppers' terms"
         }
       ],
       "correct_answer": "A",
       "explanation": "【命题解密】推理判断题。\n【精准定位】定位至第四段①至③句“Trade publications counselled department stores that, in order to increase sales, they should create a 'third stepping stone' between infant wear and older kids' clothes... Splitting kids, or adults, into ever-tinier categories has proved a sure-fire way to boost profits”。\n行业刊物建议百货商店在婴儿服与大童装之间增设“学步童装”这一中间层级，并将儿童乃至成人不断切分为更细小的类别来刺激利润。[A]项“classify consumers into smaller groups（将消费者划分为更小的群体）”精准概括了这一细分市场策略，故选[A]。\n【错项排除】[B]项与末句“放大甚至凭空捏造性别差异（magnify gender differences）”相悖；[C]项仅截取比较参照物infant wear和older kids' clothes，建议实质是在二者之间开辟新分类；[D]项将结果当建议，common shoppers' term是推行分类后的附带结果。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 29,
       "answer": "A",
       "question_number": 29,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "2107caa7-5de4-517a-9abc-7e17fc628894",
@@ -1291,36 +1312,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "fully understood by clothing manufacturers",
+          "value": "A",
           "content": "fully understood by clothing manufacturers"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "clearly explained by their inborn tendency",
+          "value": "B",
           "content": "clearly explained by their inborn tendency"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "mainly imposed by profit-driven businessmen",
+          "value": "C",
           "content": "mainly imposed by profit-driven businessmen"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "well interpreted by psychological experts",
+          "value": "D",
           "content": "well interpreted by psychological experts"
         }
       ],
       "correct_answer": "C",
       "explanation": "【命题解密】推理概括题。\n【精准定位】综合全篇主旨，作者在第二段推翻了“粉色吸引力刻在女孩DNA里”的成见，并在第二至四段指出直到20世纪80年代中期商家将放大年龄与性别差异作为主导营销策略后，粉色才被塑造成定义女孩的特质；服装商为了利润甚至创造出“toddler”等细分类别。\n由此可知，女孩对粉色的迷恋主要由追逐利润的商人通过营销手段强加塑造而来，故选[C] mainly imposed by profit-driven businessmen。\n【错项排除】[A]项曲解了服装商的作用，商家利用营销技巧制造消费需求而非学术理解女孩天性；[B]项“由先天倾向清楚解释”与第二段“it is not（encoded in their DNA）”直接相悖；[D]项“得到心理学家很好阐释”与第三段明确否定的“experts developed after years of research: wrong”相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 30,
       "answer": "C",
       "question_number": 30,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "cfda7ac1-4d18-5303-bad8-b17a34fa8bd9",
@@ -1332,36 +1354,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "genes to be patentable",
+          "value": "A",
           "content": "genes to be patentable"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the BIO to issue a warning",
+          "value": "B",
           "content": "the BIO to issue a warning"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "their executives to be active",
+          "value": "C",
           "content": "their executives to be active"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "judges to rule out gene patenting",
+          "value": "D",
           "content": "judges to rule out gene patenting"
         }
       ],
       "correct_answer": "A",
       "explanation": "【命题解密】推理引申题。\n【精准定位】定位至首段②至⑤句“Companies had won patents for isolated DNA for decades... But in March 2010 a judge ruled that genes were unpatentable. Executives were violently agitated. The Biotechnology Industry Organisation (BIO), a trade group, assured members that this was just a 'preliminary step' in a longer battle”。\n几十年来生物技术公司一直拥有分离DNA的专利权；2010年3月法官裁定基因不可申请专利后，高管们反应剧烈、极其愤怒，行业协会BIO也向成员保证这只是漫长抗争的“第一步”。由此反推，生物技术公司迫切希望基因能够申请专利。[A]项“genes to be patentable”准确概括其利益诉求，故选[A]。\n【错项排除】[B]项曲解了BIO的表态，BIO是向成员保证并安抚信心而非发出警告；[C]项将Executives were violently agitated（极其焦虑愤怒）曲解为希望高管活跃起来；[D]项与生物技术公司的诉求完全相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 31,
       "answer": "A",
       "question_number": 31,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "b9202020-1c0c-5212-b444-100a4b67dd90",
@@ -1373,36 +1396,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "genetic tests are not reliable",
+          "value": "A",
           "content": "genetic tests are not reliable"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "only man-made products are patentable",
+          "value": "B",
           "content": "only man-made products are patentable"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "patents on genes depend much on innovation",
+          "value": "C",
           "content": "patents on genes depend much on innovation"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "courts should restrict access to genetic tests",
+          "value": "D",
           "content": "courts should restrict access to genetic tests"
         }
       ],
       "correct_answer": "B",
       "explanation": "【命题解密】人物观点题。\n【精准定位】定位至第三段③句“Critics make three main arguments against gene patents: a gene is a product of nature, so it may not be patented; gene patents suppress innovation rather than reward it; and patents' monopolies restrict access to genetic tests such as Myriad's”。\n反对者提出的三点理由之一是“基因是自然产物，因此不可申请专利”，亦即只有人工造物才具备专利资格。[B]项“only man-made products are patentable”正是这一观点的反向同义改写，故选[B]。\n【错项排除】[A]项文中并未质疑基因检测的可靠性；[C]项与反对者第二条理由“基因专利抑制（suppress）而非奖励创新”逻辑倒置；[D]项将反对者批评专利垄断限制（restrict access）基因检测使用，歪曲为法院应当限制。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 32,
       "answer": "B",
       "question_number": 32,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "583afac4-1e31-5c8b-802e-4e0c0c9a316a",
@@ -1414,36 +1438,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "discovering gene interactions",
+          "value": "A",
           "content": "discovering gene interactions"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "establishing disease correlations",
+          "value": "B",
           "content": "establishing disease correlations"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "drawing pictures of genes",
+          "value": "C",
           "content": "drawing pictures of genes"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "identifying human DNA",
+          "value": "D",
           "content": "identifying human DNA"
         }
       ],
       "correct_answer": "A",
       "explanation": "【命题解密】人物观点题。\n【精准定位】定位至第五段③④句“Firms are now studying how genes interact, looking for correlations that might be used to determine the causes of disease or predict a drug's efficacy. Companies are eager to win patents for 'connecting the dots,' explains Hans Sauer, a lawyer for the BIO”。\nHans Sauer所说的“connecting the dots（连点成线）”紧承上一句，其中dots指单个基因，即企业急于为发现基因间如何相互作用（how genes interact）从而建立关联申请专利。[A]项“discovering gene interactions”准确揭示了这一比喻，故选[A]。\n【错项排除】[B]项“establishing disease correlations”杂糅了disease与correlations，原文looking for correlations指向基因间关联，用于确定疾病成因而非疾病本身间的关联；[C]项“绘制基因图”对connecting the dots望文生义；[D]项“识别人类DNA”属于旧式分子专利，第②句明确指出公司已不太可能继续大量申请人类DNA分子专利。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 33,
       "answer": "A",
       "question_number": 33,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e15b7bdc-2b6d-5dfb-9c5e-7538ddcb1516",
@@ -1455,36 +1480,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the supreme court was authoritative",
+          "value": "A",
           "content": "the supreme court was authoritative"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the BIO was a powerful organisation",
+          "value": "B",
           "content": "the BIO was a powerful organisation"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "gene patenting was a great concern",
+          "value": "C",
           "content": "gene patenting was a great concern"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "lawyers were keen to attend conventions",
+          "value": "D",
           "content": "lawyers were keen to attend conventions"
         }
       ],
       "correct_answer": "C",
       "explanation": "【命题解密】句意推断题。\n【精准定位】定位至第六段②③句“The BIO recently held a convention which included sessions to coach lawyers on the shifting landscape for patents. Each meeting was packed”。\nBIO举办大会并专门开设分场培训律师应对不断变化的专利形势，结果每场会议都座无虚席（Each meeting was packed）。结合前文最高法院将听审Mayo案及基因专利战旷日持久的语境，可见“每场座无虚席”旨在说明整个行业与法律界对基因专利归属问题的高度关注。[C]项“gene patenting was a great concern”揭示了深层含义，故选[C]。\n【错项排除】[A]项“最高法院极具权威”虽相关但并非培训会爆满的原因；[B]项“BIO组织强大”脱离文章基因专利战主旨；[D]项仅停留在律师热衷参会的表面现象。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 34,
       "answer": "C",
       "question_number": 34,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "497fc799-bb9f-5ae2-9e7f-36e6d1c94bdc",
@@ -1496,36 +1522,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "critical",
+          "value": "A",
           "content": "critical"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "supportive",
+          "value": "B",
           "content": "supportive"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "scornful",
+          "value": "C",
           "content": "scornful"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "objective",
+          "value": "D",
           "content": "objective"
         }
       ],
       "correct_answer": "D",
       "explanation": "【命题解密】观点态度题。\n【精准定位】纵观全文，作者首先陈述2010年法官裁定基因不可获专利引发业内震动，随后第二段客观报道上诉法院推翻前判及Myriad公司称其为公司与患者的福音，第三至四段如实列出反对者的三大理由、司法部意见以及尚存争议，第五至六段进一步说明行业转向“连点”专利及最高法院即将审理的新讼案。\n全文既不偏袒生物技术公司，也不盲从反对者，而是平实严谨地报道双方交锋与案件走向，态度完全客观中立，故选[D] objective。\n【错项排除】[A] critical（批判的）与[C] scornful（鄙夷的）均带负面偏见，原文未流露否定；[B] supportive（支持的）忽略了作者大篇幅呈递反对声音及司法不确定性。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 35,
       "answer": "D",
       "question_number": 35,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "cfcc2197-ad15-557d-9f92-f5565b791e88",
@@ -1537,36 +1564,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "seek subsidies from the government",
+          "value": "A",
           "content": "seek subsidies from the government"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "make profits from the troubled economy",
+          "value": "B",
           "content": "make profits from the troubled economy"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "explore reasons for the unemployment",
+          "value": "C",
           "content": "explore reasons for the unemployment"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "look on the bright side of the recession",
+          "value": "D",
           "content": "look on the bright side of the recession"
         }
       ],
       "correct_answer": "D",
       "explanation": "【命题解密】词句推断题。定位至第二段①②句“No one tries harder than the jobless to find silver linings in this national economic disaster. Many said that unemployment, while extremely painful, had improved them in some ways: they had become less materialistic...”。英语成语every cloud has a silver lining意为“黑暗中总有一丝光明”。后文具体解释失业者虽然痛苦，但也在努力寻找积极意义（如变得不那么贪图物质、理财更为审慎、更加体谅他人艰辛）。选项[D]“look on the bright side of the recession（看到经济萧条中积极光明的一面）”与find silver linings语义完全一致，故选[D]。[A]寻求补贴、[B]牟取暴利、[C]探究失业原因均与语境无关。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 36,
       "answer": "D",
       "question_number": 36,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "44bf494c-3dc9-5568-8c48-ca734a588ab4",
@@ -1578,36 +1606,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "struggle against each other",
+          "value": "A",
           "content": "struggle against each other"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "realize the national dream",
+          "value": "B",
           "content": "realize the national dream"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "challenge their prudence",
+          "value": "C",
           "content": "challenge their prudence"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "reconsider their lifestyle",
+          "value": "D",
           "content": "reconsider their lifestyle"
         }
       ],
       "correct_answer": "D",
       "explanation": "【命题解密】事实细节题。\n【精准定位】定位至第二段②至④句“Many said that unemployment, while extremely painful, had improved them in some ways: they had become less materialistic and more financially prudent; they were more aware of the struggles of others... At the very least, it has awoken us from our national fever dream of easy riches and bigger houses, and put a necessary end to an era of reckless personal spending”。\n失业者变得不那么贪图物质、理财更为审慎，且大衰退把人们从轻轻松松发财买大房的狂热美梦中惊醒，结束了盲目挥霍的时代。可见大衰退促使人们反思并重新审视自己的生活方式与消费观，故选[D] reconsider their lifestyle。\n【错项排除】[A]项曲解more aware of the struggles of others（更加体谅他人的艰辛），并非彼此斗争；[B]项将awoken us from our national fever dream（从狂热美梦中醒来）反向曲解为实现梦想；[C]项将more financially prudent（在财务上更加审慎）歪曲为质疑自己的审慎。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 37,
       "answer": "D",
       "question_number": 37,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "4f011eca-7c6d-522d-99c0-b03e9f497b72",
@@ -1619,36 +1648,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "impose a heavier burden on immigrants",
+          "value": "A",
           "content": "impose a heavier burden on immigrants"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "bring out more evils of human nature",
+          "value": "B",
           "content": "bring out more evils of human nature"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "promote the advance of rights and freedoms",
+          "value": "C",
           "content": "promote the advance of rights and freedoms"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "ease conflicts between races and classes",
+          "value": "D",
           "content": "ease conflicts between races and classes"
         }
       ],
       "correct_answer": "B",
       "explanation": "【命题解密】事实细节题。\n【精准定位】定位至第三段②③句“Benjamin Friedman argues that both inside and outside the U.S., lengthy periods of economic stagnation or decline have almost always left society more mean-spirited and less inclusive, and have usually stopped or reversed the advance of rights and freedoms. Anti-immigrant sentiment typically increases, as does conflict between races and classes”。\n弗里德曼指出，长期的经济停滞或衰退几乎总是令社会变得更狭隘刻薄（mean-spirited）、包容性更差，权利与自由受阻甚至倒退，排外与种族阶级冲突加剧。这些均体现经济衰退会激发和暴露出人性中更多丑恶的一面，故选[B] bring out more evils of human nature。\n【错项排除】[A]项将排外情绪升高（Anti-immigrant sentiment increases）偷换为对移民施加更大负担；[C]项与原文stopped or reversed（受阻或倒退）彻底相反；[D]项与conflict... typically increases（冲突加剧）完全相悖。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 38,
       "answer": "B",
       "question_number": 38,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "464a2678-2fae-521c-86f2-8ef7d1c02f51",
@@ -1660,36 +1690,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "lag behind the others due to decreased opportunities",
+          "value": "A",
           "content": "lag behind the others due to decreased opportunities"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "catch up quickly with experienced employees",
+          "value": "B",
           "content": "catch up quickly with experienced employees"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "see their life chances as dimmed as the others'",
+          "value": "C",
           "content": "see their life chances as dimmed as the others'"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "recover more quickly than the others",
+          "value": "D",
           "content": "recover more quickly than the others"
         }
       ],
       "correct_answer": "D",
       "explanation": "【命题解密】事实细节题。\n【精准定位】定位至第四段③句“The research of Till Von Wachter... suggests that not all people graduating into a recession see their life chances dimmed: those with degrees from elite universities catch up fairly quickly to where they otherwise would have been if they had graduated in better times; it is the masses beneath them that are left behind”。\n研究证实名校毕业生能够相当迅速地追回在经济繁荣时期毕业本应达到的职业水平，而落后的是其下的普通大众。即名校毕业生比其他人恢复得更快，故选[D] recover more quickly than the others。\n【错项排除】[A]项把are left behind的主语由普通大众（the masses）张冠李戴为名校毕业生；[B]项把catch up to的对象由“繁荣期毕业本应达到的水平”篡改为“有经验的老员工”；[C]项忽略句首否定not all people，颠倒了名校生与其他人的差异。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 39,
       "answer": "D",
       "question_number": 39,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "6eb415d1-e658-5761-b509-04c6199512bf",
@@ -1726,11 +1757,12 @@
       ],
       "correct_answer": "C",
       "explanation": "【命题解密】观点态度题。\n【精准定位】定位至第五段④⑤句“We will have to wait and see exactly how these hard times will reshape our social fabric. But they certainly will reshape it, and all the more so the longer they extend”。\n作者指出，艰难时期究竟会如何重塑社会结构尚需观望，但可以确定的是，它一定会重塑社会结构，而且持续时间越长影响越深。因此作者认为艰难时期对社会的影响是确定无疑的（certain），故选[C]。\n【错项排除】[A]项trivial（微不足道的）与首段及末段强调深刻重塑社会相悖；[B]项positive（积极的）和[D]项destructive（毁灭性的）均以偏概全，文章第二段提到有限的积极面，三、四段分析负面效应，但末段明确表示具体形态尚未可知、唯独重塑本身确定无疑。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 40,
       "answer": "C",
       "question_number": 40,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c901f1fe-f55d-5cde-ba70-344ece5ceaeb",
@@ -1742,54 +1774,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "emphasized the virtue of classical heroes.",
+          "value": "A",
           "content": "emphasized the virtue of classical heroes."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "highlighted the public glory of the leading artists.",
+          "value": "B",
           "content": "highlighted the public glory of the leading artists."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "focused on epochal figures whose lives were hard to imitate.",
+          "value": "C",
           "content": "focused on epochal figures whose lives were hard to imitate."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "opened up new realms of understanding the great men in history.",
+          "value": "D",
           "content": "opened up new realms of understanding the great men in history."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "held that history should be the story of the masses and their record of struggle.",
+          "value": "E",
           "content": "held that history should be the story of the masses and their record of struggle."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "dismissed virtue as unnecessary for successful leaders.",
+          "value": "F",
           "content": "dismissed virtue as unnecessary for successful leaders."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "depicted the worthy lives of engineers, industrialists and explorers.",
+          "value": "G",
           "content": "depicted the worthy lives of engineers, industrialists and explorers."
         }
       ],
       "correct_answer": "A",
       "explanation": "【命题解密】信息匹配题。定位至第三段“In 1337, Petrarch began work on his rambling writing De Viris Illustribus—On Famous Men, highlighting the virtus (or virtue) of classical heroes”。彼特拉克在其著作《名人传》中着重强调古代古典英雄的美德，以此激励后世。选项[A]“emphasized the virtue of classical heroes（强调古典英雄的美德）”与原文词句100%直接对应，故选[A]。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 41,
       "answer": "A",
       "question_number": 41,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c043408b-8192-5d7e-bf6a-d457386a533c",
@@ -1801,54 +1834,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "emphasized the virtue of classical heroes.",
+          "value": "A",
           "content": "emphasized the virtue of classical heroes."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "highlighted the public glory of the leading artists.",
+          "value": "B",
           "content": "highlighted the public glory of the leading artists."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "focused on epochal figures whose lives were hard to imitate.",
+          "value": "C",
           "content": "focused on epochal figures whose lives were hard to imitate."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "opened up new realms of understanding the great men in history.",
+          "value": "D",
           "content": "opened up new realms of understanding the great men in history."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "held that history should be the story of the masses and their record of struggle.",
+          "value": "E",
           "content": "held that history should be the story of the masses and their record of struggle."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "dismissed virtue as unnecessary for successful leaders.",
+          "value": "F",
           "content": "dismissed virtue as unnecessary for successful leaders."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "depicted the worthy lives of engineers, industrialists and explorers.",
+          "value": "G",
           "content": "depicted the worthy lives of engineers, industrialists and explorers."
         }
       ],
       "correct_answer": "F",
       "explanation": "【命题解密】信息匹配题。定位至第三段“This was the biographical tradition which Niccolò Machiavelli turned on its head. In The Prince, he championed cunning, ruthlessness, and boldness, rather than virtue, mercy and justice, as the skills of successful leaders”。马基雅维利在《君主论》中主张狡诈、无情与果决，而不是仁慈、正义或道德美德，颠覆了传统的英雄传记传统。选项[F]“dismissed virtue as unnecessary for successful leaders（认为美德对成功的领导者是不必要的）”是对championed... rather than virtue的精准概括，故选[F]。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 42,
       "answer": "F",
       "question_number": 42,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "fe2d3667-f57c-5d58-a200-e2ba9d8178c5",
@@ -1860,54 +1894,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "emphasized the virtue of classical heroes.",
+          "value": "A",
           "content": "emphasized the virtue of classical heroes."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "highlighted the public glory of the leading artists.",
+          "value": "B",
           "content": "highlighted the public glory of the leading artists."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "focused on epochal figures whose lives were hard to imitate.",
+          "value": "C",
           "content": "focused on epochal figures whose lives were hard to imitate."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "opened up new realms of understanding the great men in history.",
+          "value": "D",
           "content": "opened up new realms of understanding the great men in history."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "held that history should be the story of the masses and their record of struggle.",
+          "value": "E",
           "content": "held that history should be the story of the masses and their record of struggle."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "dismissed virtue as unnecessary for successful leaders.",
+          "value": "F",
           "content": "dismissed virtue as unnecessary for successful leaders."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "depicted the worthy lives of engineers, industrialists and explorers.",
+          "value": "G",
           "content": "depicted the worthy lives of engineers, industrialists and explorers."
         }
       ],
       "correct_answer": "G",
       "explanation": "【命题解密】信息匹配题。定位至第四段“By contrast, the Victorian author Samuel Smiles wrote Self-Help as a catalogue of the worthy lives of engineers, industrialists and explorers”。维多利亚时代作家塞缪尔·斯迈尔斯在其经典《自助》中记录了工程师、实业家和探险家充实而有价值的一生。选项[G]“depicted the worthy lives of engineers, industrialists and explorers（描绘了工程师、实业家与探险家有价值的人生）”与原文词句一字不差完全吻合，故选[G]。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 43,
       "answer": "G",
       "question_number": 43,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "62f00516-72ad-56be-b904-29c1fd6fd3c5",
@@ -1919,54 +1954,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "emphasized the virtue of classical heroes.",
+          "value": "A",
           "content": "emphasized the virtue of classical heroes."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "highlighted the public glory of the leading artists.",
+          "value": "B",
           "content": "highlighted the public glory of the leading artists."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "focused on epochal figures whose lives were hard to imitate.",
+          "value": "C",
           "content": "focused on epochal figures whose lives were hard to imitate."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "opened up new realms of understanding the great men in history.",
+          "value": "D",
           "content": "opened up new realms of understanding the great men in history."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "held that history should be the story of the masses and their record of struggle.",
+          "value": "E",
           "content": "held that history should be the story of the masses and their record of struggle."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "dismissed virtue as unnecessary for successful leaders.",
+          "value": "F",
           "content": "dismissed virtue as unnecessary for successful leaders."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "depicted the worthy lives of engineers, industrialists and explorers.",
+          "value": "G",
           "content": "depicted the worthy lives of engineers, industrialists and explorers."
         }
       ],
       "correct_answer": "C",
       "explanation": "【命题解密】信息匹配题。\n【精准定位】定位至第五段（即原文倒数第三段）“This was all a bit bourgeois for Thomas Carlyle, who focused his biographies on the truly heroic lives of Martin Luther, Oliver Cromwell and Napoleon Bonaparte. These epochal figures represented lives hard to imitate, but to be acknowledged as possessing higher authority than mere mortals”。\n维多利亚时期思想家托马斯·卡莱尔认为斯迈尔斯的实用主义传记过于中产阶级化，他将笔墨专门聚焦于马丁·路德、奥利弗·克伦威尔和拿破仑等真正的英雄人物，认为这些划时代伟人的人生是难以效仿的。选项[C]“focused on epochal figures whose lives were hard to imitate”直接对应原文These epochal figures represented lives hard to imitate，故选[C]。\n【错项排除】[D]项“opened up new realms of understanding...”出自末段，那是批判卡莱尔英雄史观、转向“自下而上的民众史观”的当代英国史学家（替代卡莱尔者）所开启的新领域，且原文指理解历史的新领域而非伟人。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 44,
       "answer": "C",
       "question_number": 44,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ec554780-bf63-5fe6-b157-380260a2aa34",
@@ -1978,56 +2014,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "emphasized the virtue of classical heroes.",
+          "value": "A",
           "content": "emphasized the virtue of classical heroes."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "highlighted the public glory of the leading artists.",
+          "value": "B",
           "content": "highlighted the public glory of the leading artists."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "focused on epochal figures whose lives were hard to imitate.",
+          "value": "C",
           "content": "focused on epochal figures whose lives were hard to imitate."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "opened up new realms of understanding the great men in history.",
+          "value": "D",
           "content": "opened up new realms of understanding the great men in history."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "held that history should be the story of the masses and their record of struggle.",
+          "value": "E",
           "content": "held that history should be the story of the masses and their record of struggle."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "dismissed virtue as unnecessary for successful leaders.",
+          "value": "F",
           "content": "dismissed virtue as unnecessary for successful leaders."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "depicted the worthy lives of engineers, industrialists and explorers.",
+          "value": "G",
           "content": "depicted the worthy lives of engineers, industrialists and explorers."
         }
       ],
       "correct_answer": "E",
       "explanation": "【命题解密】信息匹配题。\n【精准定位】定位至第六段“Not everyone was convinced by such bombast. 'The history of all hitherto existing society is the history of class struggles,' wrote Marx and Engels in The Communist Manifesto... And history should be the story of the masses and their record of struggle”。\n针对卡莱尔夸大伟人权威的言论，马克思和恩格斯在《共产党宣言》中明确提出历史是阶级斗争的历史，创造财富和进行斗争的是现实的、活生生的人，因此历史应当是人民大众及其斗争记录的故事。选项[E]“held that history should be the story of the masses and their record of struggle”在文中原句复现，故选[E]。\n【错项排除】[D]项属于后世英国大众史学家开辟的新研究领域，非马恩此处原话对应；[B]项“凸显杰出艺术家的公共荣耀”更是与第四段浪漫主义流派提及的“personal experience rather than public glory”双重相悖。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 45,
       "answer": "E",
       "question_number": 45,
-      "score": 2.0
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:27.993Z",
-  "title": "2012年全国硕士研究生入学统一考试英语（二）真题"
+  ]
 }

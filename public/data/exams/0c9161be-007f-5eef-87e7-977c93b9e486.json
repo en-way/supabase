@@ -6,22 +6,8 @@
     "year": 2019,
     "exam_type": "real",
     "duration_minutes": 75,
-    "total_score": 60.0,
-    "pass_score": 36.0,
-    "is_published": true,
-    "created_at": "2026-10-09T15:07:11.336494+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "total_score": 60,
+    "pass_score": 36
   },
   "passages": [
     {
@@ -32,6 +18,7 @@
       "title": "Section I: Use of English",
       "content": "Weighing yourself regularly is a wonderful way to stay aware of any significant weight fluctuations. [1], when done too often, this habit can sometimes hurt more than it [2].\n\nAs for me, weighing myself every day caused me to shift my focus from being generally healthy and physically active, to focusing [3] on the scale. That was bad to my overall fitness goals. I had gained weight in the form of muscle mass, but thinking only of [4] the number on the scale, I altered my training program. That conflicted with how I needed to train to [5] my goals.\n\nI also found that weighing myself daily did not provide an accurate [6] of the hard work and progress I was making in the gym. It takes about three weeks to a month to notice significant changes in your weight [7] altering your training program. The most [8] changes will be observed in skill level, strength and inches lost.\n\nFor these [9], I stopped weighing myself every day and switched to a bimonthly weighing schedule [10]. Since weight loss is not my goal, it is less important for me to [11] my weight each week. Weighing every other week allows me to observe and [12] any significant weight changes. That tells me whether I need to [13] my training program.\n\nI use my bimonthly weigh-in [14] to get information about my nutrition as well. If my training intensity remains the same, but I'm constantly [15] and dropping weight, this is a [16] that I need to increase my daily caloric intake.\n\nThe [17] to stop weighing myself every day has done wonders for my overall health, fitness and well-being. I'm experiencing increased zeal for working out since I no longer carry the burden of a [18] morning weigh-in. I've also experienced greater success in achieving my specific fitness goals, [19] I'm training according to those goals, not the numbers on a scale.\n\nRather than [20] over the scale, turn your focus to how you look, feel, how your clothes fit and your overall energy level.",
       "sort_order": 1,
+      "passage_type": "cloze",
       "type": "cloze",
       "passage_number": 1
     },
@@ -43,6 +30,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "Unlike so-called basic emotions such as sadness, fear, and anger, guilt emerges a little later, in conjunction with a child's growing grasp of social and moral norms. Children aren't born knowing how to say \"I'm sorry\"; rather, they learn over time that such statements appease parents and friends — and their own consciences. This is why researchers generally regard so-called moral guilt, in the right amount, to be a good thing.\n\nIn the popular imagination, of course, guilt still gets a bad rap. It is deeply uncomfortable — it's the emotional equivalent of wearing a jacket weighted with stones. Yet this understanding is outdated. \"There has been a kind of revival or a rethinking about what guilt is and what role guilt can serve,\" says Amrisha Vaish, a psychology researcher at the University of Virginia, adding that this revival is part of a larger recognition that emotions aren't binary — feelings that may be advantageous in one context may be harmful in another. Jealousy and anger, for example, may have evolved to alert us to important inequalities. Too much happiness can be destructive.\n\nAnd guilt, by prompting us to think more deeply about our goodness, can encourage humans to make up for errors and fix relationships. Guilt, in other words, can help hold a cooperative species together. It is a kind of social glue.\n\nViewed in this light, guilt is an opportunity. Work by Tina Malti, a psychology professor at the University of Toronto, suggests that guilt may compensate for an emotional deficiency. In a number of studies, Malti and others have shown that guilt and sympathy may represent different pathways to cooperation and sharing. Some kids who are low in sympathy may make up for that shortfall by experiencing more guilt, which can rein in their nastier impulses. And vice versa: High sympathy can substitute for low guilt.\n\nIn a 2014 study, for example, Malti looked at 244 children. Using caregiver assessments and the children's self-observations, she rated each child's overall sympathy level and his or her tendency to feel negative emotions after moral transgressions. Then the kids were handed chocolate coins, and given a chance to share them with an anonymous child. For the low-sympathy kids, how much they shared appeared to turn on how inclined they were to feel guilty. The guilt-prone ones shared more, even though they hadn't magically become more sympathetic to the other child's deprivation.\n\n\"That's good news,\" Malti says. \"We can be prosocial because we caused harm and we feel regret.\"",
       "sort_order": 2,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 1
     },
@@ -54,6 +42,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "Forests give us shade, quiet and one of the harder challenges in the fight against climate change. Even as we humans count on forests to soak up a good share of the carbon dioxide we produce, we are threatening their ability to do so. The climate change we are hastening could one day leave us with forests that emit more carbon than they absorb.\n\nThankfully, there is a way out of this trap — but it involves striking a subtle balance. Helping forests flourish as valuable \"carbon sinks\" long into the future may require reducing their capacity to absorb carbon now. California is leading the way, as it does on so many climate efforts, in figuring out the details.\n\nThe state's proposed Forest Carbon Plan aims to double efforts to thin out young trees and clear brush in parts of the forest. This temporarily lowers carbon-carrying capacity. But the remaining trees draw a greater share of the available moisture, so they grow and thrive, restoring the forest's capacity to pull carbon from the air. Healthy trees are also better able to fend off insects. The landscape is rendered less easily burnable. Even in the event of a fire, fewer trees are consumed.\n\nThe need for such planning is increasingly urgent. Already, since 2010, drought and insects have killed over 100 million trees in California, most of them in 2016 alone, and wildfires have burned hundreds of thousands of acres.\n\nCalifornia plans to treat 35,000 acres of forest a year by 2020, and 60,000 by 2030 — financed from the proceeds of the state's emissions-permit auctions. That's only a small share of the total acreage that could benefit, about half a million acres in all, so it will be vital to prioritize areas at greatest risk of fire or drought.\n\nThe strategy also aims to ensure that carbon in woody material removed from the forests is locked away in the form of solid lumber or burned as biofuel in vehicles that would otherwise run on fossil fuels. New research on transportation biofuels is already under way.\n\nState governments are well accustomed to managing forests, but traditionally they've focused on wildlife, watersheds and opportunities for recreation. Only recently have they come to see the vital part forests will have to play in storing carbon. California's plan, which is expected to be finalized by the governor next year, should serve as a model.",
       "sort_order": 3,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 2
     },
@@ -65,6 +54,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "American farmers have been complaining of labor shortages for several years. The complaints are unlikely to stop without an overhaul of immigration rules for farm workers.\n\nCongress has obstructed efforts to create a more straightforward visa for agricultural workers that would let foreign workers stay longer in the U.S. and change jobs within the industry. If this doesn't change, American businesses, communities, and consumers will be the losers.\n\nPerhaps half of U.S. farm laborers are undocumented immigrants. As fewer such workers enter the country, the characteristics of the agricultural workforce are changing. Today's farm laborers, while still predominantly born in Mexico, are more likely to be settled rather than migrating and more likely to be married than single. They're also aging. At the start of this century, about one-third of crop workers were over the age of 35. Now more than half are. And picking crops is hard on older bodies. One oft-debated cure for this labor shortage remains as implausible as it's been all along: Native U.S. workers won't be returning to the farm.\n\nMechanization isn't the answer, either — not yet, at least. Production of corn, cotton, rice, soybeans, and wheat has been largely mechanized, but many high-value, labor-intensive crops, such as strawberries, need labor. Even dairy farms, where robots do a small share of milking, have a long way to go before they're automated.\n\nAs a result, farms have grown increasingly reliant on temporary guest workers using the H-2A visa to fill the gaps in the workforce. Starting around 2012, requests for the visas rose sharply; from 2011 to 2016 the number of visas issued more than doubled. The H-2A visa has no numerical cap, unlike the H-2B visa for nonagricultural work, which is limited to 66,000 a year. Even so, employers complain they aren't given all the workers they need. The process is cumbersome, expensive, and unreliable. One survey found that bureaucratic delays led the average H-2A worker to arrive on the job 22 days late. The shortage is compounded by federal immigration raids, which remove some workers and drive others underground.\n\nIn a 2012 survey, 71 percent of tree-fruit growers and almost 80 percent of raisin and berry growers said they were short of labor. Some western farmers have responded by moving operations to Mexico. From 1998 to 2000, 14.5 percent of the fruit Americans consumed was imported. Little more than a decade later, the share of imports was 25.8 percent.\n\nIn effect, the U.S. can import food or it can import the workers who pick it.",
       "sort_order": 4,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 3
     },
@@ -76,6 +66,7 @@
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "Arnold Schwarzenegger, Dia Mirza and Adrian Grenier have a message for you: It's easy to beat plastic. They're part of a bunch of celebrities starring in a new video for World Environment Day — encouraging you, the consumer, to swap out your single-use plastic staples to combat the plastics crisis.\n\nThe key messages that have been put together for World Environment Day do include a call for governments to enact legislation to curb single-use plastics. But the overarching message is directed at individuals.\n\nMy concern with leaving it up to the individual, however, is our limited sense of what needs to be achieved. On their own, taking our own bags to the grocery store or quitting plastic straws, for example, will accomplish little and require very little of us. They could even be detrimental, satisfying a need to have \"done our bit\" without ever progressing onto bigger, bolder, more effective actions — a kind of \"moral licensing\" that allays our concerns and stops us doing more and asking more of those in charge.\n\nWhile the conversation around our environment and our responsibility toward it remains centered on shopping bags and straws, we're ignoring the balance of power that implies that as \"consumers\" we must shop sustainably, rather than as \"citizens\" hold our governments and industries to account to push for real systemic change.\n\nIt's important to acknowledge that the environment isn't everyone's priority — or even most people's. We shouldn't expect it to be. In her latest book, Why Good People Do Bad Environmental Things, Wellesley College professor Elizabeth R. DeSombre argues that the best way to collectively change the behavior of large numbers of people is for the change to be structural.\n\nThis might mean implementing policy such as a plastic tax that adds a cost to environmentally problematic action, or banning single-use plastics altogether. India has just announced it will \"eliminate all single-use plastic in the country by 2022.\" There are also incentive-based ways of making better environmental choices easier, such as ensuring recycling is at least as easy as trash disposal.\n\nDeSombre isn't saying people should stop caring about the environment. It's just that individual actions are too slow, she says, for that to be the only, or even primary, approach to changing widespread behavior.\n\nNone of this is about writing off the individual. It's just about putting things into perspective. We don't have time to wait. We need progressive policies that shape collective action (and rein in polluting businesses), alongside engaged citizens pushing for change.",
       "sort_order": 5,
+      "passage_type": "reading",
       "type": "reading",
       "passage_number": 4
     },
@@ -87,6 +78,7 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "In choosing a new home, Camille McClain's kids have a single demand: a backyard.\n\nMcClain's little ones aren't the only kids who have an opinion when it comes to housing, and in many cases youngsters' views weigh heavily on parents' real estate decisions, according to a 2018 Harris Poll survey of more than 2,000 U.S. adults.\n\nWhile more families buck an older-generation proclivity to leave kids in the dark about real estate decisions, realty agents and psychologists have mixed views about the financial, personal and long-term effects kids' opinions may have.\n\nThe idea of involving children in a big decision is a great idea because it can help them feel a sense of control and ownership in what can be an overwhelming process, said Ryan Hooper, a clinical psychologist in Chicago.\n\n\"Children may face serious difficulties in coping with significant moves, especially if it removes them from their current school or support system,\" he said.\n\nGreg Jaroszewski, a real estate broker with Gagliardo Realty Associates, said he's not convinced that kids should be involved in selecting a home — but their opinions should be considered in regards to proximity to friends and social activities, if possible.\n\nYounger children should feel like they're choosing their home — without actually getting a choice in the matter, said Adam Bailey, a real estate attorney based in New York.\n\nAsking them questions about what they like about the backyard of a potential home will make them feel like they're being included in the decision-making process, Bailey said.\n\nMany of the aspects of homebuying aren't a consideration for children, said Tracey Hampson, a real estate agent based in Santa Clarita, Calif. And placing too much emphasis on their opinions can ruin a fantastic home purchase.\n\n\"Speaking with your children before you make a real estate decision is wise, but I wouldn't base the purchasing decision solely on their opinions,\" Hampson said.\n\nThe other issue is that many children — especially older ones — may base their real estate knowledge on HGTV shows, said Aaron Norris of The Norris Group in Riverside, Calif.\n\n\"They love Chip and Joanna Gaines just as much as the rest of us,\" he said. \"HGTV has seriously changed how people view real estate. It's not shelter, it's a lifestyle. With that mindset change come some serious money consequences.\"\n\nKids tend to get stuck in the features and the immediate benefits to them personally, Norris said.\n\nParents need to remind their children that their needs and desires may change over time, said Julie Gurner, a real estate analyst with FitSmallBusiness.com.\n\n\"Their opinions can change tomorrow,\" Gurner said. \"Harsh as it may be to say, that decision should likely not be made contingent on a child's opinions, but rather made for them with great consideration into what home can meet their needs best — and give them an opportunity to customize it a bit and make it their own.\"\n\nThis advice is more relevant now than ever before, even as more parents want to embrace the ideas of their children, despite the current housing crunch.",
       "sort_order": 6,
+      "passage_type": "reading_part_b",
       "type": "reading_part_b",
       "passage_number": 5
     }
@@ -102,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Besides",
+          "value": "A",
           "content": "Besides"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Therefore",
+          "value": "B",
           "content": "Therefore"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Otherwise",
+          "value": "C",
           "content": "Otherwise"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "However",
+          "value": "D",
           "content": "However"
         }
       ],
@@ -131,8 +123,8 @@
       "sort_order": 1,
       "answer": "D",
       "question_number": 1,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "4933310e-2c64-534e-806d-9a0cce9ec8f9",
@@ -144,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "helps",
+          "value": "A",
           "content": "helps"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "cares",
+          "value": "B",
           "content": "cares"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "warns",
+          "value": "C",
           "content": "warns"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "reduces",
+          "value": "D",
           "content": "reduces"
         }
       ],
@@ -173,8 +165,8 @@
       "sort_order": 2,
       "answer": "A",
       "question_number": 2,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "0d5e4d86-bc46-5298-aae5-f91840cad228",
@@ -186,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "initially",
+          "value": "A",
           "content": "initially"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "solely",
+          "value": "B",
           "content": "solely"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "occasionally",
+          "value": "C",
           "content": "occasionally"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "formally",
+          "value": "D",
           "content": "formally"
         }
       ],
@@ -215,8 +207,8 @@
       "sort_order": 3,
       "answer": "B",
       "question_number": 3,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "044ca8bc-89b6-53dc-90cc-f6379fb280c4",
@@ -228,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "recording",
+          "value": "A",
           "content": "recording"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "lowering",
+          "value": "B",
           "content": "lowering"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "explaining",
+          "value": "C",
           "content": "explaining"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "accepting",
+          "value": "D",
           "content": "accepting"
         }
       ],
@@ -257,8 +249,8 @@
       "sort_order": 4,
       "answer": "B",
       "question_number": 4,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "d6bdaa21-5264-5e85-bc4c-cb6c68c0cf4f",
@@ -270,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "modify",
+          "value": "A",
           "content": "modify"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "set",
+          "value": "B",
           "content": "set"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "review",
+          "value": "C",
           "content": "review"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "reach",
+          "value": "D",
           "content": "reach"
         }
       ],
@@ -299,8 +291,8 @@
       "sort_order": 5,
       "answer": "D",
       "question_number": 5,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "9554f78e-376e-5aaa-b746-5a8bf79c3e00",
@@ -312,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "definition",
+          "value": "A",
           "content": "definition"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "depiction",
+          "value": "B",
           "content": "depiction"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "distribution",
+          "value": "C",
           "content": "distribution"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "prediction",
+          "value": "D",
           "content": "prediction"
         }
       ],
@@ -341,8 +333,8 @@
       "sort_order": 6,
       "answer": "B",
       "question_number": 6,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "f33c7ad4-3dab-5da9-a9f6-b4379e30258b",
@@ -354,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "due to",
+          "value": "A",
           "content": "due to"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "regardless of",
+          "value": "B",
           "content": "regardless of"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "aside from",
+          "value": "C",
           "content": "aside from"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "along with",
+          "value": "D",
           "content": "along with"
         }
       ],
@@ -383,8 +375,8 @@
       "sort_order": 7,
       "answer": "A",
       "question_number": 7,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "0b8e2afc-fbcc-5b40-8d50-1aaaf3346de8",
@@ -396,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "orderly",
+          "value": "A",
           "content": "orderly"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "rigid",
+          "value": "B",
           "content": "rigid"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "precise",
+          "value": "C",
           "content": "precise"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "immediate",
+          "value": "D",
           "content": "immediate"
         }
       ],
@@ -425,8 +417,8 @@
       "sort_order": 8,
       "answer": "D",
       "question_number": 8,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "5824642d-8fa9-5d5f-b775-a56e72509cd9",
@@ -438,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "claims",
+          "value": "A",
           "content": "claims"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "judgments",
+          "value": "B",
           "content": "judgments"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "reasons",
+          "value": "C",
           "content": "reasons"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "methods",
+          "value": "D",
           "content": "methods"
         }
       ],
@@ -467,8 +459,8 @@
       "sort_order": 9,
       "answer": "C",
       "question_number": 9,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "4cba17e0-52c3-595d-80eb-ed420e103061",
@@ -480,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "instead",
+          "value": "A",
           "content": "instead"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "though",
+          "value": "B",
           "content": "though"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "again",
+          "value": "C",
           "content": "again"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "indeed",
+          "value": "D",
           "content": "indeed"
         }
       ],
@@ -509,8 +501,8 @@
       "sort_order": 10,
       "answer": "A",
       "question_number": 10,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "d192c493-b596-5faa-bc57-792052ca72fc",
@@ -522,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "track",
+          "value": "A",
           "content": "track"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "overlook",
+          "value": "B",
           "content": "overlook"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "conceal",
+          "value": "C",
           "content": "conceal"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "report",
+          "value": "D",
           "content": "report"
         }
       ],
@@ -551,8 +543,8 @@
       "sort_order": 11,
       "answer": "A",
       "question_number": 11,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "a751026d-760b-5161-b5ea-318b35bb1838",
@@ -564,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "depend on",
+          "value": "A",
           "content": "depend on"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "approve of",
+          "value": "B",
           "content": "approve of"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "hold onto",
+          "value": "C",
           "content": "hold onto"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "account for",
+          "value": "D",
           "content": "account for"
         }
       ],
@@ -593,8 +585,8 @@
       "sort_order": 12,
       "answer": "D",
       "question_number": 12,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "cd43a592-da92-5690-95a7-d407cb6789c1",
@@ -606,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "share",
+          "value": "A",
           "content": "share"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "adjust",
+          "value": "B",
           "content": "adjust"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "confirm",
+          "value": "C",
           "content": "confirm"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "prepare",
+          "value": "D",
           "content": "prepare"
         }
       ],
@@ -635,8 +627,8 @@
       "sort_order": 13,
       "answer": "B",
       "question_number": 13,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "3451bd19-eb40-54a9-b6b4-63ed7ee9d8a9",
@@ -648,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "results",
+          "value": "A",
           "content": "results"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "features",
+          "value": "B",
           "content": "features"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "rules",
+          "value": "C",
           "content": "rules"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "tests",
+          "value": "D",
           "content": "tests"
         }
       ],
@@ -677,8 +669,8 @@
       "sort_order": 14,
       "answer": "A",
       "question_number": 14,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "660e6b6d-42de-52e6-9433-88bdf313613d",
@@ -690,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "bored",
+          "value": "A",
           "content": "bored"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "anxious",
+          "value": "B",
           "content": "anxious"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "hungry",
+          "value": "C",
           "content": "hungry"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "sick",
+          "value": "D",
           "content": "sick"
         }
       ],
@@ -719,8 +711,8 @@
       "sort_order": 15,
       "answer": "C",
       "question_number": 15,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "d9677bf4-1949-5965-969e-8ceda954c37f",
@@ -732,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "principle",
+          "value": "A",
           "content": "principle"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "secret",
+          "value": "B",
           "content": "secret"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "belief",
+          "value": "C",
           "content": "belief"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "sign",
+          "value": "D",
           "content": "sign"
         }
       ],
@@ -761,8 +753,8 @@
       "sort_order": 16,
       "answer": "D",
       "question_number": 16,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "055d387c-16ec-54e1-b98b-86a6a532c53d",
@@ -774,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "request",
+          "value": "A",
           "content": "request"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "necessity",
+          "value": "B",
           "content": "necessity"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "decision",
+          "value": "C",
           "content": "decision"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "wish",
+          "value": "D",
           "content": "wish"
         }
       ],
@@ -803,8 +795,8 @@
       "sort_order": 17,
       "answer": "C",
       "question_number": 17,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "8eec711b-780d-5e4d-8c6f-de9775ed2bd6",
@@ -816,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "disappointing",
+          "value": "A",
           "content": "disappointing"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "surprising",
+          "value": "B",
           "content": "surprising"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "restricting",
+          "value": "C",
           "content": "restricting"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "consuming",
+          "value": "D",
           "content": "consuming"
         }
       ],
@@ -845,8 +837,8 @@
       "sort_order": 18,
       "answer": "A",
       "question_number": 18,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "5a5f953d-0159-5c9e-9a14-0547a5df1674",
@@ -858,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "if",
+          "value": "A",
           "content": "if"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "unless",
+          "value": "B",
           "content": "unless"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "until",
+          "value": "C",
           "content": "until"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "because",
+          "value": "D",
           "content": "because"
         }
       ],
@@ -887,8 +879,8 @@
       "sort_order": 19,
       "answer": "D",
       "question_number": 19,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "c7e3936d-4213-553c-92f5-a532c0754a1b",
@@ -900,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "obsessing",
+          "value": "A",
           "content": "obsessing"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "dominating",
+          "value": "B",
           "content": "dominating"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "puzzling",
+          "value": "C",
           "content": "puzzling"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "triumphing",
+          "value": "D",
           "content": "triumphing"
         }
       ],
@@ -929,8 +921,8 @@
       "sort_order": 20,
       "answer": "A",
       "question_number": 20,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "461b9439-1380-5c57-b030-0b03c2f5a4a7",
@@ -942,37 +934,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "regulate a child's basic emotions",
+          "value": "A",
           "content": "regulate a child's basic emotions"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "improve a child's intellectual ability",
+          "value": "B",
           "content": "improve a child's intellectual ability"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "foster a child's moral development",
+          "value": "C",
           "content": "foster a child's moral development"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "intensify a child's positive feelings",
+          "value": "D",
           "content": "intensify a child's positive feelings"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］因果细节题（考查研究人员认为内疚感是好事的原因）。\n\n［解题思路］首段①句指出内疚感是随着孩子对社会和道德规范的逐步领会而出现的（in conjunction with a child's growing grasp of social and moral norms）；②句说明孩子表达道歉有助于安抚他人以及自身的良知；③句得出结论This is why researchers generally regard so-called moral guilt... to be a good thing。因此研究人员认为适度内疚是好事的原因在于它能够促进儿童道德品质的发展，［C］foster a child's moral development正确。\n\n［错项排除］［A］调节基础情绪混淆概念，内疚与基础情绪是发展阶段的比较而非调节关系；［B］提升智力无中生有；［D］强化积极情感与适度内疚的道德指南针功能相悖。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 21,
       "answer": "C",
       "question_number": 21,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "ec8af097-acaa-5195-a3e0-6f42af623302",
@@ -984,37 +976,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "deceptive",
+          "value": "A",
           "content": "deceptive"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "burdensome",
+          "value": "B",
           "content": "burdensome"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "addictive",
+          "value": "C",
           "content": "addictive"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "inexcusable",
+          "value": "D",
           "content": "inexcusable"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］事实细节题（考查公众传统观念中对内疚感的看法）。\n\n［解题思路］第二段前两句指出：在公众印象中，内疚感名声不佳（gets a bad rap），它让人极度不适，“就像穿了一件装满石头的沉重外套”（the emotional equivalent of wearing a jacket weighted with stones）。jacket weighted with stones形象比喻沉重的情感负担，［B］burdensome（沉重的，繁重的）为此比喻的同义提炼，故选［B］。\n\n［错项排除］［A］deceptive（欺骗性的）；［C］addictive（令人上瘾的）；［D］inexcusable（不可原谅的），均与“如负巨石”的沉重感无关。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 22,
       "answer": "B",
       "question_number": 22,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "9450d67d-b64f-5cc0-a2ab-d8848e385878",
@@ -1026,37 +1018,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "emotions are context-independent",
+          "value": "A",
           "content": "emotions are context-independent"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "emotions are socially constructive",
+          "value": "B",
           "content": "emotions are socially constructive"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "emotional stability can benefit health",
+          "value": "C",
           "content": "emotional stability can benefit health"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "an emotion can play opposing roles",
+          "value": "D",
           "content": "an emotion can play opposing roles"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］观点态度题（考查学者Vaish对内疚感反思根源的认识）。\n\n［解题思路］第二段中Vaish指出对内疚感的新反思源于一种更广泛的认知：情绪并非非黑即白，即“emotions aren't binary — feelings that may be advantageous in one context may be harmful in another”（情绪并非二元对立——在某种语境下有益的情绪在另一种语境下可能有害）。同一种情绪在不同语境下可发挥相反作用，［D］an emotion can play opposing roles 准确同义转换了 advantageous in one context / harmful in another，故选［D］。\n\n［错项排除］［A］情绪与语境无关与原文“在某一语境中有益、在另一语境中可能有害”直接相悖；［B］强调情绪具社会建设性仅局限于正面，遗漏了有益与无益的辩证对比；［C］情绪稳定有利于健康偏离文本论述核心。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 23,
       "answer": "D",
       "question_number": 23,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "07008f2f-b765-53dc-babe-bb3b9c49502b",
@@ -1068,37 +1060,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "may help correct emotional deficiencies",
+          "value": "A",
           "content": "may help correct emotional deficiencies"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "can result from either sympathy or guilt",
+          "value": "B",
           "content": "can result from either sympathy or guilt"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "can bring about emotional satisfaction",
+          "value": "C",
           "content": "can bring about emotional satisfaction"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "may be the outcome of impulsive acts",
+          "value": "D",
           "content": "may be the outcome of impulsive acts"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］事实细节题（考查学者Malti关于合作与分享行为的研究发现）。\n\n［解题思路］第四段③句明确指出：Malti and others have shown that guilt and sympathy may represent different pathways to cooperation and sharing（马尔蒂等人指出，内疚感和同情心代表了通向合作与分享的不同路径）。有的孩子靠同情，有的孩子靠内疚，两者皆可激发合作与分享行为，［B］can result from either sympathy or guilt切中文意，故选［B］。\n\n［错项排除］［A］纠正情绪缺陷与后文互补代偿机制不符；［C］带来情感满足颠倒了因果逻辑；［D］冲动行为的产物与理性道德情感的引导相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 24,
       "answer": "B",
       "question_number": 24,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "d1b17cb7-1d97-5e7b-bd6a-02a2719a7a87",
@@ -1110,37 +1102,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "teachings",
+          "value": "A",
           "content": "teachings"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "discussions",
+          "value": "B",
           "content": "discussions"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "restrictions",
+          "value": "C",
           "content": "restrictions"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "wrongdoings",
+          "value": "D",
           "content": "wrongdoings"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］词义句意题（考查代词语境与词汇含义推断）。\n\n［解题思路］划线词位于第五段②句：In a 2014 study, for example, Malti looked at 244 children... she rated each child's overall sympathy level and his or her tendency to feel negative emotions after moral transgressions（马尔蒂评估了孩子整体的同情心水平及其在面临道德越轨行为后的负面情绪倾向）。第六段末句进一步通过孩子的亲社会表现解释道：\"We can be prosocial because we caused harm and we feel regret.\"（我们可以因自己造成了伤害并感到悔恨而做出亲社会行为）。造成伤害、引发违背道德良知的行为即为道德越轨/过错，transgressions在此即指wrongdoings（违法行为，过失，过错），故选［D］。\n\n［错项排除］［A］teachings（教导）；［B］discussions（讨论）；［C］restrictions（限制），均与道德过失行为的含义相差甚远。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 25,
       "answer": "D",
       "question_number": 25,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "04da79d1-80ab-5aab-8b8d-b82d8078062f",
@@ -1152,37 +1144,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "global climate change may get out of control",
+          "value": "A",
           "content": "global climate change may get out of control"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "people may misunderstand global warming",
+          "value": "B",
           "content": "people may misunderstand global warming"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "extreme weather conditions may arise",
+          "value": "C",
           "content": "extreme weather conditions may arise"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "forests may become a potential threat",
+          "value": "D",
           "content": "forests may become a potential threat"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］推理判断题（第一段）。\n［解题思路］第一段首句指出森林给了我们绿荫、宁静，也是抗击气候变化过程中最棘手的挑战之一（one of the harder challenges）。紧接着后两句解释：人类指望森林吸收大量二氧化碳，却正威胁其这一能力；加速中的气候变化有朝一日可能使森林排放的碳多于吸收的碳（emit more carbon than they absorb）。这暗示本该吸收碳的森林未来可能反过来成为气候问题的潜在威胁，故 [D] forests may become a potential threat 正确。\n［错项排除］[A] global climate change may get out of control 过度绝对化；[B] people may misunderstand global warming 与民众误解无关；[C] extreme weather conditions may arise 仅笼统泛指极端天气，未切中森林“角色逆转成威胁”的深层隐忧。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 26,
       "answer": "D",
       "question_number": 26,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "39f990f8-bc30-5cb8-8e75-cf045e251f4a",
@@ -1194,37 +1186,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "preserve the diversity of species in them",
+          "value": "A",
           "content": "preserve the diversity of species in them"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "accelerate the growth of young trees",
+          "value": "B",
           "content": "accelerate the growth of young trees"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "strike a balance among different plants",
+          "value": "C",
           "content": "strike a balance among different plants"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "lower their present carbon-absorbing capacity",
+          "value": "D",
           "content": "lower their present carbon-absorbing capacity"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］事实细节题（第二段）。\n［解题思路］第二段明确指出：“Helping forests flourish as valuable 'carbon sinks' long into the future may require reducing their capacity to absorb carbon now.”（要帮助森林在长远未来继续作为宝贵的“碳汇”茁壮成长，现在可能需要降低其吸碳能力。）选项 [D] lower their present carbon-absorbing capacity 是对 reducing their capacity to absorb carbon now 的精准同义改写，故选 [D]。\n［错项排除］[A] preserve the diversity of species in them（保护物种多样性）、[B] accelerate the growth of young trees（加速幼树生长——恰恰相反，下段倡导疏伐幼树 thin out young trees）与[C] strike a balance among different plants（在植物间取得平衡——偷换原文的“长期与短期平衡”）均偏离原意。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 27,
       "answer": "D",
       "question_number": 27,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "5981d5ad-909d-5d6e-81c3-c89d9f3d747e",
@@ -1236,37 +1228,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "cultivate more drought-resistant trees",
+          "value": "A",
           "content": "cultivate more drought-resistant trees"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "reduce the density of some of its forests",
+          "value": "B",
           "content": "reduce the density of some of its forests"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "find more effective ways to kill insects",
+          "value": "C",
           "content": "find more effective ways to kill insects"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "restore its forests quickly after wildfires",
+          "value": "D",
           "content": "restore its forests quickly after wildfires"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］事实细节题（第三段）。\n［解题思路］第三段首句指出：“The state's proposed Forest Carbon Plan aims to double efforts to thin out young trees and clear brush in parts of the forest.”（该州提议的森林碳计划旨在加倍努力对部分林区进行疏伐幼树和清理灌木丛。）疏伐多余幼树与灌木丛以让留存树木充分汲取水分并降低可燃性，本质上就是降低部分森林的树木密度，故选 [B] reduce the density of some of its forests。\n［错项排除］[A] cultivate more drought-resistant trees（培育抗旱树种）、[C] find more effective ways to kill insects（寻找更有效杀虫方法——健康大树自然能抵御虫害）与[D] restore its forests quickly after wildfires（火后快速恢复——计划旨在事先预防大火而非灾后补救）均属曲解。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 28,
       "answer": "B",
       "question_number": 28,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f8801a5e-9f8f-5747-864a-ad38ce7590ab",
@@ -1278,37 +1270,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "To handle the areas in serious danger first.",
+          "value": "A",
           "content": "To handle the areas in serious danger first."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "To carry it out before the year of 2020.",
+          "value": "B",
           "content": "To carry it out before the year of 2020."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "To perfect the emissions-permit auctions.",
+          "value": "C",
           "content": "To perfect the emissions-permit auctions."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "To obtain enough financial support.",
+          "value": "D",
           "content": "To obtain enough financial support."
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］事实细节题（第五段）。\n［解题思路］第五段（即加州计划具体落地段）指出：“That's only a small share of the total acreage that could benefit, about half a million acres in all, so it will be vital to prioritize areas at greatest risk of fire or drought.”（这只是可受益总面积的一小部分，因此优先处理火灾或干旱风险最大的区域将至关重要。）其中 prioritize areas at greatest risk 与 [A] To handle the areas in serious danger first 完美同义对应，故选 [A]。\n［错项排除］[B] To carry it out before the year of 2020 曲解了“by 2020 每年处理 3.5 万英亩”的阶段指标；[C] To perfect the emissions-permit auctions 将“从碳排放配额拍卖收益获得资金”偷换为完善拍卖制度本身；[D] To obtain enough financial support 偏离了本段强调空间优先级分配的核心重点（vital to prioritize）。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 29,
       "answer": "A",
       "question_number": 29,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "d2c83126-ce8a-59c6-8097-0411f7f74910",
@@ -1320,37 +1312,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "ambiguous",
+          "value": "A",
           "content": "ambiguous"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "tolerant",
+          "value": "B",
           "content": "tolerant"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "supportive",
+          "value": "C",
           "content": "supportive"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "cautious",
+          "value": "D",
           "content": "cautious"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］观点态度题（第二段及末段）。\n［解题思路］作者在第二段称赞加州在这方面走在前列（California is leading the way），并在末段末句给出明确正面评价：“California's plan, which is expected to be finalized by the governor next year, should serve as a model.”（加州的计划应当成为一个典范。）这充分表明作者对加州森林碳计划持明确的支持肯定态度，故选 [C] supportive。\n［错项排除］[A] ambiguous（含糊不清的）、[B] tolerant（容忍的，带有保留或勉强认可意味）与[D] cautious（谨慎的）均与称赞加州“领先并堪称典范”的鲜明赞许基调不符。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 30,
       "answer": "C",
       "question_number": 30,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "11cc8ba7-343d-5a37-8f25-984d70fe5308",
@@ -1362,37 +1354,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Discrimination against foreign workers in the U.S.",
+          "value": "A",
           "content": "Discrimination against foreign workers in the U.S."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Biased laws in favor of some American businesses.",
+          "value": "B",
           "content": "Biased laws in favor of some American businesses."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Flaws in U.S. immigration rules for farm workers.",
+          "value": "C",
           "content": "Flaws in U.S. immigration rules for farm workers."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Decline of job opportunities in U.S. agriculture.",
+          "value": "D",
           "content": "Decline of job opportunities in U.S. agriculture."
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］事实细节题（第一、二段）。\n［解题思路］第一段指出：“The complaints are unlikely to stop without an overhaul of immigration rules for farm workers.”（不对农工移民法规进行彻底改革，抱怨就不会停止。）第二段紧接着批评国会阻挠建立更简明高效的农业工人签证制度。由此可知亟待解决的问题在于美国农工移民法规存在的缺陷，故选 [C] Flaws in U.S. immigration rules for farm workers。\n［错项排除］[A] Discrimination against foreign workers in the U.S.（对外国工人的歧视）无中生有；[B] Biased laws in favor of some American businesses（偏袒部分美企的法律）曲解了立法阻碍导致美国企业成输家（will be the losers）；[D] Decline of job opportunities in U.S. agriculture（美国农业工作机会减少）与面临严重用工荒相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 31,
       "answer": "C",
       "question_number": 31,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8fa6d8e9-2612-51cf-b0e8-b1f8cef699b1",
@@ -1404,37 +1396,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the rising number of illegal immigrants",
+          "value": "A",
           "content": "the rising number of illegal immigrants"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the high mobility of crop workers",
+          "value": "B",
           "content": "the high mobility of crop workers"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the lack of experienced laborers",
+          "value": "C",
           "content": "the lack of experienced laborers"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the aging of immigrant farm workers",
+          "value": "D",
           "content": "the aging of immigrant farm workers"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］事实细节题（第三段）。\n［解题思路］第三段剖析了美国农业劳动力的结构性变化：“They're also aging. At the start of this century, about one-third of crop workers were over the age of 35. Now more than half are. And picking crops is hard on older bodies.” 目前过半农工超过35岁且劳力不断老化，难以胜任繁重的田间采摘工作，即面临移民农工老龄化困境，故选 [D] the aging of immigrant farm workers。\n［错项排除］[A] the rising number of illegal immigrants 与首句后半部分“As fewer such workers enter the country（进入的非法移民越来越少）”完全相反；[B] the high mobility of crop workers 与“more likely to be settled rather than migrating（更有可能定居而非四处迁徙）”相悖；[C] the lack of experienced laborers 混淆了年龄老化与缺乏经验。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 32,
       "answer": "D",
       "question_number": 32,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "10662176-b8f5-5901-812c-18f26a870ed8",
@@ -1446,37 +1438,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "To attract younger laborers to farm work.",
+          "value": "A",
           "content": "To attract younger laborers to farm work."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "To get native U.S. workers back to farming.",
+          "value": "B",
           "content": "To get native U.S. workers back to farming."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "To use more robots to grow high-value crops.",
+          "value": "C",
           "content": "To use more robots to grow high-value crops."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "To strengthen financial support for farmers.",
+          "value": "D",
           "content": "To strengthen financial support for farmers."
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］事实细节题（考查解决美国农业劳动力短缺中备受争议的方案）。\n\n［解题思路］原文第三段末句明确指出：One oft-debated cure for this labor shortage remains as implausible as it's been all along: Native U.S. workers won't be returning to the farm.（针对这一劳动力短缺问题，有一个屡被争论但始终不切实际的解决对策：美国本土工人不会重返农场。）其中 oft-debated cure（备受争论的对策）精确对应题干中的 much-argued solution，［B］To get native U.S. workers back to farming.（让美国本土工人重返农业劳动）与之完全一致，故［B］正确。\n\n［错项排除］［A］“吸引年轻劳动力从事农业”在原文未提及，第三段仅描述现有农工老龄化；［C］“用更多机器人种植高价值作物”被第四段明确否定为“尚需时日”；［D］“加强对农民的财政支持”无中生有，故排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 33,
       "answer": "B",
       "question_number": 33,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8a00299b-6eb5-5515-b66f-85c86eb42851",
@@ -1488,37 +1480,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "slow granting procedures",
+          "value": "A",
           "content": "slow granting procedures"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "limit on duration of stay",
+          "value": "B",
           "content": "limit on duration of stay"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "tightened requirements",
+          "value": "C",
           "content": "tightened requirements"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "control of annual admissions",
+          "value": "D",
           "content": "control of annual admissions"
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］事实细节题（第五段）。\n［解题思路］第五段（即 H-2A 签证段）指出：“Even so, employers complain they aren't given all the workers they need. The process is cumbersome, expensive, and unreliable. One survey found that bureaucratic delays led the average H-2A worker to arrive on the job 22 days late.” 农业雇主抱怨 H-2A 流程繁琐、昂贵且不可靠，官僚延误导致工人平均迟到22天，核心痛点在于签证审批手续过于缓慢，故选 [A] slow granting procedures。\n［错项排除］[B] limit on duration of stay（逗留期限限制）来自第二段旧签证局限，非本段对 H-2A 抱怨；[C] tightened requirements（收紧申请条件）未提及；[D] control of annual admissions（年度配额控制）恰是 H-2B 签证的限制，原文明确指出“The H-2A visa has no numerical cap（H-2A 并无数量上限）”。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 34,
       "answer": "A",
       "question_number": 34,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "fb78c9a2-65a3-59e2-a125-d411046bab71",
@@ -1530,37 +1522,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "U.S. Agriculture in Decline?",
+          "value": "A",
           "content": "U.S. Agriculture in Decline?"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Import Food or Labor?",
+          "value": "B",
           "content": "Import Food or Labor?"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "America Saved by Mexico?",
+          "value": "C",
           "content": "America Saved by Mexico?"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Manpower vs. Automation?",
+          "value": "D",
           "content": "Manpower vs. Automation?"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］主旨大意题（全文及末段）。\n［解题思路］文章从美国农场面临的用工荒和移民制度障碍切入，剖析了本土工人不愿回流、机械化尚未成熟、H-2A 签证官僚拖延等困境，随之指出不少西部农场迁往墨西哥导致美国进口水果占比攀升，并在末段点明核心抉择：“In effect, the U.S. can import food or it can import the workers who pick it.”（实际上，美国要么进口食物，要么进口采摘食物的工人。）[B] Import Food or Labor? 凝练抓住了全篇灵魂，故选 [B]。\n［错项排除］[A] U.S. Agriculture in Decline?（美国农业走向衰落？）过度拔高，问题在于劳动力短缺与供应链转移；[C] America Saved by Mexico?（美国被墨西哥拯救？）曲解农业迁往墨西哥与劳工来源；[D] Manpower vs. Automation?（人力与自动化之争？）仅涵盖第四段局部内容。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 35,
       "answer": "B",
       "question_number": 35,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "4031257c-e9e0-50fe-850c-84825d04cd60",
@@ -1572,37 +1564,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "demand new laws on the use of plastics",
+          "value": "A",
           "content": "demand new laws on the use of plastics"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "urge consumers to cut the use of plastics",
+          "value": "B",
           "content": "urge consumers to cut the use of plastics"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "invite public opinion on the plastics crisis",
+          "value": "C",
           "content": "invite public opinion on the plastics crisis"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "disclose the causes of the plastics crisis",
+          "value": "D",
           "content": "disclose the causes of the plastics crisis"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］事实细节题（考查多位明星出演世界环境日短片的目的）。\n\n［解题思路］首段①②句指出，几位名人联袂出演世界环境日新短片——encouraging you, the consumer, to swap out your single-use plastic staples to combat the plastics crisis（鼓励消费者换掉日常一次性塑料制品，共同应对塑料危机）。可见其目的在于敦促消费者减少塑料制品的使用，故［B］urge consumers to cut the use of plastics 正确。\n\n［错项排除］［A］第二段说明“呼吁政府立法”虽包含在环境日核心讯息中，但整体宣传重在针对个人消费者而非明星短片的主要目的；［C］“征求公众对塑料危机的意见”与短片“号召减少用塑”不符；［D］“揭露塑料危机成因”原文未提及，均排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 36,
       "answer": "B",
       "question_number": 36,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e88e3d21-30ae-59e6-a392-0774f937cf3d",
@@ -1614,37 +1606,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "mislead us into doing worthless things",
+          "value": "A",
           "content": "mislead us into doing worthless things"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "prevent us from making further efforts",
+          "value": "B",
           "content": "prevent us from making further efforts"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "weaken our sense of accomplishment",
+          "value": "C",
           "content": "weaken our sense of accomplishment"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "suppress our desire for success",
+          "value": "D",
           "content": "suppress our desire for success"
         }
       ],
       "correct_answer": "B",
       "explanation": "［考点提炼］细节理解题（第三段）。\n［解题思路］第三段指出，自带购物袋或停用塑料吸管之所以可能带来危害，是因为这会满足人们觉得自己已经“尽了本分（done our bit）”的心理需求，却止步于此而不再推进更大、更大胆、更有效的变革行动——即所谓的“道德许可（moral licensing）”，它抚慰了我们的担忧并阻碍我们做更多事情及向当权者追责（allays our concerns and stops us doing more and asking more of those in charge）。选项 [B] prevent us from making further efforts 精准对应 stops us doing more，故选 [B]。\n［错项排除］[A] mislead us into doing worthless things（误导做毫无价值的事）过度绝对化，作者指出这些举动收效微弱（accomplish little）而非完全无用；[C] weaken our sense of accomplishment 与原文“满足已尽力的感觉”相反；[D] suppress our desire for success 偷换了做更多环保行动与向政府问责的指向。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 37,
       "answer": "B",
       "question_number": 37,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "9af31d69-0bc6-5834-8ee8-fbb3c0020f56",
@@ -1656,37 +1648,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "our focus should be shifted to community welfare",
+          "value": "A",
           "content": "our focus should be shifted to community welfare"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "our relationship with local industries is improving",
+          "value": "B",
           "content": "our relationship with local industries is improving"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "we have been actively exercising our civil rights",
+          "value": "C",
           "content": "we have been actively exercising our civil rights"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "we should press our government to lead the combat",
+          "value": "D",
           "content": "we should press our government to lead the combat"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］推理判断题（第四段）。\n［解题思路］第四段指出，当环保讨论一直停留在购物袋和吸管上时，我们就忽视了权力平衡——那等于暗示我们作为“消费者（consumers）”只能靠可持续购物来承担责任，而不是作为“公民（citizens）”向政府和行业追责以推动真正的系统性变革（hold our governments and industries to account to push for real systemic change）。作者点出“公民”身份旨在呼吁公众敦促政府主导变革应对塑料危机，故选 [D] we should press our government to lead the combat。\n［错项排除］[A] our focus should be shifted to community welfare（重心应转向社区福利）偏离环保问责；[B] our relationship with local industries is improving（与地方产业关系改善）与追责问效相悖；[C] we have been actively exercising our civil rights（一直在积极行使公民权利）时态与事实均与当前“忽视了作为公民去追责”相反。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 38,
       "answer": "D",
       "question_number": 38,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "4d6e5457-9e2c-5149-b022-c9a0e4461cc7",
@@ -1698,37 +1690,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "a win-win arrangement",
+          "value": "A",
           "content": "a win-win arrangement"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "a self-driven mechanism",
+          "value": "B",
           "content": "a self-driven mechanism"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "a cost-effective approach",
+          "value": "C",
           "content": "a cost-effective approach"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "a top-down process",
+          "value": "D",
           "content": "a top-down process"
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］观点态度题（考查学者 DeSombre 主张的集体变革路径）。\n\n［解题思路］第五段末句引述 Elizabeth R. DeSombre 指出，集体改变大众行为的最佳方式是结构性变革（for the change to be structural）；第六段紧接着具体说明何谓“结构性变革”——实施诸如塑料税（plastic tax）、全面禁止一次性塑料（banning single-use plastics altogether）及配套激励等公共政策。此类由政府政策与制度设计引领全局的路径，正属于［D］a top-down process（自上而下的推进过程），故［D］正确。\n\n［错项排除］［A］“双赢安排”偏离政策驱动本义；［B］“自我驱动机制”与作者批判过度依赖个人自觉相悖；［C］“高性价比方法”原文未提及，故均排除。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 39,
       "answer": "D",
       "question_number": 39,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "3d02466e-5343-563d-9019-b5301cf7514b",
@@ -1740,37 +1732,37 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "can be too aggressive",
+          "value": "A",
           "content": "can be too aggressive"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "can be too inconsistent",
+          "value": "B",
           "content": "can be too inconsistent"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "are far from sufficient",
+          "value": "C",
           "content": "are far from sufficient"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "are far from rational",
+          "value": "D",
           "content": "are far from rational"
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］观点结论题（第七、八段）。\n［解题思路］第七段与第八段明确收束观点：“It's just that individual actions are too slow, she says, for that to be the only, or even primary, approach to changing widespread behavior. None of this is about writing off the individual... We don't have time to wait. We need progressive policies that shape collective action...” 作者并非全盘否定个人作用，但强调个体行动过于缓慢，作为唯一或主要手段远远不够（far from sufficient），亟需系统性政策牵引集体行动，故选 [C] are far from sufficient。\n［错项排除］[A] can be too aggressive（可能过于激进）与温和微小的自带购物袋完全相反；[B] can be too inconsistent（可能太不一致）偏离时间紧迫、个体收效太慢的论据核心；[D] are far from rational（远非理性）并非作者对个人行动的定性。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 40,
       "answer": "C",
       "question_number": 40,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "c6dda5d9-666a-588e-8661-e4b9c4665417",
@@ -1782,55 +1774,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "remarks that significant moves may pose challenges to children.",
+          "value": "A",
           "content": "remarks that significant moves may pose challenges to children."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "says that it is wise to leave kids in the dark about real estate decisions.",
+          "value": "B",
           "content": "says that it is wise to leave kids in the dark about real estate decisions."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "advises that home purchases should not be based only on children's opinions.",
+          "value": "C",
           "content": "advises that home purchases should not be based only on children's opinions."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "thinks that children should be given a sense of involvement in homebuying decisions.",
+          "value": "D",
           "content": "thinks that children should be given a sense of involvement in homebuying decisions."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "notes that aspects like children's friends and social activities should be considered upon homebuying.",
+          "value": "E",
           "content": "notes that aspects like children's friends and social activities should be considered upon homebuying."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "believes that homebuying decisions should be based on children's needs rather than their opinions.",
+          "value": "F",
           "content": "believes that homebuying decisions should be based on children's needs rather than their opinions."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "assumes that many children's views on real estate are influenced by the media.",
+          "value": "G",
           "content": "assumes that many children's views on real estate are influenced by the media."
         }
       ],
       "correct_answer": "A",
       "explanation": "［考点提炼］人物观点多项对应题（考查Ryan Hooper的观点匹配）。\n\n［解题思路］第四段和第五段中芝加哥临床心理学家Ryan Hooper指出：Children may face serious difficulties in coping with significant moves, especially if it removes them from their current school or support system（重大搬迁会给孩子带来严重的应对困难，尤其是脱离当前学校和支持系统时）。significant moves带来serious difficulties与选项［A］remarks that significant moves may pose challenges to children（指出重大搬迁可能给孩子带来挑战）完全匹配，故选［A］。\n\n［错项排除］［B］留给前代传统观念；［C］为Tracey Hampson观点；［D］为Adam Bailey观点；［E］为Greg Jaroszewski观点；［F］为Julie Gurner观点；［G］为Aaron Norris观点。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 41,
       "answer": "A",
       "question_number": 41,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "01ff3cd6-167e-5e91-a2cc-a7cf96289546",
@@ -1842,55 +1834,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "remarks that significant moves may pose challenges to children.",
+          "value": "A",
           "content": "remarks that significant moves may pose challenges to children."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "says that it is wise to leave kids in the dark about real estate decisions.",
+          "value": "B",
           "content": "says that it is wise to leave kids in the dark about real estate decisions."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "advises that home purchases should not be based only on children's opinions.",
+          "value": "C",
           "content": "advises that home purchases should not be based only on children's opinions."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "thinks that children should be given a sense of involvement in homebuying decisions.",
+          "value": "D",
           "content": "thinks that children should be given a sense of involvement in homebuying decisions."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "notes that aspects like children's friends and social activities should be considered upon homebuying.",
+          "value": "E",
           "content": "notes that aspects like children's friends and social activities should be considered upon homebuying."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "believes that homebuying decisions should be based on children's needs rather than their opinions.",
+          "value": "F",
           "content": "believes that homebuying decisions should be based on children's needs rather than their opinions."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "assumes that many children's views on real estate are influenced by the media.",
+          "value": "G",
           "content": "assumes that many children's views on real estate are influenced by the media."
         }
       ],
       "correct_answer": "D",
       "explanation": "［考点提炼］人物观点多项对应题（考查Adam Bailey的观点匹配）。\n\n［解题思路］第七段和第八段中纽约房地产律师Adam Bailey建议：Younger children should feel like they're choosing their home... Asking them questions about what they like about the backyard... will make them feel like they're being included in the decision-making process（年幼孩子应该感觉自己参与了选房，询问他们关于潜在房屋后院的喜好，能让他们感觉参与到了决策过程中）。make them feel like they're being included对应［D］thinks that children should be given a sense of involvement in homebuying decisions（认为在购房决定中应给予孩子参与感），故选［D］。\n\n［错项排除］选项［A］、［B］、［C］、［E］、［F］、［G］均对应其他专家观点或干扰项。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 42,
       "answer": "D",
       "question_number": 42,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8f12da73-b172-56a9-90b9-66e2d937f022",
@@ -1902,55 +1894,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "remarks that significant moves may pose challenges to children.",
+          "value": "A",
           "content": "remarks that significant moves may pose challenges to children."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "says that it is wise to leave kids in the dark about real estate decisions.",
+          "value": "B",
           "content": "says that it is wise to leave kids in the dark about real estate decisions."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "advises that home purchases should not be based only on children's opinions.",
+          "value": "C",
           "content": "advises that home purchases should not be based only on children's opinions."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "thinks that children should be given a sense of involvement in homebuying decisions.",
+          "value": "D",
           "content": "thinks that children should be given a sense of involvement in homebuying decisions."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "notes that aspects like children's friends and social activities should be considered upon homebuying.",
+          "value": "E",
           "content": "notes that aspects like children's friends and social activities should be considered upon homebuying."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "believes that homebuying decisions should be based on children's needs rather than their opinions.",
+          "value": "F",
           "content": "believes that homebuying decisions should be based on children's needs rather than their opinions."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "assumes that many children's views on real estate are influenced by the media.",
+          "value": "G",
           "content": "assumes that many children's views on real estate are influenced by the media."
         }
       ],
       "correct_answer": "C",
       "explanation": "［考点提炼］人物观点多项对应题（考查Tracey Hampson的观点匹配）。\n\n［解题思路］第九段和第十段中加州房产经纪人Tracey Hampson指出：孩子缺乏做出理性决定的智慧，购房是人生重大决定，并斩钉截铁表示：\"Speaking with your children before you make a real estate decision is wise, but I wouldn't base the purchasing decision solely on their opinions\"（在做出买房决定前与孩子交流是明智之举，但我不会仅凭孩子的意见就做出购房决定）。这与选项［C］advises that home purchases should not be based only on children's opinions（建议购房不应仅仅基于孩子的意见）完全吻合，故选［C］。\n\n［错项排除］选项［A］为Ryan Hooper观点；［D］为Adam Bailey观点；［F］为Julie Gurner观点；［G］为Aaron Norris观点。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 43,
       "answer": "C",
       "question_number": 43,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f3dc29a3-af7e-5e3f-b9c4-2ffd03ed5c19",
@@ -1962,55 +1954,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "remarks that significant moves may pose challenges to children.",
+          "value": "A",
           "content": "remarks that significant moves may pose challenges to children."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "says that it is wise to leave kids in the dark about real estate decisions.",
+          "value": "B",
           "content": "says that it is wise to leave kids in the dark about real estate decisions."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "advises that home purchases should not be based only on children's opinions.",
+          "value": "C",
           "content": "advises that home purchases should not be based only on children's opinions."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "thinks that children should be given a sense of involvement in homebuying decisions.",
+          "value": "D",
           "content": "thinks that children should be given a sense of involvement in homebuying decisions."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "notes that aspects like children's friends and social activities should be considered upon homebuying.",
+          "value": "E",
           "content": "notes that aspects like children's friends and social activities should be considered upon homebuying."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "believes that homebuying decisions should be based on children's needs rather than their opinions.",
+          "value": "F",
           "content": "believes that homebuying decisions should be based on children's needs rather than their opinions."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "assumes that many children's views on real estate are influenced by the media.",
+          "value": "G",
           "content": "assumes that many children's views on real estate are influenced by the media."
         }
       ],
       "correct_answer": "G",
       "explanation": "［考点提炼］人物观点匹配题（第十一至十三段）。\n［解题思路］加州 The Norris Group 的 Aaron Norris 指出：许多孩子尤其是年纪大一点的孩子，其房地产知识往往来源于 HGTV 家居装修电视节目（may base their real estate knowledge on HGTV shows）；这导致“房屋不再只是遮风挡雨的住所，而是一种生活方式”，孩子容易沉迷于特定功能与即时个人享乐而忽略高昂财务代价。HGTV 电视节目属于大众媒体，故与选项 [G] assumes that many children's views on real estate are influenced by the media 完美对应，故选 [G]。\n［错项排除］[A] 为 Ryan Hooper 观点；[C] 为 Tracey Hampson 观点；[F] 为 Julie Gurner 观点。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 44,
       "answer": "G",
       "question_number": 44,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f7a2022d-991d-5069-8dff-fa72e8816ea1",
@@ -2022,56 +2014,55 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "remarks that significant moves may pose challenges to children.",
+          "value": "A",
           "content": "remarks that significant moves may pose challenges to children."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "says that it is wise to leave kids in the dark about real estate decisions.",
+          "value": "B",
           "content": "says that it is wise to leave kids in the dark about real estate decisions."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "advises that home purchases should not be based only on children's opinions.",
+          "value": "C",
           "content": "advises that home purchases should not be based only on children's opinions."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "thinks that children should be given a sense of involvement in homebuying decisions.",
+          "value": "D",
           "content": "thinks that children should be given a sense of involvement in homebuying decisions."
         },
         {
           "key": "E",
-          "value": "E",
           "text": "notes that aspects like children's friends and social activities should be considered upon homebuying.",
+          "value": "E",
           "content": "notes that aspects like children's friends and social activities should be considered upon homebuying."
         },
         {
           "key": "F",
-          "value": "F",
           "text": "believes that homebuying decisions should be based on children's needs rather than their opinions.",
+          "value": "F",
           "content": "believes that homebuying decisions should be based on children's needs rather than their opinions."
         },
         {
           "key": "G",
-          "value": "G",
           "text": "assumes that many children's views on real estate are influenced by the media.",
+          "value": "G",
           "content": "assumes that many children's views on real estate are influenced by the media."
         }
       ],
       "correct_answer": "F",
       "explanation": "［考点提炼］人物观点匹配题（第十四至十五段）。\n［解题思路］商业分析网站 FitSmallBusiness.com 的房产分析师 Julie Gurner 指出，父母应当提醒孩子需求与愿望会随时变化，“that decision should likely not be made contingent on a child's opinions, but rather made for them with great consideration into what home can meet their needs best”（买房决定不应取决于孩子的意见，而应立足于最能满足其长远需求的房屋来为他们做决定）。not contingent on opinions but meet needs 精确对应 [F] believes that homebuying decisions should be based on children's needs rather than their opinions，故选 [F]。\n［错项排除］[D] 强调让孩子有参与感出自 Adam Bailey；[C] 强调不单纯依据孩子意见由 Tracey Hampson 提出，而 Gurner 明确对比了“需求（needs）”与“意见（opinions）”。",
-      "points": 2.0,
+      "points": 2,
       "sort_order": 45,
       "answer": "F",
       "question_number": 45,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:18.833Z"
+  ]
 }

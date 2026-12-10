@@ -7,82 +7,80 @@
     "exam_type": "real",
     "duration_minutes": 75,
     "total_score": 50,
-    "pass_score": 30,
-    "is_published": true,
-    "created_at": "2026-10-02T14:12:25.356941+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 40
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "pass_score": 30
   },
   "passages": [
     {
       "id": "4f5df10d-1837-59f4-98d4-6588100bcaec",
       "exam_id": "2c892204-071f-5943-86be-d49bca93fe71",
-      "sort_order": 1,
+      "category_id": "ky1",
+      "section_type": "cloze",
       "title": "Section I: Use of English",
       "content": "The government is to ban payments to witnesses by newspapers seeking to buy up people involved in prominent cases [1] the trial of Rosemary West.\n\nIn a significant [2] of legal controls over the press, Lord Irvine, the Lord Chancellor, will introduce a [3] bill that will propose making payments to witnesses [4] and will strictly control the amount of [5] that can be given to a case [6] a trial begins.\n\nIn a letter to Gerald Kaufman, chairman of the House of Commons media select committee, Lord Irvine said he [7] with a committee report this year which said that self-regulation did not [8] sufficient control.\n\n[9] of the letter came two days after Lord Irvine caused a [10] of media protest when he said the [11] of privacy controls contained in European legislation would be left to judges [12] to Parliament.\n\nThe Lord Chancellor said introduction of the Human Rights Bill, which [13] the European Convention on Human Rights legally [14] in Britain, laid down that everybody was [15] to privacy and that public figures could go to court to protect themselves and their families.\n\n\"Press freedoms will be in safe hands [16] our British judges,\" he said.\n\nWitness payments became an [17] after West was sentenced to 10 life sentences in 1995. Up to 19 witnesses were [18] to have received payments for telling their stories to newspapers. Concerns were raised [19] witnesses might be encouraged to exaggerate their stories in court to [20] guilty verdicts.",
+      "sort_order": 1,
+      "passage_type": "cloze",
       "type": "cloze",
-      "passage_number": 1,
-      "section_type": "cloze"
+      "passage_number": 1
     },
     {
       "id": "4e851c3e-3768-52a5-b959-5e5b308906c9",
       "exam_id": "2c892204-071f-5943-86be-d49bca93fe71",
-      "sort_order": 2,
+      "category_id": "ky1",
+      "section_type": "reading",
       "title": "Section II: Reading Comprehension Part A - Text 1",
       "content": "Specialisation can be seen as a response to the problem of an increasing accumulation of scientific knowledge. By splitting up the subject matter into smaller units, one man could continue to handle the information and use it as the basis for further research. But specialisation was only one of a series of related developments in science affecting the process of communication. Another was the growing professionalisation of scientific activity.\n\nNo clear-cut distinction can be drawn between professionals and amateurs in science: exceptions can be found to any rule. Nevertheless, the word \"amateur\" does carry a connotation that the person concerned is not fully integrated into the scientific community and, in particular, may not fully share its values. The growth of specialisation in the nineteenth century, with its consequent requirement of a longer, more complex training, implied greater problems for amateur participation in science. The trend was naturally most obvious in those areas of science based especially on a mathematical or laboratory training, and can be illustrated in terms of the development of geology in the United Kingdom.\n\nA comparison of British geological publications over the last century and a half reveals not simply an increasing emphasis on the primacy of research, but also a changing definition of what constitutes an acceptable research paper. Thus, in the nineteenth century, local geological studies represented worthwhile research in their own right; but, in the twentieth century, local studies have increasingly become acceptable to professionals only if they incorporate, and reflect on, the wider geological picture. Amateurs, on the other hand, have continued to pursue local studies in the old way. The overall result has been to make entrance to professional geological journals harder for amateurs, a result that has been reinforced by the widespread introduction of refereeing, first by national journals in the nineteenth century and then by several local geological journals in the twentieth century. As a logical consequence of this development, separate journals have now appeared aimed mainly towards either professional or amateur readership. A rather similar process of differentiation has led to professional geologists coming together nationally within one or two specific societies, whereas the amateurs have tended either to remain in local societies or to come together nationally in a different way.\n\nAlthough the process of professionalisation and specialisation was already well under way in British geology during the nineteenth century, its full consequences were thus delayed until the twentieth century. In science generally, however, the nineteenth century must be reckoned as the crucial period for this change in the structure of science.",
+      "sort_order": 2,
+      "passage_type": "reading",
       "type": "reading",
-      "passage_number": 1,
-      "section_type": "reading"
+      "passage_number": 1
     },
     {
       "id": "dea76b45-8738-5e7c-b1ed-77d39cdd1f55",
       "exam_id": "2c892204-071f-5943-86be-d49bca93fe71",
-      "sort_order": 3,
+      "category_id": "ky1",
+      "section_type": "reading",
       "title": "Section II: Reading Comprehension Part A - Text 2",
       "content": "A great deal of attention is being paid today to the so-called digital divide—the division of the world into the info (information) rich and the info poor. And that divide does exist today. My wife and I lectured about this impending doom 20 years ago. What the scholars and policy makers who worry about this divide forget is that the digital divide was not created by the Internet, but by an obvious quirk of distribution that has faced each new invention in history.\n\nThere are technological reasons to hope the digital divide will narrow. As the Internet becomes more and more commercialized, it is in the interest of business to universalize access—after all, the more people online, the more potential customers there are. More and more governments, afraid their countries will be left behind, want to spread Internet access. Within the next decade or two, one to two billion people on the planet will be netted together. As a result, I now believe the digital divide will narrow rather than widen in the years ahead. And that is very good news because the Internet may well be the most powerful tool for combating world poverty that we've ever had.\n\nOf course, the use of the Internet isn't the only way to defeat poverty. And the Internet is not the only tool we have. But it has enormous potential.\n\nTo take advantage of this tool, some impoverished countries will have to get over their outdated anti-colonial prejudices with respect to foreign investment. Countries that still think foreign investment is an invasion of their sovereignty might well study the history of infrastructure (the basic structural foundations of a society) in the United States. When the United States built its industrial infrastructure, it didn't have the capital to do so. And that is why America's Second Wave infrastructure—including roads, harbors, highways, ports and so on—were built with foreign investment. The English, the Germans, the Dutch and the French were investing in Britain's former colony. They financed them. Immigrant Americans built them. Guess who owns them now? The Americans. I believe the same thing would be true in underdeveloped countries, which is why the more capital that comes in helping them build their Third Wave infrastructure, the better off they're going to be, which will also narrow the digital divide.",
+      "sort_order": 3,
+      "passage_type": "reading",
       "type": "reading",
-      "passage_number": 2,
-      "section_type": "reading"
+      "passage_number": 2
     },
     {
       "id": "9f04a599-cbe5-5da4-bc20-f5f23621332c",
       "exam_id": "2c892204-071f-5943-86be-d49bca93fe71",
-      "sort_order": 4,
+      "category_id": "ky1",
+      "section_type": "reading",
       "title": "Section II: Reading Comprehension Part A - Text 3",
       "content": "Why do so many Americans distrust what they read in their newspapers? The American Society of Newspaper Editors is trying to answer this question. The organization is deep into a long self-analysis called the journalism credibility project.\n\nSad to say, this project has turned out to be mostly low-level findings about factual errors and spelling and grammar failures. These are important, but they have been known to anyone who ever worked in a newsroom, and the problems are not difficult to fix.\n\nBut the sources of distrust go way deeper. Most journalists learn to see the world through a set of standard templates (patterns) into which they plug each day's events. In other words, there is a conventional story line in the newsroom culture that provides a backbone and a justification for all they do.\n\nThere exists a social and cultural disconnect between journalists and their readers, which helps explain why the \"standard templates\" of the newsroom seem alien to many readers. In a recent survey, questionnaires were sent to 1,000 journalists and 1,000 members of the public.\n\nReplies show that compared with other Americans, journalists are more likely to be up-scale, better educated, and less religious. The result is that they see the world differently from readers and are often out of touch with the communities they serve.\n\nReporters tend to be part of a broadly defined social and cultural elite, so their work tends to reflect the conventional values of this elite. The world according to the standard templates may seem quite normal and natural to them, but at the same time, it can seem bizarre to someone with a very different view of the world.\n\nThis is an explosive situation for any industry, particularly a declining one. Here is a troubled business that keeps hiring employees whose attitudes vastly annoy the customers. Then it sponsors lots of symposiums and a credibility project dedicated to wondering why customers are annoyed and fleeing in large numbers. But it never seems to get around to noticing the cultural and class biases that so many former buyers are complaining about. If it did, it would open up its diversity program, now focused narrowly on race and gender, and look for reporters who differ broadly by outlook, values, education, and class.",
+      "sort_order": 4,
+      "passage_type": "reading",
       "type": "reading",
-      "passage_number": 3,
-      "section_type": "reading"
+      "passage_number": 3
     },
     {
       "id": "d5d601b7-32a5-5781-b39c-8f71911c8a8e",
       "exam_id": "2c892204-071f-5943-86be-d49bca93fe71",
-      "sort_order": 5,
+      "category_id": "ky1",
+      "section_type": "reading",
       "title": "Section II: Reading Comprehension Part A - Text 4",
       "content": "The world is going through the biggest wave of mergers and acquisitions ever witnessed. The process sweeps from hyperactive America to Europe and reaches the shores of Japan. In the first eight months of this year, the value of all the deals was already greater than that of the whole year of 1997.\n\nThere's no question that the big are getting bigger and more powerful. Multinational corporations accounted for less than 20% of international trade in 1982. Today the figure is more than 33% and rising. The world's top 200 firms now account for more than a quarter of world economic activity. In telecommunications, media and entertainment, energy and finance, the top firms have been rapidly gaining market share through mergers.\n\nI believe that the most important forces behind the massive M&A wave are the same that underpin the globalization process: falling transportation and communication costs, lower trade and investment barriers and enlarged markets that require firms to expand in order to stay competitive. In short, the globalization of world markets is pushing companies towards greater scale.\n\nExamples of benefits or costs of the current concentration wave are scanty. Yet it is hard to imagine that the merger of a few oil firms today could re-create the same threats to competition that were feared nearly a century ago in the U.S., when the Standard Oil trust was broken up. The mergers of telecom companies, such as WorldCom, hardly seem to bring higher prices for consumers or a reduction in the pace of technical progress. On the contrary, the price of communications is coming down fast. In cars, too, concentration is increasing—witness Daimler and Chrysler, Renault and Nissan—but it does not appear that consumers are being hurt.\n\nYet the fact remains that the merger movement must be watched. A few weeks ago, Alan Greenspan, the Federal Reserve chairman, warned against \"the dangers of mega-banks, who have no other alternative than to operate as lender of last resort.\" The big banks are so large that their failure could pull down the whole financial system. Who is going to supervise, regulate and operate as lender of last resort for the mega-banks that are being created? Won't they be beyond the control of any single nation? And what about the traditional \"anti-trust\" on issues that affect many other nations, as in the U.S. vs. Microsoft case?",
+      "sort_order": 5,
+      "passage_type": "reading",
       "type": "reading",
-      "passage_number": 4,
-      "section_type": "reading"
+      "passage_number": 4
     },
     {
       "id": "e1a90001-2001-4000-8000-000000000006",
       "exam_id": "2c892204-071f-5943-86be-d49bca93fe71",
-      "sort_order": 6,
+      "category_id": "ky1",
+      "section_type": "reading",
       "title": "Section II: Reading Comprehension Part A - Text 5",
       "content": "When I decided to quit my full-time employment it never occurred to me that I might become a part of a new international trend. A lateral move that hurt my pride and blocked my professional progress prompted me to abandon my relatively high-profile career although, I covered my exit in the manner of a disgraced government minister by claiming \"I wanted to spend more time with my family\".\n\nCuriously, some two-and-a-half years and two novels later, my experiment in what the Americans term \"downshifting\" has turned my tired excuse into an absolute reality. I have been transformed from a passionate advocate of the philosophy of \"having it all\", preached by Linda Kelsey for the past seven years in the pages of She magazine, into a woman who is happy to settle for a bit of everything.\n\nI have discovered, as perhaps Kelsey will after her much-publicized resignation from the editorship of She after a build-up of stress, that abandoning the doctrine of \"juggling your life\", and making the alternative move into \"downshifting\" brings with it far greater rewards than financial success and social status. Nothing can strike your fancy as much as the simple pleasures of life: 12-hour working days, pressured deadlines, the fearful strain of office politics, and the limitations of being a parent on \"quality time\" are gone.\n\nIn America, the move away from juggling to a simpler, less materialistic lifestyle is a well-established trend. Downshifting—also known in America as \"voluntary simplicity\"—has, ironically, even bred a new area of what might be termed \"anti-consumerism\". There are a number of bestselling downshifting self-help books for people who want to simplify their lives; there are newsletters, such as The Tightwad Gazette, that give hundreds of thousands of Americans useful tips on anything from recycling their cling-film to making their own soap; there are even support groups for those who want to achieve the mid-'90s equivalent of dropping out.\n\nWhile in America the trend started as a reaction to the economic decline—after the mass redundancies caused by downsizing in the late '80s—and is still linked to the politics of thrift, in Britain, at least among the middle-class downshifters of my acquaintance, we have different reasons for seeking to simplify our lives.\n\nFor the women of my generation who were urged to keep juggling through the '80s, downshifting in the mid-'90s is not so much a search for the mythical good life—growing your own organic vegetables, and risking turning into one—as a personal recognition of your limitations.",
+      "sort_order": 6,
+      "passage_type": "reading",
       "type": "reading",
-      "passage_number": 5,
-      "section_type": "reading"
+      "passage_number": 5
     }
   ],
   "questions": [
@@ -96,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "as to",
+          "value": "A",
           "content": "as to"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "for instance",
+          "value": "B",
           "content": "for instance"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "in particular",
+          "value": "C",
           "content": "in particular"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "such as",
+          "value": "D",
           "content": "such as"
         }
       ],
@@ -125,6 +123,7 @@
       "sort_order": 1,
       "answer": "D",
       "question_number": 1,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -137,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "tightening",
+          "value": "A",
           "content": "tightening"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "intensifying",
+          "value": "B",
           "content": "intensifying"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "focusing",
+          "value": "C",
           "content": "focusing"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "fastening",
+          "value": "D",
           "content": "fastening"
         }
       ],
@@ -166,6 +165,7 @@
       "sort_order": 2,
       "answer": "A",
       "question_number": 2,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -178,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "sketch",
+          "value": "A",
           "content": "sketch"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "rough",
+          "value": "B",
           "content": "rough"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "preliminary",
+          "value": "C",
           "content": "preliminary"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "draft",
+          "value": "D",
           "content": "draft"
         }
       ],
@@ -207,6 +207,7 @@
       "sort_order": 3,
       "answer": "D",
       "question_number": 3,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -219,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "illogical",
+          "value": "A",
           "content": "illogical"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "illegal",
+          "value": "B",
           "content": "illegal"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "improbable",
+          "value": "C",
           "content": "improbable"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "improper",
+          "value": "D",
           "content": "improper"
         }
       ],
@@ -248,6 +249,7 @@
       "sort_order": 4,
       "answer": "B",
       "question_number": 4,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -260,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "publicity",
+          "value": "A",
           "content": "publicity"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "penalty",
+          "value": "B",
           "content": "penalty"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "popularity",
+          "value": "C",
           "content": "popularity"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "peculiarity",
+          "value": "D",
           "content": "peculiarity"
         }
       ],
@@ -289,6 +291,7 @@
       "sort_order": 5,
       "answer": "A",
       "question_number": 5,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -301,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "since",
+          "value": "A",
           "content": "since"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "if",
+          "value": "B",
           "content": "if"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "before",
+          "value": "C",
           "content": "before"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "as",
+          "value": "D",
           "content": "as"
         }
       ],
@@ -330,6 +333,7 @@
       "sort_order": 6,
       "answer": "C",
       "question_number": 6,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -342,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "sided",
+          "value": "A",
           "content": "sided"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "shared",
+          "value": "B",
           "content": "shared"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "complied",
+          "value": "C",
           "content": "complied"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "agreed",
+          "value": "D",
           "content": "agreed"
         }
       ],
@@ -371,6 +375,7 @@
       "sort_order": 7,
       "answer": "D",
       "question_number": 7,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -383,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "present",
+          "value": "A",
           "content": "present"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "offer",
+          "value": "B",
           "content": "offer"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "manifest",
+          "value": "C",
           "content": "manifest"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "indicate",
+          "value": "D",
           "content": "indicate"
         }
       ],
@@ -412,6 +417,7 @@
       "sort_order": 8,
       "answer": "B",
       "question_number": 8,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -424,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Release",
+          "value": "A",
           "content": "Release"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Publication",
+          "value": "B",
           "content": "Publication"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Printing",
+          "value": "C",
           "content": "Printing"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Exposure",
+          "value": "D",
           "content": "Exposure"
         }
       ],
@@ -453,6 +459,7 @@
       "sort_order": 9,
       "answer": "B",
       "question_number": 9,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -465,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "storm",
+          "value": "A",
           "content": "storm"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "rage",
+          "value": "B",
           "content": "rage"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "flare",
+          "value": "C",
           "content": "flare"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "flash",
+          "value": "D",
           "content": "flash"
         }
       ],
@@ -494,6 +501,7 @@
       "sort_order": 10,
       "answer": "A",
       "question_number": 10,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -506,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "translation",
+          "value": "A",
           "content": "translation"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "interpretation",
+          "value": "B",
           "content": "interpretation"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "exhibition",
+          "value": "C",
           "content": "exhibition"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "demonstration",
+          "value": "D",
           "content": "demonstration"
         }
       ],
@@ -535,6 +543,7 @@
       "sort_order": 11,
       "answer": "B",
       "question_number": 11,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -547,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "better than",
+          "value": "A",
           "content": "better than"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "other than",
+          "value": "B",
           "content": "other than"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "rather than",
+          "value": "C",
           "content": "rather than"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "sooner than",
+          "value": "D",
           "content": "sooner than"
         }
       ],
@@ -576,6 +585,7 @@
       "sort_order": 12,
       "answer": "C",
       "question_number": 12,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -588,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "changes",
+          "value": "A",
           "content": "changes"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "makes",
+          "value": "B",
           "content": "makes"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "sets",
+          "value": "C",
           "content": "sets"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "turns",
+          "value": "D",
           "content": "turns"
         }
       ],
@@ -617,6 +627,7 @@
       "sort_order": 13,
       "answer": "B",
       "question_number": 13,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -629,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "binding",
+          "value": "A",
           "content": "binding"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "convincing",
+          "value": "B",
           "content": "convincing"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "restraining",
+          "value": "C",
           "content": "restraining"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "sustaining",
+          "value": "D",
           "content": "sustaining"
         }
       ],
@@ -658,6 +669,7 @@
       "sort_order": 14,
       "answer": "A",
       "question_number": 14,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -670,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "authorized",
+          "value": "A",
           "content": "authorized"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "credited",
+          "value": "B",
           "content": "credited"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "entitled",
+          "value": "C",
           "content": "entitled"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "qualified",
+          "value": "D",
           "content": "qualified"
         }
       ],
@@ -699,6 +711,7 @@
       "sort_order": 15,
       "answer": "C",
       "question_number": 15,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -711,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "with",
+          "value": "A",
           "content": "with"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "to",
+          "value": "B",
           "content": "to"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "from",
+          "value": "C",
           "content": "from"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "by",
+          "value": "D",
           "content": "by"
         }
       ],
@@ -740,6 +753,7 @@
       "sort_order": 16,
       "answer": "A",
       "question_number": 16,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -752,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "impact",
+          "value": "A",
           "content": "impact"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "incident",
+          "value": "B",
           "content": "incident"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "inference",
+          "value": "C",
           "content": "inference"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "issue",
+          "value": "D",
           "content": "issue"
         }
       ],
@@ -781,6 +795,7 @@
       "sort_order": 17,
       "answer": "D",
       "question_number": 17,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -793,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "stated",
+          "value": "A",
           "content": "stated"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "remarked",
+          "value": "B",
           "content": "remarked"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "said",
+          "value": "C",
           "content": "said"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "told",
+          "value": "D",
           "content": "told"
         }
       ],
@@ -822,6 +837,7 @@
       "sort_order": 18,
       "answer": "C",
       "question_number": 18,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -834,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "what",
+          "value": "A",
           "content": "what"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "when",
+          "value": "B",
           "content": "when"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "which",
+          "value": "C",
           "content": "which"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "that",
+          "value": "D",
           "content": "that"
         }
       ],
@@ -863,6 +879,7 @@
       "sort_order": 19,
       "answer": "D",
       "question_number": 19,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -875,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "assure",
+          "value": "A",
           "content": "assure"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "confide",
+          "value": "B",
           "content": "confide"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "ensure",
+          "value": "C",
           "content": "ensure"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "guarantee",
+          "value": "D",
           "content": "guarantee"
         }
       ],
@@ -904,6 +921,7 @@
       "sort_order": 20,
       "answer": "C",
       "question_number": 20,
+      "question_type": "multiple_choice",
       "score": 0.5
     },
     {
@@ -916,26 +934,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "sociology and chemistry",
+          "value": "A",
           "content": "sociology and chemistry"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "physics and psychology",
+          "value": "B",
           "content": "physics and psychology"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "sociology and psychology",
+          "value": "C",
           "content": "sociology and psychology"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "physics and chemistry",
+          "value": "D",
           "content": "physics and chemistry"
         }
       ],
@@ -945,6 +963,7 @@
       "sort_order": 21,
       "answer": "D",
       "question_number": 21,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -957,26 +976,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "there is little distinction between specialisation and professionalisation",
+          "value": "A",
           "content": "there is little distinction between specialisation and professionalisation"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "amateurs can compete with professionals in some areas of science",
+          "value": "B",
           "content": "amateurs can compete with professionals in some areas of science"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "professionals tend to welcome amateurs into the scientific community",
+          "value": "C",
           "content": "professionals tend to welcome amateurs into the scientific community"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "amateurs have national academic societies but no local ones",
+          "value": "D",
           "content": "amateurs have national academic societies but no local ones"
         }
       ],
@@ -986,6 +1005,7 @@
       "sort_order": 22,
       "answer": "B",
       "question_number": 22,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -998,26 +1018,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the process of specialisation and professionalisation",
+          "value": "A",
           "content": "the process of specialisation and professionalisation"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the hardship of amateurs in scientific study",
+          "value": "B",
           "content": "the hardship of amateurs in scientific study"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the change of policies in scientific publications",
+          "value": "C",
           "content": "the change of policies in scientific publications"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the discrimination of professionals against amateurs",
+          "value": "D",
           "content": "the discrimination of professionals against amateurs"
         }
       ],
@@ -1027,6 +1047,7 @@
       "sort_order": 23,
       "answer": "A",
       "question_number": 23,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1039,26 +1060,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the development in communication",
+          "value": "A",
           "content": "the development in communication"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the growth of professionalization",
+          "value": "B",
           "content": "the growth of professionalization"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the expansion of scientific knowledge",
+          "value": "C",
           "content": "the expansion of scientific knowledge"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the splitting up of academic societies",
+          "value": "D",
           "content": "the splitting up of academic societies"
         }
       ],
@@ -1068,6 +1089,7 @@
       "sort_order": 24,
       "answer": "C",
       "question_number": 24,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1080,26 +1102,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "getting worse because of the Internet",
+          "value": "A",
           "content": "getting worse because of the Internet"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the rich countries are responsible for",
+          "value": "B",
           "content": "the rich countries are responsible for"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the world must guard against",
+          "value": "C",
           "content": "the world must guard against"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "considered positive today",
+          "value": "D",
           "content": "considered positive today"
         }
       ],
@@ -1109,6 +1131,7 @@
       "sort_order": 25,
       "answer": "C",
       "question_number": 25,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1121,26 +1144,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "offers economic potentials",
+          "value": "A",
           "content": "offers economic potentials"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "can bring foreign funds",
+          "value": "B",
           "content": "can bring foreign funds"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "can soon wipe out world poverty",
+          "value": "C",
           "content": "can soon wipe out world poverty"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "connects people all over the world",
+          "value": "D",
           "content": "connects people all over the world"
         }
       ],
@@ -1150,6 +1173,7 @@
       "sort_order": 26,
       "answer": "A",
       "question_number": 26,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1162,26 +1186,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "providing financial support overseas",
+          "value": "A",
           "content": "providing financial support overseas"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "preventing foreign capital's control",
+          "value": "B",
           "content": "preventing foreign capital's control"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "building industrial infrastructure",
+          "value": "C",
           "content": "building industrial infrastructure"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "accepting foreign investment",
+          "value": "D",
           "content": "accepting foreign investment"
         }
       ],
@@ -1191,6 +1215,7 @@
       "sort_order": 27,
       "answer": "D",
       "question_number": 27,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1203,26 +1228,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "how well-developed it is electronically",
+          "value": "A",
           "content": "how well-developed it is electronically"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "whether it is prejudiced against immigrants",
+          "value": "B",
           "content": "whether it is prejudiced against immigrants"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "whether it adopts America's industrial pattern",
+          "value": "C",
           "content": "whether it adopts America's industrial pattern"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "how much control it has over foreign corporations",
+          "value": "D",
           "content": "how much control it has over foreign corporations"
         }
       ],
@@ -1232,6 +1257,7 @@
       "sort_order": 28,
       "answer": "A",
       "question_number": 28,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1244,26 +1270,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "needs of the readers all over the world",
+          "value": "A",
           "content": "needs of the readers all over the world"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "causes of the public disappointment about newspapers",
+          "value": "B",
           "content": "causes of the public disappointment about newspapers"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "origins of the declining newspaper industry",
+          "value": "C",
           "content": "origins of the declining newspaper industry"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "aims of a journalism credibility project",
+          "value": "D",
           "content": "aims of a journalism credibility project"
         }
       ],
@@ -1273,6 +1299,7 @@
       "sort_order": 29,
       "answer": "B",
       "question_number": 29,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1285,26 +1312,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "quite trustworthy",
+          "value": "A",
           "content": "quite trustworthy"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "somewhat contradictory",
+          "value": "B",
           "content": "somewhat contradictory"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "very illuminating",
+          "value": "C",
           "content": "very illuminating"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "rather superficial",
+          "value": "D",
           "content": "rather superficial"
         }
       ],
@@ -1314,6 +1341,7 @@
       "sort_order": 30,
       "answer": "D",
       "question_number": 30,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1326,26 +1354,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "working attitude",
+          "value": "A",
           "content": "working attitude"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "conventional lifestyle",
+          "value": "B",
           "content": "conventional lifestyle"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "world outlook",
+          "value": "C",
           "content": "world outlook"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "educational background",
+          "value": "D",
           "content": "educational background"
         }
       ],
@@ -1355,6 +1383,7 @@
       "sort_order": 31,
       "answer": "C",
       "question_number": 31,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1367,26 +1396,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "failure to realize its real problem",
+          "value": "A",
           "content": "failure to realize its real problem"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "tendency to hire annoying reporters",
+          "value": "B",
           "content": "tendency to hire annoying reporters"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "likeliness to do inaccurate reporting",
+          "value": "C",
           "content": "likeliness to do inaccurate reporting"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "prejudice in matters of race and gender",
+          "value": "D",
           "content": "prejudice in matters of race and gender"
         }
       ],
@@ -1396,6 +1425,7 @@
       "sort_order": 32,
       "answer": "A",
       "question_number": 32,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1408,26 +1438,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "to take in more foreign funds",
+          "value": "A",
           "content": "to take in more foreign funds"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "to invest more abroad",
+          "value": "B",
           "content": "to invest more abroad"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "to combine and become bigger",
+          "value": "C",
           "content": "to combine and become bigger"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "to trade with more countries",
+          "value": "D",
           "content": "to trade with more countries"
         }
       ],
@@ -1437,6 +1467,7 @@
       "sort_order": 33,
       "answer": "C",
       "question_number": 33,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1449,26 +1480,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the greater customer demands",
+          "value": "A",
           "content": "the greater customer demands"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "a surplus supply for the market",
+          "value": "B",
           "content": "a surplus supply for the market"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "a growing productivity",
+          "value": "C",
           "content": "a growing productivity"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the increase of the world's wealth",
+          "value": "D",
           "content": "the increase of the world's wealth"
         }
       ],
@@ -1478,6 +1509,7 @@
       "sort_order": 34,
       "answer": "A",
       "question_number": 34,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1519,6 +1551,7 @@
       "sort_order": 35,
       "answer": "D",
       "question_number": 35,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1531,26 +1564,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "optimistic",
+          "value": "A",
           "content": "optimistic"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "objective",
+          "value": "B",
           "content": "objective"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "pessimistic",
+          "value": "C",
           "content": "pessimistic"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "biased",
+          "value": "D",
           "content": "biased"
         }
       ],
@@ -1560,6 +1593,7 @@
       "sort_order": 36,
       "answer": "B",
       "question_number": 36,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1572,26 +1606,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Full-time employment is a new international trend.",
+          "value": "A",
           "content": "Full-time employment is a new international trend."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "The writer was compelled by circumstances to leave her job.",
+          "value": "B",
           "content": "The writer was compelled by circumstances to leave her job."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "\"A lateral move\" means stepping out of full-time employment.",
+          "value": "C",
           "content": "\"A lateral move\" means stepping out of full-time employment."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "The writer was only too eager to spend more time with her family.",
+          "value": "D",
           "content": "The writer was only too eager to spend more time with her family."
         }
       ],
@@ -1601,6 +1635,7 @@
       "sort_order": 37,
       "answer": "B",
       "question_number": 37,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1613,26 +1648,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "enables her to realize her dream",
+          "value": "A",
           "content": "enables her to realize her dream"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "helps her mold a new philosophy of life",
+          "value": "B",
           "content": "helps her mold a new philosophy of life"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "prompts her to abandon her high social status",
+          "value": "C",
           "content": "prompts her to abandon her high social status"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "leads her to accept the doctrine of She magazine",
+          "value": "D",
           "content": "leads her to accept the doctrine of She magazine"
         }
       ],
@@ -1642,6 +1677,7 @@
       "sort_order": 38,
       "answer": "B",
       "question_number": 38,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1654,26 +1690,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "non-materialistic lifestyle",
+          "value": "A",
           "content": "non-materialistic lifestyle"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "a bit of everything",
+          "value": "B",
           "content": "a bit of everything"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "extreme stress",
+          "value": "C",
           "content": "extreme stress"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "anti-consumerism",
+          "value": "D",
           "content": "anti-consumerism"
         }
       ],
@@ -1683,6 +1719,7 @@
       "sort_order": 39,
       "answer": "C",
       "question_number": 39,
+      "question_type": "multiple_choice",
       "score": 2
     },
     {
@@ -1695,26 +1732,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the quick pace of modern life",
+          "value": "A",
           "content": "the quick pace of modern life"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "man's adventurous spirit",
+          "value": "B",
           "content": "man's adventurous spirit"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "man's search for mythical experiences",
+          "value": "C",
           "content": "man's search for mythical experiences"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the economic situation",
+          "value": "D",
           "content": "the economic situation"
         }
       ],
@@ -1724,8 +1761,8 @@
       "sort_order": 40,
       "answer": "D",
       "question_number": 40,
+      "question_type": "multiple_choice",
       "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:38.505Z"
+  ]
 }

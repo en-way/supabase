@@ -6,22 +6,8 @@
     "year": 2016,
     "exam_type": "real",
     "duration_minutes": 75,
-    "total_score": 60.0,
-    "pass_score": 36.0,
-    "is_published": true,
-    "created_at": "2026-10-09T15:07:11.336494+00:00",
-    "approval_status": "approved",
-    "created_by": null,
-    "questions": [
-      {
-        "count": 45
-      }
-    ],
-    "passages": [
-      {
-        "count": 6
-      }
-    ]
+    "total_score": 60,
+    "pass_score": 36
   },
   "passages": [
     {
@@ -32,7 +18,7 @@
       "title": "Section I: Use of English",
       "content": "Happy people work differently. They're more productive, more creative, and willing to take greater risks. And new research suggests that happiness might influence [1] firms work, too.\n\nCompanies located in places with happier people invest more, according to a recent research paper. [2], firms in happy places spend more on R&D (research and development). That's because happiness is linked to the kind of longer-term thinking [3] for making investments for the future.\n\nThe researchers wanted to know if the [4] and inclination for risk-taking that come with happiness would [5] the way companies invested. So they compared U.S. cities' average happiness [6] by Gallup polling with the investment activity of publicly traded firms in those areas. [7] enough, firms' investment and R&D intensity were correlated with the happiness of the area in which they were [8].\n\nBut is it really happiness that's linked to investment, or could something else about happier cities [9] why firms there spend more on R&D? To find out, the researchers controlled for various [10] that might make firms more likely to invest - like size, industry, and sales - and for indicators that a place was [11] to live in, like growth in wages or population. The link between happiness and investment generally [12] even after accounting for these things.\n\nThe correlation between happiness and investment was particularly strong for younger firms, which the authors [13] to “less codified decision making process” and the possible presence of “younger and less [14] managers who are more likely to be influenced by sentiment.” The relationship was [15] stronger in places where happiness was spread more [16]. Firms seem to invest more in places where most people are relatively happy, rather than in places with happiness inequality.\n\n[17] this doesn't prove that happiness causes firms to invest more or to take a longer-term view, the authors believe it at least [18] at that possibility. It's not hard to imagine that local culture and sentiment would help [19] how executives think about the future. “It surely seems plausible that happy people would be more forward-thinking and creative and [20] R&D more than the average,” said one researcher.",
       "sort_order": 1,
-      "passage_type": "use_of_english",
+      "passage_type": "cloze",
       "type": "cloze",
       "passage_number": 1
     },
@@ -92,7 +78,7 @@
       "title": "Section II: Reading Comprehension Part B",
       "content": "Act Your Shoe Size, Not Your Age\n\nAs adults, it seems that we are constantly pursuing happiness, often with mixed results. Yet children appear to have it down to an art - and for the most part they don't need self-help books or therapy. Instead, they look after their wellbeing instinctively, and usually more effectively than we do as grownups. Perhaps it's time to learn a few lessons from them.\n\n[41] _________________________________\nWhat does a child do when he's sad? He cries. When he's angry? He shouts. Scared? Probably a bit of both. As we grow up, we learn to control our emotions so they are manageable and don't dictate our behaviours, which is in many ways a good thing. But too often we take this process too far and end up suppressing emotions, especially negative ones. That's about as effective as brushing dirt under a carpet and can even make us ill. What we need to do is find a way to acknowledge and express what we feel appropriately, and then—again, like children—move on.\n\n[42] _________________________________\nA couple of Christmases ago, my youngest stepdaughter, who was nine years old at the time, got a Superman T-shirt for Christmas. It cost less than a fiver but she was overjoyed, and couldn't stop talking about it. Too often we believe that a new job, bigger house or better car will be the magic silver bullet that will allow us to finally be content, but the reality is these things have very little lasting impact on our happiness levels. Instead, being grateful for small things every day is a much better way to improve wellbeing.\n\n[43] _________________________________\nHave you ever noticed how much children laugh? If we adults could indulge in a bit of silliness and giggling, we would reduce the stress hormones in our bodies, increase good hormones like endorphins, improve blood flow to our hearts and even have a greater chance of fighting off infection. All of which would, of course, have a positive effect on our happiness levels.\n\n[44] _________________________________\nThe problem with being a grownup is that there's an awful lot of serious stuff to deal with - work, mortgage payments, figuring out what to cook for dinner. But as adults we also have the luxury of being able to control our own diaries and it's important that we schedule in time to enjoy the things we love. Those things might be social, sporting, creative or completely random (dancing around the living room, anyone?) - it doesn't matter, so long as they're enjoyable, and not likely to have negative side effects, such as drinking too much alcohol or going on a wild spending spree if you're on a tight budget.\n\n[45] _________________________________\nHaving said all of the above, it's important to add that we shouldn't try too hard to be happy. Scientists tell us this can backfire and actually have a negative impact on our wellbeing. As the Chinese philosopher Chuang Tzu is reported to have said: “Happiness is the absence of striving for happiness.” And in that, once more, we need to look to the example of our children, to whom happiness is not a goal but a natural byproduct of the way they live.",
       "sort_order": 6,
-      "passage_type": "reading",
+      "passage_type": "reading_part_b",
       "type": "reading_part_b",
       "passage_number": 5
     }
@@ -108,26 +94,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "why",
+          "value": "A",
           "content": "why"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "how",
+          "value": "B",
           "content": "how"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "where",
+          "value": "C",
           "content": "where"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "when",
+          "value": "D",
           "content": "when"
         }
       ],
@@ -137,8 +123,8 @@
       "sort_order": 1,
       "answer": "B",
       "question_number": 1,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "71e7bb2b-e16d-5105-b0e2-71279bb00e41",
@@ -150,26 +136,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "In return",
+          "value": "A",
           "content": "In return"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "In particular",
+          "value": "B",
           "content": "In particular"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "In contrast",
+          "value": "C",
           "content": "In contrast"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "In conclusion",
+          "value": "D",
           "content": "In conclusion"
         }
       ],
@@ -179,8 +165,8 @@
       "sort_order": 2,
       "answer": "B",
       "question_number": 2,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "b86bb0c8-5a49-5d93-847d-24a696ea60c8",
@@ -192,26 +178,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "necessary",
+          "value": "A",
           "content": "necessary"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "famous",
+          "value": "B",
           "content": "famous"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "perfect",
+          "value": "C",
           "content": "perfect"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "sufficient",
+          "value": "D",
           "content": "sufficient"
         }
       ],
@@ -221,8 +207,8 @@
       "sort_order": 3,
       "answer": "A",
       "question_number": 3,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "17996eb3-5aa2-5b5c-a8dc-e8447c1148a3",
@@ -234,26 +220,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "individualism",
+          "value": "A",
           "content": "individualism"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "realism",
+          "value": "B",
           "content": "realism"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "optimism",
+          "value": "C",
           "content": "optimism"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "modernism",
+          "value": "D",
           "content": "modernism"
         }
       ],
@@ -263,8 +249,8 @@
       "sort_order": 4,
       "answer": "C",
       "question_number": 4,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "5d04930e-c5f1-5af3-b33d-fdb6d6405d46",
@@ -276,26 +262,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "miss",
+          "value": "A",
           "content": "miss"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "echo",
+          "value": "B",
           "content": "echo"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "spoil",
+          "value": "C",
           "content": "spoil"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "change",
+          "value": "D",
           "content": "change"
         }
       ],
@@ -305,8 +291,8 @@
       "sort_order": 5,
       "answer": "D",
       "question_number": 5,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "246393d6-03f8-5178-9d85-dd6d646330a9",
@@ -318,26 +304,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "imagined",
+          "value": "A",
           "content": "imagined"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "measured",
+          "value": "B",
           "content": "measured"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "assumed",
+          "value": "C",
           "content": "assumed"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "invented",
+          "value": "D",
           "content": "invented"
         }
       ],
@@ -347,8 +333,8 @@
       "sort_order": 6,
       "answer": "B",
       "question_number": 6,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "3d290e53-a2e6-5f64-838d-cd156202f023",
@@ -360,26 +346,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Sure",
+          "value": "A",
           "content": "Sure"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Odd",
+          "value": "B",
           "content": "Odd"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Unfortunate",
+          "value": "C",
           "content": "Unfortunate"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Often",
+          "value": "D",
           "content": "Often"
         }
       ],
@@ -389,8 +375,8 @@
       "sort_order": 7,
       "answer": "A",
       "question_number": 7,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "91f70327-8f8d-59aa-8090-8b4889a06a25",
@@ -402,26 +388,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "divided",
+          "value": "A",
           "content": "divided"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "advertised",
+          "value": "B",
           "content": "advertised"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "overtaxed",
+          "value": "C",
           "content": "overtaxed"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "headquartered",
+          "value": "D",
           "content": "headquartered"
         }
       ],
@@ -431,8 +417,8 @@
       "sort_order": 8,
       "answer": "D",
       "question_number": 8,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "8da78393-1fb6-51f0-94df-08ef97183b07",
@@ -444,26 +430,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "summarize",
+          "value": "A",
           "content": "summarize"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "overstate",
+          "value": "B",
           "content": "overstate"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "explain",
+          "value": "C",
           "content": "explain"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "emphasize",
+          "value": "D",
           "content": "emphasize"
         }
       ],
@@ -473,8 +459,8 @@
       "sort_order": 9,
       "answer": "C",
       "question_number": 9,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "8343cc7a-9e1f-5d2b-a0c7-01649ec2f730",
@@ -486,26 +472,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "factors",
+          "value": "A",
           "content": "factors"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "stages",
+          "value": "B",
           "content": "stages"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "levels",
+          "value": "C",
           "content": "levels"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "methods",
+          "value": "D",
           "content": "methods"
         }
       ],
@@ -515,8 +501,8 @@
       "sort_order": 10,
       "answer": "A",
       "question_number": 10,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "4698fb11-35ce-5acc-9209-29541fea0473",
@@ -528,26 +514,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "desirable",
+          "value": "A",
           "content": "desirable"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "sociable",
+          "value": "B",
           "content": "sociable"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "reliable",
+          "value": "C",
           "content": "reliable"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "reputable",
+          "value": "D",
           "content": "reputable"
         }
       ],
@@ -557,8 +543,8 @@
       "sort_order": 11,
       "answer": "A",
       "question_number": 11,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "45051375-0cf0-526f-aec3-7134811c3526",
@@ -570,26 +556,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "resumed",
+          "value": "A",
           "content": "resumed"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "emerged",
+          "value": "B",
           "content": "emerged"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "held",
+          "value": "C",
           "content": "held"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "broke",
+          "value": "D",
           "content": "broke"
         }
       ],
@@ -599,8 +585,8 @@
       "sort_order": 12,
       "answer": "C",
       "question_number": 12,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "cba158b7-77e5-50b0-868e-357800de320c",
@@ -612,26 +598,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "assign",
+          "value": "A",
           "content": "assign"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "attribute",
+          "value": "B",
           "content": "attribute"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "transfer",
+          "value": "C",
           "content": "transfer"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "compare",
+          "value": "D",
           "content": "compare"
         }
       ],
@@ -641,8 +627,8 @@
       "sort_order": 13,
       "answer": "B",
       "question_number": 13,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "f8c0deac-d4ab-5686-91d7-073be191938d",
@@ -654,26 +640,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "serious",
+          "value": "A",
           "content": "serious"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "civilized",
+          "value": "B",
           "content": "civilized"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "ambitious",
+          "value": "C",
           "content": "ambitious"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "experienced",
+          "value": "D",
           "content": "experienced"
         }
       ],
@@ -683,8 +669,8 @@
       "sort_order": 14,
       "answer": "D",
       "question_number": 14,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "aa5d3238-628e-5546-823c-ec597944822b",
@@ -696,26 +682,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "instead",
+          "value": "A",
           "content": "instead"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "thus",
+          "value": "B",
           "content": "thus"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "also",
+          "value": "C",
           "content": "also"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "never",
+          "value": "D",
           "content": "never"
         }
       ],
@@ -725,8 +711,8 @@
       "sort_order": 15,
       "answer": "C",
       "question_number": 15,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "534b84d2-f795-5676-a622-84c582f4e173",
@@ -738,26 +724,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "rapidly",
+          "value": "A",
           "content": "rapidly"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "directly",
+          "value": "B",
           "content": "directly"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "regularly",
+          "value": "C",
           "content": "regularly"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "equally",
+          "value": "D",
           "content": "equally"
         }
       ],
@@ -767,8 +753,8 @@
       "sort_order": 16,
       "answer": "D",
       "question_number": 16,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "9dd5801f-cba7-5366-87fa-eebaf7a43aa7",
@@ -780,26 +766,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "While",
+          "value": "A",
           "content": "While"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Until",
+          "value": "B",
           "content": "Until"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "After",
+          "value": "C",
           "content": "After"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Since",
+          "value": "D",
           "content": "Since"
         }
       ],
@@ -809,8 +795,8 @@
       "sort_order": 17,
       "answer": "A",
       "question_number": 17,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "d9208e2b-5cab-51a4-b919-ee4fdf0b8168",
@@ -822,26 +808,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "arrives",
+          "value": "A",
           "content": "arrives"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "jumps",
+          "value": "B",
           "content": "jumps"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "hints",
+          "value": "C",
           "content": "hints"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "strikes",
+          "value": "D",
           "content": "strikes"
         }
       ],
@@ -851,8 +837,8 @@
       "sort_order": 18,
       "answer": "C",
       "question_number": 18,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "fb7ff721-3fca-564c-8a95-5bef10cdf4ad",
@@ -864,26 +850,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "share",
+          "value": "A",
           "content": "share"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "rediscover",
+          "value": "B",
           "content": "rediscover"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "simplify",
+          "value": "C",
           "content": "simplify"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "shape",
+          "value": "D",
           "content": "shape"
         }
       ],
@@ -893,8 +879,8 @@
       "sort_order": 19,
       "answer": "D",
       "question_number": 19,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "81d44b9d-ff58-5efe-9018-f8e1df880962",
@@ -906,26 +892,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "pray for",
+          "value": "A",
           "content": "pray for"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "lean towards",
+          "value": "B",
           "content": "lean towards"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "send out",
+          "value": "C",
           "content": "send out"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "give away",
+          "value": "D",
           "content": "give away"
         }
       ],
@@ -935,8 +921,8 @@
       "sort_order": 20,
       "answer": "B",
       "question_number": 20,
-      "score": 0.5,
-      "question_type": "cloze_item"
+      "question_type": "multiple_choice",
+      "score": 0.5
     },
     {
       "id": "53c9c437-37c4-5c7c-87b9-089ae0c27c7c",
@@ -948,26 +934,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "complete future job training",
+          "value": "A",
           "content": "complete future job training"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "remodel the way of thinking",
+          "value": "B",
           "content": "remodel the way of thinking"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "formulate logical hypotheses",
+          "value": "C",
           "content": "formulate logical hypotheses"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "perfect artwork production",
+          "value": "D",
           "content": "perfect artwork production"
         }
       ],
@@ -977,8 +963,8 @@
       "sort_order": 21,
       "answer": "B",
       "question_number": 21,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "be117f18-982f-5a04-9d92-c28b3182a171",
@@ -990,26 +976,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "experience",
+          "value": "A",
           "content": "experience"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "interest",
+          "value": "B",
           "content": "interest"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "career prospects",
+          "value": "C",
           "content": "career prospects"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "academic backgrounds",
+          "value": "D",
           "content": "academic backgrounds"
         }
       ],
@@ -1019,8 +1005,8 @@
       "sort_order": 22,
       "answer": "B",
       "question_number": 22,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f0a4e986-0e49-530d-9336-fdc0a144d89f",
@@ -1032,26 +1018,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "help students learn other computer languages",
+          "value": "A",
           "content": "help students learn other computer languages"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "have to be upgraded when new technologies come",
+          "value": "B",
           "content": "have to be upgraded when new technologies come"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "need improving when students look for jobs",
+          "value": "C",
           "content": "need improving when students look for jobs"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "enable students to make big quick money",
+          "value": "D",
           "content": "enable students to make big quick money"
         }
       ],
@@ -1061,8 +1047,8 @@
       "sort_order": 23,
       "answer": "A",
       "question_number": 23,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "75a5d4ad-7fe2-59e3-b304-30bbdec6ab45",
@@ -1074,26 +1060,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "bring forth innovative computer technologies",
+          "value": "A",
           "content": "bring forth innovative computer technologies"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "stay longer in the information technology industry",
+          "value": "B",
           "content": "stay longer in the information technology industry"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "become better prepared for the digitalized world",
+          "value": "C",
           "content": "become better prepared for the digitalized world"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "compete with a future army of programmers",
+          "value": "D",
           "content": "compete with a future army of programmers"
         }
       ],
@@ -1103,8 +1089,8 @@
       "sort_order": 24,
       "answer": "C",
       "question_number": 24,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "061e0664-ca87-5e9c-8ff8-e8d6225fb6b5",
@@ -1116,26 +1102,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "persuade",
+          "value": "A",
           "content": "persuade"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "frighten",
+          "value": "B",
           "content": "frighten"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "misguide",
+          "value": "C",
           "content": "misguide"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "challenge",
+          "value": "D",
           "content": "challenge"
         }
       ],
@@ -1145,8 +1131,8 @@
       "sort_order": 25,
       "answer": "A",
       "question_number": 25,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a325cd34-29ac-5b1b-b8ee-e33101287d8c",
@@ -1158,26 +1144,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "its drastically decreased population",
+          "value": "A",
           "content": "its drastically decreased population"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the underestimate of the grassland acreage",
+          "value": "B",
           "content": "the underestimate of the grassland acreage"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "a desperate appeal from some biologists",
+          "value": "C",
           "content": "a desperate appeal from some biologists"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the insistence of private landowners",
+          "value": "D",
           "content": "the insistence of private landowners"
         }
       ],
@@ -1187,8 +1173,8 @@
       "sort_order": 26,
       "answer": "A",
       "question_number": 26,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a5e9f2ec-e0c6-5489-8131-e06ac39943d0",
@@ -1200,26 +1186,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "was a give-in to governmental pressure",
+          "value": "A",
           "content": "was a give-in to governmental pressure"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "would involve fewer agencies in action",
+          "value": "B",
           "content": "would involve fewer agencies in action"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "granted less federal regulatory power",
+          "value": "C",
           "content": "granted less federal regulatory power"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "went against conservation policies",
+          "value": "D",
           "content": "went against conservation policies"
         }
       ],
@@ -1229,8 +1215,8 @@
       "sort_order": 27,
       "answer": "C",
       "question_number": 27,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "90f62ba4-cdda-5cff-9313-a747c1c6bf04",
@@ -1271,8 +1257,8 @@
       "sort_order": 28,
       "answer": "A",
       "question_number": 28,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "42b58b3a-f1dc-5f90-b82e-6de589130f29",
@@ -1284,26 +1270,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "the federal government",
+          "value": "A",
           "content": "the federal government"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the wildlife agencies",
+          "value": "B",
           "content": "the wildlife agencies"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "the landowners",
+          "value": "C",
           "content": "the landowners"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the states",
+          "value": "D",
           "content": "the states"
         }
       ],
@@ -1313,8 +1299,8 @@
       "sort_order": 29,
       "answer": "D",
       "question_number": 29,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a6e37580-37a1-507e-bdb8-afdc21ea75ac",
@@ -1326,26 +1312,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "industry groups",
+          "value": "A",
           "content": "industry groups"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the win-win rhetoric",
+          "value": "B",
           "content": "the win-win rhetoric"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "environmental groups",
+          "value": "C",
           "content": "environmental groups"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "the plan under challenge",
+          "value": "D",
           "content": "the plan under challenge"
         }
       ],
@@ -1355,8 +1341,8 @@
       "sort_order": 30,
       "answer": "C",
       "question_number": 30,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "6df939b8-31e0-5f28-8ee1-969a496c1512",
@@ -1368,26 +1354,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "what they can offer does not ease the modern mind",
+          "value": "A",
           "content": "what they can offer does not ease the modern mind"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "what challenging books demand is repetitive reading",
+          "value": "B",
           "content": "what challenging books demand is repetitive reading"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "what people often forget is carrying a book with them",
+          "value": "C",
           "content": "what people often forget is carrying a book with them"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "what deep reading requires cannot be guaranteed",
+          "value": "D",
           "content": "what deep reading requires cannot be guaranteed"
         }
       ],
@@ -1397,8 +1383,8 @@
       "sort_order": 31,
       "answer": "D",
       "question_number": 31,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "f26d82a8-185d-5285-8a4e-83952980f708",
@@ -1410,26 +1396,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "update their to-do lists",
+          "value": "A",
           "content": "update their to-do lists"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "make passing time fulfilling",
+          "value": "B",
           "content": "make passing time fulfilling"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "carry their plans through",
+          "value": "C",
           "content": "carry their plans through"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "pursue carefree reading",
+          "value": "D",
           "content": "pursue carefree reading"
         }
       ],
@@ -1439,8 +1425,8 @@
       "sort_order": 32,
       "answer": "B",
       "question_number": 32,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "a5e2930d-fb7e-5174-80c9-aed5ea4a200e",
@@ -1452,26 +1438,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "encourage the efficiency mind-set",
+          "value": "A",
           "content": "encourage the efficiency mind-set"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "develop online reading habits",
+          "value": "B",
           "content": "develop online reading habits"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "promote ritualistic reading",
+          "value": "C",
           "content": "promote ritualistic reading"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "achieve immersive reading",
+          "value": "D",
           "content": "achieve immersive reading"
         }
       ],
@@ -1481,8 +1467,8 @@
       "sort_order": 33,
       "answer": "D",
       "question_number": 33,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "e32a1401-e94a-51b1-b131-eaf043a9a1d3",
@@ -1494,26 +1480,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "reading becomes your primary business of the day",
+          "value": "A",
           "content": "reading becomes your primary business of the day"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "all the daily business has been promptly dealt with",
+          "value": "B",
           "content": "all the daily business has been promptly dealt with"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "you are able to drop back to business after reading",
+          "value": "C",
           "content": "you are able to drop back to business after reading"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "time can be evenly split for reading and business",
+          "value": "D",
           "content": "time can be evenly split for reading and business"
         }
       ],
@@ -1523,8 +1509,8 @@
       "sort_order": 34,
       "answer": "A",
       "question_number": 34,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "36656550-8007-5be9-8cd5-17626e51d867",
@@ -1536,26 +1522,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "How to Enjoy Easy Reading",
+          "value": "A",
           "content": "How to Enjoy Easy Reading"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "How to Find Time to Read",
+          "value": "B",
           "content": "How to Find Time to Read"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "How to Set Reading Goals",
+          "value": "C",
           "content": "How to Set Reading Goals"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "How to Read Extensively",
+          "value": "D",
           "content": "How to Read Extensively"
         }
       ],
@@ -1565,8 +1551,8 @@
       "sort_order": 35,
       "answer": "B",
       "question_number": 35,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "6b5771cf-cf5a-5a5c-9a32-933c6c13f34a",
@@ -1578,26 +1564,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "trying out different lifestyles",
+          "value": "A",
           "content": "trying out different lifestyles"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "having a family with children",
+          "value": "B",
           "content": "having a family with children"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "working beyond retirement age",
+          "value": "C",
           "content": "working beyond retirement age"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "setting up a profitable business",
+          "value": "D",
           "content": "setting up a profitable business"
         }
       ],
@@ -1607,8 +1593,8 @@
       "sort_order": 36,
       "answer": "B",
       "question_number": 36,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "338c7252-a273-5f94-9ab4-54747b7754af",
@@ -1620,26 +1606,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "favor a slower life pace",
+          "value": "A",
           "content": "favor a slower life pace"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "hold an occupation longer",
+          "value": "B",
           "content": "hold an occupation longer"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "attach importance to pre-marital finance",
+          "value": "C",
           "content": "attach importance to pre-marital finance"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "give priority to childcare outside the home",
+          "value": "D",
           "content": "give priority to childcare outside the home"
         }
       ],
@@ -1649,8 +1635,8 @@
       "sort_order": 37,
       "answer": "C",
       "question_number": 37,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "72a0348f-27ba-58cf-8dbd-420f5de23be9",
@@ -1662,26 +1648,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "become increasingly clear",
+          "value": "A",
           "content": "become increasingly clear"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "focus on materialistic issues",
+          "value": "B",
           "content": "focus on materialistic issues"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "depend largely on political preferences",
+          "value": "C",
           "content": "depend largely on political preferences"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "reach almost all aspects of American life",
+          "value": "D",
           "content": "reach almost all aspects of American life"
         }
       ],
@@ -1691,8 +1677,8 @@
       "sort_order": 38,
       "answer": "D",
       "question_number": 38,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "696753cb-bed1-5bdc-a40e-49dad6375722",
@@ -1704,26 +1690,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "good-paying jobs are less available",
+          "value": "A",
           "content": "good-paying jobs are less available"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "the old made more life achievements",
+          "value": "B",
           "content": "the old made more life achievements"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "housing loans today are easy to obtain",
+          "value": "C",
           "content": "housing loans today are easy to obtain"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "getting established is harder for the young",
+          "value": "D",
           "content": "getting established is harder for the young"
         }
       ],
@@ -1733,8 +1719,8 @@
       "sort_order": 39,
       "answer": "D",
       "question_number": 39,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "1d004ffc-85e0-5ff9-822c-30135dc7a293",
@@ -1746,26 +1732,26 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "He found a dream job after graduating from college.",
+          "value": "A",
           "content": "He found a dream job after graduating from college."
         },
         {
           "key": "B",
-          "value": "B",
           "text": "His parents believe working steadily is a must for success.",
+          "value": "B",
           "content": "His parents believe working steadily is a must for success."
         },
         {
           "key": "C",
-          "value": "C",
           "text": "His parents' good life has little to do with a college degree.",
+          "value": "C",
           "content": "His parents' good life has little to do with a college degree."
         },
         {
           "key": "D",
-          "value": "D",
           "text": "He thinks his job as a technician quite challenging.",
+          "value": "D",
           "content": "He thinks his job as a technician quite challenging."
         }
       ],
@@ -1775,8 +1761,8 @@
       "sort_order": 40,
       "answer": "C",
       "question_number": 40,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "3ccfd460-6ffa-5a9f-af60-6f9f27b08f71",
@@ -1788,44 +1774,44 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Be silly",
+          "value": "A",
           "content": "Be silly"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Have fun",
+          "value": "B",
           "content": "Have fun"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Ask for help",
+          "value": "C",
           "content": "Ask for help"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Express your emotions",
+          "value": "D",
           "content": "Express your emotions"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Don't overthink it",
+          "value": "E",
           "content": "Don't overthink it"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Be easily pleased",
+          "value": "F",
           "content": "Be easily pleased"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Notice things",
+          "value": "G",
           "content": "Notice things"
         }
       ],
@@ -1835,8 +1821,8 @@
       "sort_order": 41,
       "answer": "D",
       "question_number": 41,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "8bf6d2b6-7b07-5346-a186-18f84c3f6379",
@@ -1848,44 +1834,44 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Be silly",
+          "value": "A",
           "content": "Be silly"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Have fun",
+          "value": "B",
           "content": "Have fun"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Ask for help",
+          "value": "C",
           "content": "Ask for help"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Express your emotions",
+          "value": "D",
           "content": "Express your emotions"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Don't overthink it",
+          "value": "E",
           "content": "Don't overthink it"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Be easily pleased",
+          "value": "F",
           "content": "Be easily pleased"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Notice things",
+          "value": "G",
           "content": "Notice things"
         }
       ],
@@ -1895,8 +1881,8 @@
       "sort_order": 42,
       "answer": "F",
       "question_number": 42,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "d2dd4c8e-76ae-5187-ac01-1416e1f002b0",
@@ -1908,44 +1894,44 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Be silly",
+          "value": "A",
           "content": "Be silly"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Have fun",
+          "value": "B",
           "content": "Have fun"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Ask for help",
+          "value": "C",
           "content": "Ask for help"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Express your emotions",
+          "value": "D",
           "content": "Express your emotions"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Don't overthink it",
+          "value": "E",
           "content": "Don't overthink it"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Be easily pleased",
+          "value": "F",
           "content": "Be easily pleased"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Notice things",
+          "value": "G",
           "content": "Notice things"
         }
       ],
@@ -1955,8 +1941,8 @@
       "sort_order": 43,
       "answer": "A",
       "question_number": 43,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "9e23a816-a0ad-564d-b2c8-958cab07c517",
@@ -1968,44 +1954,44 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Be silly",
+          "value": "A",
           "content": "Be silly"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Have fun",
+          "value": "B",
           "content": "Have fun"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Ask for help",
+          "value": "C",
           "content": "Ask for help"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Express your emotions",
+          "value": "D",
           "content": "Express your emotions"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Don't overthink it",
+          "value": "E",
           "content": "Don't overthink it"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Be easily pleased",
+          "value": "F",
           "content": "Be easily pleased"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Notice things",
+          "value": "G",
           "content": "Notice things"
         }
       ],
@@ -2015,8 +2001,8 @@
       "sort_order": 44,
       "answer": "B",
       "question_number": 44,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     },
     {
       "id": "78531f7f-37f4-526e-9f27-15a34cb05e8f",
@@ -2028,44 +2014,44 @@
       "options": [
         {
           "key": "A",
-          "value": "A",
           "text": "Be silly",
+          "value": "A",
           "content": "Be silly"
         },
         {
           "key": "B",
-          "value": "B",
           "text": "Have fun",
+          "value": "B",
           "content": "Have fun"
         },
         {
           "key": "C",
-          "value": "C",
           "text": "Ask for help",
+          "value": "C",
           "content": "Ask for help"
         },
         {
           "key": "D",
-          "value": "D",
           "text": "Express your emotions",
+          "value": "D",
           "content": "Express your emotions"
         },
         {
           "key": "E",
-          "value": "E",
           "text": "Don't overthink it",
+          "value": "E",
           "content": "Don't overthink it"
         },
         {
           "key": "F",
-          "value": "F",
           "text": "Be easily pleased",
+          "value": "F",
           "content": "Be easily pleased"
         },
         {
           "key": "G",
-          "value": "G",
           "text": "Notice things",
+          "value": "G",
           "content": "Notice things"
         }
       ],
@@ -2075,9 +2061,8 @@
       "sort_order": 45,
       "answer": "E",
       "question_number": 45,
-      "score": 2.0,
-      "question_type": "reading_item"
+      "question_type": "multiple_choice",
+      "score": 2
     }
-  ],
-  "exportedAt": "2026-10-15T11:40:24.185Z"
+  ]
 }
