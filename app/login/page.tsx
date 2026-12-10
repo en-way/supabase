@@ -507,7 +507,7 @@ export default function LoginPage() {
         <div className="relative bg-brand text-primary-fg p-7 sm:p-9 flex flex-col justify-between overflow-hidden">
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-brand-wide opacity-92"
+            className="absolute inset-0 bg-brand-wide opacity-90"
           />
           <div className="relative z-10 space-y-6">
             <div className="inline-flex items-center gap-2.5">

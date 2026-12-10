@@ -668,11 +668,6 @@ textarea {
     opacity: 0;
   }
 }
-[data-motion="lite"] .pulse-ring-gpu::after,
-[data-motion="off"] .pulse-ring-gpu::after {
-  animation: none !important;
-  opacity: 0;
-}
 
 /* Mistake / Vocab row exit animation (pure GPU transform + opacity, zero max-height layout thrash) */
 .row-exiting {
@@ -722,73 +717,7 @@ html.theme-switching *::after {
   }
 }
 
-/* ==================== 3-Level Motion Control & Reduced Motion ==================== */
-
-[data-motion="lite"] .decor-loop,
-[data-motion="off"] .decor-loop {
-  display: none !important;
-}
-[data-motion="lite"] .progress-shimmer::after,
-[data-motion="off"] .progress-shimmer::after {
-  animation: none !important;
-}
-[data-motion="lite"] .btn-sheen::after,
-[data-motion="off"] .btn-sheen::after {
-  display: none !important;
-}
-[data-motion="lite"] .stagger-item {
-  animation-delay: 0ms !important;
-}
-[data-motion="lite"] .enway-stagger-delay {
-  animation-delay: 0ms !important;
-}
-[data-motion="lite"] .backdrop-blur-sm,
-[data-motion="lite"] .backdrop-blur-md,
-[data-motion="lite"] .backdrop-blur-lg,
-[data-motion="lite"] .backdrop-blur-xl,
-[data-motion="lite"] .md\:backdrop-blur-md,
-[data-motion="off"] .backdrop-blur-sm,
-[data-motion="off"] .backdrop-blur-md,
-[data-motion="off"] .backdrop-blur-lg,
-[data-motion="off"] .backdrop-blur-xl,
-[data-motion="off"] .md\:backdrop-blur-md {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
-[data-motion="off"] *,
-[data-motion="off"] *::before,
-[data-motion="off"] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  animation-delay: 0ms !important;
-  transition-duration: 0.01ms !important;
-  transition-delay: 0ms !important;
-  scroll-behavior: auto !important;
-}
-[data-motion="off"] .stagger-item {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion="full"]):not([data-motion="lite"]) .decor-loop {
-    display: none !important;
-  }
-  :root:not([data-motion="full"]):not([data-motion="lite"]) .animate-ping,
-  :root:not([data-motion="full"]):not([data-motion="lite"]) .animate-pulse {
-    animation: none !important;
-  }
-  :root:not([data-motion="full"]):not([data-motion="lite"]) *,
-  :root:not([data-motion="full"]):not([data-motion="lite"]) *::before,
-  :root:not([data-motion="full"]):not([data-motion="lite"]) *::after {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
+/* Full motion is unconditionally enabled; print media suppresses decorative elements below. */
 
 /* Custom Print Media Styles for standard paper examination & mistake export */
 @media print {
@@ -851,17 +780,20 @@ body.enway-zen-mode main {
   padding-top: 0.75rem !important;
 }
 
-/* 3D Flashcard Studio Transform Utilities */
+/* 3D Flashcard Studio Transform Utilities (flat-sibling flip: zero preserve-3d scroll lock on mobile) */
 .perspective-1000 {
   perspective: 1100px;
-}
-.transform-style-3d {
-  transform-style: preserve-3d;
 }
 .backface-hidden {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
+.rotate-y-0 {
+  transform: rotateY(0deg);
+}
 .rotate-y-180 {
   transform: rotateY(180deg);
+}
+.-rotate-y-180 {
+  transform: rotateY(-180deg);
 }

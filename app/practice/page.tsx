@@ -370,7 +370,7 @@ function PracticeContent() {
     ? isZenMode
       ? <div className="lg:hidden">{tabPillContent}</div>
       : (
-        <div className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/96 border-b border-border/50 no-print">
+        <div className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/80 backdrop-blur-md border-b border-border/50 no-print">
           {tabPillContent}
         </div>
       )
@@ -383,7 +383,7 @@ function PracticeContent() {
       }`}
     >
       {isZenMode ? (
-        <div className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/96 border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print">
+        <div className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/80 backdrop-blur-md border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print">
           <ZenFloatingBar
             sticky={false}
             modeLabel="专注模式"

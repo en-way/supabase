@@ -89,7 +89,7 @@ export function ExamTopBar({
     totalQuestions > 0 ? Math.min(100, Math.round((answeredCount / totalQuestions) * 100)) : 0;
 
   return (
-    <div className="relative overflow-hidden lg:sticky lg:top-16 lg:z-sticky bg-surface/96 md:bg-surface/92 md:backdrop-blur-md border border-border p-3.5 sm:px-6 rounded-2xl shadow-card flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 no-print transition-colors duration-200">
+    <div className="relative overflow-hidden lg:sticky lg:top-16 lg:z-sticky bg-surface/80 backdrop-blur-md border border-border p-3.5 sm:px-6 rounded-2xl shadow-card flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 no-print transition-colors duration-200">
       {!isPrintMode && (
         <div
           aria-hidden="true"

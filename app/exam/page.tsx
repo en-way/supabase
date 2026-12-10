@@ -393,7 +393,7 @@ function ExamContent() {
       ? isZenMode
         ? <div className="lg:hidden">{tabPillContent}</div>
         : (
-          <div className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/96 border-b border-border/50 no-print">
+          <div className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/80 backdrop-blur-md border-b border-border/50 no-print">
             {tabPillContent}
           </div>
         )
@@ -402,7 +402,7 @@ function ExamContent() {
   return (
     <div className="space-y-6 pb-24 lg:pb-6 animate-in fade-in duration-200">
       {isZenMode && !isPrintMode ? (
-        <div className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/96 border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print">
+        <div className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/80 backdrop-blur-md border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print">
           <ZenFloatingBar
             sticky={false}
             modeLabel="专注考场"
@@ -516,7 +516,7 @@ function ExamContent() {
           )}
 
           {!isSubmitted && !isPrintMode && (
-            <div className="lg:hidden fixed bottom-0 left-0 right-0 z-nav bg-surface/96 border-t border-border px-4 py-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2 flex items-center justify-between gap-3 no-print">
+            <div className="lg:hidden fixed bottom-0 left-0 right-0 z-nav bg-surface/80 backdrop-blur-md border-t border-border px-4 py-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2 flex items-center justify-between gap-3 no-print">
               <Button
                 variant="secondary"
                 size="sm"

@@ -6,7 +6,6 @@ import type { UserProfile } from "@/types/user";
 import { Modal } from "@/components/ui/Modal";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
-import { MotionToggle } from "@/components/motion/MotionToggle";
 import { ThemeColorPicker } from "@/components/motion/ThemeColorPicker";
 import {
   User,
@@ -17,7 +16,6 @@ import {
   ChevronRight,
   Sun,
   Moon,
-  Sparkles,
   Palette,
 } from "lucide-react";
 
@@ -115,14 +113,6 @@ export function NavbarOverlays({
               <span>主题配色</span>
             </span>
             <ThemeColorPicker compact />
-          </div>
-
-          <div className="p-3 rounded-md bg-surface-2 border border-border flex items-center justify-between gap-2">
-            <span className="flex items-center gap-2 text-sm font-semibold text-fg">
-              <Sparkles className="w-4 h-4 text-accent-violet" />
-              <span>界面动效</span>
-            </span>
-            <MotionToggle compact />
           </div>
 
           <button

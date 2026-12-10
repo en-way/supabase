@@ -53,7 +53,7 @@ export function PracticeTopBar({
   onCycleFontSize,
 }: PracticeTopBarProps) {
   return (
-    <div className="relative overflow-hidden lg:sticky lg:top-16 lg:z-sticky flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-surface/96 md:bg-surface/92 md:backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-border shadow-card transition-colors duration-200">
+    <div className="relative overflow-hidden lg:sticky lg:top-16 lg:z-sticky flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-surface/80 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-border shadow-card transition-colors duration-200">
       <div
         aria-hidden="true"
         className="absolute bottom-0 left-0 right-0 h-[3px] bg-surface-3/70"

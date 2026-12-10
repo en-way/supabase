@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import type { VocabItem } from "@/types/storage";
 import { parseFormattedDefinition } from "@/lib/dictionary";
 import { useKeyboardGuard } from "@/hooks/useKeyboardGuard";
@@ -104,6 +104,36 @@ export default function VocabFlashcardStudio({
     dir: "next" | "prev" | "none";
     seq: number;
   }>({ dir: "none", seq: 0 });
+  const cardTouchRef = useRef<{ x: number; y: number; dragged: boolean } | null>(null);
+  const lastCardDragAtRef = useRef(0);
+
+  const handleCardTouchStart = useCallback((e: React.TouchEvent) => {
+    if (e.touches.length !== 1) {
+      cardTouchRef.current = null;
+      return;
+    }
+    const t = e.touches[0];
+    cardTouchRef.current = { x: t.clientX, y: t.clientY, dragged: false };
+  }, []);
+
+  const handleCardTouchMove = useCallback((e: React.TouchEvent) => {
+    const st = cardTouchRef.current;
+    if (!st || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    if (Math.abs(t.clientX - st.x) > 8 || Math.abs(t.clientY - st.y) > 8) {
+      st.dragged = true;
+      lastCardDragAtRef.current =
+        typeof performance !== "undefined" ? performance.now() : Date.now();
+    }
+  }, []);
+
+  const handleCardTouchEnd = useCallback(() => {
+    if (cardTouchRef.current?.dragged) {
+      lastCardDragAtRef.current =
+        typeof performance !== "undefined" ? performance.now() : Date.now();
+    }
+    cardTouchRef.current = null;
+  }, []);
 
   const handleToggleShuffle = () => {
     if (!isShuffled) {
@@ -382,7 +412,7 @@ export default function VocabFlashcardStudio({
           >
             <div
               key={`${currentCard.word}-${cardNavTransition.seq}`}
-              className={`relative w-full h-[400px] sm:h-[430px] perspective-1000 select-none ${
+              className={`relative w-full h-[440px] sm:h-[450px] perspective-1000 select-none ${
                 cardNavTransition.dir === "next"
                   ? "animate-q-slide-next"
                   : cardNavTransition.dir === "prev"
@@ -391,16 +421,25 @@ export default function VocabFlashcardStudio({
               }`}
             >
               <div
+                onTouchStart={handleCardTouchStart}
+                onTouchMove={handleCardTouchMove}
+                onTouchEnd={handleCardTouchEnd}
+                onTouchCancel={handleCardTouchEnd}
                 onClick={() => {
-                  if (shouldSuppressClick()) return;
-                  setIsFlipped(!isFlipped);
+                  const now =
+                    typeof performance !== "undefined" ? performance.now() : Date.now();
+                  if (shouldSuppressClick() || now - lastCardDragAtRef.current < 180) return;
+                  setIsFlipped((f) => !f);
                 }}
-                className={`relative w-full h-full duration-[380ms] ease-spring transform-style-3d transition-transform will-change-transform cursor-pointer ${
-                  isFlipped ? "rotate-y-180" : ""
-                }`}
+                className="relative w-full h-full cursor-pointer"
               >
               {/* FRONT SIDE */}
-              <div className="absolute inset-0 w-full h-full backface-hidden bg-surface bg-mesh rounded-3xl border border-border shadow-brand p-6 sm:p-8 flex flex-col justify-between hover:border-primary/50 transition-colors duration-200 overflow-hidden">
+              <div
+                aria-hidden={isFlipped}
+                className={`absolute inset-0 w-full h-full backface-hidden bg-surface bg-mesh rounded-3xl border border-border shadow-brand p-6 sm:p-8 flex flex-col justify-between hover:border-primary/50 transition-[transform,border-color] duration-[380ms] ease-spring will-change-transform overflow-hidden ${
+                  isFlipped ? "-rotate-y-180 pointer-events-none z-0" : "rotate-y-0 z-10"
+                }`}
+              >
                 <div aria-hidden="true" className="absolute top-0 inset-x-0 h-1 bg-brand-wide" />
                 <div className="flex items-center justify-between text-xs text-fg-subtle font-mono shrink-0">
                   <div className="flex items-center gap-1.5">
@@ -412,8 +451,9 @@ export default function VocabFlashcardStudio({
                   </Badge>
                 </div>
 
-                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain py-3">
-                  <div className="min-h-full flex flex-col justify-center text-center space-y-3">
+                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y py-3">
+                  <div className="min-h-full flex flex-col">
+                    <div className="my-auto text-center space-y-3">
                     <div className="flex items-center justify-center gap-3">
                       <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-fg tracking-tight capitalize font-reading">
                         {currentCard.word}
@@ -446,12 +486,18 @@ export default function VocabFlashcardStudio({
                         </p>
                       </div>
                     )}
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* BACK SIDE */}
-              <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-surface bg-mesh rounded-3xl border border-primary/50 shadow-brand-lg p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+              <div
+                aria-hidden={!isFlipped}
+                className={`absolute inset-0 w-full h-full backface-hidden bg-surface bg-mesh rounded-3xl border border-primary/50 shadow-brand-lg p-6 sm:p-8 flex flex-col justify-between transition-transform duration-[380ms] ease-spring will-change-transform overflow-hidden ${
+                  isFlipped ? "rotate-y-0 z-10" : "rotate-y-180 pointer-events-none z-0"
+                }`}
+              >
                 <div aria-hidden="true" className="absolute top-0 inset-x-0 h-1 bg-lime" />
                 <div className="flex items-center justify-between text-xs font-mono text-fg-subtle shrink-0">
                   <div className="flex items-center gap-1.5">
@@ -473,8 +519,9 @@ export default function VocabFlashcardStudio({
                   </button>
                 </div>
 
-                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain py-3">
-                  <div className="min-h-full flex flex-col justify-center space-y-4">
+                <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y py-3">
+                  <div className="min-h-full flex flex-col">
+                    <div className="my-auto space-y-4">
                     <div className="flex items-baseline gap-3 flex-wrap">
                       <h3 className="text-2xl sm:text-3xl font-extrabold text-fg capitalize font-reading">
                         {currentCard.word}
@@ -534,6 +581,7 @@ export default function VocabFlashcardStudio({
                         </p>
                       </div>
                     )}
+                    </div>
                   </div>
                 </div>
 

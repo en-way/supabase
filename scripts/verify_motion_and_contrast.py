@@ -152,20 +152,24 @@ def verify_contrast(css: str) -> None:
 
 
 def verify_motion_guards(css: str) -> None:
-    required_snippets = [
-        '[data-motion="off"] *',
-        '[data-motion="lite"] .decor-loop',
+    if "@media print" not in css:
+        raise AssertionError("Missing required @media print guard in globals.css")
+
+    forbidden_downgrades = [
+        '[data-motion="off"]',
+        '[data-motion="lite"]',
         "@media (prefers-reduced-motion: reduce)",
-        "@media print",
     ]
-    for snippet in required_snippets:
-        if snippet not in css:
-            raise AssertionError(f"Missing required motion/print guard in globals.css: {snippet}")
+    for snippet in forbidden_downgrades:
+        if snippet in css:
+            raise AssertionError(
+                f"Unexpected motion downgrade block in globals.css (full motion must stay unconditionally enabled): {snippet}"
+            )
 
     print_block = css.split("@media print", 1)[1]
     if ".decor-loop" not in print_block or ".orb" not in print_block:
         raise AssertionError("@media print must hide .decor-loop and .orb")
-    print("✅ Motion & Print Guards: data-motion=off/lite, prefers-reduced-motion, and @media print verified")
+    print("✅ Motion & Print Guards: full motion unconditionally enabled and @media print verified")
 
 
 def verify_tailwind_keyframes(cfg: str) -> None:
@@ -216,8 +220,15 @@ def verify_120hz_compositor_hygiene(css: str, cfg: str) -> None:
         if token not in cfg:
             failures.append(f"tailwind.config.ts missing animation-duration token: {token}")
 
-    # 3. Scan all app/ and components/ TSX/TS files for non-compositor transitions, heavy blur & dead durations
+    # 3. Scan all app/ and components/ TSX/TS files for non-compositor transitions, heavy blur, dead durations & invalid Tailwind opacities
     valid_durations = {"0", "75", "100", "150", "180", "200", "250", "300", "500", "700", "1000"}
+    valid_opacities = {
+        "0", "5", "10", "15", "20", "25", "30", "35", "40", "45",
+        "50", "55", "60", "65", "70", "75", "80", "85", "90", "95", "100",
+    }
+    opacity_re = re.compile(
+        r"\b(?:bg|text|border|ring|from|via|to|fill|stroke|divide|outline|shadow|decoration|accent|placeholder)-[a-z0-9-]+/(\d+)\b|\bopacity-(\d+)\b"
+    )
     width_allowlist = {
         "components/SplitPane.tsx",
         "components/ui/SegmentedControl.tsx",
@@ -251,6 +262,25 @@ def verify_120hz_compositor_hygiene(css: str, cfg: str) -> None:
                 if dur_m.group(1) not in valid_durations:
                     failures.append(f"{rel}: undefined Tailwind duration-{dur_m.group(1)} class")
 
+            if path.suffix == ".tsx":
+                for op_m in opacity_re.finditer(text):
+                    op_val = op_m.group(1) or op_m.group(2)
+                    if op_val not in valid_opacities:
+                        failures.append(
+                            f"{rel}: invalid Tailwind v3 opacity utility `{op_m.group(0)}` (silently dropped -> transparent)"
+                        )
+
+            # Prevent iOS/Android 3D preserve-3d scroll freeze regression on vocabulary flashcard back face
+            if rel == "components/vocabulary/VocabFlashcardStudio.tsx":
+                if "transform-style-3d" in text:
+                    failures.append(
+                        f"{rel}: forbidden `transform-style-3d` breaks touch scrolling on rotated back face"
+                    )
+                if "pointer-events-none" not in text or "touch-pan-y" not in text:
+                    failures.append(
+                        f"{rel}: flashcard faces must isolate inactive face with pointer-events-none and touch-pan-y scroll"
+                    )
+
             # Prevent inline translate3d(-50%...) colliding with animate-in/animate-out on the same element
             if rel == "components/PassageHighlighter.tsx":
                 for tag_m in re.finditer(r"<div\b[^>]*translate3d\(-50%[^>]*>", text):
@@ -279,7 +309,7 @@ def verify_120hz_compositor_hygiene(css: str, cfg: str) -> None:
 
     print(
         f"✅ 120Hz Compositor Hygiene: {scanned_files} TS/TSX files + globals.css + tailwind keyframes verified "
-        "(0 transition-all, 0 box-shadow/filter transitions, 0 heavy blur, 0 dead duration-*, 100% 3D GPU keyframes)"
+        "(0 transition-all, 0 box-shadow/filter transitions, 0 heavy blur, 0 dead duration-*, 0 invalid opacity scale, flashcard 3D scroll safe, 100% 3D GPU keyframes)"
     )
 
 

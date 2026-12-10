@@ -545,7 +545,7 @@ function ExamLobbyContent({
           >
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-brand-wide opacity-92"
+              className="absolute inset-0 bg-brand-wide opacity-90"
             />
             {loading && !resumeTarget ? (
               <div className="relative z-10 space-y-3">

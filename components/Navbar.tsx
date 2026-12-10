@@ -12,7 +12,6 @@ import { runWithHighPriority } from "@/lib/quotaSentinel";
 import { THEME_MODE_EVENT_NAME } from "@/lib/themeColor";
 import { useDismiss } from "@/hooks/useDismiss";
 import { useMountTransition } from "@/components/motion/useMountTransition";
-import { MotionToggle } from "@/components/motion/MotionToggle";
 import { ThemeColorPicker } from "@/components/motion/ThemeColorPicker";
 import { ThemeToggleButton, toggleThemeWithTransition } from "@/components/motion/ThemeToggle";
 import {
@@ -410,7 +409,7 @@ export default function Navbar() {
       <header className="sticky top-0 z-nav w-full border-b border-border transition-colors duration-200">
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-surface/96 md:bg-surface/88 md:backdrop-blur-md pointer-events-none"
+          className="absolute inset-0 -z-10 bg-surface/80 backdrop-blur-md pointer-events-none"
         />
         <div aria-hidden="true" className="absolute bottom-0 inset-x-0 h-[2px] bg-brand-wide opacity-55 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
@@ -522,14 +521,14 @@ export default function Navbar() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2">
-            {/* Appearance (Theme Color + Motion) Quick Switcher (Desktop) */}
+            {/* Appearance (Theme Color) Quick Switcher (Desktop) */}
             <div ref={motionMenuRef} className="relative hidden sm:block">
               <button
                 type="button"
                 onClick={() => setShowMotionMenu((prev) => !prev)}
                 aria-expanded={showMotionMenu}
-                title="自定义主题色与界面动效"
-                aria-label="自定义主题色与界面动效"
+                title="自定义主题配色"
+                aria-label="自定义主题配色"
                 className={`p-2 rounded-md border transition-[transform,background-color,border-color,color] duration-150 ease-spring active:scale-[0.94] shadow-1 ${
                   showMotionMenu
                     ? "bg-brand text-primary-fg border-transparent shadow-brand"
@@ -541,9 +540,9 @@ export default function Navbar() {
               {motionMenuTransition.mounted && (
                 <div
                   role="dialog"
-                  aria-label="外观主题与动效偏好"
+                  aria-label="主题配色选择"
                   data-exiting={motionMenuTransition.exiting ? "true" : undefined}
-                  className={`absolute right-0 mt-2 w-64 bg-surface border border-border rounded-xl shadow-pop p-3.5 z-dropdown space-y-3 ${
+                  className={`absolute right-0 mt-2 w-56 bg-surface border border-border rounded-xl shadow-pop p-3.5 z-dropdown space-y-2.5 ${
                     motionMenuTransition.exiting
                       ? "animate-modal-out pointer-events-none"
                       : "animate-modal-in"
@@ -552,34 +551,19 @@ export default function Navbar() {
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-fg flex items-center gap-1.5">
                       <Palette className="w-3.5 h-3.5 text-primary" />
-                      <span>外观与动效</span>
+                      <span>主题配色</span>
                     </span>
                     <button
                       type="button"
                       onClick={() => setShowMotionMenu(false)}
-                      aria-label="关闭外观菜单"
+                      aria-label="关闭配色菜单"
                       className="p-0.5 text-fg-subtle hover:text-fg rounded-sm"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <span className="block text-[11px] font-semibold text-fg-muted">
-                      主题配色
-                    </span>
-                    <ThemeColorPicker compact className="w-full justify-between pt-0.5" />
-                  </div>
-
-                  <div className="pt-2.5 border-t border-border space-y-1.5">
-                    <span className="block text-[11px] font-semibold text-fg-muted">
-                      动效强度
-                    </span>
-                    <MotionToggle compact className="w-full grid grid-cols-3" />
-                    <p className="text-[11px] text-fg-subtle leading-relaxed">
-                      精简档关闭背景光球与模糊，关闭档消除过渡动画。
-                    </p>
-                  </div>
+                  <ThemeColorPicker compact className="w-full justify-between pt-0.5" />
                 </div>
               )}
             </div>

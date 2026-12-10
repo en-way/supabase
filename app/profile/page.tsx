@@ -29,7 +29,6 @@ import { Card } from "@/components/ui/Card";
 import { Skeleton, Spinner } from "@/components/ui/Feedback";
 import { Input } from "@/components/ui/Field";
 import { CountUp } from "@/components/motion/CountUp";
-import { MotionToggle } from "@/components/motion/MotionToggle";
 import { ThemeColorPicker } from "@/components/motion/ThemeColorPicker";
 import { useMountTransition } from "@/components/motion/useMountTransition";
 import {
@@ -857,21 +856,18 @@ export default function ProfilePage() {
         </Card>
       </div>
 
-      {/* Appearance Theme Color & Motion Preference Panel */}
+      {/* Appearance Theme Color Panel */}
       <Card accent="brand" className="p-5 sm:p-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-primary-soft border border-primary/25 text-primary-soft-fg flex items-center justify-center shrink-0">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-sm sm:text-base font-bold text-fg">外观主题色与动效偏好</h3>
-              <p className="text-xs text-fg-subtle mt-0.5 leading-relaxed">
-                5 套精选双模式渐变主题色实时生效；动效强度默认跟随系统与设备性能自动适配。
-              </p>
-            </div>
+        <div className="flex items-start gap-3 pb-4 border-b border-border">
+          <div className="w-10 h-10 rounded-xl bg-primary-soft border border-primary/25 text-primary-soft-fg flex items-center justify-center shrink-0">
+            <Sparkles className="w-5 h-5" />
           </div>
-          <MotionToggle className="shrink-0 self-start sm:self-center" />
+          <div>
+            <h3 className="text-sm sm:text-base font-bold text-fg">外观主题配色</h3>
+            <p className="text-xs text-fg-subtle mt-0.5 leading-relaxed">
+              5 套精选双模式渐变主题色实时生效，支持浅色与暗黑模式自动适配。
+            </p>
+          </div>
         </div>
 
         <ThemeColorPicker />
