@@ -16,6 +16,7 @@ concurrency:
 jobs:
   verify-and-build:
     name: Type Check, Security & Text Assertions, Static Build
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -48,7 +49,10 @@ jobs:
       - name: TypeScript Strict Type Check
         run: npm run lint
 
-      - name: Security & Architecture Resilience Assertions (12 Gates)
+      - name: React Hooks & Safe Storage AST Gate
+        run: npm run audit:hooks
+
+      - name: Security & Architecture Resilience Assertions (15 Gates)
         run: python scripts/verify_system_security_and_resilience.py
 
       - name: Deep Text Calibration Assertions (127 Gates)
@@ -57,10 +61,14 @@ jobs:
       - name: Design Token Audit
         run: npm run audit:tokens
 
+      - name: Motion, WCAG Contrast & Tailwind Opacity Gate
+        run: npm run audit:motion
+
       - name: Verify Sync, Version & Python Scripts Syntax
         run: |
           node --check scripts/sync_export_from_supabase.mjs
           node --check scripts/generate_static_version.mjs
+          node --check scripts/verify_react_hooks.mjs
           python -m py_compile scripts/*.py
 
       - name: Static Export Production Build

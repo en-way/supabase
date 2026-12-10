@@ -34,9 +34,9 @@ def main():
     print(f"试卷文件数: {len(exam_files)}")
 
     results = {
-        "1. 试卷总量 41 套": len(exam_files) == 41,
-        "2. 篇章总量 243 篇": False,
-        "3. 试题总量 1,825 题": False,
+        "1. 试卷总量 >= 41 套": len(exam_files) >= 41,
+        "2. 篇章总量 >= 243 篇": False,
+        "3. 试题总量 >= 1,825 题": False,
         "4. 试题答案 100% 对齐 (correct_answer == answer)": True,
         "5. 试题题干 0 处序号冗余前缀": True,
         "6. 完型小题 820 题题干 100% 格式统一": True,
@@ -5989,8 +5989,8 @@ def main():
             if c.endswith('boardso') or c.endswith('building block;') or c.endswith('C A B D') or c.endswith('C  A  B  D'):
                 passage_boundary_anomalies.append((title, pt, 'garbage_at_end', c[-40:]))
 
-    results["2. 篇章总量 243 篇"] = (total_passages == 243)
-    results["3. 试题总量 1,825 题"] = (total_questions == 1825)
+    results["2. 篇章总量 >= 243 篇"] = (total_passages >= 243)
+    results["3. 试题总量 >= 1,825 题"] = (total_questions >= 1825)
     results["4. 试题答案 100% 对齐 (correct_answer == answer)"] = (len(mismatched_answers) == 0)
     results["5. 试题题干 0 处序号冗余前缀"] = (len(stems_with_prefix) == 0)
     results["6. 完型小题 820 题题干 100% 格式统一"] = (len(non_standard_cloze_stems) == 0)

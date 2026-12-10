@@ -132,7 +132,7 @@ async function main() {
 
   const catWritten = writeJsonIfChanged(
     path.join(DATA_DIR, "categories.json"),
-    JSON.stringify(categories, null, 2),
+    JSON.stringify(categories, null, 2) + "\n",
     REAL_DATA_DIR
   );
   console.log(`  ✓ ${catWritten ? "成功保存" : "无变化跳过"} categories.json (${categories.length} 个分类)`);
@@ -166,7 +166,7 @@ async function main() {
 
   const examsWritten = writeJsonIfChanged(
     path.join(DATA_DIR, "exams.json"),
-    JSON.stringify(standardizedExams, null, 2),
+    JSON.stringify(standardizedExams, null, 2) + "\n",
     REAL_DATA_DIR
   );
   console.log(`  ✓ ${examsWritten ? "成功保存" : "无变化跳过"} exams.json (${standardizedExams.length} 套正式发布的真题)`);
@@ -200,13 +200,37 @@ async function main() {
     if (pRes.error) throw new Error(`拉取篇章失败 (${examId}): ${pRes.error.message}`);
     if (qRes.error) throw new Error(`拉取试题失败 (${examId}): ${qRes.error.message}`);
 
-    const passages = pRes.data || [];
+    const passages = (pRes.data || []).map((p) => {
+      const so = Number(p.sort_order) || 1;
+      let passageType = p.section_type === "cloze" ? "cloze" : "reading";
+      if (so === 1 && p.section_type === "cloze") {
+        passageType = "cloze";
+      } else if (so === 6 && exam.year !== 2001) {
+        passageType = "reading_part_b";
+      }
+      return {
+        ...p,
+        title: typeof p.title === "string" ? p.title.trim() : p.title,
+        content: typeof p.content === "string" ? p.content.trim() : "",
+        passage_type: passageType,
+        type: passageType,
+        passage_number: so === 1 ? 1 : so - 1,
+      };
+    });
+
     const questions = (qRes.data || []).map((q) => {
       const ans = (q.correct_answer || "").trim();
+      const sortOrder = Number(q.sort_order) || 1;
+      const pts = typeof q.points === "number" ? q.points : Number(q.points) || 0;
       return {
         ...q,
+        stem: typeof q.stem === "string" ? q.stem.trim() : "",
+        explanation: typeof q.explanation === "string" ? q.explanation.trim() : "",
         answer: ans,
         correct_answer: ans,
+        question_number: sortOrder,
+        question_type: "multiple_choice",
+        score: pts,
       };
     });
 
@@ -279,7 +303,7 @@ async function main() {
       script: path.join(__dirname, "verify_deep_text_calibration.py"),
     },
     {
-      name: "12项安全防线与韧性断言",
+      name: "15项安全防线与韧性断言",
       script: path.join(__dirname, "verify_system_security_and_resilience.py"),
     },
   ];
