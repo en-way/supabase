@@ -47,3 +47,48 @@ export interface PasswordReviewOutcome {
   remaining_attempts?: number;
   message?: string;
 }
+
+export interface ChangePasswordOutcome {
+  success: boolean;
+  error_code?:
+    | "UNAUTHENTICATED"
+    | "MISSING_OLD_PASSWORD"
+    | "WEAK_NEW_PASSWORD"
+    | "SAME_PASSWORD"
+    | "LOCKED"
+    | "ACCOUNT_NOT_FOUND"
+    | "INVALID_OLD_PASSWORD"
+    | string;
+  remaining_attempts?: number;
+  retry_after_seconds?: number;
+  revoked_other_sessions?: number;
+  message?: string;
+}
+
+export interface LoginSessionItem {
+  id: string;
+  created_at: string;
+  updated_at?: string | null;
+  refreshed_at?: string | null;
+  user_agent?: string | null;
+  masked_ip: string;
+  is_current: boolean;
+}
+
+export interface RevokeSessionOutcome {
+  success: boolean;
+  revoked_count?: number;
+  message?: string;
+}
+
+export interface SiteNotificationItem {
+  id: string;
+  title: string;
+  content: string;
+  level: AnnouncementType;
+  link_text?: string | null;
+  link_url?: string | null;
+  is_published: boolean;
+  created_at: string;
+  updated_at?: string | null;
+}

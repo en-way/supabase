@@ -17,6 +17,7 @@ import {
   Sun,
   Moon,
   Palette,
+  Settings,
 } from "lucide-react";
 
 export interface NavbarOverlaysProps {
@@ -72,6 +73,18 @@ export function NavbarOverlays({
             <span className="flex items-center gap-2.5 text-sm font-semibold text-fg">
               <User className="w-4 h-4 text-primary" />
               <span>个人中心与云端归档</span>
+            </span>
+            <ChevronRight className="w-4 h-4 text-fg-subtle" />
+          </Link>
+
+          <Link
+            href="/settings"
+            onClick={onCloseMobileUserMenu}
+            className="flex items-center justify-between p-3 rounded-md bg-surface-2 hover:bg-surface-3 border border-border transition-colors"
+          >
+            <span className="flex items-center gap-2.5 text-sm font-semibold text-fg">
+              <Settings className="w-4 h-4 text-primary" />
+              <span>偏好与系统设置</span>
             </span>
             <ChevronRight className="w-4 h-4 text-fg-subtle" />
           </Link>

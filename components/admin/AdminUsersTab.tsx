@@ -197,7 +197,7 @@ export function AdminUsersTab({
         <div>
           <h3 className="text-base font-bold text-fg">学员账号与权限管理</h3>
           <p className="text-xs text-fg-muted mt-0.5">
-            支持查看全员实时在线/上次在线时间、任命普通管理员与审批改密
+            支持查看全员实时在线/上次在线时间、任命普通管理员与处理忘记密码盲核审批
             {isTruncatedList && (
               <span className="ml-1.5 text-primary font-semibold">
                 {isSearchingServer
@@ -253,7 +253,7 @@ export function AdminUsersTab({
             className="px-3.5 py-2 bg-warning-soft border border-warning/30 hover:bg-amber-100 text-warning rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-1 transition-colors"
           >
             <KeyRound className="w-3.5 h-3.5" />
-            <span>密码审批工作台</span>
+            <span>忘记密码审批</span>
             {pendingPasswordCount > 0 && (
               <span className="px-1.5 py-0.2 bg-amber-500 text-white text-[10px] font-bold rounded-full">
                 {pendingPasswordCount}

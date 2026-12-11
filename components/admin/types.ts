@@ -6,6 +6,7 @@ export type AdminTab =
   | "exams"
   | "approvals"
   | "pwdApprovals"
+  | "notifications"
   | "import"
   | "users"
   | "settings";

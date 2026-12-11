@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { supabase } from "@/lib/supabase";
 import {
@@ -16,7 +17,6 @@ import {
   smartSyncWithCloud,
   fetchCloudBackupInfo,
   classifyCloudSyncStatus,
-  clearLocalData,
   reconcileLearningState,
   setLastReconcileTimestamp,
   type LocalLearningState,
@@ -24,42 +24,40 @@ import {
   type CloudSyncStatus,
   type UploadBackupOptions,
 } from "@/lib/storage";
-import { clearPendingSubmissionTasks } from "@/lib/submissionQueue";
-import { NEW_PASSWORD_HINT, validateNewPassword } from "@/lib/passwordPolicy";
 import type { User as AuthUser } from "@supabase/supabase-js";
 import type { PasswordResetRequestRecord, UserProfile } from "@/types/user";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Skeleton, Spinner } from "@/components/ui/Feedback";
+import { Skeleton } from "@/components/ui/Feedback";
 import { Input } from "@/components/ui/Field";
 import { CountUp } from "@/components/motion/CountUp";
-import { ThemeColorPicker } from "@/components/motion/ThemeColorPicker";
 import { useMountTransition } from "@/components/motion/useMountTransition";
+import { ProfileSecuritySection } from "@/components/profile/ProfileSecuritySection";
 import {
   CloudUpload,
   CloudDownload,
-  Trash2,
   CheckCircle2,
   AlertTriangle,
   Database,
   Edit2,
   Save,
   RotateCcw,
-  KeyRound,
-  AlertCircle,
+  ShieldCheck,
   Loader2,
   Info,
   X,
-  Sparkles,
   RefreshCw,
   ChevronDown,
+  Settings,
 } from "lucide-react";
 
 const ProfileModals = dynamic(
   () => import("@/components/profile/ProfileModals").then((m) => m.ProfileModals),
   { ssr: false }
 );
+
+type ProfileSectionTab = "archive" | "security";
 
 function getErrorMessage(err: unknown, fallback: string): string {
   if (err instanceof Error && err.message) return err.message;
@@ -72,19 +70,11 @@ function getErrorMessage(err: unknown, fallback: string): string {
 
 export default function ProfilePage() {
   const [initialLoading, setInitialLoading] = useState(true);
+  const [activeSection, setActiveSection] = useState<ProfileSectionTab>("archive");
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [localState, setLocalState] = useState<LocalLearningState | null>(null);
-  const [localSummary, setLocalSummary] = useState<{
-    practiceExamsCount: number;
-    practiceAnsweredCount: number;
-    examDraftsCount: number;
-    examsCount: number;
-    mistakesCount: number;
-    vocabCount: number;
-    favoritesCount: number;
-    highlightsCount: number;
-  }>({
+  const [localSummary, setLocalSummary] = useState({
     practiceExamsCount: 0,
     practiceAnsweredCount: 0,
     examDraftsCount: 0,
@@ -109,14 +99,6 @@ export default function ProfilePage() {
 
   const [isEditingNick, setIsEditingNick] = useState(false);
   const [nicknameInput, setNicknameInput] = useState("");
-
-  const [passwordInput, setPasswordInput] = useState("");
-  const [confirmPasswordInput, setConfirmPasswordInput] = useState("");
-  const [pwdLoading, setPwdLoading] = useState(false);
-  const [pwdNotice, setPwdNotice] = useState<{
-    type: "success" | "error";
-    text: string;
-  } | null>(null);
   const [activePwdRequest, setActivePwdRequest] =
     useState<PasswordResetRequestRecord | null>(null);
 
@@ -143,18 +125,7 @@ export default function ProfilePage() {
     type: "success" | "error";
     text: string;
   } | null>(null);
-
-  const [showWipeModal, setShowWipeModal] = useState(false);
   const [hasOpenedProfileModals, setHasOpenedProfileModals] = useState(false);
-  const [wipeScope, setWipeScope] = useState<
-    "all" | "mistakes" | "vocab" | "examDrafts" | "practiceDrafts"
-  >("all");
-
-  useEffect(() => {
-    if (confirmAction !== null || conflictCloudInfo !== null || showWipeModal) {
-      setHasOpenedProfileModals(true);
-    }
-  }, [confirmAction, conflictCloudInfo, showWipeModal]);
   const [loginSyncWarning, setLoginSyncWarning] = useState<string | null>(null);
 
   const mountedRef = useRef(true);
@@ -166,6 +137,7 @@ export default function ProfilePage() {
   const cloudInfoSeqRef = useRef(0);
   const opInFlightRef = useRef(false);
   const lastFocusRefreshRef = useRef(0);
+  const savingNickRef = useRef(false);
   const lastToastRef = useRef<{
     tone: "success" | "info" | "error";
     text: string;
@@ -174,7 +146,32 @@ export default function ProfilePage() {
   const toastTransition = useMountTransition(Boolean(toast), 190);
   const displayToast = toast || lastToastRef.current;
 
+  useEffect(() => {
+    if (confirmAction !== null || conflictCloudInfo !== null) {
+      setHasOpenedProfileModals(true);
+    }
+  }, [confirmAction, conflictCloudInfo]);
+
+  // Support deep link /profile#security (e.g. from Navbar notification alert or /settings)
+  useEffect(() => {
+    const applyHash = () => {
+      if (typeof window === "undefined") return;
+      if (window.location.hash === "#security") {
+        setActiveSection("security");
+      } else if (window.location.hash === "#archive") {
+        setActiveSection("archive");
+      }
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, []);
+
   const isSyncBusy = uploading || downloading || smartSyncing || reconciling;
+  const hasUnauthResetAlert = Boolean(
+    activePwdRequest?.status === "pending" &&
+      activePwdRequest.request_source === "unauthenticated"
+  );
 
   const showTimedNotice = useCallback(
     (type: "success" | "error", text: string, durationMs = 4500) => {
@@ -356,81 +353,6 @@ export default function ProfilePage() {
     };
   }, [loadProfileAndStats, refreshLocalSnapshot]);
 
-  const handlePasswordAction = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setPwdNotice(null);
-
-    const pwdErr = validateNewPassword(passwordInput);
-    if (pwdErr) {
-      setPwdNotice({ type: "error", text: pwdErr });
-      return;
-    }
-    if (passwordInput !== confirmPasswordInput) {
-      setPwdNotice({ type: "error", text: "两次输入的新密码不一致" });
-      return;
-    }
-
-    setPwdLoading(true);
-    try {
-      if (profile?.role === "super_admin") {
-        const { error } = await supabase.auth.updateUser({
-          password: passwordInput,
-        });
-        if (error) throw error;
-        setPwdNotice({
-          type: "success",
-          text: "超级管理员密码修改成功，即刻生效！",
-        });
-        setPasswordInput("");
-        setConfirmPasswordInput("");
-      } else {
-        const { data, error } = await supabase.rpc(
-          "submit_password_reset_request",
-          {
-            new_plain_password: passwordInput,
-          }
-        );
-        if (error) throw error;
-        setPwdNotice({
-          type: "success",
-          text:
-            data?.message ||
-            "已成功提交改密申请！请等待超级管理员审批，审批通过后生效。",
-        });
-        setPasswordInput("");
-        setConfirmPasswordInput("");
-        if (user) await loadPasswordResetRequest(user.id);
-      }
-    } catch (err: unknown) {
-      setPwdNotice({
-        type: "error",
-        text: getErrorMessage(err, "操作失败，请重试"),
-      });
-    } finally {
-      setPwdLoading(false);
-    }
-  };
-
-  const handleCancelPasswordRequest = async () => {
-    if (!window.confirm("确定要撤回当前的改密申请吗？")) return;
-    setPwdLoading(true);
-    setPwdNotice(null);
-    try {
-      const { error } = await supabase.rpc("cancel_own_password_reset_request");
-      if (error) throw error;
-      setPwdNotice({ type: "success", text: "已成功撤销改密申请。" });
-      if (user) await loadPasswordResetRequest(user.id);
-    } catch (err: unknown) {
-      setPwdNotice({
-        type: "error",
-        text: getErrorMessage(err, "撤销失败"),
-      });
-    } finally {
-      setPwdLoading(false);
-    }
-  };
-
-  const savingNickRef = useRef(false);
   const handleUpdateNickname = async () => {
     if (savingNickRef.current || !profile || !nicknameInput.trim()) return;
     savingNickRef.current = true;
@@ -476,16 +398,14 @@ export default function ProfilePage() {
             sessionStorage.removeItem("enway_login_sync_warning");
           } catch {}
           if (mountedRef.current) setLoginSyncWarning(null);
+          await loadProfileAndStats();
           if (res.isIdentical && !options?.force) {
-            await loadProfileAndStats();
             showSyncFeedback(
               "info",
-              res.message ||
-                "本地数据与云端存档完全一致，无需重复上传，已为您节省云端配额！",
+              res.message || "本地数据与云端存档完全一致，无需重复上传！",
               4500
             );
           } else {
-            await loadProfileAndStats();
             showSyncFeedback(
               "success",
               res.message || "本地全部研习数据已成功备份至 V2 云端存档！",
@@ -521,7 +441,7 @@ export default function ProfilePage() {
           await loadProfileAndStats();
           showSyncFeedback(
             "info",
-            res.error || "旧版存档格式已停用，点击「备份到云端」即可覆盖升级为 V2 存档",
+            res.error || "旧版存档格式已停用，点击主按钮即可覆盖升级为 V2 存档",
             6000
           );
           return;
@@ -647,7 +567,7 @@ export default function ProfilePage() {
     if (isLegacyV1) {
       showSyncFeedback(
         "info",
-        "旧版存档格式已停用，点击「备份到云端」即可覆盖升级为 V2 存档",
+        "旧版存档格式已停用，点击主按钮即可覆盖升级为 V2 存档",
         5000
       );
       return;
@@ -690,31 +610,19 @@ export default function ProfilePage() {
         );
       }
     } catch (e: unknown) {
-      showSyncFeedback(
-        "error",
-        `校对失败: ${getErrorMessage(e, "未知错误")}`,
-        5000
-      );
+      showSyncFeedback("error", `校对失败: ${getErrorMessage(e, "未知错误")}`, 5000);
     } finally {
       opInFlightRef.current = false;
       if (mountedRef.current) setReconciling(false);
     }
   };
 
-  const handleConfirmClear = async () => {
-    if (opInFlightRef.current || isSyncBusy) return;
-    opInFlightRef.current = true;
-    try {
-      // Only clear offline exam submission queue when wiping ALL local data (P2-1)
-      if (wipeScope === "all") {
-        clearPendingSubmissionTasks();
-      }
-      clearLocalData(wipeScope);
-      await refreshLocalSnapshot(user?.id ?? null);
-      setShowWipeModal(false);
-      showSyncFeedback("success", "所选本地数据已彻底清除！", 3500);
-    } finally {
-      opInFlightRef.current = false;
+  const switchSection = (tab: ProfileSectionTab) => {
+    setActiveSection(tab);
+    if (typeof window !== "undefined") {
+      try {
+        window.history.replaceState(null, "", `#${tab}`);
+      } catch {}
     }
   };
 
@@ -723,89 +631,86 @@ export default function ProfilePage() {
       <div
         aria-busy="true"
         aria-label="正在加载个人中心数据"
-        className="max-w-4xl mx-auto space-y-6 sm:space-y-8"
+        className="max-w-4xl mx-auto space-y-6 sm:space-y-7"
       >
         <Card className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <Skeleton className="w-14 h-14 rounded-2xl shrink-0" />
+            <Skeleton className="w-16 h-16 rounded-2xl shrink-0" />
             <div className="space-y-2">
               <Skeleton className="w-36 h-5" />
               <Skeleton className="w-48 h-3.5" />
             </div>
           </div>
-          <Skeleton className="w-32 h-3.5" />
+          <Skeleton className="w-28 h-9 rounded-xl" />
         </Card>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <Card className="p-5 flex flex-col items-center space-y-2">
-            <Skeleton className="w-16 h-3" />
-            <Skeleton className="w-10 h-7" />
-            <Skeleton className="w-20 h-2.5" />
-          </Card>
-          <Card className="p-5 flex flex-col items-center space-y-2">
-            <Skeleton className="w-16 h-3" />
-            <Skeleton className="w-10 h-7" />
-            <Skeleton className="w-20 h-2.5" />
-          </Card>
-          <Card className="p-5 flex flex-col items-center space-y-2">
-            <Skeleton className="w-16 h-3" />
-            <Skeleton className="w-10 h-7" />
-            <Skeleton className="w-20 h-2.5" />
-          </Card>
-          <Card className="p-5 flex flex-col items-center space-y-2">
-            <Skeleton className="w-16 h-3" />
-            <Skeleton className="w-10 h-7" />
-            <Skeleton className="w-20 h-2.5" />
-          </Card>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          {[0, 1, 2, 3].map((i) => (
+            <Card key={i} className="p-5 flex flex-col items-center space-y-2">
+              <Skeleton className="w-16 h-3" />
+              <Skeleton className="w-10 h-7" />
+              <Skeleton className="w-20 h-2.5" />
+            </Card>
+          ))}
         </div>
 
         <Card className="p-6 sm:p-8 space-y-4">
-          <div className="flex items-center gap-3 pb-4 border-b border-border">
-            <Skeleton className="w-10 h-10 rounded-xl shrink-0" />
-            <div className="space-y-2 flex-1">
-              <Skeleton className="w-48 h-4" />
-              <Skeleton className="w-72 max-w-full h-3" />
-            </div>
-          </div>
-          <Skeleton className="w-full h-24 rounded-xl" />
-        </Card>
-
-        <Card className="p-6 sm:p-8 space-y-4">
-          <div className="flex items-center gap-3 pb-4 border-b border-border">
-            <Skeleton className="w-10 h-10 rounded-xl shrink-0" />
-            <div className="space-y-2 flex-1">
-              <Skeleton className="w-40 h-4" />
-              <Skeleton className="w-64 max-w-full h-3" />
-            </div>
-          </div>
-          <Skeleton className="w-full h-28 rounded-xl" />
+          <Skeleton className="w-48 h-5" />
+          <Skeleton className="w-full h-32 rounded-xl" />
         </Card>
       </div>
     );
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8 animate-in fade-in duration-150">
+    <div className="max-w-4xl mx-auto space-y-6 sm:space-y-7 animate-in fade-in duration-150">
       {notice && (
         <div
-          className={`p-4 rounded-2xl flex items-center gap-2.5 text-sm font-semibold border animate-in fade-in duration-150 ${
+          className={`p-3.5 rounded-2xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold border animate-in fade-in duration-150 ${
             notice.type === "success"
               ? "bg-success-soft border-success/30 text-success"
               : "bg-danger-soft border-danger/30 text-danger"
           }`}
         >
           {notice.type === "success" ? (
-            <CheckCircle2 className="w-5 h-5 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
           ) : (
-            <AlertTriangle className="w-5 h-5 shrink-0" />
+            <AlertTriangle className="w-4 h-4 shrink-0" />
           )}
           <span>{notice.text}</span>
         </div>
       )}
 
-      {/* Vivid Identity Hero Banner */}
+      {/* Top Intrusion Alert if an unauthenticated forgot-password request is pending */}
+      {hasUnauthResetAlert && activeSection !== "security" && (
+        <div className="p-4 rounded-2xl bg-danger-soft border border-danger/40 text-danger text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-2.5">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold">安全预警：检测到未登录状态下发起的忘记密码重置申请</p>
+              <p className="opacity-90 mt-0.5">
+                若非您本人操作，请立即前往「账号安全」撤回申请并修改密码。
+              </p>
+            </div>
+          </div>
+          <Button
+            type="button"
+            variant="danger"
+            size="sm"
+            onClick={() => switchSection("security")}
+            className="shrink-0"
+          >
+            立即处理
+          </Button>
+        </div>
+      )}
+
+      {/* Vivid Identity Hero Banner with Settings Shortcut */}
       <Card className="relative overflow-hidden p-6 sm:p-7 bg-brand text-primary-fg border-transparent shadow-brand">
-        <div aria-hidden="true" className="orb orb-sky decor-loop animate-float-slow w-52 h-52 -top-16 -right-12" />
+        <div
+          aria-hidden="true"
+          className="orb orb-sky decor-loop animate-float-slow w-52 h-52 -top-16 -right-12"
+        />
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="w-16 h-16 rounded-2xl bg-surface/20 backdrop-blur-md border border-primary-fg/30 text-primary-fg flex items-center justify-center text-2xl font-extrabold shadow-1 shrink-0 animate-pop">
@@ -867,18 +772,32 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <div className="text-xs opacity-85 font-mono tabular-nums">
-            注册时间：
-            {profile?.created_at && Number.isFinite(Date.parse(profile.created_at))
-              ? new Date(profile.created_at).toLocaleDateString()
-              : "--"}
+          <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2">
+            <Link
+              href="/settings"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface/20 hover:bg-surface/30 border border-primary-fg/25 text-xs font-bold text-primary-fg transition-colors backdrop-blur-sm"
+            >
+              <Settings className="w-3.5 h-3.5" />
+              <span>偏好与系统设置</span>
+            </Link>
+            <div className="text-[11px] opacity-85 font-mono tabular-nums">
+              注册时间：
+              {profile?.created_at && Number.isFinite(Date.parse(profile.created_at))
+                ? new Date(profile.created_at).toLocaleDateString()
+                : "--"}
+            </div>
           </div>
         </div>
       </Card>
 
-      {/* Local Data Stats (Vivid Accent Top Bars + CountUp) */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <Card accent="coral" interactive className="p-5 text-center stagger-item" style={{ "--i": 0 } as React.CSSProperties}>
+      {/* Local Data Stats (4 Compact Metric Cards) */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+        <Card
+          accent="coral"
+          interactive
+          className="p-4 sm:p-5 text-center stagger-item"
+          style={{ "--i": 0 } as React.CSSProperties}
+        >
           <span className="text-xs text-fg-subtle block font-semibold">待复习错题</span>
           <CountUp
             value={localState?.mistakes.filter((m) => !m.isMastered).length || 0}
@@ -888,7 +807,12 @@ export default function ProfilePage() {
             已攻克：{localState?.mistakes.filter((m) => m.isMastered).length || 0} 道
           </span>
         </Card>
-        <Card accent="sky" interactive className="p-5 text-center stagger-item" style={{ "--i": 1 } as React.CSSProperties}>
+        <Card
+          accent="sky"
+          interactive
+          className="p-4 sm:p-5 text-center stagger-item"
+          style={{ "--i": 1 } as React.CSSProperties}
+        >
           <span className="text-xs text-fg-subtle block font-semibold">已存生词</span>
           <CountUp
             value={localState?.vocabulary.length || 0}
@@ -896,7 +820,12 @@ export default function ProfilePage() {
           />
           <span className="text-[10px] text-fg-subtle">真题阅读双击收录</span>
         </Card>
-        <Card accent="violet" interactive className="p-5 text-center stagger-item" style={{ "--i": 2 } as React.CSSProperties}>
+        <Card
+          accent="violet"
+          interactive
+          className="p-4 sm:p-5 text-center stagger-item"
+          style={{ "--i": 2 } as React.CSSProperties}
+        >
           <span className="text-xs text-fg-subtle block font-semibold">收藏题目</span>
           <CountUp
             value={localState?.favorites.length || 0}
@@ -904,7 +833,12 @@ export default function ProfilePage() {
           />
           <span className="text-[10px] text-fg-subtle">含专属做题心得</span>
         </Card>
-        <Card accent="lime" interactive className="p-5 text-center stagger-item" style={{ "--i": 3 } as React.CSSProperties}>
+        <Card
+          accent="lime"
+          interactive
+          className="p-4 sm:p-5 text-center stagger-item"
+          style={{ "--i": 3 } as React.CSSProperties}
+        >
           <span className="text-xs text-fg-subtle block font-semibold">已测模考</span>
           <CountUp
             value={Object.keys(localState?.examResults || {}).length}
@@ -914,574 +848,418 @@ export default function ProfilePage() {
         </Card>
       </div>
 
-      {/* Appearance Theme Color Panel */}
-      <Card accent="brand" className="p-5 sm:p-6 space-y-5">
-        <div className="flex items-start gap-3 pb-4 border-b border-border">
-          <div className="w-10 h-10 rounded-xl bg-primary-soft border border-primary/25 text-primary-soft-fg flex items-center justify-center shrink-0">
-            <Sparkles className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="text-sm sm:text-base font-bold text-fg">外观主题配色</h3>
-            <p className="text-xs text-fg-subtle mt-0.5 leading-relaxed">
-              5 套精选双模式渐变主题色实时生效，支持浅色与暗黑模式自动适配。
-            </p>
-          </div>
-        </div>
+      {/* Clean 2-Section Segmented Switcher (Cloud Archive vs Account Security) */}
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div
+          role="tablist"
+          aria-label="个人中心功能分区"
+          className="inline-flex items-center gap-1 p-1 bg-surface-2 border border-border rounded-xl shadow-1"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeSection === "archive"}
+            onClick={() => switchSection("archive")}
+            className={`px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-[background-color,color] duration-150 ${
+              activeSection === "archive"
+                ? "bg-brand text-primary-fg shadow-brand"
+                : "text-fg-muted hover:text-fg"
+            }`}
+          >
+            <Database className="w-3.5 h-3.5" />
+            <span>云端档案与同步</span>
+          </button>
 
-        <ThemeColorPicker />
-      </Card>
-
-      {/* Cloud Backup & Local-First Data Sovereignty Panel */}
-      <Card accent="brand" className="p-6 sm:p-8 space-y-6">
-        <div className="flex items-center gap-3 pb-4 border-b border-border">
-          <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border text-primary flex items-center justify-center shrink-0">
-            <Database className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="text-base font-bold text-fg">
-              学员研习档案与多端同步中心
-            </h3>
-            <p className="text-xs text-fg-subtle mt-0.5">
-              研习数据本机即时留存 · 一键 Gzip 压缩归档至专属云端档案空间 · 跨设备随心续学
-            </p>
-          </div>
-        </div>
-
-        <div className="p-4 rounded-xl bg-surface-2/80 border border-border space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold text-fg">云端存档状态（V2）：</span>
-                <Badge
-                  tone={
-                    syncStatus === "synced"
-                      ? "success"
-                      : syncStatus === "cloud_ahead" || syncStatus === "local_empty_cloud_has_data"
-                        ? "info"
-                        : syncStatus === "error"
-                          ? "danger"
-                          : syncStatus === "no_cloud"
-                            ? "neutral"
-                            : "warning"
-                  }
-                >
-                  {syncStatus === "synced"
-                    ? "已与云端一致"
-                    : syncStatus === "local_ahead"
-                      ? "本机有新改动待上传"
-                      : syncStatus === "cloud_ahead"
-                        ? "云端有其他设备的新进度"
-                        : syncStatus === "diverged"
-                          ? "双端均有新改动（可一键合并）"
-                          : syncStatus === "local_empty_cloud_has_data"
-                            ? "本机暂无数据 · 云端已有存档"
-                            : syncStatus === "legacy_v1"
-                              ? "检测到旧版 v1 存档（待升级）"
-                              : syncStatus === "error"
-                                ? "云端状态获取异常"
-                                : "尚未创建云端存档"}
-                </Badge>
-              </div>
-              <p className="text-xs text-fg-muted">
-                {syncStatus === "error" ? (
-                  <span className="text-danger">
-                    获取云端存档状态失败：{cloudInfo?.error}，请稍后刷新重试。
-                  </span>
-                ) : cloudInfo?.exists ? (
-                  <>
-                    上次云端同步：
-                    <span className="font-mono tabular-nums">
-                      {cloudInfo.updatedAt && Number.isFinite(Date.parse(cloudInfo.updatedAt))
-                        ? new Date(cloudInfo.updatedAt).toLocaleString()
-                        : "--"}
-                    </span>
-                    {syncStatus === "synced" && (
-                      <span className="ml-1.5 text-success font-semibold">
-                        · 指纹一致
-                      </span>
-                    )}
-                    {syncStatus === "local_empty_cloud_has_data" && (
-                      <span className="ml-1.5 text-primary font-semibold">
-                        · 建议点击一键同步从云端恢复档案
-                      </span>
-                    )}
-                    {syncStatus === "cloud_ahead" && (
-                      <span className="ml-1.5 text-primary font-semibold">
-                        · 本机未改动，可直接拉取最新进度
-                      </span>
-                    )}
-                    {syncStatus === "diverged" && (
-                      <span className="ml-1.5 text-warning font-semibold">
-                        · 一键智能同步将按题与时间戳无损合并双端
-                      </span>
-                    )}
-                  </>
-                ) : (
-                  "点击「一键创建云端存档」可将精读进度、模考草稿与成绩、错题、生词、收藏及原文高亮全量归档至个人云空间。"
-                )}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <Button
-                size="sm"
-                onClick={handleSmartSync}
-                disabled={isSyncBusy || isDataIdentical}
-                title={
-                  isDataIdentical
-                    ? "本地研习数据与云端 V2 存档 100% 一致"
-                    : "根据本机与云端状态自动执行最优无损同步（拉取 / 推送 / 双向智能合并）"
-                }
-              >
-                {smartSyncing || uploading || downloading ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : syncStatus === "synced" ? (
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                ) : syncStatus === "cloud_ahead" || syncStatus === "local_empty_cloud_has_data" ? (
-                  <CloudDownload className="w-3.5 h-3.5" />
-                ) : syncStatus === "diverged" ? (
-                  <RefreshCw className="w-3.5 h-3.5" />
-                ) : (
-                  <CloudUpload className="w-3.5 h-3.5" />
-                )}
-                <span>
-                  {smartSyncing
-                    ? "智能同步中..."
-                    : uploading
-                      ? "上传中..."
-                      : downloading
-                        ? "恢复中..."
-                        : syncStatus === "synced"
-                          ? "已与云端一致"
-                          : syncStatus === "local_empty_cloud_has_data"
-                            ? "一键从云端恢复档案"
-                            : syncStatus === "cloud_ahead"
-                              ? "拉取云端新进度"
-                              : syncStatus === "diverged"
-                                ? "一键智能合并同步"
-                                : syncStatus === "local_ahead"
-                                  ? "上传本机新改动"
-                                  : syncStatus === "legacy_v1"
-                                    ? "覆盖升级为 V2 存档"
-                                    : syncStatus === "error"
-                                      ? "重试智能同步"
-                                      : "一键创建云端存档"}
-                </span>
-              </Button>
-
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={handleReconcile}
-                disabled={isSyncBusy}
-                title="比对题库删改，自动清理下架试题并自愈答案"
-              >
-                <RotateCcw
-                  className={`w-3.5 h-3.5 ${reconciling ? "animate-spin" : ""}`}
-                />
-                <span>{reconciling ? "校对中..." : "校对云端题库"}</span>
-              </Button>
-            </div>
-          </div>
-
-          {loginSyncWarning && (
-            <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-xs text-fg flex items-start justify-between gap-2">
-              <div className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
-                <span>{loginSyncWarning}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setLoginSyncWarning(null);
-                  try {
-                    sessionStorage.removeItem("enway_login_sync_warning");
-                  } catch {}
-                }}
-                aria-label="关闭同步提示"
-                className="text-fg-subtle hover:text-fg p-0.5 shrink-0"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          )}
-
-          {isLegacyV1 && (
-            <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-xs text-fg flex items-start gap-2">
-              <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
-              <span>
-                旧版存档格式已停用，点击「<strong>覆盖升级为 V2 存档</strong>」即可将本机全量学习数据（含精读进度、模考草稿与原文高亮）升级为 V2 云端存档。
-              </span>
-            </div>
-          )}
-
-          {/* Local vs Cloud V2 Summary Comparison */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-            <div className="p-3.5 rounded-xl bg-surface border border-border space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-fg">本机当前数据</span>
-                <Badge tone="neutral" className="text-[10px]">
-                  V2 全量追踪
-                </Badge>
-              </div>
-              <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
-                <div>
-                  精读进度：<strong className="text-fg">{localSummary.practiceExamsCount}</strong> 卷 /{" "}
-                  <strong className="text-fg">{localSummary.practiceAnsweredCount}</strong> 题
-                </div>
-                <div>
-                  未交卷模考：<strong className="text-fg">{localSummary.examDraftsCount}</strong> 份
-                </div>
-                <div>
-                  已完成模考：<strong className="text-fg">{localSummary.examsCount}</strong> 份
-                </div>
-                <div>
-                  错题 / 生词：<strong className="text-fg">{localSummary.mistakesCount}</strong> /{" "}
-                  <strong className="text-fg">{localSummary.vocabCount}</strong>
-                </div>
-                <div>
-                  收藏题目：<strong className="text-fg">{localSummary.favoritesCount}</strong> 道
-                </div>
-                <div>
-                  原文高亮：<strong className="text-fg">{localSummary.highlightsCount}</strong> 条
-                </div>
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-surface border border-border space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-fg">云端存档摘要</span>
-                <Badge tone={isLegacyV1 ? "warning" : cloudInfo?.exists ? "info" : "neutral"} className="text-[10px]">
-                  {isLegacyV1 ? "旧版 v1" : cloudInfo?.exists ? "V2" : "无存档"}
-                </Badge>
-              </div>
-              {cloudInfo?.exists && !isLegacyV1 ? (
-                <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
-                  <div>
-                    精读进度：<strong className="text-fg">{cloudInfo.summary?.practiceExamsCount ?? 0}</strong> 卷 /{" "}
-                    <strong className="text-fg">{cloudInfo.summary?.practiceAnsweredCount ?? 0}</strong> 题
-                  </div>
-                  <div>
-                    未交卷模考：<strong className="text-fg">{cloudInfo.summary?.examDraftsCount ?? 0}</strong> 份
-                  </div>
-                  <div>
-                    已完成模考：<strong className="text-fg">{cloudInfo.summary?.examsCount ?? 0}</strong> 份
-                  </div>
-                  <div>
-                    错题 / 生词：<strong className="text-fg">{cloudInfo.summary?.mistakesCount ?? 0}</strong> /{" "}
-                    <strong className="text-fg">{cloudInfo.summary?.vocabCount ?? 0}</strong>
-                  </div>
-                  <div>
-                    收藏题目：<strong className="text-fg">{cloudInfo.summary?.favoritesCount ?? 0}</strong> 道
-                  </div>
-                  <div>
-                    原文高亮：<strong className="text-fg">{cloudInfo.summary?.highlightsCount ?? 0}</strong> 条
-                  </div>
-                </div>
-              ) : (
-                <p className="text-[11px] text-fg-subtle leading-relaxed">
-                  {isLegacyV1
-                    ? "旧版 v1 存档不包含精读进度、模考草稿与原文高亮，覆盖上传后将自动切换为 V2 摘要。"
-                    : "云端尚无 V2 存档，备份后将在此展示完整对比摘要。"}
-                </p>
-              )}
-            </div>
-          </div>
-
-          <div className="pt-1 border-t border-border/60">
-            <button
-              type="button"
-              onClick={() => setShowAdvancedSync((prev) => !prev)}
-              aria-expanded={showAdvancedSync}
-              className="flex items-center gap-1.5 text-[11px] font-medium text-fg-subtle hover:text-fg transition-colors"
-            >
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  showAdvancedSync ? "rotate-180" : ""
-                }`}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeSection === "security"}
+            onClick={() => switchSection("security")}
+            className={`relative px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-[background-color,color] duration-150 ${
+              activeSection === "security"
+                ? "bg-brand text-primary-fg shadow-brand"
+                : "text-fg-muted hover:text-fg"
+            }`}
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>账号安全与登录设备</span>
+            {hasUnauthResetAlert && (
+              <span
+                aria-label="存在安全预警"
+                className="w-2 h-2 rounded-full bg-danger ring-2 ring-surface"
               />
-              <span>高级同步选项（单向恢复 / 强制覆盖）</span>
-            </button>
+            )}
+          </button>
+        </div>
 
-            {showAdvancedSync && (
-              <div className="mt-2.5 p-3 rounded-xl bg-surface/80 border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <p className="text-[11px] text-fg-muted leading-relaxed">
-                  日常多端切换直接点击上方主按钮即可无损合并；仅在需要单向覆盖本机或强行覆写云端时使用以下操作。
+        <Link
+          href="/settings"
+          className="text-xs text-fg-muted hover:text-primary font-medium inline-flex items-center gap-1 transition-colors"
+        >
+          <Settings className="w-3.5 h-3.5" />
+          <span>外观、阅读排版与缓存清理已迁至「设置」</span>
+        </Link>
+      </div>
+
+      {/* Section 1: Cloud Archive & V2 Sync */}
+      {activeSection === "archive" && (
+        <div key="archive" className="animate-in fade-in duration-150">
+          <Card accent="brand" className="p-6 sm:p-7 space-y-5">
+            <div className="flex items-center gap-3 pb-4 border-b border-border">
+              <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border text-primary flex items-center justify-center shrink-0">
+                <Database className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-fg">
+                  学员研习档案与多端同步中心
+                </h3>
+                <p className="text-xs text-fg-subtle mt-0.5">
+                  本机即时留存 · Gzip 压缩归档至专属云端档案空间 · 跨设备智能无损合并
                 </p>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-xl bg-surface-2/80 border border-border space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs font-bold text-fg">云端存档状态（V2）：</span>
+                    <Badge
+                      tone={
+                        syncStatus === "synced"
+                          ? "success"
+                          : syncStatus === "cloud_ahead" ||
+                              syncStatus === "local_empty_cloud_has_data"
+                            ? "info"
+                            : syncStatus === "error"
+                              ? "danger"
+                              : syncStatus === "no_cloud"
+                                ? "neutral"
+                                : "warning"
+                      }
+                    >
+                      {syncStatus === "synced"
+                        ? "已与云端一致"
+                        : syncStatus === "local_ahead"
+                          ? "本机有新改动待上传"
+                          : syncStatus === "cloud_ahead"
+                            ? "云端有其他设备的新进度"
+                            : syncStatus === "diverged"
+                              ? "双端均有新改动（可一键合并）"
+                              : syncStatus === "local_empty_cloud_has_data"
+                                ? "本机暂无数据 · 云端已有存档"
+                                : syncStatus === "legacy_v1"
+                                  ? "检测到旧版 v1 存档（待升级）"
+                                  : syncStatus === "error"
+                                    ? "云端状态获取异常"
+                                    : "尚未创建云端存档"}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-fg-muted">
+                    {syncStatus === "error" ? (
+                      <span className="text-danger">
+                        获取云端存档状态失败：{cloudInfo?.error}，请稍后刷新重试。
+                      </span>
+                    ) : cloudInfo?.exists ? (
+                      <>
+                        上次云端同步：
+                        <span className="font-mono tabular-nums">
+                          {cloudInfo.updatedAt &&
+                          Number.isFinite(Date.parse(cloudInfo.updatedAt))
+                            ? new Date(cloudInfo.updatedAt).toLocaleString()
+                            : "--"}
+                        </span>
+                        {syncStatus === "synced" && (
+                          <span className="ml-1.5 text-success font-semibold">
+                            · 指纹一致
+                          </span>
+                        )}
+                        {syncStatus === "local_empty_cloud_has_data" && (
+                          <span className="ml-1.5 text-primary font-semibold">
+                            · 建议点击一键同步从云端恢复档案
+                          </span>
+                        )}
+                        {syncStatus === "cloud_ahead" && (
+                          <span className="ml-1.5 text-primary font-semibold">
+                            · 本机未改动，可直接拉取最新进度
+                          </span>
+                        )}
+                        {syncStatus === "diverged" && (
+                          <span className="ml-1.5 text-warning font-semibold">
+                            · 一键智能同步将按题与时间戳无损合并双端
+                          </span>
+                        )}
+                      </>
+                    ) : (
+                      "点击「一键创建云端存档」可将精读进度、模考草稿与成绩、错题、生词、收藏及原文高亮全量归档至个人云空间。"
+                    )}
+                  </p>
+                </div>
+
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
                   <Button
-                    type="button"
+                    size="sm"
+                    onClick={handleSmartSync}
+                    disabled={isSyncBusy || isDataIdentical}
+                  >
+                    {smartSyncing || uploading || downloading ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : syncStatus === "synced" ? (
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                    ) : syncStatus === "cloud_ahead" ||
+                      syncStatus === "local_empty_cloud_has_data" ? (
+                      <CloudDownload className="w-3.5 h-3.5" />
+                    ) : syncStatus === "diverged" ? (
+                      <RefreshCw className="w-3.5 h-3.5" />
+                    ) : (
+                      <CloudUpload className="w-3.5 h-3.5" />
+                    )}
+                    <span>
+                      {smartSyncing
+                        ? "智能同步中..."
+                        : uploading
+                          ? "上传中..."
+                          : downloading
+                            ? "恢复中..."
+                            : syncStatus === "synced"
+                              ? "已与云端一致"
+                              : syncStatus === "local_empty_cloud_has_data"
+                                ? "一键从云端恢复档案"
+                                : syncStatus === "cloud_ahead"
+                                  ? "拉取云端新进度"
+                                  : syncStatus === "diverged"
+                                    ? "一键智能合并同步"
+                                    : syncStatus === "local_ahead"
+                                      ? "上传本机新改动"
+                                      : syncStatus === "legacy_v1"
+                                        ? "覆盖升级为 V2 存档"
+                                        : syncStatus === "error"
+                                          ? "重试智能同步"
+                                          : "一键创建云端存档"}
+                    </span>
+                  </Button>
+
+                  <Button
                     variant="secondary"
                     size="sm"
-                    onClick={handleDownloadBackup}
-                    disabled={isSyncBusy || !cloudInfo?.exists || isLegacyV1}
-                  >
-                    <CloudDownload className="w-3.5 h-3.5" />
-                    <span>仅从云端恢复 / 覆盖本机</span>
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="danger"
-                    size="sm"
-                    onClick={() => setConfirmAction("force_upload")}
+                    onClick={handleReconcile}
                     disabled={isSyncBusy}
+                    title="比对题库删改，自动清理下架试题并自愈答案"
                   >
-                    <CloudUpload className="w-3.5 h-3.5" />
-                    <span>强制用本机覆盖云端</span>
+                    <RotateCcw
+                      className={`w-3.5 h-3.5 ${reconciling ? "animate-spin" : ""}`}
+                    />
+                    <span>{reconciling ? "校对中..." : "校对云端题库"}</span>
                   </Button>
                 </div>
               </div>
-            )}
-          </div>
-        </div>
 
-        {syncStatusMsg && (
-          <div
-            role="status"
-            className={`p-3 rounded-xl flex items-start justify-between gap-2.5 text-xs border animate-in fade-in duration-150 ${
-              syncStatusMsg.tone === "success"
-                ? "bg-success-soft border-success/30 text-success"
-                : syncStatusMsg.tone === "info"
-                  ? "bg-info-soft border-info/30 text-info"
-                  : "bg-danger-soft border-danger/30 text-danger"
-            }`}
-          >
-            <div className="flex items-start gap-2 min-w-0">
-              {syncStatusMsg.tone === "success" ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-              ) : syncStatusMsg.tone === "info" ? (
-                <Info className="w-4 h-4 shrink-0 mt-0.5" />
-              ) : (
-                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+              {loginSyncWarning && (
+                <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-xs text-fg flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
+                    <span>{loginSyncWarning}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLoginSyncWarning(null);
+                      try {
+                        sessionStorage.removeItem("enway_login_sync_warning");
+                      } catch {}
+                    }}
+                    aria-label="关闭同步提示"
+                    className="text-fg-subtle hover:text-fg p-0.5 shrink-0"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               )}
-              <span className="font-medium leading-relaxed">{syncStatusMsg.text}</span>
-            </div>
-            <span className="text-[10px] font-mono tabular-nums opacity-75 shrink-0 mt-0.5">
-              {syncStatusMsg.time}
-            </span>
-          </div>
-        )}
 
-        <div className="pt-4 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span className="text-xs font-bold text-fg block">清除本机临时缓存</span>
-            <span className="text-[11px] text-fg-subtle">
-              用于公共阅览设备退出或重置本机真题研习记录（建议操作前先同步归档至云端）
-            </span>
-          </div>
+              {isLegacyV1 && (
+                <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-xs text-fg flex items-start gap-2">
+                  <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
+                  <span>
+                    旧版存档格式已停用，点击「<strong>覆盖升级为 V2 存档</strong>」即可将本机全量学习数据升级为 V2 云端存档。
+                  </span>
+                </div>
+              )}
 
-          <Button
-            variant="danger"
-            size="sm"
-            disabled={isSyncBusy}
-            onClick={() => setShowWipeModal(true)}
-            className="w-full sm:w-auto"
-          >
-            <Trash2 className="w-4 h-4" />
-            <span>清除本地数据</span>
-          </Button>
-        </div>
-      </Card>
+              {/* Local vs Cloud V2 Summary Comparison */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                <div className="p-3.5 rounded-xl bg-surface border border-border space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-fg">本机当前数据</span>
+                    <Badge tone="neutral" className="text-[10px]">
+                      V2 全量追踪
+                    </Badge>
+                  </div>
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
+                    <div>
+                      精读进度：<strong className="text-fg">{localSummary.practiceExamsCount}</strong> 卷 /{" "}
+                      <strong className="text-fg">{localSummary.practiceAnsweredCount}</strong> 题
+                    </div>
+                    <div>
+                      未交卷模考：<strong className="text-fg">{localSummary.examDraftsCount}</strong> 份
+                    </div>
+                    <div>
+                      已完成模考：<strong className="text-fg">{localSummary.examsCount}</strong> 份
+                    </div>
+                    <div>
+                      错题 / 生词：<strong className="text-fg">{localSummary.mistakesCount}</strong> /{" "}
+                      <strong className="text-fg">{localSummary.vocabCount}</strong>
+                    </div>
+                    <div>
+                      收藏题目：<strong className="text-fg">{localSummary.favoritesCount}</strong> 道
+                    </div>
+                    <div>
+                      原文高亮：<strong className="text-fg">{localSummary.highlightsCount}</strong> 条
+                    </div>
+                  </div>
+                </div>
 
-      {/* Password Management & Account Security Panel */}
-      <Card className="p-6 sm:p-8 space-y-6">
-        <div className="flex items-center gap-3 pb-4 border-b border-border">
-          <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border text-primary flex items-center justify-center shrink-0">
-            <KeyRound className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="text-base font-bold text-fg">
-              {profile?.role === "super_admin"
-                ? "超级管理员密码安全维护"
-                : "账号密码安全管理"}
-            </h3>
-            <p className="text-xs text-fg-subtle mt-0.5">
-              {profile?.role === "super_admin"
-                ? "最高权限专属：密码即时修改生效，无需任何第三方审批"
-                : "自主申请 · 超管审批 · 保护考研做题记录防篡改"}
-            </p>
-          </div>
-        </div>
-
-        {pwdNotice && (
-          <div
-            className={`p-3.5 rounded-xl text-xs flex items-start gap-2.5 border ${
-              pwdNotice.type === "success"
-                ? "bg-success-soft border-success/30 text-success"
-                : "bg-danger-soft border-danger/30 text-danger"
-            }`}
-          >
-            {pwdNotice.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-            ) : (
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-            )}
-            <span className="flex-1 font-medium">{pwdNotice.text}</span>
-          </div>
-        )}
-
-        {profile?.role === "super_admin" ? (
-          <div className="space-y-4">
-            <div className="p-3.5 rounded-xl bg-info-soft border border-info/30 text-xs text-fg leading-relaxed">
-              您当前以<strong>超级管理员</strong>
-              身份登录。出于系统主权隔离，您的密码修改即刻生效，无需审批；任何他人（包括普通管理员）亦无权在此强行修改任何人的密码。
-            </div>
-
-            <form onSubmit={handlePasswordAction} className="max-w-md space-y-3.5">
-              <div>
-                <label className="block text-xs font-medium text-fg mb-1">
-                  设置超级管理员新密码
-                </label>
-                <Input
-                  compact
-                  type="password"
-                  required
-                  value={passwordInput}
-                  onChange={(e) => setPasswordInput(e.target.value)}
-                  placeholder={NEW_PASSWORD_HINT}
-                />
+                <div className="p-3.5 rounded-xl bg-surface border border-border space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-fg">云端存档摘要</span>
+                    <Badge
+                      tone={isLegacyV1 ? "warning" : cloudInfo?.exists ? "info" : "neutral"}
+                      className="text-[10px]"
+                    >
+                      {isLegacyV1 ? "旧版 v1" : cloudInfo?.exists ? "V2" : "无存档"}
+                    </Badge>
+                  </div>
+                  {cloudInfo?.exists && !isLegacyV1 ? (
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
+                      <div>
+                        精读进度：
+                        <strong className="text-fg">{cloudInfo.summary?.practiceExamsCount ?? 0}</strong> 卷 /{" "}
+                        <strong className="text-fg">{cloudInfo.summary?.practiceAnsweredCount ?? 0}</strong> 题
+                      </div>
+                      <div>
+                        未交卷模考：
+                        <strong className="text-fg">{cloudInfo.summary?.examDraftsCount ?? 0}</strong> 份
+                      </div>
+                      <div>
+                        已完成模考：
+                        <strong className="text-fg">{cloudInfo.summary?.examsCount ?? 0}</strong> 份
+                      </div>
+                      <div>
+                        错题 / 生词：
+                        <strong className="text-fg">{cloudInfo.summary?.mistakesCount ?? 0}</strong> /{" "}
+                        <strong className="text-fg">{cloudInfo.summary?.vocabCount ?? 0}</strong>
+                      </div>
+                      <div>
+                        收藏题目：
+                        <strong className="text-fg">{cloudInfo.summary?.favoritesCount ?? 0}</strong> 道
+                      </div>
+                      <div>
+                        原文高亮：
+                        <strong className="text-fg">{cloudInfo.summary?.highlightsCount ?? 0}</strong> 条
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-[11px] text-fg-subtle leading-relaxed">
+                      {isLegacyV1
+                        ? "旧版 v1 存档不包含精读进度、模考草稿与原文高亮，覆盖上传后将自动切换为 V2 摘要。"
+                        : "云端尚无 V2 存档，备份后将在此展示完整对比摘要。"}
+                    </p>
+                  )}
+                </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-medium text-fg mb-1">
-                  确认超级管理员新密码
-                </label>
-                <Input
-                  compact
-                  type="password"
-                  required
-                  value={confirmPasswordInput}
-                  onChange={(e) => setConfirmPasswordInput(e.target.value)}
-                  placeholder="再次输入新密码"
-                />
-              </div>
+              {/* Advanced Manual Override Options */}
+              <div className="pt-1 border-t border-border/60">
+                <button
+                  type="button"
+                  onClick={() => setShowAdvancedSync((prev) => !prev)}
+                  aria-expanded={showAdvancedSync}
+                  className="flex items-center gap-1.5 text-[11px] font-medium text-fg-subtle hover:text-fg transition-colors"
+                >
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      showAdvancedSync ? "rotate-180" : ""
+                    }`}
+                  />
+                  <span>高级同步选项（单向恢复 / 强制覆盖）</span>
+                </button>
 
-              <Button type="submit" size="sm" disabled={pwdLoading}>
-                {pwdLoading && <Spinner className="w-3.5 h-3.5 text-primary-fg" />}
-                <span>{pwdLoading ? "正在更新..." : "即刻更新密码"}</span>
-              </Button>
-            </form>
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {activePwdRequest?.status === "pending" ? (
-              <div className="p-4 rounded-xl bg-warning-soft border border-warning/30 space-y-3">
-                {activePwdRequest.request_source === "unauthenticated" && (
-                  <div className="p-3 rounded-lg bg-danger-soft border border-danger/35 text-danger text-xs flex items-start gap-2 leading-relaxed">
-                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                    <div className="space-y-0.5">
-                      <p className="font-bold">安全预警：检测到未登录状态下发起的改密申请</p>
-                      <p>
-                        若非您本人通过登录页「忘记密码」提交，请立即点击下方「撤回此申请」使其作废，防止异常接管尝试。
-                        {activePwdRequest.expires_at
-                          ? `（该申请将于 ${new Date(activePwdRequest.expires_at).toLocaleString()} 自动过期）`
-                          : ""}
-                      </p>
+                {showAdvancedSync && (
+                  <div className="mt-2.5 p-3 rounded-xl bg-surface/80 border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <p className="text-[11px] text-fg-muted leading-relaxed">
+                      日常多端切换直接点击上方主按钮即可无损合并；仅在需要单向覆盖本机或强行覆写云端时使用以下操作。
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="sm"
+                        onClick={handleDownloadBackup}
+                        disabled={isSyncBusy || !cloudInfo?.exists || isLegacyV1}
+                      >
+                        <CloudDownload className="w-3.5 h-3.5" />
+                        <span>仅从云端恢复 / 覆盖本机</span>
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="danger"
+                        size="sm"
+                        onClick={() => setConfirmAction("force_upload")}
+                        disabled={isSyncBusy}
+                      >
+                        <CloudUpload className="w-3.5 h-3.5" />
+                        <span>强制用本机覆盖云端</span>
+                      </Button>
                     </div>
                   </div>
                 )}
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div className="flex items-center gap-2">
-                    <span className="relative flex h-2.5 w-2.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-warning opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-warning" />
-                    </span>
-                    <span className="text-xs font-bold text-fg">
-                      {activePwdRequest.request_source === "unauthenticated"
-                        ? "未登录改密申请待盲核审批"
-                        : "改密申请待审批中"}
-                    </span>
-                  </div>
-                  <span className="text-[11px] text-warning font-mono tabular-nums">
-                    提交于 {new Date(activePwdRequest.created_at).toLocaleString()}
-                  </span>
-                </div>
-                <p className="text-xs text-fg-muted leading-relaxed">
-                  您的改密申请已提交并生成不可逆安全密文存入审批队列。请联系超级管理员在后台审核通过；通过后新密码将正式生效，原密码及旧登录态将同步失效。在此之前，原密码仍可正常使用。
-                </p>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  onClick={handleCancelPasswordRequest}
-                  disabled={pwdLoading}
-                >
-                  {pwdLoading ? "正在撤回..." : "撤回此申请"}
-                </Button>
               </div>
-            ) : (
-              <div className="space-y-4">
-                {activePwdRequest?.status === "rejected" && (
-                  <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-xs text-danger">
-                    您于{" "}
-                    {new Date(
-                      activePwdRequest.reviewed_at || activePwdRequest.created_at
-                    ).toLocaleDateString()}{" "}
-                    提交的上一条改密申请已被超级管理员驳回。原因：
-                    {activePwdRequest.review_note || "管理员驳回"}
-                    。如需修改，请重新提交申请。
-                  </div>
-                )}
-                {activePwdRequest?.status === "approved" && (
-                  <div className="p-3 rounded-xl bg-success-soft border border-success/30 text-xs text-success">
-                    您最近一次改密申请已于{" "}
-                    {new Date(
-                      activePwdRequest.reviewed_at || activePwdRequest.created_at
-                    ).toLocaleDateString()}{" "}
-                    审核通过并已生效。
-                  </div>
-                )}
+            </div>
 
-                <div className="p-3.5 rounded-xl bg-surface-2 border border-border text-xs text-fg-muted leading-relaxed">
-                  为保障考研学员数据安全，系统实行<strong>自主申请审批制</strong>
-                  。任何人员（包括超级管理员）均无法直接在后台强行修改您的密码。提交期望密码后，将由超级管理员审批通过后生效。
+            {syncStatusMsg && (
+              <div
+                role="status"
+                className={`p-3 rounded-xl flex items-start justify-between gap-2.5 text-xs border animate-in fade-in duration-150 ${
+                  syncStatusMsg.tone === "success"
+                    ? "bg-success-soft border-success/30 text-success"
+                    : syncStatusMsg.tone === "info"
+                      ? "bg-info-soft border-info/30 text-info"
+                      : "bg-danger-soft border-danger/30 text-danger"
+                }`}
+              >
+                <div className="flex items-start gap-2 min-w-0">
+                  {syncStatusMsg.tone === "success" ? (
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                  ) : syncStatusMsg.tone === "info" ? (
+                    <Info className="w-4 h-4 shrink-0 mt-0.5" />
+                  ) : (
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                  )}
+                  <span className="font-medium leading-relaxed">{syncStatusMsg.text}</span>
                 </div>
-
-                <form onSubmit={handlePasswordAction} className="max-w-md space-y-3.5">
-                  <div>
-                    <label className="block text-xs font-medium text-fg mb-1">
-                      期望设置的新密码
-                    </label>
-                    <Input
-                      compact
-                      type="password"
-                      required
-                      value={passwordInput}
-                      onChange={(e) => setPasswordInput(e.target.value)}
-                      placeholder={NEW_PASSWORD_HINT}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-fg mb-1">
-                      确认期望新密码
-                    </label>
-                    <Input
-                      compact
-                      type="password"
-                      required
-                      value={confirmPasswordInput}
-                      onChange={(e) => setConfirmPasswordInput(e.target.value)}
-                      placeholder="再次输入新密码"
-                    />
-                  </div>
-
-                  <Button type="submit" size="sm" disabled={pwdLoading}>
-                    {pwdLoading && (
-                      <Spinner className="w-3.5 h-3.5 text-primary-fg" />
-                    )}
-                    <span>{pwdLoading ? "正在提交..." : "提交改密申请"}</span>
-                  </Button>
-                </form>
+                <span className="text-[10px] font-mono tabular-nums opacity-75 shrink-0 mt-0.5">
+                  {syncStatusMsg.time}
+                </span>
               </div>
             )}
-          </div>
-        )}
-      </Card>
+          </Card>
+        </div>
+      )}
+
+      {/* Section 2: Account Security (Self-Service Password Change + Login Devices) */}
+      {activeSection === "security" && (
+        <div key="security" className="animate-in fade-in duration-150">
+          <ProfileSecuritySection
+            profile={profile}
+            userId={user?.id ?? null}
+            activePwdRequest={activePwdRequest}
+            onRefreshPwdRequest={loadPasswordResetRequest}
+            onNotify={(tone, text) => showSyncFeedback(tone, text, 4500)}
+          />
+        </div>
+      )}
 
       {(confirmAction !== null ||
         conflictCloudInfo !== null ||
-        showWipeModal ||
         hasOpenedProfileModals) && (
         <ProfileModals
           confirmAction={confirmAction}
@@ -1499,15 +1277,10 @@ export default function ProfilePage() {
           cloudInfo={cloudInfo}
           conflictCloudInfo={conflictCloudInfo}
           onCloseConflict={() => setConflictCloudInfo(null)}
-          showWipeModal={showWipeModal}
-          onCloseWipe={() => setShowWipeModal(false)}
-          wipeScope={wipeScope}
-          onChangeWipeScope={setWipeScope}
-          onConfirmClear={handleConfirmClear}
         />
       )}
 
-      {/* Bottom-right Floating Toast for immediate visibility regardless of scroll position */}
+      {/* Bottom-right Floating Toast */}
       {toastTransition.mounted && displayToast && (
         <div
           role="status"

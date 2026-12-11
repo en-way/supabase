@@ -538,6 +538,51 @@ def check_15_auth_redteam_domain_session_and_resilience():
 
     return "已验证 @enway.invalid 外域隔离、detectSessionInUrl:false、改密强制吊销会话、撤回清哈希、未登录改密预警及 Turnstile 加载超时恢复"
 
+
+def check_16_self_service_password_devices_and_notifications():
+    """断言 16：验证全员原密码自助改密防爆破、登录设备脱敏隔离、审批收缩至忘记密码及多条通知零直写 RLS"""
+    mig_path = os.path.join(
+        REPO_ROOT,
+        "supabase",
+        "migrations",
+        "20261211000002_auth_devices_and_notifications_upgrade.sql",
+    )
+    assert os.path.exists(mig_path), "缺少 20261211000002_auth_devices_and_notifications_upgrade.sql 增量迁移"
+    with open(mig_path, "r", encoding="utf-8") as fp:
+        mig_sql = fp.read()
+
+    assert "CREATE TABLE IF NOT EXISTS public._password_change_attempts" in mig_sql, "缺少私有防爆破表 _password_change_attempts"
+    assert "REVOKE ALL ON TABLE public._password_change_attempts FROM PUBLIC, anon, authenticated;" in mig_sql, "_password_change_attempts 未收紧权限"
+    assert "CREATE OR REPLACE FUNCTION public.change_own_password(" in mig_sql and "pg_advisory_xact_lock" in mig_sql, "change_own_password 缺少并发锁"
+    assert "DROP FUNCTION IF EXISTS public.submit_password_reset_request(TEXT);" in mig_sql, "未下线旧已登录免核验改密申请 RPC"
+    assert "CREATE OR REPLACE FUNCTION public.get_my_login_sessions()" in mig_sql and "_mask_session_ip" in mig_sql, "缺少脱敏登录设备查询 RPC"
+    assert "CREATE OR REPLACE FUNCTION public.revoke_my_login_session(" in mig_sql, "缺少登录设备远程下线 RPC"
+    assert "CREATE TABLE IF NOT EXISTS public.site_notifications" in mig_sql and "super_admin_upsert_notification" in mig_sql, "缺少 site_notifications 或超管发布 RPC"
+
+    sec_path = os.path.join(REPO_ROOT, "components", "profile", "ProfileSecuritySection.tsx")
+    with open(sec_path, "r", encoding="utf-8") as fp:
+        sec_code = fp.read()
+    assert '"change_own_password"' in sec_code, "ProfileSecuritySection 未接入 change_own_password RPC"
+    assert "supabase.auth.updateUser" not in sec_code, "禁止绕过原密码校验直接调用 updateUser 改密"
+    assert "submit_password_reset_request" not in sec_code, "不应再调用已下线的 submit_password_reset_request"
+
+    profile_path = os.path.join(REPO_ROOT, "app", "profile", "page.tsx")
+    with open(profile_path, "r", encoding="utf-8") as fp:
+        profile_code = fp.read()
+    assert "supabase.auth.updateUser" not in profile_code and "submit_password_reset_request" not in profile_code, (
+        "app/profile/page.tsx 仍残留旧改密路径"
+    )
+
+    admin_pwd_path = os.path.join(REPO_ROOT, "components", "admin", "AdminPasswordApprovalsTab.tsx")
+    with open(admin_pwd_path, "r", encoding="utf-8") as fp:
+        admin_pwd_code = fp.read()
+    assert 'request_source === "authenticated"' not in admin_pwd_code, (
+        "AdminPasswordApprovalsTab.tsx 仍残留已登录免核验码放行分支"
+    )
+
+    return "已验证全员原密码自助改密与防爆破锁、登录设备脱敏管理、忘记密码 100% 盲核收缩及多条站内通知零直写 RLS"
+
+
 def run_all_assertions():
     assertions = [
         ("1. 存储桶 RLS InitPlan 优化", check_1_storage_rls_initplan),
@@ -555,6 +600,7 @@ def run_all_assertions():
         ("13. 第四轮纵深加固（CAS/漂移拦截/直改吊销/核验码/单调合并）", check_13_round4_cas_isolation_and_hardening),
         ("14. Turnstile 精准 CSP、盲核审批与温和强密码防线", check_14_turnstile_csp_blind_reset_and_password_policy),
         ("15. 认证红队纵深加固（@enway.invalid/吊销会话/撤回清哈希/超时恢复）", check_15_auth_redteam_domain_session_and_resilience),
+        ("16. 自助验密改密、登录设备管理与多消息通知零直写防线", check_16_self_service_password_devices_and_notifications),
     ]
 
     print("=" * 70)

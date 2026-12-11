@@ -69,7 +69,11 @@ export default function MobileTabBar() {
       name: "我的",
       href: "/profile",
       icon: User,
-      isActive: Boolean(pathname?.startsWith("/profile") || pathname?.startsWith("/admin")),
+      isActive: Boolean(
+        pathname?.startsWith("/profile") ||
+          pathname?.startsWith("/settings") ||
+          pathname?.startsWith("/admin")
+      ),
       badge: null as string | number | null,
       badgeClass: "",
     },

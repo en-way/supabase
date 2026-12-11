@@ -10,14 +10,10 @@ import { evaluateOverwriteShrinkRisk } from "@/lib/storage/syncState";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { AlertTriangle, Info } from "lucide-react";
+import { WipeLocalDataModal, type ProfileWipeScope } from "./WipeLocalDataModal";
 
+export type { ProfileWipeScope };
 export type ProfileConfirmAction = null | "upload" | "force_upload" | "download";
-export type ProfileWipeScope =
-  | "all"
-  | "mistakes"
-  | "vocab"
-  | "examDrafts"
-  | "practiceDrafts";
 
 export interface ProfileModalsProps {
   confirmAction: ProfileConfirmAction;
@@ -31,11 +27,11 @@ export interface ProfileModalsProps {
   cloudInfo?: CloudBackupInfo | null;
   conflictCloudInfo: CloudBackupInfo | null;
   onCloseConflict: () => void;
-  showWipeModal: boolean;
-  onCloseWipe: () => void;
-  wipeScope: ProfileWipeScope;
-  onChangeWipeScope: (scope: ProfileWipeScope) => void;
-  onConfirmClear: () => void;
+  showWipeModal?: boolean;
+  onCloseWipe?: () => void;
+  wipeScope?: ProfileWipeScope;
+  onChangeWipeScope?: (scope: ProfileWipeScope) => void;
+  onConfirmClear?: () => void;
 }
 
 function SyncComparisonTable({
@@ -426,90 +422,16 @@ export function ProfileModals({
         </div>
       </Modal>
 
-      <Modal
-        open={showWipeModal}
-        onClose={onCloseWipe}
-        title="危险操作：清除本地数据"
-      >
-        <div className="space-y-4">
-          <div className="flex items-start gap-2.5 text-danger text-xs leading-relaxed">
-            <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
-            <span>
-              清除后本地存储的相关学习记录将被永久抹除。如果有重要进度，请确保已经点击“备份到云端”。
-            </span>
-          </div>
-
-          <div className="space-y-2 bg-surface-2 p-3 rounded-xl border border-border text-xs text-fg">
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="wipeScope"
-                checked={wipeScope === "all"}
-                onChange={() => onChangeWipeScope("all")}
-              />
-              <span className="font-bold text-danger">
-                彻底清空全部本地数据（恢复出厂全新状态）
-              </span>
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="wipeScope"
-                checked={wipeScope === "mistakes"}
-                onChange={() => onChangeWipeScope("mistakes")}
-              />
-              <span>仅清空【错题本】</span>
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="wipeScope"
-                checked={wipeScope === "vocab"}
-                onChange={() => onChangeWipeScope("vocab")}
-              />
-              <span>仅清空【生词本】</span>
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="wipeScope"
-                checked={wipeScope === "examDrafts"}
-                onChange={() => onChangeWipeScope("examDrafts")}
-              />
-              <span>仅清空【未交卷模考草稿】</span>
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="wipeScope"
-                checked={wipeScope === "practiceDrafts"}
-                onChange={() => onChangeWipeScope("practiceDrafts")}
-              />
-              <span>仅清空【精读练习进度】</span>
-            </label>
-          </div>
-
-          <div className="flex justify-end gap-2 pt-2">
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={onCloseWipe}
-            >
-              取消
-            </Button>
-            <Button
-              type="button"
-              variant="danger"
-              size="sm"
-              disabled={isSyncBusy}
-              onClick={onConfirmClear}
-            >
-              确认清除
-            </Button>
-          </div>
-        </div>
-      </Modal>
+      {onCloseWipe && onChangeWipeScope && onConfirmClear && (
+        <WipeLocalDataModal
+          open={Boolean(showWipeModal)}
+          onClose={onCloseWipe}
+          wipeScope={wipeScope ?? "all"}
+          onChangeWipeScope={onChangeWipeScope}
+          onConfirmClear={onConfirmClear}
+          busy={isSyncBusy}
+        />
+      )}
     </>
   );
 }

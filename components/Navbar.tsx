@@ -6,7 +6,11 @@ import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import type { User as AuthUser } from "@supabase/supabase-js";
-import type { UserProfile, SystemAnnouncementRow } from "@/types/user";
+import type {
+  SiteNotificationItem,
+  SystemAnnouncementRow,
+  UserProfile,
+} from "@/types/user";
 import { clearAllUserSessionArtifacts } from "@/lib/storage/local";
 import { runWithHighPriority } from "@/lib/quotaSentinel";
 import { THEME_MODE_EVENT_NAME } from "@/lib/themeColor";
@@ -14,6 +18,7 @@ import { useDismiss } from "@/hooks/useDismiss";
 import { useMountTransition } from "@/components/motion/useMountTransition";
 import { ThemeColorPicker } from "@/components/motion/ThemeColorPicker";
 import { ThemeToggleButton, toggleThemeWithTransition } from "@/components/motion/ThemeToggle";
+import { NotificationCenterPopover } from "@/components/NotificationCenterPopover";
 import {
   BookOpen,
   LogOut,
@@ -22,12 +27,11 @@ import {
   AlertCircle,
   Bookmark,
   X,
-  Megaphone,
-  ChevronRight,
+  Bell,
   Palette,
+  Settings,
 } from "lucide-react";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
-import { getSafeAnnouncementHref } from "@/lib/safeUrl";
 
 const NavbarOverlays = dynamic(
   () => import("@/components/NavbarOverlays").then((m) => m.NavbarOverlays),
@@ -56,10 +60,18 @@ export default function Navbar() {
   }, [showLogoutModal, showMobileUserMenu]);
 
   const [activeAnnouncement, setActiveAnnouncement] = useState<SystemAnnouncementRow | null>(null);
+  const [siteNotifications, setSiteNotifications] = useState<SiteNotificationItem[]>([]);
+  const [hasPendingUnauthReset, setHasPendingUnauthReset] = useState(false);
+  const [loginSyncWarning, setLoginSyncWarning] = useState<string | null>(null);
+  const [refreshingNotifs, setRefreshingNotifs] = useState(false);
+  const [readAnnouncementTs, setReadAnnouncementTs] = useState<string>("");
+  const [readNotificationIds, setReadNotificationIds] = useState<Set<string>>(() => new Set());
+  const [readAllBeforeMs, setReadAllBeforeMs] = useState<number>(0);
   const [showAnnouncementDetail, setShowAnnouncementDetail] = useState(false);
   const [showMotionMenu, setShowMotionMenu] = useState(false);
   const announcementRef = useRef<HTMLDivElement>(null);
   const motionMenuRef = useRef<HTMLDivElement>(null);
+  const refreshNotifsRef = useRef<(() => Promise<void>) | null>(null);
   const desktopNavRef = useRef<HTMLElement>(null);
   const navLinkRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
   const [navPill, setNavPill] = useState<{ left: number; width: number } | null>(null);
@@ -113,8 +125,104 @@ export default function Navbar() {
   useEffect(() => {
     let isMounted = true;
     const NAV_ANNOUNCEMENT_CACHE_KEY = "enway_cached_nav_announcement";
+    const NAV_NOTIFS_CACHE_KEY = "enway_cached_nav_site_notifications";
+    const NAV_PWD_ALERT_CACHE_PREFIX = "enway_cached_nav_pwd_alert_";
     const NAV_PROFILE_CACHE_PREFIX = "enway_cached_nav_profile_";
     const NAV_CACHE_TTL = 60 * 60 * 1000;
+    const NOTIFS_CACHE_TTL = 15 * 60 * 1000;
+
+    // Load locally persisted notification read markers
+    try {
+      const savedReadAnn = localStorage.getItem("enway_read_announcement_ts") || "";
+      setReadAnnouncementTs(savedReadAnn);
+      const savedReadBefore = Number(localStorage.getItem("enway_read_notifications_before") || "0");
+      if (Number.isFinite(savedReadBefore) && savedReadBefore > 0) {
+        setReadAllBeforeMs(savedReadBefore);
+      }
+      const rawIds = localStorage.getItem("enway_read_notification_ids");
+      if (rawIds) {
+        const parsed = JSON.parse(rawIds);
+        if (Array.isArray(parsed)) {
+          setReadNotificationIds(new Set(parsed.filter((v): v is string => typeof v === "string")));
+        }
+      }
+      const syncWarn = sessionStorage.getItem("enway_login_sync_warning");
+      setLoginSyncWarning(syncWarn || null);
+    } catch {}
+
+    async function loadSiteNotifications(forceRefresh = false) {
+      if (!forceRefresh && typeof window !== "undefined") {
+        try {
+          const raw = sessionStorage.getItem(NAV_NOTIFS_CACHE_KEY);
+          if (raw) {
+            const { data, timestamp } = JSON.parse(raw);
+            if (Date.now() - timestamp < NOTIFS_CACHE_TTL && Array.isArray(data)) {
+              if (isMounted) setSiteNotifications(data as SiteNotificationItem[]);
+              return;
+            }
+          }
+        } catch {}
+      }
+      try {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        if (!session?.user) {
+          if (isMounted) setSiteNotifications([]);
+          return;
+        }
+        const { data, error } = await supabase
+          .from("site_notifications")
+          .select("id, title, content, level, link_text, link_url, is_published, created_at, updated_at")
+          .eq("is_published", true)
+          .order("created_at", { ascending: false })
+          .limit(20);
+        if (error) return;
+        const rows = (data as SiteNotificationItem[] | null) || [];
+        try {
+          sessionStorage.setItem(
+            NAV_NOTIFS_CACHE_KEY,
+            JSON.stringify({ data: rows, timestamp: Date.now() })
+          );
+        } catch {}
+        if (isMounted) setSiteNotifications(rows);
+      } catch {}
+    }
+
+    async function loadPendingPwdAlert(uid: string | null, forceRefresh = false) {
+      if (!uid) {
+        if (isMounted) setHasPendingUnauthReset(false);
+        return;
+      }
+      const cacheKey = `${NAV_PWD_ALERT_CACHE_PREFIX}${uid}`;
+      if (!forceRefresh && typeof window !== "undefined") {
+        try {
+          const raw = sessionStorage.getItem(cacheKey);
+          if (raw) {
+            const { hasAlert, timestamp } = JSON.parse(raw);
+            if (Date.now() - timestamp < NOTIFS_CACHE_TTL) {
+              if (isMounted) setHasPendingUnauthReset(Boolean(hasAlert));
+              return;
+            }
+          }
+        } catch {}
+      }
+      try {
+        const { data, error } = await supabase
+          .from("password_reset_requests")
+          .select("id, status, request_source")
+          .eq("user_id", uid)
+          .eq("status", "pending")
+          .eq("request_source", "unauthenticated")
+          .limit(1);
+        if (error) return;
+        const hasAlert = Boolean(data && data.length > 0);
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({ hasAlert, timestamp: Date.now() }));
+        } catch {}
+        if (isMounted) setHasPendingUnauthReset(hasAlert);
+      } catch {}
+    }
 
     async function loadAnnouncement(forceRefresh = false) {
       if (!forceRefresh && typeof window !== "undefined") {
@@ -164,6 +272,7 @@ export default function Navbar() {
       } catch {}
     }
     loadAnnouncement();
+    loadSiteNotifications();
 
     let isFetchingUser = false;
     let pendingReload = false;
@@ -186,6 +295,7 @@ export default function Navbar() {
         setUser(currentUser);
 
         if (currentUser) {
+          void loadPendingPwdAlert(currentUser.id, forceRefresh);
           const profileCacheKey = `${NAV_PROFILE_CACHE_PREFIX}${currentUser.id}`;
           if (!forceRefresh && typeof window !== "undefined") {
             try {
@@ -284,15 +394,56 @@ export default function Navbar() {
     const handleAnnouncementUpdate = () => {
       loadAnnouncement(true);
     };
+    const handleNotificationsUpdate = () => {
+      loadSiteNotifications(true);
+    };
+    const handlePwdRequestChanged = async () => {
+      try {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        await loadPendingPwdAlert(session?.user?.id ?? null, true);
+      } catch {}
+    };
+    const handleOpenLogout = () => {
+      setShowLogoutModal(true);
+    };
+
+    refreshNotifsRef.current = async () => {
+      setRefreshingNotifs(true);
+      try {
+        try {
+          const syncWarn = sessionStorage.getItem("enway_login_sync_warning");
+          if (isMounted) setLoginSyncWarning(syncWarn || null);
+        } catch {}
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        await Promise.all([
+          loadAnnouncement(true),
+          loadSiteNotifications(true),
+          loadPendingPwdAlert(session?.user?.id ?? null, true),
+        ]);
+      } finally {
+        if (isMounted) setRefreshingNotifs(false);
+      }
+    };
 
     window.addEventListener("enway_profile_updated", handleProfileUpdate);
     window.addEventListener("enway_announcement_updated", handleAnnouncementUpdate);
+    window.addEventListener("enway_notifications_updated", handleNotificationsUpdate);
+    window.addEventListener("enway_pwd_request_changed", handlePwdRequestChanged);
+    window.addEventListener("enway_open_logout_modal", handleOpenLogout);
 
     return () => {
       isMounted = false;
+      refreshNotifsRef.current = null;
       subscription.unsubscribe();
       window.removeEventListener("enway_profile_updated", handleProfileUpdate);
       window.removeEventListener("enway_announcement_updated", handleAnnouncementUpdate);
+      window.removeEventListener("enway_notifications_updated", handleNotificationsUpdate);
+      window.removeEventListener("enway_pwd_request_changed", handlePwdRequestChanged);
+      window.removeEventListener("enway_open_logout_modal", handleOpenLogout);
     };
   }, []);
 
@@ -427,9 +578,57 @@ export default function Navbar() {
 
   if (isLoginPage) return null;
 
-  const safeAnnouncementHref = getSafeAnnouncementHref(activeAnnouncement?.announcement_link_url);
   const displayName = profile?.nickname || profile?.username || "学员";
   const avatarInitial = displayName[0]?.toUpperCase() || "U";
+  const hasPinnedAnnouncement = Boolean(
+    activeAnnouncement?.announcement_enabled &&
+      activeAnnouncement?.announcement_text?.trim()
+  );
+  const pinnedUpdatedAt = activeAnnouncement?.announcement_updated_at || "";
+  const hasUnreadPinned = Boolean(
+    hasPinnedAnnouncement && (!pinnedUpdatedAt || readAnnouncementTs !== pinnedUpdatedAt)
+  );
+  const unreadInboxCount = siteNotifications.filter((item) => {
+    if (readNotificationIds.has(item.id)) return false;
+    const ts = Date.parse(item.created_at);
+    if (Number.isFinite(ts) && readAllBeforeMs > 0 && ts <= readAllBeforeMs) return false;
+    return true;
+  }).length;
+  const hasUnreadAlerts = Boolean(
+    hasUnreadPinned || unreadInboxCount > 0 || hasPendingUnauthReset || loginSyncWarning
+  );
+
+  const markPinnedAsRead = () => {
+    if (!pinnedUpdatedAt) return;
+    setReadAnnouncementTs(pinnedUpdatedAt);
+    try {
+      localStorage.setItem("enway_read_announcement_ts", pinnedUpdatedAt);
+    } catch {}
+  };
+
+  const handleMarkItemRead = (id: string) => {
+    setReadNotificationIds((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
+      const arr = Array.from(next).slice(-100);
+      try {
+        localStorage.setItem("enway_read_notification_ids", JSON.stringify(arr));
+      } catch {}
+      return next;
+    });
+  };
+
+  const handleMarkAllRead = () => {
+    const nowMs = Date.now();
+    setReadAllBeforeMs(nowMs);
+    markPinnedAsRead();
+    try {
+      localStorage.setItem("enway_read_notifications_before", String(nowMs));
+    } catch {}
+  };
+
+  const isSettingsPage = Boolean(pathname?.startsWith("/settings"));
 
   return (
     <>
@@ -599,100 +798,78 @@ export default function Navbar() {
             {/* Theme Toggle with View Transition circular reveal */}
             <ThemeToggleButton isDark={isDark} onToggle={(e) => toggleTheme(e)} />
 
-            {/* Sitewide Announcement Megaphone */}
-            {activeAnnouncement?.announcement_enabled &&
-              activeAnnouncement?.announcement_text?.trim() && (
-                <div ref={announcementRef} className="relative">
-                  <button
-                    type="button"
-                    onClick={() => setShowAnnouncementDetail((prev) => !prev)}
-                    aria-expanded={showAnnouncementDetail}
-                    aria-label="查看全站公告"
-                    className={`relative p-2 rounded-md border transition-colors duration-150 ${
-                      showAnnouncementDetail
-                        ? "bg-primary text-primary-fg border-primary shadow-1"
-                        : "bg-surface border-border text-fg-muted hover:text-fg hover:bg-surface-2 shadow-1"
+            {/* Persistent Notification Center Bell */}
+            <div ref={announcementRef} className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  const nextOpen = !showAnnouncementDetail;
+                  setShowAnnouncementDetail(nextOpen);
+                  if (nextOpen) {
+                    markPinnedAsRead();
+                    try {
+                      setLoginSyncWarning(
+                        sessionStorage.getItem("enway_login_sync_warning") || null
+                      );
+                    } catch {}
+                  }
+                }}
+                aria-expanded={showAnnouncementDetail}
+                aria-label="打开通知中心"
+                className={`relative p-2 rounded-md border transition-[transform,background-color,border-color,color] duration-150 ease-spring active:scale-[0.94] shadow-1 ${
+                  showAnnouncementDetail
+                    ? "bg-primary text-primary-fg border-primary"
+                    : "bg-surface border-border text-fg-muted hover:text-fg hover:bg-surface-2"
+                }`}
+                title="通知中心"
+              >
+                <Bell className="w-4 h-4" />
+                {hasUnreadAlerts && (
+                  <span
+                    aria-label="有未读通知"
+                    className={`absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-surface ${
+                      hasPendingUnauthReset ? "bg-danger" : "bg-warning"
                     }`}
-                    title="全站公告通知"
-                  >
-                    <Megaphone className="w-4 h-4" />
-                    <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-warning ring-2 ring-surface" />
-                  </button>
+                  />
+                )}
+              </button>
 
-                  {announcementDetailTransition.mounted && (
-                    <div
-                      role="dialog"
-                      aria-label="全站公告详情"
-                      data-exiting={announcementDetailTransition.exiting ? "true" : undefined}
-                      className={`fixed inset-x-3 top-[calc(var(--nav-h)+0.5rem)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-[22rem] sm:max-w-[calc(100vw-1.5rem)] bg-surface border border-border rounded-lg shadow-pop p-4 text-fg z-dropdown text-left ${
-                        announcementDetailTransition.exiting
-                          ? "animate-out fade-out zoom-out-95 duration-150 pointer-events-none"
-                          : "animate-in fade-in zoom-in-95 duration-150"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between border-b border-border pb-2.5 mb-3">
-                        <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-sm bg-primary-soft text-primary-soft-fg flex items-center justify-center">
-                            <Megaphone className="w-4 h-4" />
-                          </div>
-                          <div>
-                            <h4 className="text-xs font-bold text-fg">全站公告</h4>
-                            <span className="text-[10px] text-fg-subtle">来自超级管理员</span>
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setShowAnnouncementDetail(false)}
-                          aria-label="关闭公告详情"
-                          className="p-1 rounded-sm text-fg-subtle hover:text-fg hover:bg-surface-2 transition-colors"
-                        >
-                          <X className="w-4 h-4" />
-                        </button>
-                      </div>
-
-                      <div className="text-xs font-medium text-fg leading-relaxed whitespace-pre-wrap select-text bg-surface-2 p-3 rounded-md border border-border mb-3">
-                        {activeAnnouncement.announcement_text}
-                      </div>
-
-                      <div className="flex items-center justify-between pt-1">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            window.dispatchEvent(new CustomEvent("enway_reopen_announcement"));
-                            setShowAnnouncementDetail(false);
-                          }}
-                          className="text-[11px] text-fg-muted hover:text-primary font-semibold hover:underline"
-                        >
-                          在顶部重新展示横幅
-                        </button>
-
-                        {activeAnnouncement.announcement_link_text && safeAnnouncementHref && (
-                          /^https?:\/\//i.test(safeAnnouncementHref) ? (
-                            <a
-                              href={safeAnnouncementHref}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="px-3 py-1 bg-primary hover:bg-primary-hover text-primary-fg rounded-md text-xs font-semibold flex items-center gap-1 shadow-1 transition-colors"
-                            >
-                              <span>{activeAnnouncement.announcement_link_text}</span>
-                              <ChevronRight className="w-3.5 h-3.5" />
-                            </a>
-                          ) : (
-                            <Link
-                              href={safeAnnouncementHref}
-                              onClick={() => setShowAnnouncementDetail(false)}
-                              className="px-3 py-1 bg-primary hover:bg-primary-hover text-primary-fg rounded-md text-xs font-semibold flex items-center gap-1 shadow-1 transition-colors"
-                            >
-                              <span>{activeAnnouncement.announcement_link_text}</span>
-                              <ChevronRight className="w-3.5 h-3.5" />
-                            </Link>
-                          )
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
+              {announcementDetailTransition.mounted && (
+                <NotificationCenterPopover
+                  exiting={announcementDetailTransition.exiting}
+                  activeAnnouncement={activeAnnouncement}
+                  notifications={siteNotifications}
+                  readNotificationIds={readNotificationIds}
+                  readAllBeforeMs={readAllBeforeMs}
+                  hasPendingUnauthReset={hasPendingUnauthReset}
+                  loginSyncWarning={loginSyncWarning}
+                  refreshing={refreshingNotifs}
+                  unreadInboxCount={unreadInboxCount}
+                  onRefresh={() => {
+                    void refreshNotifsRef.current?.();
+                  }}
+                  onMarkAllRead={handleMarkAllRead}
+                  onMarkItemRead={handleMarkItemRead}
+                  onClose={() => setShowAnnouncementDetail(false)}
+                />
               )}
+            </div>
+
+            {/* Desktop Settings Shortcut */}
+            {user && (
+              <Link
+                href="/settings"
+                aria-label="系统设置"
+                title="偏好与系统设置"
+                className={`hidden sm:inline-flex p-2 rounded-md border transition-[transform,background-color,border-color,color] duration-150 ease-spring active:scale-[0.94] shadow-1 ${
+                  isSettingsPage
+                    ? "bg-brand text-primary-fg border-transparent shadow-brand"
+                    : "bg-surface border-border text-fg-muted hover:text-primary hover:border-primary/40 hover:bg-surface-2"
+                }`}
+              >
+                <Settings className="w-4 h-4" />
+              </Link>
+            )}
 
             {loading ? (
               <div className="h-9 w-20 bg-surface-2 animate-pulse rounded-md" />

@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { User as AuthUser } from "@supabase/supabase-js";
-import { AlertCircle, CheckCircle2, KeyRound, Shield, X } from "lucide-react";
+import { AlertCircle, CheckCircle2, Shield, X } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { getSafeAnnouncementHref } from "@/lib/safeUrl";
 import {
@@ -23,11 +23,14 @@ import type { ExamRecord } from "@/types/exam";
 import type {
   PasswordResetRequestRecord,
   PasswordReviewOutcome,
+  SiteNotificationItem,
   SystemAnnouncementRow,
   UserProfile,
   UserRole,
 } from "@/types/user";
 import { AdminExamsTab } from "@/components/admin/AdminExamsTab";
+import { AdminSidebarNav } from "@/components/admin/AdminSidebarNav";
+import { AdminOverviewStrip } from "@/components/admin/AdminOverviewStrip";
 import WidgetErrorBoundary from "@/components/WidgetErrorBoundary";
 import { useMountTransition } from "@/components/motion/useMountTransition";
 import {
@@ -55,6 +58,13 @@ const AdminPasswordApprovalsTab = dynamic(
   () =>
     import("@/components/admin/AdminPasswordApprovalsTab").then(
       (m) => m.AdminPasswordApprovalsTab
+    ),
+  { ssr: false, loading: AdminTabLoadingFallback }
+);
+const AdminNotificationsTab = dynamic(
+  () =>
+    import("@/components/admin/AdminNotificationsTab").then(
+      (m) => m.AdminNotificationsTab
     ),
   { ssr: false, loading: AdminTabLoadingFallback }
 );
@@ -120,6 +130,8 @@ export default function AdminPage() {
   const [announcementSettings, setAnnouncementSettings] =
     useState<AdminAnnouncementState>(DEFAULT_ANNOUNCEMENT);
   const [isSavingAnnouncement, setIsSavingAnnouncement] = useState(false);
+  const [siteNotifications, setSiteNotifications] = useState<SiteNotificationItem[]>([]);
+  const [loadingSiteNotifications, setLoadingSiteNotifications] = useState(false);
 
   const isSettingsClean =
     settings.maxStudentsLimit === serverSettings.maxStudentsLimit &&
@@ -343,6 +355,29 @@ export default function AdminPage() {
     }
   }, []);
 
+  const loadSiteNotifications = useCallback(async () => {
+    setLoadingSiteNotifications(true);
+    try {
+      const { data, error } = await supabase
+        .from("site_notifications")
+        .select(
+          "id, title, content, level, link_text, link_url, is_published, created_at, updated_at"
+        )
+        .order("created_at", { ascending: false })
+        .limit(50);
+      if (error) throw error;
+      if (mountedRef.current) {
+        setSiteNotifications((data as SiteNotificationItem[] | null) || []);
+      }
+    } catch (err: unknown) {
+      console.warn("Load site notifications failed:", err);
+    } finally {
+      if (mountedRef.current) {
+        setLoadingSiteNotifications(false);
+      }
+    }
+  }, []);
+
   const loadSettings = useCallback(async () => {
     const { data } = await supabase
       .from("system_settings")
@@ -415,6 +450,7 @@ export default function AdminPage() {
               loadUsers(),
               loadSettings(),
               loadPasswordRequests(),
+              loadSiteNotifications(),
             ]);
           } else {
             await Promise.all([loadExams(), loadEditRequests()]);
@@ -437,7 +473,7 @@ export default function AdminPage() {
         noticeTimerRef.current = null;
       }
     };
-  }, [router, roleCheckNonce, loadExams, loadEditRequests, loadUsers, loadSettings, loadPasswordRequests]);
+  }, [router, roleCheckNonce, loadExams, loadEditRequests, loadUsers, loadSettings, loadPasswordRequests, loadSiteNotifications]);
 
   // Load pre-rendered analytics snapshot from Storage Bucket (0 DB CPU) for Super Admin
   useEffect(() => {
@@ -607,9 +643,6 @@ export default function AdminPage() {
   };
 
   const handleClearAnnouncement = async () => {
-    if (!window.confirm("确定要一键清空并下架全站公告吗？\n下架后前台将立即清除置顶横幅及导航栏小喇叭提示。")) {
-      return;
-    }
     setIsSavingAnnouncement(true);
     try {
       const { error } = await supabase.rpc("super_admin_update_announcement", {
@@ -621,8 +654,8 @@ export default function AdminPage() {
       });
       if (error) throw error;
       setAnnouncementSettings(DEFAULT_ANNOUNCEMENT);
-      showNotification("success", "全站公告已成功清空并下架！");
-      loadSettings();
+      showNotification("success", "全站置顶横幅公告已成功清空并下架！");
+      await loadSettings();
       window.dispatchEvent(new CustomEvent("enway_announcement_updated"));
     } catch (err: unknown) {
       showNotification("error", `清空下架失败: ${getAdminErrorMessage(err, "未知错误")}`);
@@ -796,7 +829,7 @@ export default function AdminPage() {
       )}
 
       {/* Admin Header */}
-      <div className="relative overflow-hidden bg-surface bg-mesh p-6 sm:p-7 rounded-2xl border border-border shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-5 transition-colors duration-200">
+      <div className="relative overflow-hidden bg-surface bg-mesh p-5 sm:p-6 rounded-2xl border border-border shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-200">
         <div aria-hidden="true" className="absolute top-0 inset-x-0 h-[3px] bg-brand-wide" />
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-brand text-primary-fg shadow-brand flex items-center justify-center shrink-0">
@@ -813,118 +846,43 @@ export default function AdminPage() {
             </h1>
             <p className="text-xs text-fg-muted mt-0.5">
               {isSuperAdmin
-                ? "最高权限决策 · 试卷发布审批 · 学员密码统一维护 · 人数配额与考务授权"
+                ? "模块化治理 · 试卷审批 · 忘记密码盲核 · 双层通知发布 · 配额与考务监控"
                 : "真题录入与试题维护 · 试卷公开上架需超级管理员审批确认"}
             </p>
           </div>
         </div>
-
-        {/* Tab Controls */}
-        <div className="flex items-center gap-1 p-1 bg-surface-2 border border-border rounded-xl overflow-x-auto no-scrollbar max-w-full">
-          <button
-            onClick={() => setActiveTab("exams")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-[background-color,color] duration-150 ease-spring ${
-              activeTab === "exams"
-                ? "bg-brand text-primary-fg font-bold shadow-brand"
-                : "text-fg-muted hover:text-fg"
-            }`}
-          >
-            真题试卷 ({exams.length})
-          </button>
-
-          {isSuperAdmin ? (
-            <>
-              <button
-                onClick={() => setActiveTab("approvals")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-[background-color,color] duration-150 ease-spring flex items-center gap-1.5 ${
-                  activeTab === "approvals"
-                    ? "bg-brand text-primary-fg font-bold shadow-brand"
-                    : "text-fg-muted hover:text-fg"
-                }`}
-              >
-                <span>考务审批</span>
-                {totalPendingApprovalsCount > 0 && (
-                  <span className="px-1.5 py-0.5 bg-danger text-primary-fg text-[10px] font-bold rounded-full">
-                    {totalPendingApprovalsCount}
-                  </span>
-                )}
-              </button>
-
-              <button
-                onClick={() => setActiveTab("pwdApprovals")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-[background-color,color] duration-150 ease-spring flex items-center gap-1.5 ${
-                  activeTab === "pwdApprovals"
-                    ? "bg-brand text-primary-fg font-bold shadow-brand"
-                    : "text-fg-muted hover:text-fg"
-                }`}
-              >
-                <KeyRound className="w-3.5 h-3.5" />
-                <span>密码审批</span>
-                {pendingPasswordRequests.length > 0 && (
-                  <span className="px-1.5 py-0.5 bg-warning text-primary-fg text-[10px] font-bold rounded-full">
-                    {pendingPasswordRequests.length}
-                  </span>
-                )}
-              </button>
-            </>
-          ) : (
-            <button
-              onClick={() => setActiveTab("approvals")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 ${
-                activeTab === "approvals"
-                  ? "bg-primary text-primary-fg font-bold shadow-1"
-                  : "text-fg-muted hover:text-fg"
-              }`}
-            >
-              <span>我的修改提案</span>
-              {pendingEditRequestsCount > 0 && (
-                <span className="px-1.5 py-0.5 bg-warning text-primary-fg text-[10px] font-bold rounded-full">
-                  {pendingEditRequestsCount}
-                </span>
-              )}
-            </button>
-          )}
-
-          <button
-            onClick={() => setActiveTab("import")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
-              activeTab === "import"
-                ? "bg-primary text-primary-fg font-bold shadow-1"
-                : "text-fg-muted hover:text-fg"
-            }`}
-          >
-            结构化导入
-          </button>
-
-          {isSuperAdmin && (
-            <>
-              <button
-                onClick={() => setActiveTab("users")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
-                  activeTab === "users"
-                    ? "bg-primary text-primary-fg font-bold shadow-1"
-                    : "text-fg-muted hover:text-fg"
-                }`}
-              >
-                学员与考务 ({totalUsersCount || userList.length})
-              </button>
-
-              <button
-                onClick={() => setActiveTab("settings")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
-                  activeTab === "settings"
-                    ? "bg-primary text-primary-fg font-bold shadow-1"
-                    : "text-fg-muted hover:text-fg"
-                }`}
-              >
-                考务配置与配额
-              </button>
-            </>
-          )}
-        </div>
       </div>
 
-      <div key={activeTab} className="animate-tab-fade-in">
+      {/* Super Admin Quick Actionable Overview Strip */}
+      {isSuperAdmin && (
+        <AdminOverviewStrip
+          pendingApprovalsCount={totalPendingApprovalsCount}
+          pendingPasswordCount={pendingPasswordRequests.length}
+          publishedNotificationsCount={siteNotifications.filter((n) => n.is_published).length}
+          hasPinnedAnnouncement={Boolean(
+            announcementSettings.enabled && announcementSettings.text.trim()
+          )}
+          totalStudentsCount={totalStudentsCount}
+          maxStudentsLimit={settings.maxStudentsLimit}
+          onSelectTab={setActiveTab}
+        />
+      )}
+
+      {/* Modular 2-Column Workspace (Desktop Left Sidebar + Main Panel, Mobile Horizontal Pills) */}
+      <div className="flex flex-col lg:flex-row lg:items-start gap-5">
+        <AdminSidebarNav
+          activeTab={activeTab}
+          isSuperAdmin={isSuperAdmin}
+          examsCount={exams.length}
+          pendingApprovalsCount={totalPendingApprovalsCount}
+          pendingEditCount={pendingEditRequestsCount}
+          pendingPasswordCount={pendingPasswordRequests.length}
+          publishedNotificationsCount={siteNotifications.filter((n) => n.is_published).length}
+          totalUsersCount={totalUsersCount || userList.length}
+          onSelectTab={setActiveTab}
+        />
+
+        <div key={activeTab} className="flex-1 min-w-0 animate-tab-fade-in">
       {activeTab === "exams" && (
         <AdminExamsTab
           exams={exams}
@@ -1001,6 +959,21 @@ export default function AdminPage() {
         />
       )}
 
+      {isSuperAdmin && activeTab === "notifications" && (
+        <AdminNotificationsTab
+          notifications={siteNotifications}
+          loadingNotifications={loadingSiteNotifications}
+          onRefreshNotifications={loadSiteNotifications}
+          announcementSettings={announcementSettings}
+          isAnnouncementClean={isAnnouncementClean}
+          isSavingAnnouncement={isSavingAnnouncement}
+          onChangeAnnouncement={setAnnouncementSettings}
+          onSaveAnnouncement={handleSaveAnnouncement}
+          onClearAnnouncementConfirmed={handleClearAnnouncement}
+          onNotify={showNotification}
+        />
+      )}
+
       {isSuperAdmin && activeTab === "settings" && (
         <AdminSettingsTab
           totalUsersCount={totalStudentsCount}
@@ -1009,17 +982,12 @@ export default function AdminPage() {
           isSavingSettings={isSavingSettings}
           onChangeSettings={setSettings}
           onSaveSettings={handleSaveSettings}
-          announcementSettings={announcementSettings}
-          isAnnouncementClean={isAnnouncementClean}
-          isSavingAnnouncement={isSavingAnnouncement}
-          onChangeAnnouncement={setAnnouncementSettings}
-          onSaveAnnouncement={handleSaveAnnouncement}
-          onClearAnnouncement={handleClearAnnouncement}
           sentinelStats={sentinelStats}
           sentinelStatus={sentinelStatus}
           onResetSentinel={handleResetSentinel}
         />
       )}
+        </div>
       </div>
 
       {editModalTransition.mounted && activeEditingExam && (

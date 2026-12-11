@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircle, Check, CheckCircle2, KeyRound, RefreshCw, ShieldCheck, X } from "lucide-react";
+import { AlertCircle, CheckCircle2, KeyRound, RefreshCw, ShieldCheck, X } from "lucide-react";
 import type { PasswordResetRequestRecord, PasswordReviewOutcome } from "@/types/user";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
@@ -75,10 +75,6 @@ export function AdminPasswordApprovalsTab({
   };
 
   const handleApproveClick = (req: PasswordResetRequestRecord) => {
-    if (req.request_source === "authenticated") {
-      void onReviewPassword(req.id, true);
-      return;
-    }
     openBlindVerifyModal(req);
   };
 
@@ -87,13 +83,13 @@ export function AdminPasswordApprovalsTab({
       <div className="flex items-center justify-between">
         <div>
           <div className="flex items-center space-x-2">
-            <h3 className="text-base font-bold text-fg">密码审批工作台</h3>
+            <h3 className="text-base font-bold text-fg">忘记密码重置审批</h3>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-warning-soft text-warning border border-warning/30">
-              盲核零明文审批
+              100% 盲核 6 位码
             </span>
           </div>
           <p className="text-xs text-fg-muted mt-0.5">
-            未登录找回请求仅在库内保存核验码不可逆哈希；超级管理员批准时须盲输用户线下报出的 6 位核验码，最多输错 5 次自动作废
+            记得原密码的用户已在个人中心自助即时修改；本工作台仅处理「忘记原密码」重置申请，批准时必须盲输用户线下报出的 6 位核验码（错 5 次自动作废）
           </p>
         </div>
         <button
@@ -121,16 +117,15 @@ export function AdminPasswordApprovalsTab({
         {pendingPasswordRequests.length === 0 ? (
           <div className="text-center py-12 bg-surface rounded-2xl border border-dashed border-border">
             <CheckCircle2 className="w-10 h-10 text-success mx-auto mb-2.5" />
-            <p className="text-fg-muted font-bold text-sm">当前暂无待审核的密码重置申请</p>
+            <p className="text-fg-muted font-bold text-sm">当前暂无待审核的忘记密码重置申请</p>
             <p className="text-xs text-fg-subtle mt-1">
-              学员在登录页或个人中心发起申请后，将实时出现在这里
+              学员在登录页或个人中心提交「忘记密码重置」后，将实时出现在这里等待盲核
             </p>
           </div>
         ) : (
           <div className="grid gap-3.5">
             {pendingPasswordRequests.map((req) => {
               const isProcessing = processingRequestIds.has(req.id);
-              const isUnauth = req.request_source !== "authenticated";
               const attemptsUsed = req.verify_attempts ?? 0;
               const maxAttempts = req.max_verify_attempts ?? 5;
               return (
@@ -141,7 +136,7 @@ export function AdminPasswordApprovalsTab({
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-warning-soft text-warning border border-warning/30">
-                        待审批
+                        待盲核
                       </span>
                       <span className="text-xs font-mono font-bold text-primary">
                         {req.username}
@@ -154,23 +149,15 @@ export function AdminPasswordApprovalsTab({
                       <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-2 text-fg-muted font-mono">
                         {req.role === "admin" ? "🛡️ 管理员" : "🎓 学员"}
                       </span>
-                      {!isUnauth ? (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-success-soft text-success border border-success/30 font-semibold">
-                          已登录本人发起（免核验码）
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-danger-soft text-danger border border-danger/30 font-semibold">
+                        忘记密码找回
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-primary-soft text-primary-soft-fg border border-primary/30 font-semibold">
+                        <ShieldCheck className="w-3 h-3" />
+                        <span>
+                          需盲核 6 位码 · 已试 {attemptsUsed}/{maxAttempts} 次
                         </span>
-                      ) : (
-                        <>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-danger-soft text-danger border border-danger/30 font-semibold">
-                            未登录找回
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-primary-soft text-primary-soft-fg border border-primary/30 font-semibold">
-                            <ShieldCheck className="w-3 h-3" />
-                            <span>
-                              需盲核 6 位码 · 已试 {attemptsUsed}/{maxAttempts} 次
-                            </span>
-                          </span>
-                        </>
-                      )}
+                      </span>
                     </div>
                     <p className="text-xs text-fg-muted">
                       提交时间: {new Date(req.created_at).toLocaleString()}
@@ -197,18 +184,8 @@ export function AdminPasswordApprovalsTab({
                       disabled={isProcessing}
                       className="px-4 py-2 bg-primary hover:opacity-95 disabled:opacity-50 text-primary-fg rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-sm transition-opacity"
                     >
-                      {isUnauth ? (
-                        <KeyRound className="w-3.5 h-3.5" />
-                      ) : (
-                        <Check className="w-3.5 h-3.5" />
-                      )}
-                      <span>
-                        {isProcessing
-                          ? "处理中..."
-                          : isUnauth
-                            ? "输入核验码批准"
-                            : "通过生效"}
-                      </span>
+                      <KeyRound className="w-3.5 h-3.5" />
+                      <span>{isProcessing ? "处理中..." : "输入核验码批准"}</span>
                     </button>
                     <button
                       type="button"
