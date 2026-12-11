@@ -9,14 +9,19 @@ import {
   buildCloudBackupDataV2,
   summarizeCloudBackupDataV2,
   computeLocalBackupHashV2,
+  getLastSyncedCloudHash,
+  getLastLocalUserId,
   uploadBackupToCloud,
   downloadBackupFromCloud,
+  smartSyncWithCloud,
   fetchCloudBackupInfo,
+  classifyCloudSyncStatus,
   clearLocalData,
   reconcileLearningState,
   setLastReconcileTimestamp,
   type LocalLearningState,
   type CloudBackupInfo,
+  type CloudSyncStatus,
   type UploadBackupOptions,
 } from "@/lib/storage";
 import { clearPendingSubmissionTasks } from "@/lib/submissionQueue";
@@ -47,6 +52,8 @@ import {
   Info,
   X,
   Sparkles,
+  RefreshCw,
+  ChevronDown,
 } from "lucide-react";
 
 const ProfileModals = dynamic(
@@ -89,15 +96,16 @@ export default function ProfilePage() {
   });
   const [cloudInfo, setCloudInfo] = useState<CloudBackupInfo | null>(null);
   const [localHash, setLocalHash] = useState<string>("");
+  const [lastSyncedHash, setLastSyncedHash] = useState<string | null>(null);
 
-  const isLegacyV1 = Boolean(cloudInfo?.exists && cloudInfo?.isLegacyV1);
-  const isDataIdentical = Boolean(
-    cloudInfo?.exists &&
-      !isLegacyV1 &&
-      cloudInfo?.dataHash &&
-      localHash &&
-      cloudInfo.dataHash === localHash
-  );
+  const syncStatus: CloudSyncStatus = classifyCloudSyncStatus({
+    localHash,
+    localSummary,
+    cloudInfo,
+    lastSyncedHash,
+  });
+  const isLegacyV1 = syncStatus === "legacy_v1";
+  const isDataIdentical = syncStatus === "synced";
 
   const [isEditingNick, setIsEditingNick] = useState(false);
   const [nicknameInput, setNicknameInput] = useState("");
@@ -114,7 +122,9 @@ export default function ProfilePage() {
 
   const [uploading, setUploading] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [smartSyncing, setSmartSyncing] = useState(false);
   const [reconciling, setReconciling] = useState(false);
+  const [showAdvancedSync, setShowAdvancedSync] = useState(false);
   const [confirmAction, setConfirmAction] = useState<
     null | "upload" | "force_upload" | "download"
   >(null);
@@ -164,7 +174,7 @@ export default function ProfilePage() {
   const toastTransition = useMountTransition(Boolean(toast), 190);
   const displayToast = toast || lastToastRef.current;
 
-  const isSyncBusy = uploading || downloading || reconciling;
+  const isSyncBusy = uploading || downloading || smartSyncing || reconciling;
 
   const showTimedNotice = useCallback(
     (type: "success" | "error", text: string, durationMs = 4500) => {
@@ -203,14 +213,17 @@ export default function ProfilePage() {
     [showTimedNotice]
   );
 
-  const refreshLocalSnapshot = useCallback(async () => {
+  const refreshLocalSnapshot = useCallback(async (uidOverride?: string | null) => {
     const seq = ++snapshotSeqRef.current;
     const lState = getLocalState();
     const backupData = buildCloudBackupDataV2(lState);
     const summary = summarizeCloudBackupDataV2(backupData);
+    const activeUid = uidOverride ?? getLastLocalUserId();
+    const syncedHash = activeUid ? getLastSyncedCloudHash(activeUid) : null;
     if (mountedRef.current) {
       setLocalState(lState);
       setLocalSummary(summary);
+      setLastSyncedHash(syncedHash);
     }
     const hash = await computeLocalBackupHashV2(lState, backupData.highlights);
     if (mountedRef.current && seq === snapshotSeqRef.current) {
@@ -258,7 +271,7 @@ export default function ProfilePage() {
     } else {
       setProfile(null);
     }
-    await refreshLocalSnapshot();
+    await refreshLocalSnapshot(currentUser?.id ?? null);
     const cloudSeq = ++cloudInfoSeqRef.current;
     const cInfo = await fetchCloudBackupInfo();
     if (mountedRef.current && cloudSeq === cloudInfoSeqRef.current) {
@@ -496,29 +509,6 @@ export default function ProfilePage() {
     [cloudInfo, isSyncBusy, loadProfileAndStats, showSyncFeedback]
   );
 
-  const handleUploadBackup = () => {
-    if (opInFlightRef.current || isSyncBusy) return;
-    if (isDataIdentical) {
-      showSyncFeedback(
-        "info",
-        "本地研习数据与云端 V2 存档 100% 一致，无需重复上传！",
-        4000
-      );
-      return;
-    }
-    if (cloudInfo?.error) {
-      // Metadata check failed earlier: run pre-check + conflict prompt instead of blind overwrite
-      void executeUploadBackup({ onConflict: "prompt" });
-      return;
-    }
-    if (!cloudInfo?.exists || isLegacyV1) {
-      // Always use "prompt" so if another device created a V2 archive after stale page load, conflict modal intercepts overwrite (P1-1)
-      void executeUploadBackup({ onConflict: "prompt" });
-      return;
-    }
-    setConfirmAction("upload");
-  };
-
   const executeDownloadBackup = useCallback(
     async (mode: "merge" | "overwrite") => {
       if (opInFlightRef.current || isSyncBusy) return;
@@ -586,6 +576,72 @@ export default function ProfilePage() {
     [isSyncBusy, loadProfileAndStats, showSyncFeedback, user?.id]
   );
 
+  const handleSmartSync = useCallback(async () => {
+    if (opInFlightRef.current || isSyncBusy) return;
+    opInFlightRef.current = true;
+    setSmartSyncing(true);
+    setNotice(null);
+    try {
+      const res = await smartSyncWithCloud();
+      if (res.conflict) {
+        if (mountedRef.current) {
+          setConflictCloudInfo(res.cloudInfo || cloudInfo);
+          if (res.cloudInfo) setCloudInfo(res.cloudInfo);
+        }
+        return;
+      }
+      if (res.success) {
+        try {
+          sessionStorage.removeItem("enway_login_sync_warning");
+        } catch {}
+        if (mountedRef.current) setLoginSyncWarning(null);
+
+        if (res.isIdentical) {
+          await loadProfileAndStats();
+          showSyncFeedback(
+            "info",
+            res.message || "本机与云端 V2 存档已 100% 一致，无需同步！",
+            4000
+          );
+        } else if (res.direction === "download" || res.direction === "merge_push" || res.merged) {
+          const recon = await reconcileLearningState();
+          if (recon.completed && user?.id) {
+            setLastReconcileTimestamp(user.id, Date.now());
+          }
+          await loadProfileAndStats();
+          const baseMsg =
+            res.message ||
+            (res.direction === "download"
+              ? "已从云端同步最新学习进度"
+              : "已双向智能合并并同步 V2 云端存档");
+          if (recon.completed && recon.hasChanges) {
+            showSyncFeedback("success", `${baseMsg}，并${recon.summaryText}`, 5000);
+          } else {
+            showSyncFeedback("success", baseMsg, 4500);
+          }
+        } else {
+          await loadProfileAndStats();
+          showSyncFeedback(
+            "success",
+            res.message || "本地全部研习数据已成功备份至 V2 云端存档！",
+            4500
+          );
+        }
+      } else {
+        showSyncFeedback("error", res.error || "智能同步失败，请稍后重试", 5500);
+      }
+    } catch (err: unknown) {
+      showSyncFeedback(
+        "error",
+        `智能双向同步发生异常：${getErrorMessage(err, "请检查网络或登录后重试")}`,
+        5500
+      );
+    } finally {
+      opInFlightRef.current = false;
+      if (mountedRef.current) setSmartSyncing(false);
+    }
+  }, [cloudInfo, isSyncBusy, loadProfileAndStats, showSyncFeedback, user?.id]);
+
   const handleDownloadBackup = () => {
     if (opInFlightRef.current || isSyncBusy) return;
     if (isLegacyV1) {
@@ -614,7 +670,7 @@ export default function ProfilePage() {
       if (recon.completed && user?.id) {
         setLastReconcileTimestamp(user.id, Date.now());
       }
-      await refreshLocalSnapshot();
+      await refreshLocalSnapshot(user?.id ?? null);
       const cloudSeq = ++cloudInfoSeqRef.current;
       const cInfo = await fetchCloudBackupInfo();
       if (mountedRef.current && cloudSeq === cloudInfoSeqRef.current) setCloudInfo(cInfo);
@@ -654,7 +710,7 @@ export default function ProfilePage() {
         clearPendingSubmissionTasks();
       }
       clearLocalData(wipeScope);
-      await refreshLocalSnapshot();
+      await refreshLocalSnapshot(user?.id ?? null);
       setShowWipeModal(false);
       showSyncFeedback("success", "所选本地数据已彻底清除！", 3500);
     } finally {
@@ -898,30 +954,40 @@ export default function ProfilePage() {
                 <span className="text-xs font-bold text-fg">云端存档状态（V2）：</span>
                 <Badge
                   tone={
-                    isLegacyV1
-                      ? "warning"
-                      : isDataIdentical
-                        ? "success"
-                        : cloudInfo?.exists
-                          ? "warning"
-                          : cloudInfo?.error
-                            ? "danger"
-                            : "neutral"
+                    syncStatus === "synced"
+                      ? "success"
+                      : syncStatus === "cloud_ahead" || syncStatus === "local_empty_cloud_has_data"
+                        ? "info"
+                        : syncStatus === "error"
+                          ? "danger"
+                          : syncStatus === "no_cloud"
+                            ? "neutral"
+                            : "warning"
                   }
                 >
-                  {isLegacyV1
-                    ? "检测到旧版 v1 存档（待升级）"
-                    : isDataIdentical
-                      ? "与云端一致"
-                      : cloudInfo?.exists
-                        ? "有未同步的本地变更"
-                        : cloudInfo?.error
-                          ? "云端状态获取异常"
-                          : "尚未创建云端存档"}
+                  {syncStatus === "synced"
+                    ? "已与云端一致"
+                    : syncStatus === "local_ahead"
+                      ? "本机有新改动待上传"
+                      : syncStatus === "cloud_ahead"
+                        ? "云端有其他设备的新进度"
+                        : syncStatus === "diverged"
+                          ? "双端均有新改动（可一键合并）"
+                          : syncStatus === "local_empty_cloud_has_data"
+                            ? "本机暂无数据 · 云端已有存档"
+                            : syncStatus === "legacy_v1"
+                              ? "检测到旧版 v1 存档（待升级）"
+                              : syncStatus === "error"
+                                ? "云端状态获取异常"
+                                : "尚未创建云端存档"}
                 </Badge>
               </div>
               <p className="text-xs text-fg-muted">
-                {cloudInfo?.exists ? (
+                {syncStatus === "error" ? (
+                  <span className="text-danger">
+                    获取云端存档状态失败：{cloudInfo?.error}，请稍后刷新重试。
+                  </span>
+                ) : cloudInfo?.exists ? (
                   <>
                     上次云端同步：
                     <span className="font-mono tabular-nums">
@@ -929,18 +995,29 @@ export default function ProfilePage() {
                         ? new Date(cloudInfo.updatedAt).toLocaleString()
                         : "--"}
                     </span>
-                    {isDataIdentical && (
+                    {syncStatus === "synced" && (
                       <span className="ml-1.5 text-success font-semibold">
                         · 指纹一致
                       </span>
                     )}
+                    {syncStatus === "local_empty_cloud_has_data" && (
+                      <span className="ml-1.5 text-primary font-semibold">
+                        · 建议点击一键同步从云端恢复档案
+                      </span>
+                    )}
+                    {syncStatus === "cloud_ahead" && (
+                      <span className="ml-1.5 text-primary font-semibold">
+                        · 本机未改动，可直接拉取最新进度
+                      </span>
+                    )}
+                    {syncStatus === "diverged" && (
+                      <span className="ml-1.5 text-warning font-semibold">
+                        · 一键智能同步将按题与时间戳无损合并双端
+                      </span>
+                    )}
                   </>
-                ) : cloudInfo?.error ? (
-                  <span className="text-danger">
-                    获取云端存档状态失败：{cloudInfo.error}，请稍后刷新重试。
-                  </span>
                 ) : (
-                  "点击「备份到云端」可将精读进度、模考草稿与成绩、错题、生词、收藏及原文高亮全量归档至个人云空间。"
+                  "点击「一键创建云端存档」可将精读进度、模考草稿与成绩、错题、生词、收藏及原文高亮全量归档至个人云空间。"
                 )}
               </p>
             </div>
@@ -948,56 +1025,47 @@ export default function ProfilePage() {
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <Button
                 size="sm"
-                onClick={handleUploadBackup}
+                onClick={handleSmartSync}
                 disabled={isSyncBusy || isDataIdentical}
                 title={
                   isDataIdentical
                     ? "本地研习数据与云端 V2 存档 100% 一致"
-                    : isLegacyV1
-                      ? "覆盖旧版 v1 存档并升级为全量 V2 存档"
-                      : "将当前本机全部学习数据备份至云端"
+                    : "根据本机与云端状态自动执行最优无损同步（拉取 / 推送 / 双向智能合并）"
                 }
               >
-                {uploading ? (
+                {smartSyncing || uploading || downloading ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : syncStatus === "synced" ? (
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                ) : syncStatus === "cloud_ahead" || syncStatus === "local_empty_cloud_has_data" ? (
+                  <CloudDownload className="w-3.5 h-3.5" />
+                ) : syncStatus === "diverged" ? (
+                  <RefreshCw className="w-3.5 h-3.5" />
                 ) : (
                   <CloudUpload className="w-3.5 h-3.5" />
                 )}
                 <span>
-                  {uploading
-                    ? "备份中..."
-                    : isLegacyV1
-                      ? "覆盖升级为 V2 存档"
-                      : isDataIdentical
-                        ? "云端已是最新"
-                        : "备份到云端"}
-                </span>
-              </Button>
-
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={handleDownloadBackup}
-                disabled={
-                  isSyncBusy || !cloudInfo?.exists || isLegacyV1 || isDataIdentical
-                }
-                title={
-                  isLegacyV1
-                    ? "旧版 v1 存档已停用，请先备份升级为 V2"
-                    : "从云端 V2 存档恢复（支持智能合并或完全覆盖）"
-                }
-              >
-                {downloading ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : (
-                  <CloudDownload className="w-3.5 h-3.5" />
-                )}
-                <span>
-                  {downloading
-                    ? "恢复中..."
-                    : isDataIdentical
-                      ? "本地已是最新"
-                      : "从云端恢复"}
+                  {smartSyncing
+                    ? "智能同步中..."
+                    : uploading
+                      ? "上传中..."
+                      : downloading
+                        ? "恢复中..."
+                        : syncStatus === "synced"
+                          ? "已与云端一致"
+                          : syncStatus === "local_empty_cloud_has_data"
+                            ? "一键从云端恢复档案"
+                            : syncStatus === "cloud_ahead"
+                              ? "拉取云端新进度"
+                              : syncStatus === "diverged"
+                                ? "一键智能合并同步"
+                                : syncStatus === "local_ahead"
+                                  ? "上传本机新改动"
+                                  : syncStatus === "legacy_v1"
+                                    ? "覆盖升级为 V2 存档"
+                                    : syncStatus === "error"
+                                      ? "重试智能同步"
+                                      : "一键创建云端存档"}
                 </span>
               </Button>
 
@@ -1120,18 +1188,51 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {isDataIdentical && (
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={() => setConfirmAction("force_upload")}
-                disabled={isSyncBusy}
-                className="text-[11px] text-fg-subtle hover:text-fg underline underline-offset-2 transition-colors disabled:opacity-50"
-              >
-                仍要强制覆盖上传
-              </button>
-            </div>
-          )}
+          <div className="pt-1 border-t border-border/60">
+            <button
+              type="button"
+              onClick={() => setShowAdvancedSync((prev) => !prev)}
+              aria-expanded={showAdvancedSync}
+              className="flex items-center gap-1.5 text-[11px] font-medium text-fg-subtle hover:text-fg transition-colors"
+            >
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  showAdvancedSync ? "rotate-180" : ""
+                }`}
+              />
+              <span>高级同步选项（单向恢复 / 强制覆盖）</span>
+            </button>
+
+            {showAdvancedSync && (
+              <div className="mt-2.5 p-3 rounded-xl bg-surface/80 border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <p className="text-[11px] text-fg-muted leading-relaxed">
+                  日常多端切换直接点击上方主按钮即可无损合并；仅在需要单向覆盖本机或强行覆写云端时使用以下操作。
+                </p>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    onClick={handleDownloadBackup}
+                    disabled={isSyncBusy || !cloudInfo?.exists || isLegacyV1}
+                  >
+                    <CloudDownload className="w-3.5 h-3.5" />
+                    <span>仅从云端恢复 / 覆盖本机</span>
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="danger"
+                    size="sm"
+                    onClick={() => setConfirmAction("force_upload")}
+                    disabled={isSyncBusy}
+                  >
+                    <CloudUpload className="w-3.5 h-3.5" />
+                    <span>强制用本机覆盖云端</span>
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         {syncStatusMsg && (
@@ -1394,6 +1495,8 @@ export default function ProfilePage() {
           onExecuteDownload={(mode) => {
             void executeDownloadBackup(mode);
           }}
+          localSummary={localSummary}
+          cloudInfo={cloudInfo}
           conflictCloudInfo={conflictCloudInfo}
           onCloseConflict={() => setConflictCloudInfo(null)}
           showWipeModal={showWipeModal}

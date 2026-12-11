@@ -228,12 +228,34 @@ export interface DownloadBackupOptions {
   force?: boolean;
 }
 
+export type CloudSyncStatus =
+  | "error"
+  | "no_cloud"
+  | "legacy_v1"
+  | "synced"
+  | "local_ahead"
+  | "cloud_ahead"
+  | "diverged"
+  | "local_empty_cloud_has_data";
+
+export interface OverwriteShrinkWarning {
+  isEmptyLocal: boolean;
+  isSevereShrink: boolean;
+  localTotalCount: number;
+  cloudTotalCount: number;
+  lostTotalCount: number;
+  reasons: string[];
+}
+
 export interface CloudBackupActionResult {
   success: boolean;
   isIdentical?: boolean;
   conflict?: boolean;
   legacyV1?: boolean;
   merged?: boolean;
+  needsUpload?: boolean;
+  noCloudBackup?: boolean;
+  direction?: "noop" | "upload" | "download" | "merge_push";
   cloudInfo?: CloudBackupInfo;
   message?: string;
   summary?: CloudBackupSummary;

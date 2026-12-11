@@ -14,6 +14,7 @@ import type {
 } from "@/types/storage";
 import {
   FORBIDDEN_OBJECT_KEYS,
+  TOMBSTONE_FORBIDDEN_KEYS,
   TOMBSTONE_TTL_MS,
   cloneLearningState,
   getOwn,
@@ -106,7 +107,7 @@ function setStateTombstone(
   iso = nextMonotonicIso(),
   skipNormalize = false
 ): void {
-  if (!key || FORBIDDEN_OBJECT_KEYS.has(key)) return;
+  if (!key || TOMBSTONE_FORBIDDEN_KEYS.has(key)) return;
   if (!state.tombstones || typeof state.tombstones !== "object") {
     state.tombstones = {};
   }

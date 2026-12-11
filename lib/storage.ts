@@ -20,6 +20,8 @@ export type {
   SanitizedLearningBackup,
   CloudBackupSummary,
   CloudBackupInfo,
+  CloudSyncStatus,
+  OverwriteShrinkWarning,
   UploadBackupOptions,
   DownloadBackupOptions,
   CloudBackupActionResult,
@@ -84,11 +86,16 @@ export {
   CLOUD_BACKUP_SCHEMA_VERSION,
   buildCloudBackupDataV2,
   summarizeCloudBackupDataV2,
+  summarizeLocalBackupData,
   computeLocalBackupHashV2,
   getSanitizedLearningBackup,
   uploadBackupToCloud,
   downloadBackupFromCloud,
+  smartSyncWithCloud,
   fetchCloudBackupInfo,
+  classifyCloudSyncStatus,
+  countSummaryRecords,
+  evaluateOverwriteShrinkRisk,
 } from "./storage/cloud";
 
 export { reconcileLearningState } from "./storage/reconcile";

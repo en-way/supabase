@@ -5,6 +5,9 @@ import type {
 } from "@/types/storage";
 
 export const FORBIDDEN_OBJECT_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+// Tombstone maps hold domain keys including real English words like "prototype" / "constructor".
+// Only "__proto__" triggers the Object.prototype setter on plain objects; reads always use hasOwn/getOwn.
+export const TOMBSTONE_FORBIDDEN_KEYS = new Set(["__proto__"]);
 
 export const TOMBSTONE_TTL_MS = 90 * 24 * 60 * 60 * 1000;
 export const MAX_TOMBSTONES_PER_DOMAIN = 5000;
@@ -87,7 +90,7 @@ export function normalizeTombstones(
     if (!isPlainRecord(rawDomain)) continue;
     const entries: Array<[string, string, number]> = [];
     for (const [k, v] of Object.entries(rawDomain)) {
-      if (!k || FORBIDDEN_OBJECT_KEYS.has(k) || typeof v !== "string") continue;
+      if (!k || TOMBSTONE_FORBIDDEN_KEYS.has(k) || typeof v !== "string") continue;
       const ts = parseIsoMs(v);
       if (ts <= 0 || ts < cutoff) continue;
       entries.push([k.slice(0, 400), v, ts]);

@@ -356,23 +356,28 @@ export default function LoginPage() {
           await touchUserActivityThrottled();
         } catch {}
 
+        let shouldEnqueueMergeWriteback = false;
         try {
           const downloadRes = await downloadBackupFromCloud({ mode: "merge" });
           if (downloadRes.success) {
             try {
               sessionStorage.removeItem("enway_login_sync_warning");
             } catch {}
+            if (downloadRes.needsUpload) {
+              shouldEnqueueMergeWriteback = true;
+            }
             console.log("云端 V2 档案同步完成");
           } else if (downloadRes.legacyV1) {
             console.info("检测到旧版 v1 云端存档，已跳过自动恢复，用户可在个人中心点击备份覆盖升级为 V2。");
           } else if (
             downloadRes.error &&
+            !downloadRes.noCloudBackup &&
             !downloadRes.error.includes("暂无备份文件")
           ) {
             try {
               sessionStorage.setItem(
                 "enway_login_sync_warning",
-                `登录时自动同步云端存档未完成（${downloadRes.error}），请稍后在个人中心手动点击「从云端恢复」。`
+                `登录时自动同步云端存档未完成（${downloadRes.error}），请稍后在个人中心手动点击「一键智能同步」。`
               );
             } catch {}
           }
@@ -398,6 +403,14 @@ export default function LoginPage() {
 
         const targetUrl = getSafeRedirectTarget();
         setLoginSyncInProgress(false);
+        if (shouldEnqueueMergeWriteback) {
+          try {
+            const { enqueueSubmissionTask } = await import("@/lib/submissionQueue");
+            enqueueSubmissionTask("cloud_backup", { reason: "login_merge_writeback" });
+          } catch (queueErr) {
+            console.warn("Enqueue login merge writeback skipped:", queueErr);
+          }
+        }
         router.replace(targetUrl);
       }
     } catch (err: unknown) {

@@ -38,6 +38,19 @@ import {
 } from "./local";
 import { mergeLearningBackupDataV2 } from "./merge";
 import { FORBIDDEN_OBJECT_KEYS as FORBIDDEN_KEYS, getErrorMessage, isPlainRecord } from "./shared";
+import {
+  classifyCloudSyncStatus,
+  countSummaryRecords,
+  evaluateOverwriteShrinkRisk,
+  isDefinitiveStorageRejection,
+} from "./syncState";
+
+export {
+  classifyCloudSyncStatus,
+  countSummaryRecords,
+  evaluateOverwriteShrinkRisk,
+  isDefinitiveStorageRejection,
+};
 
 // ------------------- Cloud Backup V2 via Supabase 1GB Storage -------------------
 
@@ -381,6 +394,13 @@ export function buildCloudBackupDataV2(
     favorites,
     highlights: targetHighlights,
     ...(hasAnyTombstones(tombstones) ? { tombstones } : {}),
+  };
+}
+
+export function summarizeLocalBackupData(): CloudBackupSummary {
+  return {
+    schemaVersion: CLOUD_BACKUP_SCHEMA_VERSION,
+    ...summarizeCloudBackupDataV2(buildCloudBackupDataV2()),
   };
 }
 
@@ -1067,7 +1087,12 @@ async function executeUploadBackupToCloud(
       });
 
     if (storageErr) {
-      await releaseLeaseBestEffort();
+      // Only release lease when Storage definitively rejected the upload (4xx client error).
+      // On network timeout / drop / 5xx, the object may already have been persisted, so keep
+      // the lease row intact to trigger uncommitted_drift self-healing on the next sync.
+      if (isDefinitiveStorageRejection(storageErr)) {
+        await releaseLeaseBestEffort();
+      }
       throw storageErr;
     }
 
@@ -1080,10 +1105,11 @@ async function executeUploadBackupToCloud(
       dataHash: localDataHash,
     };
 
-    // Step 3: Commit validated metadata via CAS RPC
+    // Step 3: Commit validated metadata via CAS RPC (up to 4 attempts within lease deadline)
     let commitRes: CommitRpcResponse | null = null;
     let commitErrMsg = "";
-    for (let commitAttempt = 0; commitAttempt < 2; commitAttempt++) {
+    const MAX_COMMIT_ATTEMPTS = 4;
+    for (let commitAttempt = 0; commitAttempt < MAX_COMMIT_ATTEMPTS; commitAttempt++) {
       const { data: rawCommit, error: dbErr } = await supabase.rpc(
         "commit_user_backup_metadata",
         {
@@ -1100,10 +1126,15 @@ async function executeUploadBackupToCloud(
           commitRes = parsedCommit;
           break;
         }
-        if (parsedCommit.code === "RATE_LIMITED" && commitAttempt === 0) {
+        if (
+          parsedCommit.code === "RATE_LIMITED" &&
+          commitAttempt < MAX_COMMIT_ATTEMPTS - 1
+        ) {
           const waitMs = Math.min(4, Math.max(1, parsedCommit.retry_after_seconds ?? 2)) * 1000;
-          await new Promise((resolve) => setTimeout(resolve, waitMs));
-          continue;
+          if (Date.now() - leaseAcquiredAt + waitMs < CLIENT_LEASE_DEADLINE_MS) {
+            await new Promise((resolve) => setTimeout(resolve, waitMs));
+            continue;
+          }
         }
         if (parsedCommit.code === "CONFLICT") {
           return {
@@ -1121,9 +1152,14 @@ async function executeUploadBackupToCloud(
       }
 
       commitErrMsg = dbErr?.message || "云端摘要同步失败";
-      if (commitAttempt === 0) {
-        await new Promise((resolve) => setTimeout(resolve, 800));
+      if (commitAttempt < MAX_COMMIT_ATTEMPTS - 1) {
+        const backoffMs = (commitAttempt + 1) * 800;
+        if (Date.now() - leaseAcquiredAt + backoffMs < CLIENT_LEASE_DEADLINE_MS) {
+          await new Promise((resolve) => setTimeout(resolve, backoffMs));
+          continue;
+        }
       }
+      break;
     }
 
     if (!commitRes?.ok) {
@@ -1143,6 +1179,7 @@ async function executeUploadBackupToCloud(
     return {
       success: true,
       merged: didMerge,
+      direction: didMerge ? "merge_push" : "upload",
       summary: committedSummary,
       message: didMerge
         ? "已与云端智能合并并成功备份 V2 存档！"
@@ -1202,7 +1239,11 @@ async function executeDownloadBackupFromCloud(
       return { success: false, error: `查询云端备份状态失败: ${cloudInfo.error}` };
     }
     if (!cloudInfo.exists) {
-      return { success: false, error: "云端对象存储中暂无备份文件" };
+      return {
+        success: false,
+        noCloudBackup: true,
+        error: "云端对象存储中暂无备份文件",
+      };
     }
     if (cloudInfo.isLegacyV1) {
       return {
@@ -1222,6 +1263,8 @@ async function executeDownloadBackupFromCloud(
       return {
         success: true,
         isIdentical: true,
+        needsUpload: false,
+        direction: "noop",
         message: "本地数据与云端存档完全一致，无需重复拉取恢复！",
       };
     }
@@ -1245,6 +1288,8 @@ async function executeDownloadBackupFromCloud(
       return {
         success: true,
         isIdentical: true,
+        needsUpload: false,
+        direction: "noop",
         message: "云端存档内容与当前本地数据完全一致，无需重复覆盖！",
       };
     }
@@ -1264,6 +1309,10 @@ async function executeDownloadBackupFromCloud(
       };
     }
 
+    const resultingHash =
+      mode === "overwrite" ? parsed.dataHash : await computeDataHash(targetData);
+    const needsUpload = mode === "merge" && resultingHash !== parsed.dataHash;
+
     if (await assertSameActiveUser(user.id)) {
       setLastSyncedCloudHash(user.id, parsed.dataHash);
     }
@@ -1271,10 +1320,14 @@ async function executeDownloadBackupFromCloud(
     return {
       success: true,
       merged: mode === "merge",
+      needsUpload,
+      direction: "download",
       message:
         mode === "overwrite"
           ? "已使用云端 V2 存档完整覆盖本机学习数据！"
-          : "已将云端 V2 存档与本机数据智能合并！",
+          : needsUpload
+            ? "已将云端 V2 存档与本机新增进度智能合并！"
+            : "已从云端拉取最新 V2 存档并同步至本机！",
     };
   } catch (err: unknown) {
     return { success: false, error: getErrorMessage(err, "从云端存储下载恢复失败") };
@@ -1329,5 +1382,119 @@ export async function fetchCloudBackupInfo(): Promise<CloudBackupInfo> {
     return { exists: false };
   } catch (err: unknown) {
     return { exists: false, error: getErrorMessage(err, "查询云端备份状态失败") };
+  }
+}
+
+/**
+ * 一键智能双向同步：
+ * 基于三方基线 (localHash / cloudInfo.dataHash / lastSyncedHash) 自动选择最小无损操作：
+ * - synced -> 0 写入直接返回
+ * - cloud_ahead / local_empty_cloud_has_data -> 拉取云端并合并（若本机并发产生新增量则自动回写）
+ * - no_cloud / legacy_v1 / local_ahead / diverged -> 合并远端变更（如有）并 CAS 推送至云端
+ */
+export async function smartSyncWithCloud(): Promise<CloudBackupActionResult> {
+  try {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    let user = session?.user;
+    if (!user) {
+      const {
+        data: { user: fetchedUser },
+        error: userErr,
+      } = await supabase.auth.getUser();
+      if (userErr || !fetchedUser) {
+        return { success: false, error: "未登录，无法同步云端存档" };
+      }
+      user = fetchedUser;
+    }
+
+    const lastLocalUid = getLastLocalUserId();
+    if (lastLocalUid && lastLocalUid !== user.id) {
+      return { success: false, error: "账号切换尚未完成，已拦截跨账号云端同步" };
+    }
+    if (!lastLocalUid) {
+      setLastLocalUserId(user.id);
+    }
+
+    const cloudInfo = await fetchCloudBackupInfo();
+    if (cloudInfo.error) {
+      return { success: false, error: `查询云端存档状态失败: ${cloudInfo.error}` };
+    }
+
+    const localData = buildCloudBackupDataV2();
+    const localHash = await computeDataHash(localData);
+    const localSummary: CloudBackupSummary = {
+      schemaVersion: CLOUD_BACKUP_SCHEMA_VERSION,
+      ...summarizeCloudBackupDataV2(localData),
+    };
+    const lastSyncedHash = getLastSyncedCloudHash(user.id);
+
+    const status = classifyCloudSyncStatus({
+      localHash,
+      localSummary,
+      cloudInfo,
+      lastSyncedHash,
+    });
+
+    if (status === "synced") {
+      if (cloudInfo.dataHash && (await assertSameActiveUser(user.id))) {
+        setLastSyncedCloudHash(user.id, cloudInfo.dataHash);
+      }
+      return {
+        success: true,
+        isIdentical: true,
+        direction: "noop",
+        cloudInfo,
+        message: "本机与云端 V2 存档已 100% 一致，无需同步！",
+      };
+    }
+
+    if (status === "cloud_ahead" || status === "local_empty_cloud_has_data") {
+      const dlRes = await downloadBackupFromCloud({ mode: "merge" });
+      if (!dlRes.success) {
+        return dlRes;
+      }
+      if (dlRes.needsUpload) {
+        const pushRes = await uploadBackupToCloud({ onConflict: "merge" });
+        if (pushRes.success) {
+          return {
+            ...pushRes,
+            merged: true,
+            direction: "merge_push",
+            message: "已双向智能合并本机与云端进度并同步完成！",
+          };
+        }
+        return pushRes;
+      }
+      return {
+        ...dlRes,
+        direction: "download",
+        message:
+          status === "local_empty_cloud_has_data"
+            ? "已从云端完整恢复您的历史研习档案！"
+            : dlRes.message || "已从云端同步其他设备的最新学习进度！",
+      };
+    }
+
+    // no_cloud / legacy_v1 / local_ahead / diverged
+    const uploadRes = await uploadBackupToCloud({ onConflict: "merge" });
+    if (uploadRes.success) {
+      return {
+        ...uploadRes,
+        direction:
+          uploadRes.isIdentical
+            ? "noop"
+            : uploadRes.merged || status === "diverged"
+              ? "merge_push"
+              : "upload",
+      };
+    }
+    return uploadRes;
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error: getErrorMessage(err, "智能双向同步发生异常，请稍后重试"),
+    };
   }
 }

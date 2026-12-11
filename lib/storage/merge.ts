@@ -10,6 +10,7 @@ import type {
 import {
   FORBIDDEN_OBJECT_KEYS,
   TOMBSTONE_DOMAINS,
+  TOMBSTONE_FORBIDDEN_KEYS,
   getOwn,
   hasAnyTombstones,
   makeHighlightTombstoneKey,
@@ -66,7 +67,7 @@ export function mergeTombstones(
     const mergedMap: Record<string, string> = {};
     const keys = new Set([...Object.keys(cMap || {}), ...Object.keys(lMap || {})]);
     for (const k of keys) {
-      if (!k || FORBIDDEN_OBJECT_KEYS.has(k)) continue;
+      if (!k || TOMBSTONE_FORBIDDEN_KEYS.has(k)) continue;
       const lIso = getOwn(lMap, k);
       const cIso = getOwn(cMap, k);
       const lTs = parseIsoMs(lIso);
@@ -127,7 +128,7 @@ export function mergeLearningBackupDataV2(
     mergedExamResults[examId] = winner;
   }
 
-  // 2. examDrafts: per examId, keep newer updatedAt (drop stale drafts superseded by examResults or tombstones)
+  // 2. examDrafts: per examId, union answers across devices (newer wins per question), keep stricter remainingSeconds
   const mergedExamDrafts: Record<string, CloudBackupExamDraftV2> = {};
   const allExamDraftIds = new Set([
     ...Object.keys(cloud.examDrafts || {}),
@@ -148,14 +149,31 @@ export function mergeLearningBackupDataV2(
     } else if (lDraft && cDraft) {
       const lTs = parseIsoMs(lDraft.updatedAt);
       const cTs = parseIsoMs(cDraft.updatedAt);
-      if (
+      const localIsNewer =
         lTs > cTs ||
-        (lTs === cTs && Object.keys(lDraft.answers || {}).length >= Object.keys(cDraft.answers || {}).length)
-      ) {
-        winner = lDraft;
-      } else {
-        winner = cDraft;
+        (lTs === cTs && Object.keys(lDraft.answers || {}).length >= Object.keys(cDraft.answers || {}).length);
+      const newer = localIsNewer ? lDraft : cDraft;
+      const older = localIsNewer ? cDraft : lDraft;
+      const mergedAnswers: Record<string, string> = {};
+      for (const [qId, ans] of Object.entries(older.answers || {})) {
+        if (qId && !FORBIDDEN_OBJECT_KEYS.has(qId) && typeof ans === "string" && ans.trim()) {
+          mergedAnswers[qId] = ans;
+        }
       }
+      for (const [qId, ans] of Object.entries(newer.answers || {})) {
+        if (qId && !FORBIDDEN_OBJECT_KEYS.has(qId) && typeof ans === "string" && ans.trim()) {
+          mergedAnswers[qId] = ans;
+        }
+      }
+      const lSec = Number.isFinite(lDraft.remainingSeconds) ? Math.max(0, lDraft.remainingSeconds) : 0;
+      const cSec = Number.isFinite(cDraft.remainingSeconds) ? Math.max(0, cDraft.remainingSeconds) : 0;
+      winner = {
+        examId,
+        answers: mergedAnswers,
+        remainingSeconds: Math.min(lSec, cSec),
+        focusedIndex: newer.focusedIndex ?? older.focusedIndex ?? 0,
+        updatedAt: newer.updatedAt || older.updatedAt,
+      };
     }
     if (!winner) continue;
     const submittedResult = getOwn(mergedExamResults, examId);
@@ -275,6 +293,7 @@ export function mergeLearningBackupDataV2(
     }
     const prevReviewTs = parseIsoMs(prev.lastReviewedAt || prev.addedAt);
     const curReviewTs = parseIsoMs(v.lastReviewedAt || v.addedAt);
+    const hasDistinctReviewTs = curReviewTs !== prevReviewTs;
     const newer = curReviewTs > prevReviewTs ? v : prev;
     const older = curReviewTs > prevReviewTs ? prev : v;
     const prevAddedTs = parseIsoMs(prev.addedAt);
@@ -285,13 +304,17 @@ export function mergeLearningBackupDataV2(
           ? prev.addedAt
           : v.addedAt
         : prev.addedAt || v.addedAt || "";
+    const resolvedTranslation = hasDistinctReviewTs
+      ? (newer.translation || "").trim()
+        ? newer.translation
+        : older.translation || ""
+      : (newer.translation || "").length >= (older.translation || "").length
+        ? newer.translation || ""
+        : older.translation || "";
     vocabMap.set(word, {
       word,
       phonetic: newer.phonetic || older.phonetic || "",
-      translation:
-        (newer.translation || "").length >= (older.translation || "").length
-          ? newer.translation || ""
-          : older.translation || "",
+      translation: resolvedTranslation,
       context: newer.context || older.context || "",
       addedAt: earliestAddedAt,
       mastered:
@@ -328,12 +351,20 @@ export function mergeLearningBackupDataV2(
       : (newer.note || "").trim()
         ? newer.note
         : older.note || "";
+    const prevAddedTs = parseIsoMs(prev.addedAt);
+    const curAddedTs = parseIsoMs(f.addedAt);
+    const earliestAddedAt =
+      prevAddedTs && curAddedTs
+        ? prevAddedTs <= curAddedTs
+          ? prev.addedAt
+          : f.addedAt
+        : prev.addedAt || f.addedAt || "";
     const resolvedUpdatedAt = newer.updatedAt || older.updatedAt;
     favMap.set(f.questionId, {
       questionId: f.questionId,
       examId: newer.examId || older.examId || "",
       note: resolvedNote,
-      addedAt: newer.addedAt || older.addedAt || "",
+      addedAt: earliestAddedAt,
       ...(resolvedUpdatedAt ? { updatedAt: resolvedUpdatedAt } : {}),
     });
   }
