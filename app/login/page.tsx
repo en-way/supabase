@@ -362,6 +362,7 @@ export default function LoginPage() {
           if (downloadRes.success) {
             try {
               sessionStorage.removeItem("enway_login_sync_warning");
+              window.dispatchEvent(new CustomEvent("enway_sync_warning_updated"));
             } catch {}
             if (downloadRes.needsUpload) {
               shouldEnqueueMergeWriteback = true;
@@ -379,6 +380,7 @@ export default function LoginPage() {
                 "enway_login_sync_warning",
                 `登录时自动同步云端存档未完成（${downloadRes.error}），请稍后在个人中心手动点击「一键智能同步」。`
               );
+              window.dispatchEvent(new CustomEvent("enway_sync_warning_updated"));
             } catch {}
           }
 

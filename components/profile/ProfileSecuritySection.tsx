@@ -223,24 +223,35 @@ export function ProfileSecuritySection({
     setForgotLoading(true);
     try {
       const { data, error } = await supabase.rpc(
-        "submit_unauthenticated_password_reset_request",
+        "submit_authenticated_forgot_password_request",
         {
-          input_username: profile.username.trim().toLowerCase(),
           new_plain_password: forgotNewPassword,
         }
       );
       if (error) throw error;
 
-      const vCode =
-        data && typeof data === "object" && typeof data.verification_code === "string"
-          ? data.verification_code
-          : undefined;
+      const res =
+        (data as {
+          success?: boolean;
+          message?: string;
+          verification_code?: string;
+        } | null) ?? { success: false };
+
+      if (!res.success || !res.verification_code) {
+        setForgotNotice({
+          type: "error",
+          text: res.message || "当前暂无法提交忘记密码申请，请稍后重试",
+        });
+        if (userId) await onRefreshPwdRequest(userId);
+        return;
+      }
+
       setForgotNotice({
         type: "success",
         text:
-          data?.message ||
+          res.message ||
           "已提交忘记密码重置申请！请将下方 6 位一次性核验码报给超级管理员盲核批准。",
-        verificationCode: vCode,
+        verificationCode: res.verification_code,
       });
       setForgotNewPassword("");
       setForgotConfirmPassword("");

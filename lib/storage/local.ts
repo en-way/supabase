@@ -1442,7 +1442,10 @@ export function clearAllUserSessionArtifacts(): void {
           k === LEGACY_LAST_RECONCILE_KEY ||
           k.startsWith(`${LEGACY_LAST_RECONCILE_KEY}_`) ||
           k.startsWith(LAST_SYNCED_CLOUD_HASH_PREFIX) ||
-          k === "enway_dismissed_announcement_ts")
+          k === "enway_dismissed_announcement_ts" ||
+          k === "enway_read_announcement_ts" ||
+          k === "enway_read_notification_ids" ||
+          k === "enway_read_notifications_before")
       ) {
         localKeysToRemove.push(k);
       }
@@ -1451,10 +1454,15 @@ export function clearAllUserSessionArtifacts(): void {
   } catch {}
   try {
     sessionStorage.removeItem("enway_cached_nav_announcement");
+    sessionStorage.removeItem("enway_cached_nav_site_notifications");
     sessionStorage.removeItem("enway_last_silent_backup");
     sessionStorage.removeItem("enway_login_sync_warning");
     Object.keys(sessionStorage).forEach((k) => {
-      if (k.startsWith("enway_cached_nav_profile_")) {
+      if (
+        k.startsWith("enway_cached_nav_profile_") ||
+        k.startsWith("enway_cached_nav_site_notifications_") ||
+        k.startsWith("enway_cached_nav_pwd_alert_")
+      ) {
         sessionStorage.removeItem(k);
       }
     });

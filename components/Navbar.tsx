@@ -125,51 +125,58 @@ export default function Navbar() {
   useEffect(() => {
     let isMounted = true;
     const NAV_ANNOUNCEMENT_CACHE_KEY = "enway_cached_nav_announcement";
-    const NAV_NOTIFS_CACHE_KEY = "enway_cached_nav_site_notifications";
+    const NAV_NOTIFS_CACHE_PREFIX = "enway_cached_nav_site_notifications_";
     const NAV_PWD_ALERT_CACHE_PREFIX = "enway_cached_nav_pwd_alert_";
     const NAV_PROFILE_CACHE_PREFIX = "enway_cached_nav_profile_";
     const NAV_CACHE_TTL = 60 * 60 * 1000;
     const NOTIFS_CACHE_TTL = 15 * 60 * 1000;
 
-    // Load locally persisted notification read markers
-    try {
-      const savedReadAnn = localStorage.getItem("enway_read_announcement_ts") || "";
-      setReadAnnouncementTs(savedReadAnn);
-      const savedReadBefore = Number(localStorage.getItem("enway_read_notifications_before") || "0");
-      if (Number.isFinite(savedReadBefore) && savedReadBefore > 0) {
-        setReadAllBeforeMs(savedReadBefore);
-      }
-      const rawIds = localStorage.getItem("enway_read_notification_ids");
-      if (rawIds) {
-        const parsed = JSON.parse(rawIds);
-        if (Array.isArray(parsed)) {
-          setReadNotificationIds(new Set(parsed.filter((v): v is string => typeof v === "string")));
+    const syncLocalReadMarkersAndWarning = () => {
+      try {
+        const savedReadAnn = localStorage.getItem("enway_read_announcement_ts") || "";
+        if (isMounted) setReadAnnouncementTs(savedReadAnn);
+        const savedReadBefore = Number(localStorage.getItem("enway_read_notifications_before") || "0");
+        if (isMounted) {
+          setReadAllBeforeMs(Number.isFinite(savedReadBefore) && savedReadBefore > 0 ? savedReadBefore : 0);
         }
-      }
-      const syncWarn = sessionStorage.getItem("enway_login_sync_warning");
-      setLoginSyncWarning(syncWarn || null);
-    } catch {}
+        const rawIds = localStorage.getItem("enway_read_notification_ids");
+        if (rawIds) {
+          const parsed = JSON.parse(rawIds);
+          if (Array.isArray(parsed) && isMounted) {
+            setReadNotificationIds(new Set(parsed.filter((v): v is string => typeof v === "string")));
+          }
+        } else if (isMounted) {
+          setReadNotificationIds(new Set());
+        }
+        const syncWarn = sessionStorage.getItem("enway_login_sync_warning");
+        if (isMounted) setLoginSyncWarning(syncWarn || null);
+      } catch {}
+    };
+
+    syncLocalReadMarkersAndWarning();
 
     async function loadSiteNotifications(forceRefresh = false) {
-      if (!forceRefresh && typeof window !== "undefined") {
-        try {
-          const raw = sessionStorage.getItem(NAV_NOTIFS_CACHE_KEY);
-          if (raw) {
-            const { data, timestamp } = JSON.parse(raw);
-            if (Date.now() - timestamp < NOTIFS_CACHE_TTL && Array.isArray(data)) {
-              if (isMounted) setSiteNotifications(data as SiteNotificationItem[]);
-              return;
-            }
-          }
-        } catch {}
-      }
       try {
         const {
           data: { session },
         } = await supabase.auth.getSession();
-        if (!session?.user) {
+        const uid = session?.user?.id ?? null;
+        if (!uid) {
           if (isMounted) setSiteNotifications([]);
           return;
+        }
+        const cacheKey = `${NAV_NOTIFS_CACHE_PREFIX}${uid}`;
+        if (!forceRefresh && typeof window !== "undefined") {
+          try {
+            const raw = sessionStorage.getItem(cacheKey);
+            if (raw) {
+              const { data, timestamp } = JSON.parse(raw);
+              if (Date.now() - timestamp < NOTIFS_CACHE_TTL && Array.isArray(data)) {
+                if (isMounted) setSiteNotifications(data as SiteNotificationItem[]);
+                return;
+              }
+            }
+          } catch {}
         }
         const { data, error } = await supabase
           .from("site_notifications")
@@ -181,7 +188,7 @@ export default function Navbar() {
         const rows = (data as SiteNotificationItem[] | null) || [];
         try {
           sessionStorage.setItem(
-            NAV_NOTIFS_CACHE_KEY,
+            cacheKey,
             JSON.stringify({ data: rows, timestamp: Date.now() })
           );
         } catch {}
@@ -369,17 +376,28 @@ export default function Navbar() {
       if (session?.user) {
         setUser(session.user);
         if (event === "SIGNED_IN" || event === "USER_UPDATED") {
+          syncLocalReadMarkersAndWarning();
           loadUser(true);
+          loadSiteNotifications(true);
         }
       } else {
         setUser(null);
         setProfile(null);
+        setSiteNotifications([]);
+        setHasPendingUnauthReset(false);
+        setLoginSyncWarning(null);
         // On passive SIGNED_OUT (e.g. token expiry / password reset approval), preserve local study state & offline submission queue
         // so the same user re-logging in recovers seamlessly; explicit logout and cross-account login perform full wipe (P1-5).
         if (event === "SIGNED_OUT" && typeof window !== "undefined") {
           try {
+            sessionStorage.removeItem("enway_login_sync_warning");
+            sessionStorage.removeItem("enway_cached_nav_site_notifications");
             Object.keys(sessionStorage).forEach((k) => {
-              if (k.startsWith("enway_cached_nav_profile_")) {
+              if (
+                k.startsWith("enway_cached_nav_profile_") ||
+                k.startsWith("enway_cached_nav_site_notifications_") ||
+                k.startsWith("enway_cached_nav_pwd_alert_")
+              ) {
                 sessionStorage.removeItem(k);
               }
             });
@@ -396,6 +414,12 @@ export default function Navbar() {
     };
     const handleNotificationsUpdate = () => {
       loadSiteNotifications(true);
+    };
+    const handleSyncWarningUpdate = () => {
+      try {
+        const syncWarn = sessionStorage.getItem("enway_login_sync_warning");
+        if (isMounted) setLoginSyncWarning(syncWarn || null);
+      } catch {}
     };
     const handlePwdRequestChanged = async () => {
       try {
@@ -432,6 +456,7 @@ export default function Navbar() {
     window.addEventListener("enway_profile_updated", handleProfileUpdate);
     window.addEventListener("enway_announcement_updated", handleAnnouncementUpdate);
     window.addEventListener("enway_notifications_updated", handleNotificationsUpdate);
+    window.addEventListener("enway_sync_warning_updated", handleSyncWarningUpdate);
     window.addEventListener("enway_pwd_request_changed", handlePwdRequestChanged);
     window.addEventListener("enway_open_logout_modal", handleOpenLogout);
 
@@ -442,6 +467,7 @@ export default function Navbar() {
       window.removeEventListener("enway_profile_updated", handleProfileUpdate);
       window.removeEventListener("enway_announcement_updated", handleAnnouncementUpdate);
       window.removeEventListener("enway_notifications_updated", handleNotificationsUpdate);
+      window.removeEventListener("enway_sync_warning_updated", handleSyncWarningUpdate);
       window.removeEventListener("enway_pwd_request_changed", handlePwdRequestChanged);
       window.removeEventListener("enway_open_logout_modal", handleOpenLogout);
     };

@@ -396,6 +396,7 @@ export default function ProfilePage() {
         if (res.success) {
           try {
             sessionStorage.removeItem("enway_login_sync_warning");
+            window.dispatchEvent(new CustomEvent("enway_sync_warning_updated"));
           } catch {}
           if (mountedRef.current) setLoginSyncWarning(null);
           await loadProfileAndStats();
@@ -449,6 +450,7 @@ export default function ProfilePage() {
         if (res.success) {
           try {
             sessionStorage.removeItem("enway_login_sync_warning");
+            window.dispatchEvent(new CustomEvent("enway_sync_warning_updated"));
           } catch {}
           if (mountedRef.current) setLoginSyncWarning(null);
           if (res.isIdentical) {
@@ -513,6 +515,7 @@ export default function ProfilePage() {
       if (res.success) {
         try {
           sessionStorage.removeItem("enway_login_sync_warning");
+          window.dispatchEvent(new CustomEvent("enway_sync_warning_updated"));
         } catch {}
         if (mountedRef.current) setLoginSyncWarning(null);
 
@@ -1066,6 +1069,7 @@ export default function ProfilePage() {
                       setLoginSyncWarning(null);
                       try {
                         sessionStorage.removeItem("enway_login_sync_warning");
+                        window.dispatchEvent(new CustomEvent("enway_sync_warning_updated"));
                       } catch {}
                     }}
                     aria-label="关闭同步提示"

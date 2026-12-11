@@ -121,6 +121,7 @@ export function AdminNotificationsTab({
     e.preventDefault();
     const cleanTitle = draft.title.trim();
     const cleanContent = draft.content.trim();
+    const cleanLinkText = draft.linkText.trim();
     const cleanLinkUrl = draft.linkUrl.trim();
     if (!cleanTitle) {
       onNotify("error", "请输入通知标题");
@@ -130,10 +131,15 @@ export function AdminNotificationsTab({
       onNotify("error", "请输入通知正文内容");
       return;
     }
-    if (cleanLinkUrl && !getSafeAnnouncementHref(cleanLinkUrl)) {
-      onNotify("error", "跳转链接格式无效，仅支持站内 / 路径或 http(s):// 网址");
+    if (cleanLinkText && !cleanLinkUrl) {
+      onNotify("error", "填写了跳转按钮文案时，请同时填写有效的跳转链接地址");
       return;
     }
+    if (cleanLinkUrl && (/[\s\x00-\x1F\x7F]/.test(cleanLinkUrl) || !getSafeAnnouncementHref(cleanLinkUrl))) {
+      onNotify("error", "跳转链接格式无效，仅支持无空白的站内 / 路径或 http(s):// 网址");
+      return;
+    }
+    const effectiveLinkText = cleanLinkUrl ? cleanLinkText || "查看详情" : "";
 
     setSavingDraft(true);
     try {
@@ -142,7 +148,7 @@ export function AdminNotificationsTab({
         p_title: cleanTitle,
         p_content: cleanContent,
         p_level: draft.level,
-        p_link_text: draft.linkText.trim(),
+        p_link_text: effectiveLinkText,
         p_link_url: cleanLinkUrl,
         p_is_published: draft.isPublished,
       });

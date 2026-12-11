@@ -580,7 +580,48 @@ def check_16_self_service_password_devices_and_notifications():
         "AdminPasswordApprovalsTab.tsx 仍残留已登录免核验码放行分支"
     )
 
-    return "已验证全员原密码自助改密与防爆破锁、登录设备脱敏管理、忘记密码 100% 盲核收缩及多条站内通知零直写 RLS"
+    mig_hardening_path = os.path.join(
+        REPO_ROOT,
+        "supabase",
+        "migrations",
+        "20261211000003_security_audit_hardening.sql",
+    )
+    assert os.path.exists(mig_hardening_path), "缺少 20261211000003_security_audit_hardening.sql 审查加固迁移"
+    with open(mig_hardening_path, "r", encoding="utf-8") as fp:
+        mig3_sql = fp.read()
+    assert "CREATE OR REPLACE FUNCTION public.submit_authenticated_forgot_password_request(" in mig3_sql, (
+        "缺少已登录专用忘记密码无假码 RPC submit_authenticated_forgot_password_request"
+    )
+    assert "octet_length(old_plain_password) > 256" in mig3_sql, (
+        "change_own_password 缺少 pre-bcrypt 原密码长度上限拦截"
+    )
+    assert "FROM auth.refresh_tokens rt" in mig3_sql and "NOT COALESCE(rt.revoked, false)" in mig3_sql, (
+        "get_my_login_sessions 缺少活跃 refresh_token 幽灵会话过滤"
+    )
+    assert '"submit_authenticated_forgot_password_request"' in sec_code, (
+        "ProfileSecuritySection 应接入无假码专用 RPC submit_authenticated_forgot_password_request"
+    )
+
+    local_storage_path = os.path.join(REPO_ROOT, "lib", "storage", "local.ts")
+    with open(local_storage_path, "r", encoding="utf-8") as fp:
+        local_code = fp.read()
+    for required_key in (
+        "enway_read_notification_ids",
+        "enway_read_notifications_before",
+        "enway_read_announcement_ts",
+        "enway_cached_nav_site_notifications_",
+        "enway_cached_nav_pwd_alert_",
+    ):
+        assert required_key in local_code, f"clearAllUserSessionArtifacts 漏清跨账号通知键: {required_key}"
+
+    navbar_path = os.path.join(REPO_ROOT, "components", "Navbar.tsx")
+    with open(navbar_path, "r", encoding="utf-8") as fp:
+        navbar_code = fp.read()
+    assert "loadSiteNotifications(true);" in navbar_code and "setSiteNotifications([]);" in navbar_code, (
+        "Navbar 缺少 SIGNED_IN 通知拉取或 SIGNED_OUT 通知清空守卫"
+    )
+
+    return "已验证全员原密码自助改密(含长度DoS防线)、无假码忘记密码、幽灵会话过滤、跨账号通知清理与零直写 RLS"
 
 
 def run_all_assertions():
