@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import type { User as AuthUser } from "@supabase/supabase-js";
 import { AlertCircle, CheckCircle2, Shield, X } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { sanitizeClientErrorMessage } from "@/lib/errorSanitizer";
 import { getSafeAnnouncementHref } from "@/lib/safeUrl";
 import {
   fetchAnalyticsSnapshot,
@@ -324,7 +325,7 @@ export default function AdminPage() {
   }, []);
 
   const handleSearchUsers = useCallback(async (rawTerm: string): Promise<UserProfile[] | null> => {
-    const cleaned = rawTerm.trim().replace(/[%_,()]/g, "");
+    const cleaned = rawTerm.trim().replace(/[%_,().\\"']/g, "");
     if (!cleaned) return null;
     try {
       const pattern = `%${cleaned}%`;
@@ -522,7 +523,7 @@ export default function AdminPage() {
       loadExams();
       showNotification("success", nextState ? "试卷已公开上架" : "试卷已下架隐藏");
     } else {
-      showNotification("error", error.message);
+      showNotification("error", sanitizeClientErrorMessage(error, "切换上架状态失败，请稍后重试"));
     }
   };
 
@@ -534,7 +535,7 @@ export default function AdminPage() {
         loadExams();
         showNotification("success", "试卷已彻底删除");
       } else {
-        showNotification("error", error.message);
+        showNotification("error", sanitizeClientErrorMessage(error, "删除试卷失败，请稍后重试"));
       }
     } else {
       if (!window.confirm(`确定要申请删除试卷 "${exam.title}" 吗？该操作需超级管理员批准后生效。`)) return;
@@ -545,7 +546,7 @@ export default function AdminPage() {
         loadExams();
         showNotification("success", "已提交删除申请，请等待超级管理员审批");
       } else {
-        showNotification("error", error.message);
+        showNotification("error", sanitizeClientErrorMessage(error, "提交删除申请失败，请稍后重试"));
       }
     }
   };

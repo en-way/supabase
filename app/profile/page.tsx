@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { supabase } from "@/lib/supabase";
+import { sanitizeClientErrorMessage } from "@/lib/errorSanitizer";
 import {
   getLocalState,
   subscribeLocalState,
@@ -369,7 +370,11 @@ export default function ProfilePage() {
         .update({ nickname: nextNick, updated_at: new Date().toISOString() })
         .eq("id", profile.id);
       if (error) {
-        showTimedNotice("error", `修改昵称失败: ${error.message}`, 3500);
+        showTimedNotice(
+          "error",
+          sanitizeClientErrorMessage(error, "修改昵称失败，请稍后重试"),
+          3500
+        );
         return;
       }
       setProfile((prev) => (prev ? { ...prev, nickname: nextNick } : prev));
@@ -542,7 +547,7 @@ export default function ProfilePage() {
             res.message ||
             (res.direction === "download"
               ? "已从云端同步最新学习进度"
-              : "已双向智能合并并同步 V2 云端存档");
+              : "已双向合并并同步至云端存档");
           if (recon.completed && recon.hasChanges) {
             showSyncFeedback("success", `${baseMsg}，并${recon.summaryText}`, 5000);
           } else {
@@ -552,7 +557,7 @@ export default function ProfilePage() {
           await loadProfileAndStats();
           showSyncFeedback(
             "success",
-            res.message || "本地全部研习数据已成功备份至 V2 云端存档！",
+            res.message || "本地学习数据已备份至云端存档",
             4500
           );
         }
@@ -562,7 +567,7 @@ export default function ProfilePage() {
     } catch (err: unknown) {
       showSyncFeedback(
         "error",
-        `智能双向同步发生异常：${getErrorMessage(err, "请检查网络或登录后重试")}`,
+        sanitizeClientErrorMessage(err, "同步失败，请检查网络或登录后重试"),
         5500
       );
     } finally {
@@ -576,7 +581,7 @@ export default function ProfilePage() {
     if (isLegacyV1) {
       showSyncFeedback(
         "info",
-        "旧版存档格式已停用，点击主按钮即可覆盖升级为 V2 存档",
+        "旧版存档格式已停用，点击「升级云端存档」即可覆盖升级",
         5000
       );
       return;

@@ -244,14 +244,17 @@ export function AdminApprovalsTab({
     if (!window.confirm("确定要撤回这条待审修改提案吗？")) return;
     setWithdrawingId(req.id);
     try {
-      const { data: withdrawnRows, error } = await supabase
-        .from("exam_edit_requests")
-        .update({ status: "withdrawn", updated_at: new Date().toISOString() })
-        .eq("id", req.id)
-        .eq("status", "pending")
-        .select("id");
+      const { data: rpcRaw, error } = await supabase.rpc(
+        "admin_withdraw_exam_edit_request",
+        { p_request_id: req.id }
+      );
       if (error) throw error;
-      if (!withdrawnRows || withdrawnRows.length === 0) {
+      const withdrawn = Boolean(
+        rpcRaw && typeof rpcRaw === "object" && "withdrawn" in rpcRaw
+          ? (rpcRaw as { withdrawn?: unknown }).withdrawn
+          : false
+      );
+      if (!withdrawn) {
         onNotify("warning", "该提案已被审批或处理，无法撤回");
         onReloadAll();
         return;

@@ -443,9 +443,18 @@ export function AdminNotificationsTab({
             </div>
 
             <div className="flex items-center gap-2.5 self-start sm:self-center">
-              <span className="text-xs font-bold text-fg">
+              <button
+                type="button"
+                onClick={() =>
+                  onChangeAnnouncement({
+                    ...announcementSettings,
+                    enabled: !announcementSettings.enabled,
+                  })
+                }
+                className="text-xs font-bold text-fg cursor-pointer select-none"
+              >
                 {announcementSettings.enabled ? "已开启" : "未开启"}
-              </span>
+              </button>
               <Switch
                 checked={announcementSettings.enabled}
                 onChange={(checked) =>

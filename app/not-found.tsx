@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { Spinner } from "@/components/ui/Feedback";
 import { ArrowLeft, Compass } from "lucide-react";
 
-const KNOWN_STATIC_ROUTES = /^\/(mistakes|vocabulary|profile|exam|practice|login|admin)$/;
+const KNOWN_STATIC_ROUTES = /^\/(mistakes|vocabulary|profile|settings|exam|practice|login|admin)$/;
 
 export default function NotFoundPage() {
   const [isRedirecting, setIsRedirecting] = useState(false);

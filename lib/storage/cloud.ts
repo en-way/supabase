@@ -1,4 +1,6 @@
 import { supabase } from "../supabase";
+import { forceRevokedLocalSignOut } from "../authSession";
+import { sanitizeClientErrorMessage } from "../errorSanitizer";
 import { computeDataHash } from "../dataHash";
 import type {
   CloudBackupActionResult,
@@ -629,7 +631,9 @@ async function fetchSingleCloudPayloadV2(
     return {
       ok: false,
       notFound: isNotFound,
-      error: isNotFound ? "云端暂无备份文件" : `下载云端备份失败: ${errMsg}`,
+      error: isNotFound
+        ? "云端暂无备份文件"
+        : sanitizeClientErrorMessage(storageErr, "下载云端备份失败，请稍后重试"),
     };
   }
 
@@ -950,10 +954,13 @@ async function executeUploadBackupToCloud(
 
       if (prepErr) {
         if (/SESSION_REVOKED/i.test(prepErr.message || "")) {
-          void supabase.auth.signOut({ scope: "local" }).catch(() => {});
+          void forceRevokedLocalSignOut();
           return { success: false, error: "当前设备登录会话已失效或已被远程下线，请重新登录" };
         }
-        return { success: false, error: `云端上传预检失败: ${prepErr.message}` };
+        return {
+          success: false,
+          error: sanitizeClientErrorMessage(prepErr, "云端上传预检失败，请稍后重试"),
+        };
       }
 
       const prep = prepRaw as PrepareRpcResponse | null;
@@ -1155,11 +1162,12 @@ async function executeUploadBackupToCloud(
         break;
       }
 
-      commitErrMsg = dbErr?.message || "云端摘要同步失败";
-      if (/SESSION_REVOKED/i.test(commitErrMsg)) {
-        void supabase.auth.signOut({ scope: "local" }).catch(() => {});
+      const rawCommitErr = dbErr?.message || "";
+      if (/SESSION_REVOKED/i.test(rawCommitErr)) {
+        void forceRevokedLocalSignOut();
         return { success: false, error: "当前设备登录会话已失效或已被远程下线，请重新登录" };
       }
+      commitErrMsg = sanitizeClientErrorMessage(dbErr, "云端摘要同步失败");
       if (commitAttempt < MAX_COMMIT_ATTEMPTS - 1) {
         const backoffMs = (commitAttempt + 1) * 800;
         if (Date.now() - leaseAcquiredAt + backoffMs < CLIENT_LEASE_DEADLINE_MS) {
@@ -1354,7 +1362,10 @@ export async function fetchCloudBackupInfo(): Promise<CloudBackupInfo> {
         error: userErr,
       } = await supabase.auth.getUser();
       if (userErr) {
-        return { exists: false, error: userErr.message };
+        return {
+          exists: false,
+          error: sanitizeClientErrorMessage(userErr, "验证登录状态失败，请稍后重试"),
+        };
       }
       user = fetchedUser || undefined;
     }
@@ -1367,7 +1378,10 @@ export async function fetchCloudBackupInfo(): Promise<CloudBackupInfo> {
       .maybeSingle();
 
     if (error) {
-      return { exists: false, error: error.message };
+      return {
+        exists: false,
+        error: sanitizeClientErrorMessage(error, "读取云端存档信息失败，请稍后重试"),
+      };
     }
 
     if (data) {

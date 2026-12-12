@@ -403,14 +403,12 @@ body {
   transition: background-color 0.28s var(--ease-spring), color 0.28s var(--ease-spring);
 }
 
-/* Mobile/touch 16px floor prevents iOS Safari auto-zoom without inflating desktop compact inputs */
-@layer base {
-  @media (max-width: 767px), (pointer: coarse) {
-    input,
-    select,
-    textarea {
-      font-size: max(16px, 1em);
-    }
+/* Mobile/touch 16px floor (unlayered after @tailwind utilities) prevents iOS Safari auto-zoom even on text-xs/text-sm inputs */
+@media (max-width: 767px), (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: max(16px, 1rem) !important;
   }
 }
 

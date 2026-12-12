@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { forceRevokedLocalSignOut } from "@/lib/authSession";
+import { sanitizeClientErrorMessage } from "@/lib/errorSanitizer";
 import { NEW_PASSWORD_HINT, validateNewPassword } from "@/lib/passwordPolicy";
 import { parseUserAgent } from "@/lib/deviceParser";
 import type {
@@ -35,12 +37,7 @@ import {
 } from "lucide-react";
 
 function getErrorMessage(err: unknown, fallback: string): string {
-  if (err instanceof Error && err.message) return err.message;
-  if (typeof err === "object" && err !== null && "message" in err) {
-    const msg = (err as { message?: unknown }).message;
-    if (typeof msg === "string" && msg) return msg;
-  }
-  return fallback;
+  return sanitizeClientErrorMessage(err, fallback);
 }
 
 function formatSessionTime(iso?: string | null): string {
@@ -117,7 +114,7 @@ export function ProfileSecuritySection({
   const triggerRevokedSignOut = useCallback(
     (msg?: string) => {
       onNotify("error", msg || "当前设备登录会话已失效或已被远程下线，请重新登录");
-      void supabase.auth.signOut({ scope: "local" }).catch(() => {});
+      void forceRevokedLocalSignOut();
     },
     [onNotify]
   );
@@ -145,12 +142,17 @@ export function ProfileSecuritySection({
       setSessions(Array.isArray(parsed?.sessions) ? parsed.sessions : []);
     } catch (err: unknown) {
       if (mountedRef.current) {
-        const msg = getErrorMessage(err, "获取登录设备列表失败，请稍后刷新重试");
-        if (/SESSION_REVOKED/i.test(msg)) {
+        const rawMsg =
+          err instanceof Error
+            ? err.message
+            : typeof err === "object" && err !== null && "message" in err
+              ? String((err as { message?: unknown }).message || "")
+              : "";
+        if (/SESSION_REVOKED/i.test(rawMsg)) {
           triggerRevokedSignOut();
           return;
         }
-        setSessionsError(msg);
+        setSessionsError(getErrorMessage(err, "获取登录设备列表失败，请稍后刷新重试"));
       }
     } finally {
       if (mountedRef.current) setLoadingSessions(false);
@@ -318,12 +320,17 @@ export function ProfileSecuritySection({
       if (userId) await onRefreshPwdRequest(userId);
       dispatchPwdRequestChanged();
     } catch (err: unknown) {
-      const msg = getErrorMessage(err, "撤回申请失败，请重试");
-      if (/SESSION_REVOKED/i.test(msg)) {
+      const rawMsg =
+        err instanceof Error
+          ? err.message
+          : typeof err === "object" && err !== null && "message" in err
+            ? String((err as { message?: unknown }).message || "")
+            : "";
+      if (/SESSION_REVOKED/i.test(rawMsg)) {
         triggerRevokedSignOut();
         return;
       }
-      onNotify("error", msg);
+      onNotify("error", getErrorMessage(err, "撤回申请失败，请重试"));
     } finally {
       if (mountedRef.current) setWithdrawing(false);
     }
@@ -357,12 +364,17 @@ export function ProfileSecuritySection({
       }
       await loadLoginSessions();
     } catch (err: unknown) {
-      const msg = getErrorMessage(err, "下线设备发生异常，请重试");
-      if (/SESSION_REVOKED/i.test(msg)) {
+      const rawMsg =
+        err instanceof Error
+          ? err.message
+          : typeof err === "object" && err !== null && "message" in err
+            ? String((err as { message?: unknown }).message || "")
+            : "";
+      if (/SESSION_REVOKED/i.test(rawMsg)) {
         triggerRevokedSignOut();
         return;
       }
-      onNotify("error", msg);
+      onNotify("error", getErrorMessage(err, "下线设备发生异常，请重试"));
     } finally {
       if (mountedRef.current) setRevokingId(null);
     }

@@ -187,10 +187,9 @@ export function AdminExamSnapshotsModal({
     if (!window.confirm(`确定清空槽位 ${slotNo} 的存档吗？清空后不可恢复。`)) return;
     setDeletingSlot(slotNo);
     try {
-      const { error } = await supabase
-        .from("exam_snapshots")
-        .delete()
-        .eq("id", targetSnap.id);
+      const { error } = await supabase.rpc("super_admin_delete_exam_snapshot", {
+        p_snapshot_id: targetSnap.id,
+      });
       if (error) throw error;
       if (diffSlot === slotNo) setDiffSlot(null);
       onNotify("success", `已清空槽位 ${slotNo}`);

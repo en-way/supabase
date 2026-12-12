@@ -325,8 +325,17 @@ function isExemptRequest(input: RequestInfo | URL, init?: RequestInit): boolean 
     const parsedUrl = new URL(urlStr, baseOrigin);
     const pathname = parsedUrl.pathname;
     const method = getRequestMethod(input, init);
-    // 1. 退出登录接口
+    // 1. 退出登录与应急账号安全 RPC（改密、登录设备管理、撤销改密申请不受熔断阻断）
     if (pathname === "/auth/v1/logout") {
+      return true;
+    }
+    if (
+      method === "POST" &&
+      (pathname === "/rest/v1/rpc/change_own_password" ||
+        pathname === "/rest/v1/rpc/revoke_my_login_session" ||
+        pathname === "/rest/v1/rpc/get_my_login_sessions" ||
+        pathname === "/rest/v1/rpc/cancel_own_password_reset_request")
+    ) {
       return true;
     }
     // 2. 高优先级考场离线交卷云备份作用域（放行备份读写、元数据校验及过期 JWT 刷新，不放行无关并发请求）

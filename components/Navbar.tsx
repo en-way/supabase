@@ -885,7 +885,7 @@ export default function Navbar() {
                 href="/settings"
                 aria-label="设置"
                 title="设置"
-                className={`hidden lg:inline-flex w-9 h-9 items-center justify-center p-0 rounded-md border transition-[transform,background-color,border-color,color] duration-150 ease-spring active:scale-[0.94] shadow-1 ${
+                className={`hidden md:inline-flex w-9 h-9 items-center justify-center p-0 rounded-md border transition-[transform,background-color,border-color,color] duration-150 ease-spring active:scale-[0.94] shadow-1 ${
                   isSettingsPage
                     ? "bg-brand text-primary-fg border-transparent shadow-brand"
                     : "bg-surface border-border text-fg-muted hover:text-primary hover:border-primary/40 hover:bg-surface-2"

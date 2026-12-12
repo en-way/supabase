@@ -52,7 +52,10 @@ jobs:
       - name: React Hooks & Safe Storage AST Gate
         run: npm run audit:hooks
 
-      - name: Security & Architecture Resilience Assertions (15 Gates)
+      - name: V2 Cloud Sync & Merge Invariants (8 Tests)
+        run: npm run test:sync
+
+      - name: Security & Architecture Resilience Assertions (18 Gates)
         run: python scripts/verify_system_security_and_resilience.py
 
       - name: Deep Text Calibration Assertions (127 Gates)

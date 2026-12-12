@@ -13,6 +13,7 @@ import {
   touchUserActivityThrottled,
 } from "@/lib/storage/local";
 import { getSafeRedirectTarget } from "@/lib/safeUrl";
+import { sanitizeClientErrorMessage } from "@/lib/errorSanitizer";
 import { NEW_PASSWORD_HINT, validateNewPassword } from "@/lib/passwordPolicy";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { Button } from "@/components/ui/Button";
@@ -68,6 +69,8 @@ export default function LoginPage() {
   const [forgotNewPassword, setForgotNewPassword] = useState("");
   const [forgotConfirmPassword, setForgotConfirmPassword] = useState("");
   const [forgotLoading, setForgotLoading] = useState(false);
+  const [forgotCaptchaToken, setForgotCaptchaToken] = useState<string | null>(null);
+  const [forgotTurnstileResetSeq, setForgotTurnstileResetSeq] = useState(0);
   const [forgotNotice, setForgotNotice] = useState<{
     type: "success" | "error";
     text: string;
@@ -429,7 +432,7 @@ export default function LoginPage() {
       } else if (lowerMsg.includes("password should be at least") || lowerMsg.includes("weak password")) {
         setErrorMsg(`新密码不符合安全要求：${NEW_PASSWORD_HINT}`);
       } else {
-        setErrorMsg(errMsg || "操作失败，请稍后重试");
+        setErrorMsg(sanitizeClientErrorMessage(err, "操作失败，请稍后重试"));
       }
     } finally {
       setLoginSyncInProgress(false);
@@ -456,6 +459,10 @@ export default function LoginPage() {
       setForgotNotice({ type: "error", text: "两次输入的新密码不一致" });
       return;
     }
+    if (TURNSTILE_SITE_KEY && !forgotCaptchaToken) {
+      setForgotNotice({ type: "error", text: "请先完成下方人机验证后再提交" });
+      return;
+    }
 
     try {
       setForgotLoading(true);
@@ -477,21 +484,19 @@ export default function LoginPage() {
         type: "success",
         text:
           data?.message ||
-          "已成功提交重置密码申请！请联系超级管理员核对核验码并审批后登录。",
+          "已提交密码重置申请，请妥善保存核验码并告知管理员审核。",
         verificationCode: vCode,
       });
       setForgotNewPassword("");
       setForgotConfirmPassword("");
+      setForgotCaptchaToken(null);
+      setForgotTurnstileResetSeq((seq) => seq + 1);
     } catch (err: unknown) {
-      const errMsg =
-        err instanceof Error
-          ? err.message
-          : typeof err === "object" && err !== null && "message" in err
-            ? String((err as { message?: unknown }).message || "")
-            : "";
+      setForgotCaptchaToken(null);
+      setForgotTurnstileResetSeq((seq) => seq + 1);
       setForgotNotice({
         type: "error",
-        text: errMsg || "提交重置密码申请失败，请稍后重试",
+        text: sanitizeClientErrorMessage(err, "提交重置密码申请失败，请稍后重试"),
       });
     } finally {
       setForgotLoading(false);
@@ -781,9 +786,13 @@ export default function LoginPage() {
 
       <Modal
         open={showForgotModal}
+        disableClose={forgotLoading}
         onClose={() => {
+          if (forgotLoading) return;
           clearCopyCodeTimer();
           setCopiedCode(false);
+          setForgotCaptchaToken(null);
+          setForgotTurnstileResetSeq((seq) => seq + 1);
           setShowForgotModal(false);
         }}
         title="申请重置密码"
@@ -907,20 +916,37 @@ export default function LoginPage() {
               />
             </div>
 
+            {TURNSTILE_SITE_KEY && showForgotModal && (
+              <TurnstileWidget
+                siteKey={TURNSTILE_SITE_KEY}
+                action="forgot_password"
+                resetSeq={forgotTurnstileResetSeq}
+                onTokenChange={setForgotCaptchaToken}
+              />
+            )}
+
             <div className="pt-2 flex items-center justify-end gap-2">
               <Button
                 type="button"
                 variant="secondary"
                 size="sm"
+                disabled={forgotLoading}
                 onClick={() => {
+                  if (forgotLoading) return;
                   clearCopyCodeTimer();
                   setCopiedCode(false);
+                  setForgotCaptchaToken(null);
+                  setForgotTurnstileResetSeq((seq) => seq + 1);
                   setShowForgotModal(false);
                 }}
               >
                 关闭
               </Button>
-              <Button type="submit" size="sm" disabled={forgotLoading}>
+              <Button
+                type="submit"
+                size="sm"
+                disabled={forgotLoading || (Boolean(TURNSTILE_SITE_KEY) && !forgotCaptchaToken)}
+              >
                 {forgotLoading && <Spinner className="w-3.5 h-3.5 text-primary-fg" />}
                 <span>{forgotLoading ? "正在提交..." : "提交改密申请"}</span>
               </Button>

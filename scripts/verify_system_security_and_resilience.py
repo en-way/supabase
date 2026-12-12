@@ -681,6 +681,114 @@ def check_17_round2_active_session_acl_and_local_wipe_safety():
     return "已验证实时会话存活守卫、TRUNCATE 权限回收、纯本机清理防误删云端、Modal 视口滚动与主题双向同步"
 
 
+def check_18_round3_storage_lease_revoked_wipe_and_regressions():
+    """断言 18：验证第三轮深度安全与回归防线（Storage租约会话双锁、被踢全量清本机、RPC封装、限流豁免与UI防回归）"""
+    mig_path = os.path.join(
+        REPO_ROOT,
+        "supabase",
+        "migrations",
+        "20261211000005_round3_comprehensive_security_hardening.sql",
+    )
+    assert os.path.exists(mig_path), "缺少 20261211000005_round3_comprehensive_security_hardening.sql 迁移"
+    with open(mig_path, "r", encoding="utf-8") as fp:
+        mig_sql = fp.read()
+
+    assert "CREATE OR REPLACE FUNCTION public.has_active_backup_lease()" in mig_sql, (
+        "缺少 Storage 写租约校验函数 has_active_backup_lease"
+    )
+    assert "FROM auth.refresh_tokens rt" in mig_sql and "NOT COALESCE(rt.revoked, false)" in mig_sql, (
+        "is_current_session_active 缺少活跃 refresh_tokens 存在性校验"
+    )
+    assert "(SELECT public.has_active_backup_lease())" in mig_sql, (
+        "storage.objects 写策略未绑定 has_active_backup_lease()"
+    )
+    assert "CREATE OR REPLACE FUNCTION public.super_admin_delete_exam_snapshot(" in mig_sql, (
+        "缺少超管删快照 RPC super_admin_delete_exam_snapshot"
+    )
+    assert "CREATE OR REPLACE FUNCTION public.admin_withdraw_exam_edit_request(" in mig_sql, (
+        "缺少撤回修改提案 RPC admin_withdraw_exam_edit_request"
+    )
+    assert "REVOKE UPDATE ON public.exam_edit_requests FROM authenticated;" in mig_sql, (
+        "未吊销 authenticated 对 exam_edit_requests 的直接 UPDATE 权限"
+    )
+    assert "created_by = (SELECT auth.uid())" in mig_sql, (
+        "缺少普通管理员未发布草稿隔离校验"
+    )
+    assert "SET search_path = public, extensions, pg_temp;" in mig_sql, (
+        "缺少全库 SECURITY DEFINER 函数 pg_temp search_path 加固"
+    )
+
+    auth_session_path = os.path.join(REPO_ROOT, "lib", "authSession.ts")
+    assert os.path.exists(auth_session_path), "缺少 lib/authSession.ts 统一被踢清理模块"
+    with open(auth_session_path, "r", encoding="utf-8") as fp:
+        auth_session_code = fp.read()
+    assert "clearAllUserSessionArtifacts()" in auth_session_code and "clearPendingSubmissionTasks()" in auth_session_code, (
+        "forceRevokedLocalSignOut 未同时清理本地学习缓存与离线队列"
+    )
+
+    for rel_path in (
+        os.path.join("components", "profile", "ProfileSecuritySection.tsx"),
+        os.path.join("lib", "storage", "cloud.ts"),
+    ):
+        with open(os.path.join(REPO_ROOT, rel_path), "r", encoding="utf-8") as fp:
+            code = fp.read()
+        assert "forceRevokedLocalSignOut()" in code, f"{rel_path} 的 SESSION_REVOKED 分支未调用 forceRevokedLocalSignOut()"
+
+    snap_modal_path = os.path.join(REPO_ROOT, "components", "admin", "AdminExamSnapshotsModal.tsx")
+    with open(snap_modal_path, "r", encoding="utf-8") as fp:
+        snap_code = fp.read()
+    assert '"super_admin_delete_exam_snapshot"' in snap_code and '.from("exam_snapshots")\n        .delete()' not in snap_code, (
+        "AdminExamSnapshotsModal 未切换至 super_admin_delete_exam_snapshot RPC"
+    )
+
+    approvals_path = os.path.join(REPO_ROOT, "components", "admin", "AdminApprovalsTab.tsx")
+    with open(approvals_path, "r", encoding="utf-8") as fp:
+        approvals_code = fp.read()
+    assert '"admin_withdraw_exam_edit_request"' in approvals_code, (
+        "AdminApprovalsTab 未切换至 admin_withdraw_exam_edit_request RPC"
+    )
+
+    sentinel_path = os.path.join(REPO_ROOT, "lib", "quotaSentinel.ts")
+    with open(sentinel_path, "r", encoding="utf-8") as fp:
+        sentinel_code = fp.read()
+    assert "/rest/v1/rpc/change_own_password" in sentinel_code and "/rest/v1/rpc/revoke_my_login_session" in sentinel_code, (
+        "quotaSentinel.ts 未豁免改密与踢设备应急安全 RPC"
+    )
+
+    login_path = os.path.join(REPO_ROOT, "app", "login", "page.tsx")
+    with open(login_path, "r", encoding="utf-8") as fp:
+        login_code = fp.read()
+    assert "disableClose={forgotLoading}" in login_code and 'action="forgot_password"' in login_code, (
+        "app/login/page.tsx 忘记密码弹窗缺少 disableClose={forgotLoading} 或 Turnstile 集成"
+    )
+
+    globals_path = os.path.join(REPO_ROOT, "app", "globals.css")
+    with open(globals_path, "r", encoding="utf-8") as fp:
+        globals_css = fp.read()
+    assert "font-size: max(16px, 1rem) !important;" in globals_css, (
+        "app/globals.css 缺少高优先级移动端 16px 防自动放大兜底"
+    )
+
+    navbar_path = os.path.join(REPO_ROOT, "components", "Navbar.tsx")
+    with open(navbar_path, "r", encoding="utf-8") as fp:
+        navbar_code = fp.read()
+    assert 'href="/settings"' in navbar_code and "hidden md:inline-flex" in navbar_code, (
+        "Navbar.tsx 设置入口未使用 hidden md:inline-flex，平板视口将丢失入口"
+    )
+
+    not_found_path = os.path.join(REPO_ROOT, "app", "not-found.tsx")
+    with open(not_found_path, "r", encoding="utf-8") as fp:
+        not_found_code = fp.read()
+    assert "settings" in not_found_code, "app/not-found.tsx KNOWN_STATIC_ROUTES 缺少 settings"
+
+    headers_path = os.path.join(REPO_ROOT, "public", "_headers")
+    with open(headers_path, "r", encoding="utf-8") as fp:
+        hdrs = fp.read()
+    assert "upgrade-insecure-requests" in hdrs, "public/_headers CSP 缺少 upgrade-insecure-requests"
+
+    return "已验证 Storage 租约会话双锁、被踢全量清本机、快照/提案 RPC 封装、草稿隔离、应急限流豁免与 iOS/平板回归防线"
+
+
 def run_all_assertions():
     assertions = [
         ("1. 存储桶 RLS InitPlan 优化", check_1_storage_rls_initplan),
@@ -700,6 +808,7 @@ def run_all_assertions():
         ("15. 认证红队纵深加固（@enway.invalid/吊销会话/撤回清哈希/超时恢复）", check_15_auth_redteam_domain_session_and_resilience),
         ("16. 自助验密改密、登录设备管理与多消息通知零直写防线", check_16_self_service_password_devices_and_notifications),
         ("17. 第二轮深层防线（实时会话守卫/ACL收紧/纯本机清理/Modal滚动）", check_17_round2_active_session_acl_and_local_wipe_safety),
+        ("18. 第三轮全栈防线（Storage租约锁/被踢清本机/RPC封装/回归护栏）", check_18_round3_storage_lease_revoked_wipe_and_regressions),
     ]
 
     print("=" * 70)
