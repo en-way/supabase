@@ -114,10 +114,10 @@ export default function ExamResultSummary({
         <ConfettiBurst active={result.isPassed} celebrationKey={celebrationKey} />
         <Card
           accent={result.isPassed ? "lime" : "coral"}
-          className="p-6 sm:p-8 space-y-6 bg-mesh shadow-brand"
+          className="p-4 sm:p-8 space-y-6 bg-mesh shadow-brand"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-6 border-b border-border">
-            <div className="flex items-center gap-4 sm:gap-6">
+            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-center sm:text-left">
               <RingProgress
                 value={result.score}
                 max={totalScore}
@@ -138,7 +138,7 @@ export default function ExamResultSummary({
               </RingProgress>
 
               <div className="space-y-2 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                   <Badge
                     tone={result.isPassed ? "success" : "danger"}
                     className="animate-badge-bounce shadow-1"
@@ -149,13 +149,13 @@ export default function ExamResultSummary({
                       <AlertTriangle className="w-3.5 h-3.5" />
                     )}
                     <span>
-                      {result.isPassed ? "恭喜达到合格线" : "未达合格基准分（需重点攻关）"}
+                      {result.isPassed ? "已达及格线" : "未达及格线"}
                     </span>
                   </Badge>
                   {result.isPassed && accuracy >= 80 && (
                     <Badge tone="brand" className="animate-badge-bounce">
                       <Sparkles className="w-3 h-3" />
-                      <span>高分突破</span>
+                      <span>高分</span>
                     </Badge>
                   )}
                   <span className="text-xs text-fg-subtle font-mono tabular-nums">
@@ -163,12 +163,12 @@ export default function ExamResultSummary({
                   </span>
                 </div>
                 <h2 className="text-lg sm:text-xl font-extrabold text-fg leading-snug">
-                  {result.examTitle} · 全真模考成绩报告
+                  {result.examTitle} · 成绩报告
                 </h2>
-                <p className="text-xs text-fg-muted flex items-center gap-1.5">
+                <p className="text-xs text-fg-muted flex items-center justify-center sm:justify-start gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-primary shrink-0" />
                   <span>
-                    答题用时：{mins} 分 {secs} 秒 · 错题与未答题目已自动归入「智能错题集」
+                    用时 {mins} 分 {secs} 秒 · 错题已自动加入错题本
                   </span>
                 </p>
               </div>
@@ -176,23 +176,23 @@ export default function ExamResultSummary({
           </div>
 
           {/* Core Metrics */}
-          <div className="grid grid-cols-3 gap-3">
-            <Card accent="brand" className="p-3.5 text-center stagger-item" style={{ "--i": 0 } as React.CSSProperties}>
-              <span className="text-[11px] text-fg-subtle block font-medium">全卷正确率</span>
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            <Card accent="brand" className="p-2.5 sm:p-3.5 text-center stagger-item" style={{ "--i": 0 } as React.CSSProperties}>
+              <span className="text-[11px] text-fg-subtle block font-medium">正确率</span>
               <CountUp
                 value={accuracy}
                 suffix="%"
                 className="text-xl sm:text-2xl font-extrabold text-brand-gradient mt-0.5 block"
               />
             </Card>
-            <Card accent="sky" className="p-3.5 text-center stagger-item" style={{ "--i": 1 } as React.CSSProperties}>
+            <Card accent="sky" className="p-2.5 sm:p-3.5 text-center stagger-item" style={{ "--i": 1 } as React.CSSProperties}>
               <span className="text-[11px] text-fg-subtle block font-medium">答对 / 总题数</span>
               <span className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-fg mt-0.5 block">
                 <CountUp value={correctCount} /> / {totalQuestions}
               </span>
             </Card>
-            <Card accent="coral" className="p-3.5 text-center stagger-item" style={{ "--i": 2 } as React.CSSProperties}>
-              <span className="text-[11px] text-fg-subtle block font-medium">错题归集</span>
+            <Card accent="coral" className="p-2.5 sm:p-3.5 text-center stagger-item" style={{ "--i": 2 } as React.CSSProperties}>
+              <span className="text-[11px] text-fg-subtle block font-medium">错题</span>
               <span className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-accent-coral-strong mt-0.5 block">
                 <CountUp value={wrongCount} /> 题
               </span>
@@ -274,8 +274,8 @@ export default function ExamResultSummary({
       accent={result.isPassed ? "lime" : "coral"}
       className="p-5 sm:p-7 space-y-4 animate-fade-up bg-mesh no-print"
     >
-      <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-4 sm:gap-5">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-5">
+        <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 text-center sm:text-left">
           <RingProgress
             value={result.score}
             max={totalScore}
@@ -292,19 +292,19 @@ export default function ExamResultSummary({
             />
           </RingProgress>
           <div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
               <Badge tone={result.isPassed ? "success" : "danger"} className="animate-badge-bounce">
-                {result.isPassed ? "达到合格线" : "未达合格基准分（需重点攻关）"}
+                {result.isPassed ? "已达及格线" : "未达及格线"}
               </Badge>
               <span className="text-xs text-fg-subtle font-mono tabular-nums">
                 满分 {totalScore} 分（及格线：{passScore} 分）
               </span>
             </div>
             <h3 className="text-base sm:text-lg font-bold mt-1 text-fg">
-              {result.examTitle} 测评报告
+              {result.examTitle} · 成绩报告
             </h3>
             <p className="text-xs text-fg-muted mt-1">
-              答题耗时：{mins} 分 {secs} 秒 · 做错小题已自动归入「智能错题集」
+              用时 {mins} 分 {secs} 秒 · 错题已自动加入错题本
             </p>
           </div>
         </div>

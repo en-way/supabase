@@ -69,17 +69,17 @@ export default function GlobalError({
 
         <div className="space-y-2">
           <h2 className="text-xl font-black text-fg font-reading">
-            {isChunkError ? "检测到系统新版本发布" : "页面运行遇到意外异常"}
+            {isChunkError ? "发现新版本" : "页面出现错误"}
           </h2>
           <p className="text-xs text-fg-muted leading-relaxed">
             {isChunkError ? (
               isAutoReloading ? (
-                <span>正在自动为您重新加载页面以获取最新的前端资源与考务模块...</span>
+                <span>正在自动刷新页面...</span>
               ) : (
-                <span>系统刚刚部署了新版本更新，请点击下方按钮重新载入页面以应用最新模块。</span>
+                <span>发现新版本更新，请点击下方按钮刷新页面。</span>
               )
             ) : (
-              <span>系统已拦截该客户端异常并保护了您的作答数据。您可以尝试重新加载当前测验，或返回真题大厅。</span>
+              <span>作答记录未受影响，请刷新重试或返回真题大厅。</span>
             )}
           </p>
           {process.env.NODE_ENV !== "production" && error?.message && (

@@ -136,11 +136,9 @@ export const MistakeCard = memo(function MistakeCard({
       />
 
       {isShowCongrats && (
-        <div className="p-3 bg-success-soft border border-success/30 rounded-xl flex items-center justify-between text-xs text-fg animate-in fade-in duration-150 no-print">
-          <span className="font-bold">
-            重做答对了！该题已攻克，是否移入“已掌握”？
-          </span>
-          <Button size="sm" onClick={() => onConfirmMastered(item.questionId)}>
+        <div className="p-3 bg-success-soft border border-success/30 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-fg animate-in fade-in duration-150 no-print">
+          <span className="font-bold">重做答对，是否移入已掌握？</span>
+          <Button size="sm" onClick={() => onConfirmMastered(item.questionId)} className="shrink-0 self-end sm:self-auto">
             移入已掌握
           </Button>
         </div>

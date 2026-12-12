@@ -116,10 +116,10 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
               onTouchStart={onPrewarmPassageDrawer}
               onPointerEnter={onPrewarmPassageDrawer}
               className="lg:hidden min-h-[38px] px-3 py-2 rounded-lg bg-primary-soft text-primary border border-primary/25 text-xs font-bold inline-flex items-center gap-1.5 active:scale-[0.97] transition-transform whitespace-nowrap shrink-0"
-              title="在当前页面升起材料抽屉速查线索句"
+              title="查看原文"
             >
               <BookOpen className="w-3.5 h-3.5 shrink-0" />
-              <span>速查材料</span>
+              <span>查看原文</span>
             </button>
           )}
 
@@ -187,7 +187,7 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
           >
             <div className="flex items-center gap-1.5 text-fg font-bold text-xs mb-1.5">
               <Sparkles className="w-3.5 h-3.5 text-primary" />
-              <span>考点精析与释义</span>
+              <span>题目解析</span>
             </div>
             <p className="text-xs text-fg-muted leading-relaxed whitespace-pre-line">
               {question.explanation}
@@ -200,7 +200,7 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
           >
             <div className="flex items-center gap-1.5 text-xs font-semibold text-fg mb-1.5">
               <Edit3 className="w-3.5 h-3.5 text-warning" />
-              <span>个人做题笔记心得：</span>
+              <span>做题笔记</span>
             </div>
             <input
               type="text"
@@ -215,7 +215,7 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
                   e.currentTarget.blur();
                 }
               }}
-              placeholder="在此输入个人做题笔记，按 Enter/Esc 完成并自动保存..."
+              placeholder="记录笔记，自动保存..."
               className="input-compact w-full text-xs bg-surface border border-border rounded-lg px-3 py-1.5 text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
           </div>

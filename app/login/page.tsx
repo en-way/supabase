@@ -23,7 +23,6 @@ import { Modal } from "@/components/ui/Modal";
 import {
   KeyRound,
   User,
-  Sparkles,
   CheckCircle2,
   AlertCircle,
   Users,
@@ -349,7 +348,7 @@ export default function LoginPage() {
 
         // Refresh login sync lock heartbeat so slow networks never trip 30s AuthGuard timeout prematurely (P2-4)
         setLoginSyncInProgress(true);
-        setSuccessMsg("登录成功，正在从云端对象存储同步并校对存档...");
+        setSuccessMsg("登录成功，正在同步学习进度...");
 
         const { downloadBackupFromCloud } = await import("@/lib/storage/cloud");
 
@@ -379,7 +378,7 @@ export default function LoginPage() {
             try {
               sessionStorage.setItem(
                 "enway_login_sync_warning",
-                `登录时自动同步云端存档未完成（${downloadRes.error}），请稍后在个人中心手动点击「一键智能同步」。`
+                `登录时未能同步云端进度（${downloadRes.error}），请稍后在个人中心手动同步。`
               );
               window.dispatchEvent(new CustomEvent("enway_sync_warning_updated"));
             } catch {}
@@ -503,7 +502,7 @@ export default function LoginPage() {
     settings && (!settings.registrationEnabled || settings.isFull);
 
   return (
-    <div className="relative min-h-[calc(100dvh-4rem)] flex items-center justify-center px-4 py-8 sm:py-12 overflow-hidden">
+    <div className="relative min-h-[calc(100dvh-3rem)] flex items-center justify-center px-0 sm:px-4 py-3 sm:py-10 overflow-hidden">
       {/* Decorative floating gradient orbs (full motion mode only) */}
       <div
         aria-hidden="true"
@@ -519,8 +518,8 @@ export default function LoginPage() {
       />
 
       <div className="relative z-10 w-full max-w-4xl grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] rounded-xl border border-border bg-surface shadow-pop overflow-hidden animate-modal-in">
-        {/* Left Brand Showcase Panel (Vivid Gradient + Inline SVG Illustration) */}
-        <div className="relative bg-brand text-primary-fg p-7 sm:p-9 flex flex-col justify-between overflow-hidden">
+        {/* Left Brand Showcase Panel */}
+        <div className="relative bg-brand text-primary-fg p-5 sm:p-8 flex flex-col justify-between overflow-hidden">
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-brand-wide opacity-90"
@@ -532,7 +531,7 @@ export default function LoginPage() {
               </div>
               <div>
                 <div className="text-sm font-extrabold tracking-wide">ENWAY 考研英语</div>
-                <div className="text-[11px] opacity-85">全国统考硕士研招真题系统</div>
+                <div className="text-[11px] opacity-85">考研英语真题系统</div>
               </div>
             </div>
 
@@ -543,7 +542,7 @@ export default function LoginPage() {
                 每一分进步清晰可见
               </h1>
               <p className="text-xs sm:text-sm opacity-90 leading-relaxed max-w-sm">
-                涵盖英语一与英语二全真试卷、黄皮书级逐题精析、智能错题与生词闪卡，多端安全加密存档。
+                英语一、英语二历年真题精读与模考，多端自动同步进度。
               </p>
             </div>
 
@@ -577,17 +576,17 @@ export default function LoginPage() {
             </li>
             <li className="stagger-item flex items-center gap-2.5" style={{ "--i": 1 } as React.CSSProperties}>
               <span className="w-5 h-5 rounded-full bg-surface/20 flex items-center justify-center text-[11px] font-bold">2</span>
-              <span>Local-First 离线秒开 · 断网交卷不丢分</span>
+              <span>离线可用 · 断网作答不丢失</span>
             </li>
             <li className="stagger-item flex items-center gap-2.5" style={{ "--i": 2 } as React.CSSProperties}>
               <span className="w-5 h-5 rounded-full bg-surface/20 flex items-center justify-center text-[11px] font-bold">3</span>
-              <span>V2 加密云端存档 · 跨设备智能合并续学</span>
+              <span>云端加密同步 · 多设备无缝续学</span>
             </li>
           </ul>
         </div>
 
         {/* Right Form Panel */}
-        <div className="p-7 sm:p-9 bg-surface flex flex-col justify-center">
+        <div className="p-5 sm:p-8 bg-surface flex flex-col justify-center">
           <div
             key={isRegister ? "register-head" : "login-head"}
             className="mb-6 animate-tab-fade-in"
@@ -597,8 +596,8 @@ export default function LoginPage() {
             </h2>
             <p className="text-xs text-fg-muted mt-1">
               {isRegister
-                ? "注册后即可开启全真模考与跨设备 V2 云端存档"
-                : "输入用户名或学号登录，自动同步你的学习进度"}
+                ? "注册后即可开始刷题并同步学习进度"
+                : "输入用户名或学号登录"}
             </p>
           </div>
 
@@ -652,7 +651,7 @@ export default function LoginPage() {
                 setCaptchaToken(null);
                 setTurnstileResetSeq((s) => s + 1);
               }}
-              className={`relative z-10 py-2 text-xs font-semibold rounded-lg transition-colors duration-200 disabled:cursor-not-allowed ${
+              className={`relative z-10 py-2 px-1 text-xs font-semibold rounded-lg truncate transition-colors duration-200 disabled:cursor-not-allowed ${
                 isRegister
                   ? "text-primary-fg"
                   : isRegistrationBlocked
@@ -660,7 +659,7 @@ export default function LoginPage() {
                     : "text-fg-muted hover:text-fg"
               }`}
             >
-              快速注册 {isRegistrationBlocked && (settings && !settings.registrationEnabled ? " (已关闭)" : " (已满)")}
+              快速注册{isRegistrationBlocked && (settings && !settings.registrationEnabled ? "（已关闭）" : "（已满）")}
             </button>
           </div>
 
@@ -777,13 +776,6 @@ export default function LoginPage() {
               </button>
             </div>
           )}
-
-          <div className="mt-6 pt-5 border-t border-border text-center">
-            <p className="text-[11px] text-fg-subtle leading-relaxed flex items-center justify-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
-              <span>登录自动同步云端做题快照 · 退出彻底隔离设备本地数据</span>
-            </p>
-          </div>
         </div>
       </div>
 
@@ -798,8 +790,7 @@ export default function LoginPage() {
       >
         <div className="space-y-3.5">
           <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-[11px] text-fg leading-relaxed">
-            为保护个人做题进度与数据安全，系统实行<strong>自主申请审批制</strong>
-            。提交后将生成不可逆密文存入审批流，超级管理员审核通过后新密码即可生效。
+            提交后将生成 6 位核验码，请告知管理员审核通过后生效。
           </div>
 
           {forgotNotice && (
@@ -822,7 +813,7 @@ export default function LoginPage() {
                 <div className="space-y-1.5 px-3 py-2.5 rounded-lg bg-surface border border-primary/30 text-fg">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] text-fg-muted font-medium">
-                      6 位盲核核验码（24h 有效 · 仅展示这一次）
+                      6 位核验码（24 小时内有效，仅显示一次）
                     </span>
                     <button
                       type="button"
@@ -860,7 +851,7 @@ export default function LoginPage() {
                     {forgotNotice.verificationCode}
                   </div>
                   <p className="text-[10px] text-fg-subtle leading-relaxed">
-                    后台不可见此核验码，关闭弹窗后无法再次查看；请线下报给超级管理员核验审批。
+                    关闭后无法再次查看，请妥善保存并告知管理员审核。
                   </p>
                 </div>
               )}

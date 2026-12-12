@@ -39,7 +39,7 @@ export function ExamDiffViewer({
           <div className="space-y-0.5 leading-relaxed">
             <p className="font-bold">并发修改冲突警示</p>
             <p className="text-[11px] opacity-90">
-              该提案提交后，主表线上内容已发生变动（base_hash 不一致）。默认批准已被拦截，请仔细核对下方最新差异。
+              该提案提交后，线上内容已发生变动，默认批准已被拦截，请仔细核对下方最新差异。
             </p>
           </div>
         </div>

@@ -69,7 +69,7 @@ export function AdminSidebarNav({
             },
             {
               id: "pwdApprovals",
-              label: "忘记密码审批",
+              label: "密码重置审批",
               icon: KeyRound,
               count: pendingPasswordCount > 0 ? pendingPasswordCount : undefined,
               badgeTone: "warning",
@@ -98,7 +98,7 @@ export function AdminSidebarNav({
               count: totalUsersCount > 0 ? totalUsersCount : undefined,
               badgeTone: "neutral",
             },
-            { id: "settings", label: "配额与系统健康", icon: Settings },
+            { id: "settings", label: "配额与系统设置", icon: Settings },
           ],
         },
       ]

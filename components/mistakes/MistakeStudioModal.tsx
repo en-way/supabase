@@ -170,8 +170,8 @@ export default function MistakeStudioModal({
               <BookOpen className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-sm font-bold text-fg flex items-center gap-2">
-                <span>边看边写 · 错题精研工作台</span>
+              <h2 className="text-sm font-bold text-fg flex flex-wrap items-center gap-2">
+                <span>错题精研</span>
                 <Badge tone="primary" className="font-mono">
                   {liveIdx >= 0
                     ? `第 ${displayIndex + 1} / ${totalCount} 题`
@@ -318,9 +318,7 @@ export default function MistakeStudioModal({
                 </div>
                 <div className="mt-8 pt-4 border-t border-border text-xs text-fg-subtle flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-primary" />
-                  <span>
-                    提示：双击文中任意生词，即可唤醒离线词典查词并收录至生词本。
-                  </span>
+                  <span>双击单词即可查词并加入生词本</span>
                 </div>
               </div>
 
@@ -335,9 +333,9 @@ export default function MistakeStudioModal({
               <div className="w-14 h-14 rounded-2xl bg-warning-soft border border-warning/30 flex items-center justify-center text-warning mb-3 font-reading text-2xl font-bold">
                 §
               </div>
-              <p className="text-sm font-bold text-fg">独立单项题研习</p>
+              <p className="text-sm font-bold text-fg">本题无阅读材料</p>
               <p className="text-xs text-fg-muted mt-1.5 max-w-sm">
-                本题无需对照篇章材料，请在右侧研析题干、重新作答或查看考点精析。
+                可在右侧直接重做或查看解析。
               </p>
             </div>
           )}
@@ -349,7 +347,7 @@ export default function MistakeStudioModal({
                 : "hidden"
             } lg:flex flex-1 lg:w-[45%] flex-col bg-surface h-full overflow-hidden`}
           >
-            <div className="px-6 py-3 border-b border-border flex items-center justify-between shrink-0 bg-surface-2/60">
+            <div className="px-4 sm:px-6 py-3 border-b border-border flex flex-wrap items-center justify-between gap-2 shrink-0 bg-surface-2/60">
               <div className="flex items-center gap-2">
                 <Badge tone="danger">
                   做错 {item.mistake.wrongCount} 次
@@ -425,16 +423,15 @@ export default function MistakeStudioModal({
               />
 
               {congratsId === item.detail.id && (
-                <div className="p-4 bg-success-soft border border-success/30 rounded-2xl flex items-center justify-between text-xs text-fg animate-in fade-in slide-in-from-bottom-2 duration-200">
+                <div className="p-4 bg-success-soft border border-success/30 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-fg animate-in fade-in slide-in-from-bottom-2 duration-200">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5 text-success shrink-0" />
-                    <span className="font-bold">
-                      恭喜！重做答对，该考点已被攻克！
-                    </span>
+                    <span className="font-bold">重做答对，可移入已掌握</span>
                   </div>
                   <Button
                     size="sm"
                     onClick={() => onConfirmMastered(item.detail.id)}
+                    className="shrink-0 self-end sm:self-auto"
                   >
                     移入已掌握
                   </Button>

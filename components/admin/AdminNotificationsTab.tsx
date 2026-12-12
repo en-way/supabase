@@ -6,7 +6,7 @@ import { getSafeAnnouncementHref } from "@/lib/safeUrl";
 import type { AnnouncementType, SiteNotificationItem } from "@/types/user";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Field";
+import { Input, Switch } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
 import {
   AlertCircle,
@@ -157,7 +157,7 @@ export function AdminNotificationsTab({
       setEditorOpen(false);
       onNotify(
         "success",
-        draft.id ? "站内通知已更新！" : "已成功发布一条站内通知（仅在顶部铃铛通知中心展示）！"
+        draft.id ? "通知已更新" : "通知已发布"
       );
       await onRefreshNotifications();
       notifyNavbarInboxUpdated();
@@ -221,7 +221,7 @@ export function AdminNotificationsTab({
   return (
     <div className="space-y-5">
       {/* Sub-panel Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-1 p-1 bg-surface-2 border border-border rounded-xl self-start">
           <button
             type="button"
@@ -233,7 +233,7 @@ export function AdminNotificationsTab({
             }`}
           >
             <Bell className="w-3.5 h-3.5" />
-            <span>通知中心消息 ({publishedCount})</span>
+            <span>站内通知 ({publishedCount})</span>
           </button>
           <button
             type="button"
@@ -251,12 +251,6 @@ export function AdminNotificationsTab({
             )}
           </button>
         </div>
-
-        <span className="text-[11px] text-fg-subtle">
-          {subPanel === "inbox"
-            ? "支持发布多条消息，仅在顶部常驻铃铛通知中心展示，不打扰做题视野"
-            : "单一高优先级公告，会在全站页面最顶部置顶弹出"}
-        </span>
       </div>
 
       {/* Sub-panel 1: Multi-Message Non-Pinned Inbox Notifications */}
@@ -268,9 +262,9 @@ export function AdminNotificationsTab({
                 <Bell className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-fg">通知中心多条消息管理</h3>
+                <h3 className="text-base font-bold text-fg">站内通知列表</h3>
                 <p className="text-xs text-fg-muted mt-0.5">
-                  可同时发布多条题库更新、备考提示与活动通知，仅收敛展示在顶部通知铃铛内
+                  仅展示在顶部通知中心，不弹出置顶横幅
                 </p>
               </div>
             </div>
@@ -388,7 +382,7 @@ export function AdminNotificationsTab({
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                       <Button
                         type="button"
                         variant="secondary"
@@ -441,41 +435,40 @@ export function AdminNotificationsTab({
                 <Megaphone className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-fg">全站置顶横幅公告</h3>
+                <h3 className="text-base font-bold text-fg">全站置顶横幅</h3>
                 <p className="text-xs text-fg-muted mt-0.5">
-                  开启后在全站顶部强制置顶横幅提示，建议仅用于停机维护或紧急考务通知
+                  开启后将在全站页面顶部置顶展示
                 </p>
               </div>
             </div>
 
-            <label className="flex items-center gap-2 cursor-pointer self-start sm:self-center">
-              <input
-                type="checkbox"
+            <div className="flex items-center gap-2.5 self-start sm:self-center">
+              <span className="text-xs font-bold text-fg">
+                {announcementSettings.enabled ? "已开启" : "未开启"}
+              </span>
+              <Switch
                 checked={announcementSettings.enabled}
-                onChange={(e) =>
+                onChange={(checked) =>
                   onChangeAnnouncement({
                     ...announcementSettings,
-                    enabled: e.target.checked,
+                    enabled: checked,
                   })
                 }
-                className="w-4 h-4 rounded cursor-pointer"
+                ariaLabel="开启全站置顶横幅"
               />
-              <span className="text-xs font-bold text-fg">
-                {announcementSettings.enabled ? "置顶横幅开启中" : "暂未开启置顶"}
-              </span>
-            </label>
+            </div>
           </div>
 
           <div className="space-y-4">
             {/* Style Level */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-fg">横幅视觉级别</label>
+              <label className="block text-xs font-bold text-fg">横幅级别</label>
               <div className="grid grid-cols-3 gap-2 max-w-md">
                 {(
                   [
-                    { id: "info", label: "常规蓝", icon: Info },
-                    { id: "warning", label: "提醒琥珀", icon: AlertTriangle },
-                    { id: "alert", label: "紧急红", icon: AlertCircle },
+                    { id: "info", label: "常规公告", icon: Info },
+                    { id: "warning", label: "温馨提醒", icon: AlertTriangle },
+                    { id: "alert", label: "紧急通知", icon: AlertCircle },
                   ] as const
                 ).map((t) => {
                   const Icon = t.icon;
@@ -487,7 +480,7 @@ export function AdminNotificationsTab({
                       onClick={() =>
                         onChangeAnnouncement({ ...announcementSettings, type: t.id })
                       }
-                      className={`py-2 px-3 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 transition-colors ${
+                      className={`py-2 px-2 sm:px-3 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors ${
                         active
                           ? "bg-primary text-primary-fg border-primary shadow-1"
                           : "bg-surface-2 text-fg-muted border-border hover:text-fg"
@@ -631,12 +624,9 @@ export function AdminNotificationsTab({
           if (!savingDraft) setEditorOpen(false);
         }}
         disableClose={savingDraft}
-        title={draft.id ? "编辑通知中心消息" : "发布新通知（仅通知中心展示）"}
+        title={draft.id ? "编辑通知" : "发布站内通知"}
       >
         <form onSubmit={handleSaveDraft} className="space-y-4">
-          <div className="p-2.5 rounded-xl bg-info-soft border border-info/25 text-[11px] text-fg leading-relaxed">
-            此消息<strong>不会在全站顶部弹出置顶横幅</strong>，仅展示在顶部常驻通知铃铛的通知中心列表内。
-          </div>
 
           <div>
             <label className="block text-xs font-bold text-fg mb-1">通知标题</label>

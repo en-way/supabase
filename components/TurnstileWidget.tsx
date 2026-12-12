@@ -208,7 +208,7 @@ export function TurnstileWidget({
       .catch(() => {
         if (cancelled) return;
         setStatus("error");
-        setErrorDetail("无法加载 Cloudflare 人机验证脚本，请检查网络后重试");
+        setErrorDetail("人机验证加载失败，请检查网络后重试");
         onTokenChangeRef.current(null);
       });
 

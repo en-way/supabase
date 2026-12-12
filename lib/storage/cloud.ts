@@ -58,7 +58,7 @@ export const CLOUD_BACKUP_SCHEMA_VERSION = 2 as const;
 const MAX_COMPRESSED_BACKUP_BYTES = 2 * 1024 * 1024;
 const MAX_DECOMPRESSED_BACKUP_BYTES = 5 * 1024 * 1024;
 const LEGACY_V1_MESSAGE =
-  "旧版存档格式已停用，点击「备份到云端」即可直接覆盖升级为 V2 存档";
+  "旧版存档已停用，点击「升级云端存档」即可重新备份";
 
 const DATA_HASH_RE = /^([0-9a-f]{64}|hash-[0-9a-f]{16})$/;
 const CROSS_TAB_LOCK_KEY = "enway_cloud_sync_tab_lock";
@@ -629,7 +629,7 @@ async function fetchSingleCloudPayloadV2(
     return {
       ok: false,
       notFound: isNotFound,
-      error: isNotFound ? "云端对象存储中暂无备份文件" : `下载云端备份失败: ${errMsg}`,
+      error: isNotFound ? "云端暂无备份文件" : `下载云端备份失败: ${errMsg}`,
     };
   }
 
@@ -644,7 +644,7 @@ async function fetchSingleCloudPayloadV2(
 
   if (isGzip) {
     if (typeof DecompressionStream === "undefined") {
-      return { ok: false, error: "当前浏览器不支持 Gzip 解压，请升级浏览器后重试" };
+      return { ok: false, error: "当前浏览器版本过低，暂无法解析云端存档，请升级浏览器后重试" };
     }
     try {
       const stream = fileBlob.stream().pipeThrough(new DecompressionStream("gzip"));
@@ -714,7 +714,7 @@ async function downloadAndParseCloudPayloadV2(
   if (!second.ok) {
     return {
       ok: false,
-      error: "云端存档校验哈希与元数据不一致且刷新重试失败，已中止覆盖以保护多端数据",
+      error: "云端存档校验不一致，已中止同步以保护数据，请稍后重试",
     };
   }
   if (second.dataHash === expectedHash || second.dataHash === first.dataHash) {
@@ -842,7 +842,7 @@ async function executeUploadBackupToCloud(
       return {
         success: true,
         isIdentical: true,
-        message: "本地数据与云端存档完全一致，无需重复上传，已为您节省云端配额！",
+        message: "本地与云端存档一致，无需重复上传",
       };
     }
 
@@ -1015,7 +1015,7 @@ async function executeUploadBackupToCloud(
     }
 
     if (!leaseToken) {
-      return { success: false, error: "未能获取云端上传租约，请稍后重试" };
+      return { success: false, error: "同步通道繁忙，请稍后重试" };
     }
 
     const releaseLeaseBestEffort = async () => {
@@ -1033,7 +1033,7 @@ async function executeUploadBackupToCloud(
 
     if (Date.now() - leaseAcquiredAt >= CLIENT_LEASE_DEADLINE_MS) {
       await releaseLeaseBestEffort();
-      return { success: false, error: "云端上传租约临近超时，请重试以确保多端一致性" };
+      return { success: false, error: "同步超时，请重试" };
     }
 
     const payloadV2: CloudBackupPayloadV2 = {
@@ -1075,7 +1075,7 @@ async function executeUploadBackupToCloud(
 
     if (Date.now() - leaseAcquiredAt >= CLIENT_LEASE_DEADLINE_MS) {
       await releaseLeaseBestEffort();
-      return { success: false, error: "压缩耗时过长，云端上传租约临近超时，请重试" };
+      return { success: false, error: "打包耗时过长，请重试" };
     }
 
     const filePath = `${user.id}/backup.json`;
@@ -1150,7 +1150,7 @@ async function executeUploadBackupToCloud(
         }
         commitErrMsg =
           parsedCommit.code === "LEASE_LOST"
-            ? "上传租约已被其他设备抢占，请稍后重试"
+            ? "另一台设备正在同步，请稍后重试"
             : `云端摘要提交受限 (${parsedCommit.code || "UNKNOWN"})`;
         break;
       }
@@ -1190,13 +1190,13 @@ async function executeUploadBackupToCloud(
       direction: didMerge ? "merge_push" : "upload",
       summary: committedSummary,
       message: didMerge
-        ? "已与云端智能合并并成功备份 V2 存档！"
+        ? "已与云端合并并完成备份"
         : cloudInfo.isLegacyV1
-          ? "已成功覆盖升级为 V2 云端存档！"
-          : "本地全部研习数据已成功备份至 V2 云端存档！",
+          ? "已升级并更新云端存档"
+          : "学习数据已备份至云端",
     };
   } catch (err: unknown) {
-    return { success: false, error: getErrorMessage(err, "上传云端对象存储失败") };
+    return { success: false, error: getErrorMessage(err, "上传云端失败") };
   }
 }
 
@@ -1250,7 +1250,7 @@ async function executeDownloadBackupFromCloud(
       return {
         success: false,
         noCloudBackup: true,
-        error: "云端对象存储中暂无备份文件",
+        error: "云端暂无备份文件",
       };
     }
     if (cloudInfo.isLegacyV1) {
@@ -1332,13 +1332,13 @@ async function executeDownloadBackupFromCloud(
       direction: "download",
       message:
         mode === "overwrite"
-          ? "已使用云端 V2 存档完整覆盖本机学习数据！"
+          ? "已用云端存档覆盖本机数据"
           : needsUpload
-            ? "已将云端 V2 存档与本机新增进度智能合并！"
-            : "已从云端拉取最新 V2 存档并同步至本机！",
+            ? "已将云端存档与本机进度合并"
+            : "已从云端恢复最新存档",
     };
   } catch (err: unknown) {
-    return { success: false, error: getErrorMessage(err, "从云端存储下载恢复失败") };
+    return { success: false, error: getErrorMessage(err, "从云端下载恢复失败") };
   }
 }
 
@@ -1454,7 +1454,7 @@ export async function smartSyncWithCloud(): Promise<CloudBackupActionResult> {
         isIdentical: true,
         direction: "noop",
         cloudInfo,
-        message: "本机与云端 V2 存档已 100% 一致，无需同步！",
+        message: "本机与云端存档一致，无需同步",
       };
     }
 

@@ -289,7 +289,7 @@ export function ProfileSecuritySection({
         type: "success",
         text:
           res.message ||
-          "已提交忘记密码重置申请！请将下方 6 位一次性核验码报给超级管理员盲核批准。",
+          "已提交密码重置申请，请将下方 6 位核验码提供给管理员审核。",
         verificationCode: res.verification_code,
       });
       setForgotNewPassword("");
@@ -393,9 +393,9 @@ export function ProfileSecuritySection({
             <div className="p-3 rounded-xl bg-danger-soft border border-danger/35 text-danger text-xs flex items-start gap-2.5 leading-relaxed">
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="space-y-0.5">
-                <p className="font-bold">安全预警：账号存在待盲核的忘记密码重置申请</p>
+                <p className="font-bold">安全提醒：账号存在待审核的忘记密码申请</p>
                 <p>
-                  若非您本人发起，请立即点击下方「撤回此申请」使其作废并修改密码，防止账号被异常接管。
+                  如非本人操作，请立即撤回申请并修改密码。
                   {activePwdRequest.expires_at
                     ? `（将于 ${new Date(activePwdRequest.expires_at).toLocaleString()} 自动过期）`
                     : ""}
@@ -405,19 +405,19 @@ export function ProfileSecuritySection({
           )}
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div className="space-y-1">
+            <div className="space-y-1 min-w-0">
               <div className="flex items-center gap-2">
-                <span className="relative flex h-2.5 w-2.5">
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-warning opacity-75" />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-warning" />
                 </span>
                 <span className="text-xs font-bold text-fg">
-                  忘记密码重置申请待超级管理员盲核
+                  忘记密码重置申请待审核
                 </span>
               </div>
               <p className="text-[11px] text-fg-muted">
                 提交于 {new Date(activePwdRequest.created_at).toLocaleString()}
-                {" · "}请向超级管理员提供提交时生成的 6 位一次性核验码；批准后新密码将生效且旧登录态下线。
+                {" · "}请将 6 位核验码告知管理员审核，通过后新密码立即生效。
               </p>
             </div>
             <Button
@@ -435,16 +435,16 @@ export function ProfileSecuritySection({
       )}
 
       {/* Card 1: Self-Service Password Change (All Roles Verify Old Password) */}
-      <Card accent="brand" className="p-6 sm:p-7 space-y-5">
+      <Card accent="brand" className="p-4 sm:p-6 space-y-5">
         <div className="flex items-start justify-between gap-3 pb-4 border-b border-border">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-primary-soft border border-primary/25 text-primary-soft-fg flex items-center justify-center shrink-0">
               <KeyRound className="w-5 h-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h3 className="text-base font-bold text-fg">修改登录密码</h3>
               <p className="text-xs text-fg-subtle mt-0.5">
-                输入当前原密码即可自主即时修改，无需审批 · 修改成功后自动下线其他设备
+                修改后其他设备将自动退出登录
               </p>
             </div>
           </div>
@@ -514,10 +514,10 @@ export function ProfileSecuritySection({
           <div className="pt-1 flex flex-wrap items-center gap-3">
             <Button type="submit" size="sm" disabled={pwdLoading}>
               {pwdLoading && <Spinner className="w-3.5 h-3.5 text-primary-fg" />}
-              <span>{pwdLoading ? "正在验证并更新..." : "验证原密码并即刻修改"}</span>
+              <span>{pwdLoading ? "更新中..." : "修改密码"}</span>
             </Button>
             <span className="text-[11px] text-fg-subtle">
-              防爆破保护：15 分钟内原密码连错 5 次将临时锁定
+              原密码连续输错 5 次将锁定 15 分钟
             </span>
           </div>
         </form>
@@ -526,8 +526,7 @@ export function ProfileSecuritySection({
         <div className="pt-4 border-t border-border/70">
           {isSuperAdmin ? (
             <p className="text-xs text-fg-muted leading-relaxed">
-              <strong className="text-fg">超级管理员主权保护：</strong>
-              若遗忘原密码，前台不开放重置申请通道，请直接通过 Supabase 控制台安全维护。
+              超级管理员不支持前台重置密码，如遗忘请在数据库后台处理。
             </p>
           ) : (
             <div className="space-y-3">
@@ -542,15 +541,13 @@ export function ProfileSecuritySection({
                     showForgotPanel ? "rotate-180" : ""
                   }`}
                 />
-                <span>忘记原密码？申请超级管理员盲核重置</span>
+                <span>忘记原密码？申请管理员重置</span>
               </button>
 
               {showForgotPanel && (
                 <div className="p-4 rounded-xl bg-surface-2/80 border border-border space-y-3.5 max-w-md animate-in fade-in duration-150">
                   <p className="text-xs text-fg-muted leading-relaxed">
-                    如果您不记得当前原密码，可在此提交新密码申请并生成
-                    <strong className="text-fg"> 6 位一次性盲核码</strong>
-                    ，线下报给超级管理员核验通过后生效。
+                    提交新密码后将生成 <strong className="text-fg">6 位核验码</strong>，请告知管理员审核通过后生效。
                   </p>
 
                   {forgotNotice && (
@@ -653,24 +650,24 @@ export function ProfileSecuritySection({
       </Card>
 
       {/* Card 2: Active Login Devices & Remote Sign-Out */}
-      <Card className="p-6 sm:p-7 space-y-5">
+      <Card className="p-4 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border text-primary flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-base font-bold text-fg">登录设备与会话管理</h3>
-                <Badge tone="neutral">{sessions.length} 台活跃设备</Badge>
+                <h3 className="text-base font-bold text-fg">登录设备</h3>
+                <Badge tone="neutral">{sessions.length} 台在线</Badge>
               </div>
               <p className="text-xs text-fg-subtle mt-0.5">
-                查看当前账号的在线终端（IP 已脱敏保护），发现陌生设备可立即远程下线
+                查看在线设备，发现陌生终端可立即下线
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             {otherSessionsCount > 0 && (
               <Button
                 type="button"
@@ -799,7 +796,7 @@ export function ProfileSecuritySection({
       >
         <div className="space-y-4">
           <p className="text-xs text-fg-muted leading-relaxed">
-            撤回后，当前待审批的忘记密码重置申请及其 6 位盲核验证码将立即永久作废。确定继续吗？
+            撤回后，当前重置申请及 6 位核验码将立即作废。确定继续吗？
           </p>
           <div className="flex justify-end gap-2">
             <Button
@@ -836,9 +833,9 @@ export function ProfileSecuritySection({
         <div className="space-y-4">
           <p className="text-xs text-fg-muted leading-relaxed">
             {revokeConfirmTarget?.kind === "all_others"
-              ? `即将强制吊销除本机外的全部 ${otherSessionsCount} 台设备的登录会话，这些设备下次访问需要重新输入密码登录。当前设备不受影响。`
+              ? `将下线除本机外的 ${otherSessionsCount} 台设备，这些设备需重新登录。`
               : revokeConfirmTarget
-                ? `即将强制下线「${parseUserAgent(revokeConfirmTarget.session.user_agent).label}」（IP：${revokeConfirmTarget.session.masked_ip}），该设备下次访问需重新登录。`
+                ? `将下线「${parseUserAgent(revokeConfirmTarget.session.user_agent).label}」（IP：${revokeConfirmTarget.session.masked_ip}），该设备需重新登录。`
                 : ""}
           </p>
           <div className="flex justify-end gap-2">

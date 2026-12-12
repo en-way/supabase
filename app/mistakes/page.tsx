@@ -651,7 +651,7 @@ export default function MistakesPage() {
       {toastTransition.mounted && displayToastMsg && (
         <div
           data-exiting={toastTransition.exiting ? "true" : undefined}
-          className={`fixed top-20 right-6 z-toast p-3.5 bg-fg text-bg rounded-2xl shadow-pop border border-border flex items-center gap-2.5 text-xs font-semibold ${
+          className={`fixed top-20 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-toast p-3.5 bg-fg text-bg rounded-2xl shadow-pop border border-border flex items-center gap-2.5 text-xs font-semibold ${
             toastTransition.exiting
               ? "animate-out fade-out slide-out-to-top-3 duration-180 pointer-events-none"
               : "animate-in fade-in slide-in-from-top-3 duration-200"
@@ -664,13 +664,13 @@ export default function MistakesPage() {
 
       <PageHeader
         icon={<AlertCircle className="w-5 h-5 text-warning" />}
-        title="历年真题错题研习库"
-        description="单项错题定向回溯文章 · 支持“边看边写”双栏研习 · 自动校准云端考题"
+        title="错题本"
+        description="重做错题或对照原文复盘"
         badge={
           isLoadingOnline ? (
             <Badge tone="neutral">
               <Spinner className="w-3 h-3" />
-              <span>拉取篇章与考题...</span>
+              <span>加载题目中...</span>
             </Badge>
           ) : undefined
         }
@@ -681,12 +681,12 @@ export default function MistakesPage() {
               size="sm"
               onClick={handleManualReconcile}
               disabled={isReconciling}
-              title="强制刷新考卷缓存并校验本地错题最新考点"
+              title="核对最新题目"
             >
               <RotateCcw
                 className={`w-3.5 h-3.5 ${isReconciling ? "animate-spin" : ""}`}
               />
-              <span>{isReconciling ? "核对中..." : "核对考点"}</span>
+              <span>{isReconciling ? "核对中..." : "核对题目"}</span>
             </Button>
             <Button variant="secondary" size="sm" onClick={handleExportTxt}>
               <Download className="w-3.5 h-3.5" />
@@ -723,7 +723,7 @@ export default function MistakesPage() {
                 setCategoryFilter(e.target.value);
                 setSelectedExamId("all");
               }}
-              className="h-8 text-xs flex-1 min-w-0 sm:flex-initial sm:w-auto sm:min-w-[140px] truncate"
+              className="h-9 text-xs flex-1 min-w-0 sm:flex-initial sm:w-auto sm:min-w-[140px] truncate"
             >
               <option value="all">全部科目</option>
               <option value="ky1">考研英语一 (KY-1)</option>
@@ -739,7 +739,7 @@ export default function MistakesPage() {
               compact
               value={selectedExamId}
               onChange={(e) => setSelectedExamId(e.target.value)}
-              className="h-8 text-xs flex-1 min-w-0 sm:flex-initial sm:w-auto sm:min-w-[180px] sm:max-w-[260px] truncate"
+              className="h-9 text-xs flex-1 min-w-0 sm:flex-initial sm:w-auto sm:min-w-[180px] sm:max-w-[260px] truncate"
             >
               <option value="all">全部试卷 ({categoryMistakes.length}题)</option>
               {examOptions.map((opt) => (
@@ -758,7 +758,7 @@ export default function MistakesPage() {
               variant={printWithAnswers ? "secondary" : "ghost"}
               size="sm"
               onClick={() => setPrintWithAnswers(!printWithAnswers)}
-              className="h-8 text-xs border border-border whitespace-nowrap"
+              className="h-9 min-h-9 text-xs border border-border whitespace-nowrap"
             >
               {printWithAnswers ? "含答案与解析" : "仅题目（做题卷）"}
             </Button>
@@ -778,8 +778,8 @@ export default function MistakesPage() {
         <Card className="py-12 px-4 no-print">
           <EmptyState
             icon={<CheckCircle2 className="w-8 h-8 text-success" />}
-            title="太棒了！当前分类下没有待复习错题"
-            description="前往真题大厅刷题或切换其他分类继续巩固。"
+            title="当前暂无待复习错题"
+            description="前往真题大厅刷题或切换其他分类继续复习。"
             action={
               <Link
                 href="/"

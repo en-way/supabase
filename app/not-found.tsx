@@ -24,7 +24,7 @@ export default function NotFoundPage() {
     return (
       <div className="py-24 flex flex-col items-center justify-center gap-3 text-fg-muted">
         <Spinner className="w-7 h-7" />
-        <p className="text-sm font-medium">正在跳转到规范页面...</p>
+        <p className="text-sm font-medium">正在跳转...</p>
       </div>
     );
   }
@@ -40,10 +40,10 @@ export default function NotFoundPage() {
             404 · Page Not Found
           </p>
           <h1 className="text-lg sm:text-xl font-extrabold text-fg">
-            未找到对应研习页面
+            页面不存在
           </h1>
           <p className="text-xs sm:text-sm text-fg-muted leading-relaxed">
-            请检查访问地址是否正确，或点击下方按钮返回真题大厅继续学习。
+            请检查访问地址，或返回真题大厅。
           </p>
         </div>
         <div className="pt-1">

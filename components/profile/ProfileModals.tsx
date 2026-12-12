@@ -191,17 +191,17 @@ export function ProfileModals({
         onClose={onCloseConfirm}
         title={
           confirmAction === "force_upload"
-            ? "确认强制覆盖上传 V2 存档"
+            ? "强制覆盖云端存档"
             : confirmAction === "upload"
-              ? "确认备份到云端（V2）"
-              : "从云端 V2 存档恢复"
+              ? "备份到云端"
+              : "从云端恢复"
         }
       >
         <div className="space-y-4">
           {confirmAction === "download" ? (
             <div className="space-y-3">
               <p className="text-xs text-fg-muted leading-relaxed">
-                请选择将云端 V2 存档恢复到本机的方式：
+                请选择恢复方式：
               </p>
               <div className="space-y-2 bg-surface-2 p-3 rounded-xl border border-border text-xs text-fg">
                 <label className="flex items-start gap-2.5 cursor-pointer">
@@ -213,9 +213,9 @@ export function ProfileModals({
                     className="mt-0.5"
                   />
                   <div>
-                    <div className="font-bold text-fg">与本机数据智能合并（推荐）</div>
+                    <div className="font-bold text-fg">与本机数据合并（推荐）</div>
                     <div className="text-[11px] text-fg-muted mt-0.5">
-                      按每套试卷/单条记录的最新时间保留进度，精读作答、错题、生词、收藏与原文高亮自动去重合并，不丢失本机未同步改动。
+                      保留双端最新进度并自动合并，不丢失本机改动。
                     </div>
                   </div>
                 </label>
@@ -230,7 +230,7 @@ export function ProfileModals({
                   <div>
                     <div className="font-bold text-danger">完全覆盖本机数据</div>
                     <div className="text-[11px] text-fg-muted mt-0.5">
-                      以云端 V2 存档原样替换本机全部学习记录、草稿与原文高亮，本机未上传的新改动将被覆盖。
+                      用云端存档原样替换本机全部学习记录，未上传改动将被覆盖。
                     </div>
                   </div>
                 </label>
@@ -242,8 +242,8 @@ export function ProfileModals({
                 <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                 <span>
                   {confirmAction === "force_upload"
-                    ? "强制覆盖上传将以本机当前全部数据直接替换云端 V2 存档，并跳过多端自动合并。请仔细核对下方本机与云端数据对比。"
-                    : "即将把本机全部学习数据（精读进度、模考草稿与成绩、错题、生词、收藏与原文高亮）备份至云端；若检测到另一台设备更新过云端，系统会自动拦截并提示您合并。"}
+                    ? "将用本机数据直接替换云端存档，跳过自动合并。请先核对下方差异。"
+                    : "将本机学习数据备份至云端；若其他设备有更新会先提示合并。"}
                 </span>
               </div>
 
@@ -345,9 +345,9 @@ export function ProfileModals({
           <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-xs text-fg flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="font-bold">另一台设备已更新过云端存档，已拦截盲目覆盖</p>
+              <p className="font-bold">其他设备已更新过云端存档</p>
               <p className="text-fg-muted">
-                推荐选择「先与云端智能合并再上传」，系统将按题与按记录时间戳双向合并，避免丢失任意一端进度。
+                建议先合并再上传，避免覆盖另一台设备的进度。
               </p>
             </div>
           </div>

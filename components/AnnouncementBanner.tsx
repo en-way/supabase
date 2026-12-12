@@ -223,7 +223,7 @@ export default function AnnouncementBanner({ externalData }: AnnouncementBannerP
           type="button"
           onClick={handleDismiss}
           className={`p-1 rounded-sm transition-colors shrink-0 ${themeStyles.closeBtn}`}
-          title="关闭通栏提示（可在导航栏小喇叭随时查看）"
+          title="关闭公告（可在右上角通知中心查看）"
           aria-label="关闭公告横幅"
         >
           <X className="w-4 h-4" />

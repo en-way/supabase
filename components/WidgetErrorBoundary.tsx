@@ -41,24 +41,27 @@ export class WidgetErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 text-rose-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-sm my-2">
-          <div className="flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-rose-500 mt-0.5 flex-shrink-0" />
-            <div>
-              <div className="font-bold text-rose-900">
-                {this.props.fallbackTitle || "该组件加载异常"}
+        <div className="p-4 rounded-2xl bg-danger-soft border border-danger/30 text-danger flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-1 my-2">
+          <div className="flex items-start gap-2.5 min-w-0">
+            <AlertCircle className="w-4 h-4 text-danger mt-0.5 shrink-0" />
+            <div className="min-w-0">
+              <div className="font-bold text-fg">
+                {this.props.fallbackTitle || "模块加载异常"}
               </div>
-              <div className="text-[11px] text-rose-600/90 font-mono mt-0.5 break-all max-w-md">
-                {this.state.error?.message || "发生未知客户端错误"}
+              <div className="text-[11px] text-fg-muted mt-0.5 break-all max-w-md">
+                {process.env.NODE_ENV !== "production" && this.state.error?.message
+                  ? this.state.error.message
+                  : "请点击重试刷新该模块"}
               </div>
             </div>
           </div>
           <button
+            type="button"
             onClick={this.handleReset}
-            className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-medium text-[11px] flex items-center space-x-1 shadow-sm transition-colors flex-shrink-0 self-end sm:self-center"
+            className="px-3 py-1.5 rounded-lg bg-danger hover:opacity-95 text-primary-fg font-medium text-[11px] inline-flex items-center gap-1 shadow-1 transition-opacity shrink-0 self-end sm:self-center"
           >
             <RotateCcw className="w-3 h-3" />
-            <span>重试加载</span>
+            <span>重试</span>
           </button>
         </div>
       );

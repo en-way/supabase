@@ -82,9 +82,9 @@ export function ThemeColorPicker({
     <div
       role="radiogroup"
       aria-label="主题配色选择"
-      className={`grid grid-cols-2 sm:grid-cols-5 gap-2.5 ${className}`}
+      className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 ${className}`}
     >
-      {THEME_COLOR_OPTIONS.map((opt) => {
+      {THEME_COLOR_OPTIONS.map((opt, idx) => {
         const isSelected = active === opt.id;
         return (
           <button
@@ -93,30 +93,27 @@ export function ThemeColorPicker({
             role="radio"
             aria-checked={isSelected}
             onClick={(e) => handleChoose(opt.id, e)}
-            className={`group flex items-center gap-2.5 p-2.5 rounded-lg border text-left transition-[transform,background-color,border-color] duration-150 ease-spring active:scale-[0.97] ${
+            className={`group flex items-center gap-2.5 px-3 py-2.5 rounded-lg border text-left transition-[transform,background-color,border-color] duration-150 ease-spring active:scale-[0.97] ${
+              idx === THEME_COLOR_OPTIONS.length - 1 ? "col-span-2 sm:col-span-1" : ""
+            } ${
               isSelected
                 ? "bg-primary-soft border-primary/50 shadow-1"
                 : "bg-surface border-border hover:border-primary/35 hover:bg-surface-2"
             }`}
           >
             <span
-              className={`w-7 h-7 rounded-full shrink-0 ${opt.swatchClass} flex items-center justify-center shadow-1 transition-transform duration-200 group-hover:scale-105`}
+              className={`w-6 h-6 rounded-full shrink-0 ${opt.swatchClass} flex items-center justify-center shadow-1 transition-transform duration-200 group-hover:scale-105`}
             >
               {isSelected && (
                 <Check className="w-3.5 h-3.5 text-primary-fg stroke-[2.75] animate-pop" />
               )}
             </span>
-            <span className="min-w-0">
-              <span
-                className={`block text-xs font-bold truncate ${
-                  isSelected ? "text-primary-soft-fg" : "text-fg"
-                }`}
-              >
-                {opt.label}
-              </span>
-              <span className="block text-[10px] text-fg-subtle truncate">
-                {opt.desc.slice(0, 6)}
-              </span>
+            <span
+              className={`text-xs font-bold truncate ${
+                isSelected ? "text-primary-soft-fg" : "text-fg"
+              }`}
+            >
+              {opt.label}
             </span>
           </button>
         );

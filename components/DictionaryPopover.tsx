@@ -485,7 +485,7 @@ export default function DictionaryPopover() {
         {isLoading ? (
           <div className="flex items-center gap-2 text-fg-muted py-2">
             <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
-            <span>从边缘词库快速载入中...</span>
+            <span>查询中...</span>
           </div>
         ) : (
           <>
@@ -539,14 +539,14 @@ export default function DictionaryPopover() {
       <div className="pt-2.5 border-t border-border flex items-center justify-between text-[11px]">
         <div className="flex items-center gap-1 text-fg-subtle">
           <Sparkles className="w-3 h-3 text-primary" />
-          <span>边缘离线词库</span>
+          <span>离线词典</span>
         </div>
 
         <button
           type="button"
           onClick={handleAddToVocab}
           disabled={isAdded || isLoading || !dictEntry || Boolean(dictEntry.isErrorFallback)}
-          title={dictEntry?.isErrorFallback ? "词典分片暂未加载成功，请检查网络后重试" : undefined}
+          title={dictEntry?.isErrorFallback ? "词典加载失败，请检查网络后重试" : undefined}
           className={`px-3 py-1.5 rounded-md font-semibold flex items-center gap-1 transition-colors duration-150 ${
             isAdded
               ? "bg-success-soft text-success border border-success/25"
@@ -587,7 +587,6 @@ export default function DictionaryPopover() {
             )}
           </span>
         }
-        subtitle="点击读音试听，下滑关闭"
       >
         <div className="flex items-center justify-between mb-1">{audioButtons}</div>
         {bodyAndFooter}

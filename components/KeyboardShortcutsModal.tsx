@@ -57,7 +57,7 @@ export default function KeyboardShortcutsModal({
       items: [
         { keys: ["M", "Tab"], desc: "打开 / 关闭全卷答题卡" },
         { keys: ["F"], desc: "收藏 / 取消收藏当前试题" },
-        { keys: ["Z"], desc: "开启 / 退出沉浸专注全屏模式 (Zen Mode)" },
+        { keys: ["Z"], desc: "切换专注模式" },
       ],
     },
     {
@@ -73,7 +73,7 @@ export default function KeyboardShortcutsModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="PC 端键盘快捷键速查"
+      aria-label="键盘快捷键"
       data-exiting={exiting ? "true" : undefined}
       className={`fixed inset-0 z-modal flex items-center justify-center p-4 overflow-y-auto overscroll-contain ${
         exiting ? "pointer-events-none" : ""
@@ -96,12 +96,7 @@ export default function KeyboardShortcutsModal({
             <div className="p-2 rounded-xl bg-primary-soft text-primary border border-primary/25">
               <Keyboard className="w-5 h-5" />
             </div>
-            <div>
-              <h3 className="font-bold text-base text-fg">PC 端键盘快捷键速查</h3>
-              <p className="text-xs text-fg-subtle">
-                双手不离键盘，极速作答与全真研习
-              </p>
-            </div>
+            <h3 className="font-bold text-base text-fg">键盘快捷键</h3>
           </div>
           <button
             type="button"

@@ -328,7 +328,7 @@ export default function VocabFlashcardStudio({
 
       {showKeyHelp && (
         <div className="bg-surface-2 border border-border rounded-xl p-3 text-xs text-fg-muted flex flex-wrap items-center gap-x-4 gap-y-1.5 animate-in fade-in duration-150">
-          <span className="font-bold text-fg">极速快捷键：</span>
+          <span className="font-bold text-fg">快捷键：</span>
           <span className="inline-flex items-center gap-1">
             <Kbd>Space</Kbd> 翻转卡片
           </span>
@@ -444,7 +444,7 @@ export default function VocabFlashcardStudio({
                 <div className="flex items-center justify-between text-xs text-fg-subtle font-mono shrink-0">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                    <span>考点词汇 · 正面</span>
+                    <span>正面</span>
                   </div>
                   <Badge tone="neutral">
                     点击卡片<span className="hidden lg:inline">或按空格</span>翻转
@@ -454,8 +454,8 @@ export default function VocabFlashcardStudio({
                 <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y py-3">
                   <div className="min-h-full flex flex-col">
                     <div className="my-auto text-center space-y-3">
-                    <div className="flex items-center justify-center gap-3">
-                      <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-fg tracking-tight capitalize font-reading">
+                    <div className="flex flex-wrap items-center justify-center gap-3">
+                      <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-fg tracking-tight capitalize font-reading break-words max-w-full">
                         {currentCard.word}
                       </h2>
                       <button
@@ -502,7 +502,7 @@ export default function VocabFlashcardStudio({
                 <div className="flex items-center justify-between text-xs font-mono text-fg-subtle shrink-0">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-success" />
-                    <span className="text-success font-bold">考点详析 · 背面</span>
+                    <span className="text-success font-bold">背面</span>
                   </div>
                   <button
                     type="button"
@@ -547,7 +547,7 @@ export default function VocabFlashcardStudio({
 
                     <div className="bg-primary-soft border border-primary/25 p-4 rounded-2xl">
                       <span className="text-[11px] font-bold text-primary uppercase tracking-wider block mb-1.5">
-                        核心考点释义
+                        释义
                       </span>
                       <div className="space-y-1.5">
                         {parsedLines.length === 0 ? (

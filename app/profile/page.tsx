@@ -409,13 +409,13 @@ export default function ProfilePage() {
           if (res.isIdentical && !options?.force) {
             showSyncFeedback(
               "info",
-              res.message || "本地数据与云端存档完全一致，无需重复上传！",
+              res.message || "本地与云端存档一致，无需重复上传",
               4500
             );
           } else {
             showSyncFeedback(
               "success",
-              res.message || "本地全部研习数据已成功备份至 V2 云端存档！",
+              res.message || "学习数据已备份至云端",
               4500
             );
           }
@@ -448,7 +448,7 @@ export default function ProfilePage() {
           await loadProfileAndStats();
           showSyncFeedback(
             "info",
-            res.error || "旧版存档格式已停用，点击主按钮即可覆盖升级为 V2 存档",
+            res.error || "旧版存档已停用，点击主按钮即可升级并重新备份",
             6000
           );
           return;
@@ -472,8 +472,8 @@ export default function ProfilePage() {
             }
             const baseMsg =
               mode === "overwrite"
-                ? "已使用云端 V2 存档完整覆盖本机数据"
-                : "已将云端 V2 存档与本机数据智能合并";
+                ? "已用云端存档覆盖本机数据"
+                : "已将云端存档与本机数据合并";
             if (!recon.completed) {
               showSyncFeedback(
                 "info",
@@ -529,7 +529,7 @@ export default function ProfilePage() {
           await loadProfileAndStats();
           showSyncFeedback(
             "info",
-            res.message || "本机与云端 V2 存档已 100% 一致，无需同步！",
+            res.message || "本机与云端存档一致，无需同步",
             4000
           );
         } else if (res.direction === "download" || res.direction === "merge_push" || res.merged) {
@@ -725,17 +725,17 @@ export default function ProfilePage() {
             <div className="w-16 h-16 rounded-2xl bg-surface/20 backdrop-blur-md border border-primary-fg/30 text-primary-fg flex items-center justify-center text-2xl font-extrabold shadow-1 shrink-0 animate-pop">
               {profile?.nickname?.[0] || profile?.username?.[0] || "U"}
             </div>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2 min-w-0">
                 {!isEditingNick ? (
                   <>
-                    <h2 className="text-xl font-extrabold tracking-tight">
+                    <h2 className="text-xl font-extrabold tracking-tight truncate">
                       {profile?.nickname || profile?.username}
                     </h2>
                     <button
                       type="button"
                       onClick={() => setIsEditingNick(true)}
-                      className="text-primary-fg/80 hover:text-primary-fg hover:bg-surface/15 p-1.5 rounded-md transition-colors"
+                      className="text-primary-fg/80 hover:text-primary-fg hover:bg-surface/15 p-1.5 rounded-md transition-colors shrink-0"
                       title="修改昵称"
                       aria-label="修改昵称"
                     >
@@ -743,14 +743,14 @@ export default function ProfilePage() {
                     </button>
                   </>
                 ) : (
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <Input
                       compact
                       type="text"
                       maxLength={32}
                       value={nicknameInput}
                       onChange={(e) => setNicknameInput(e.target.value)}
-                      className="h-8 text-xs font-bold w-36 bg-surface text-fg"
+                      className="h-8 text-xs font-bold flex-1 min-w-[120px] sm:flex-initial sm:w-40 bg-surface text-fg"
                     />
                     <Button variant="secondary" size="sm" onClick={handleUpdateNickname}>
                       <Save className="w-3.5 h-3.5" />
@@ -768,29 +768,29 @@ export default function ProfilePage() {
 
               <div className="flex items-center gap-2 mt-1.5 flex-wrap">
                 <span className="text-xs opacity-90 font-mono">
-                  账号/学号：<strong>{profile?.username}</strong>
+                  账号：<strong>{profile?.username}</strong>
                 </span>
                 <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[11px] font-bold bg-surface/20 border border-primary-fg/25">
                   {profile?.role === "super_admin"
                     ? "超级管理员"
                     : profile?.role === "admin"
-                      ? "考务管理员"
-                      : "研习学员"}
+                      ? "管理员"
+                      : "学员"}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2">
+          <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
             <Link
               href="/settings"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface/20 hover:bg-surface/30 border border-primary-fg/25 text-xs font-bold text-primary-fg transition-colors backdrop-blur-sm"
             >
               <Settings className="w-3.5 h-3.5" />
-              <span>偏好与系统设置</span>
+              <span>设置</span>
             </Link>
             <div className="text-[11px] opacity-85 font-mono tabular-nums">
-              注册时间：
+              注册于{" "}
               {profile?.created_at && Number.isFinite(Date.parse(profile.created_at))
                 ? new Date(profile.created_at).toLocaleDateString()
                 : "--"}
@@ -813,7 +813,7 @@ export default function ProfilePage() {
             className="text-2xl font-extrabold text-accent-coral-strong mt-1 block"
           />
           <span className="text-[10px] text-fg-subtle">
-            已攻克：{localState?.mistakes.filter((m) => m.isMastered).length || 0} 道
+            已掌握 {localState?.mistakes.filter((m) => m.isMastered).length || 0} 道
           </span>
         </Card>
         <Card
@@ -827,7 +827,6 @@ export default function ProfilePage() {
             value={localState?.vocabulary.length || 0}
             className="text-2xl font-extrabold text-accent-sky-strong mt-1 block"
           />
-          <span className="text-[10px] text-fg-subtle">真题阅读双击收录</span>
         </Card>
         <Card
           accent="violet"
@@ -840,7 +839,6 @@ export default function ProfilePage() {
             value={localState?.favorites.length || 0}
             className="text-2xl font-extrabold text-accent-violet-strong mt-1 block"
           />
-          <span className="text-[10px] text-fg-subtle">含专属做题心得</span>
         </Card>
         <Card
           accent="lime"
@@ -848,12 +846,11 @@ export default function ProfilePage() {
           className="p-4 sm:p-5 text-center stagger-item"
           style={{ "--i": 3 } as React.CSSProperties}
         >
-          <span className="text-xs text-fg-subtle block font-semibold">已测模考</span>
+          <span className="text-xs text-fg-subtle block font-semibold">已完成模考</span>
           <CountUp
             value={Object.keys(localState?.examResults || {}).length}
             className="text-2xl font-extrabold text-accent-lime-strong mt-1 block"
           />
-          <span className="text-[10px] text-fg-subtle">客观题精准计分</span>
         </Card>
       </div>
 
@@ -862,21 +859,21 @@ export default function ProfilePage() {
         <div
           role="tablist"
           aria-label="个人中心功能分区"
-          className="inline-flex items-center gap-1 p-1 bg-surface-2 border border-border rounded-xl shadow-1"
+          className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-surface-2 border border-border rounded-xl shadow-1"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeSection === "archive"}
             onClick={() => switchSection("archive")}
-            className={`px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-[background-color,color] duration-150 ${
+            className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-[background-color,color] duration-150 ${
               activeSection === "archive"
                 ? "bg-brand text-primary-fg shadow-brand"
                 : "text-fg-muted hover:text-fg"
             }`}
           >
-            <Database className="w-3.5 h-3.5" />
-            <span>云端档案与同步</span>
+            <Database className="w-3.5 h-3.5 shrink-0" />
+            <span>云端同步</span>
           </button>
 
           <button
@@ -884,14 +881,14 @@ export default function ProfilePage() {
             role="tab"
             aria-selected={activeSection === "security"}
             onClick={() => switchSection("security")}
-            className={`relative px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-[background-color,color] duration-150 ${
+            className={`relative px-3 sm:px-4 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-[background-color,color] duration-150 ${
               activeSection === "security"
                 ? "bg-brand text-primary-fg shadow-brand"
                 : "text-fg-muted hover:text-fg"
             }`}
           >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>账号安全与登录设备</span>
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+            <span>账号与安全</span>
             {hasUnauthResetAlert && (
               <span
                 aria-label="存在安全预警"
@@ -900,39 +897,29 @@ export default function ProfilePage() {
             )}
           </button>
         </div>
-
-        <Link
-          href="/settings"
-          className="text-xs text-fg-muted hover:text-primary font-medium inline-flex items-center gap-1 transition-colors"
-        >
-          <Settings className="w-3.5 h-3.5" />
-          <span>外观、阅读排版与缓存清理已迁至「设置」</span>
-        </Link>
       </div>
 
-      {/* Section 1: Cloud Archive & V2 Sync */}
+      {/* Section 1: Cloud Archive & Sync */}
       {activeSection === "archive" && (
         <div key="archive" className="animate-in fade-in duration-150">
-          <Card accent="brand" className="p-6 sm:p-7 space-y-5">
+          <Card accent="brand" className="p-4 sm:p-7 space-y-5">
             <div className="flex items-center gap-3 pb-4 border-b border-border">
               <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border text-primary flex items-center justify-center shrink-0">
                 <Database className="w-5 h-5" />
               </div>
-              <div>
-                <h3 className="text-base font-bold text-fg">
-                  学员研习档案与多端同步中心
-                </h3>
+              <div className="min-w-0">
+                <h3 className="text-base font-bold text-fg">云端同步</h3>
                 <p className="text-xs text-fg-subtle mt-0.5">
-                  本机即时留存 · Gzip 压缩归档至专属云端档案空间 · 跨设备智能无损合并
+                  跨设备自动合并学习进度、错题与生词
                 </p>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-surface-2/80 border border-border space-y-4">
+            <div className="p-3 sm:p-4 rounded-xl bg-surface-2/80 border border-border space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="space-y-1">
+                <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-bold text-fg">云端存档状态（V2）：</span>
+                    <span className="text-xs font-bold text-fg">同步状态：</span>
                     <Badge
                       tone={
                         syncStatus === "synced"
@@ -950,57 +937,52 @@ export default function ProfilePage() {
                       {syncStatus === "synced"
                         ? "已与云端一致"
                         : syncStatus === "local_ahead"
-                          ? "本机有新改动待上传"
+                          ? "本机有新改动"
                           : syncStatus === "cloud_ahead"
-                            ? "云端有其他设备的新进度"
+                            ? "云端有新进度"
                             : syncStatus === "diverged"
-                              ? "双端均有新改动（可一键合并）"
+                              ? "双端均有更新"
                               : syncStatus === "local_empty_cloud_has_data"
-                                ? "本机暂无数据 · 云端已有存档"
+                                ? "本机暂无数据 · 云端有存档"
                                 : syncStatus === "legacy_v1"
-                                  ? "检测到旧版 v1 存档（待升级）"
+                                  ? "检测到旧版存档（需升级）"
                                   : syncStatus === "error"
-                                    ? "云端状态获取异常"
+                                    ? "云端状态异常"
                                     : "尚未创建云端存档"}
                     </Badge>
                   </div>
                   <p className="text-xs text-fg-muted">
                     {syncStatus === "error" ? (
                       <span className="text-danger">
-                        获取云端存档状态失败：{cloudInfo?.error}，请稍后刷新重试。
+                        获取云端状态失败：{cloudInfo?.error}，请稍后重试。
                       </span>
                     ) : cloudInfo?.exists ? (
                       <>
-                        上次云端同步：
+                        上次同步：
                         <span className="font-mono tabular-nums">
                           {cloudInfo.updatedAt &&
                           Number.isFinite(Date.parse(cloudInfo.updatedAt))
                             ? new Date(cloudInfo.updatedAt).toLocaleString()
                             : "--"}
                         </span>
-                        {syncStatus === "synced" && (
-                          <span className="ml-1.5 text-success font-semibold">
-                            · 指纹一致
-                          </span>
-                        )}
                         {syncStatus === "local_empty_cloud_has_data" && (
                           <span className="ml-1.5 text-primary font-semibold">
-                            · 建议点击一键同步从云端恢复档案
+                            · 可一键从云端恢复
                           </span>
                         )}
                         {syncStatus === "cloud_ahead" && (
                           <span className="ml-1.5 text-primary font-semibold">
-                            · 本机未改动，可直接拉取最新进度
+                            · 可直接拉取最新进度
                           </span>
                         )}
                         {syncStatus === "diverged" && (
                           <span className="ml-1.5 text-warning font-semibold">
-                            · 一键智能同步将按题与时间戳无损合并双端
+                            · 点击同步自动合并双端进度
                           </span>
                         )}
                       </>
                     ) : (
-                      "点击「一键创建云端存档」可将精读进度、模考草稿与成绩、错题、生词、收藏及原文高亮全量归档至个人云空间。"
+                      "点击右侧按钮即可将本机学习进度备份到云端。"
                     )}
                   </p>
                 </div>
@@ -1025,7 +1007,7 @@ export default function ProfilePage() {
                     )}
                     <span>
                       {smartSyncing
-                        ? "智能同步中..."
+                        ? "同步中..."
                         : uploading
                           ? "上传中..."
                           : downloading
@@ -1033,18 +1015,18 @@ export default function ProfilePage() {
                             : syncStatus === "synced"
                               ? "已与云端一致"
                               : syncStatus === "local_empty_cloud_has_data"
-                                ? "一键从云端恢复档案"
+                                ? "从云端恢复"
                                 : syncStatus === "cloud_ahead"
-                                  ? "拉取云端新进度"
+                                  ? "拉取云端进度"
                                   : syncStatus === "diverged"
-                                    ? "一键智能合并同步"
+                                    ? "一键合并同步"
                                     : syncStatus === "local_ahead"
-                                      ? "上传本机新改动"
+                                      ? "上传本机改动"
                                       : syncStatus === "legacy_v1"
-                                        ? "覆盖升级为 V2 存档"
+                                        ? "升级云端存档"
                                         : syncStatus === "error"
-                                          ? "重试智能同步"
-                                          : "一键创建云端存档"}
+                                          ? "重试同步"
+                                          : "备份至云端"}
                     </span>
                   </Button>
 
@@ -1053,12 +1035,12 @@ export default function ProfilePage() {
                     size="sm"
                     onClick={handleReconcile}
                     disabled={isSyncBusy}
-                    title="比对题库删改，自动清理下架试题并自愈答案"
+                    title="核对题库更新，同步清理已下架试题"
                   >
                     <RotateCcw
                       className={`w-3.5 h-3.5 ${reconciling ? "animate-spin" : ""}`}
                     />
-                    <span>{reconciling ? "校对中..." : "校对云端题库"}</span>
+                    <span>{reconciling ? "校对中..." : "校对题库"}</span>
                   </Button>
                 </div>
               </div>
@@ -1090,21 +1072,18 @@ export default function ProfilePage() {
                 <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-xs text-fg flex items-start gap-2">
                   <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
                   <span>
-                    旧版存档格式已停用，点击「<strong>覆盖升级为 V2 存档</strong>」即可将本机全量学习数据升级为 V2 云端存档。
+                    旧版存档已停用，点击「<strong>升级云端存档</strong>」即可重新备份本机数据。
                   </span>
                 </div>
               )}
 
-              {/* Local vs Cloud V2 Summary Comparison */}
+              {/* Local vs Cloud Summary Comparison */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                 <div className="p-3.5 rounded-xl bg-surface border border-border space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-fg">本机当前数据</span>
-                    <Badge tone="neutral" className="text-[10px]">
-                      V2 全量追踪
-                    </Badge>
+                    <span className="text-xs font-bold text-fg">本机数据</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
                     <div>
                       精读进度：<strong className="text-fg">{localSummary.practiceExamsCount}</strong> 卷 /{" "}
                       <strong className="text-fg">{localSummary.practiceAnsweredCount}</strong> 题
@@ -1130,16 +1109,16 @@ export default function ProfilePage() {
 
                 <div className="p-3.5 rounded-xl bg-surface border border-border space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-fg">云端存档摘要</span>
+                    <span className="text-xs font-bold text-fg">云端存档</span>
                     <Badge
                       tone={isLegacyV1 ? "warning" : cloudInfo?.exists ? "info" : "neutral"}
                       className="text-[10px]"
                     >
-                      {isLegacyV1 ? "旧版 v1" : cloudInfo?.exists ? "V2" : "无存档"}
+                      {isLegacyV1 ? "旧版" : cloudInfo?.exists ? "已备份" : "无存档"}
                     </Badge>
                   </div>
                   {cloudInfo?.exists && !isLegacyV1 ? (
-                    <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
                       <div>
                         精读进度：
                         <strong className="text-fg">{cloudInfo.summary?.practiceExamsCount ?? 0}</strong> 卷 /{" "}
@@ -1170,8 +1149,8 @@ export default function ProfilePage() {
                   ) : (
                     <p className="text-[11px] text-fg-subtle leading-relaxed">
                       {isLegacyV1
-                        ? "旧版 v1 存档不包含精读进度、模考草稿与原文高亮，覆盖上传后将自动切换为 V2 摘要。"
-                        : "云端尚无 V2 存档，备份后将在此展示完整对比摘要。"}
+                        ? "旧版存档不包含完整进度，升级备份后将在此展示完整摘要。"
+                        : "云端尚无存档，备份后将在此展示对比摘要。"}
                     </p>
                   )}
                 </div>
@@ -1196,7 +1175,7 @@ export default function ProfilePage() {
                 {showAdvancedSync && (
                   <div className="mt-2.5 p-3 rounded-xl bg-surface/80 border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <p className="text-[11px] text-fg-muted leading-relaxed">
-                      日常多端切换直接点击上方主按钮即可无损合并；仅在需要单向覆盖本机或强行覆写云端时使用以下操作。
+                      日常同步请使用上方主按钮；仅需强制覆盖时使用以下选项。
                     </p>
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <Button
@@ -1296,7 +1275,7 @@ export default function ProfilePage() {
           role="status"
           aria-live="polite"
           data-exiting={toastTransition.exiting ? "true" : undefined}
-          className={`fixed left-4 right-4 sm:left-auto sm:right-5 bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] sm:bottom-5 z-toast sm:max-w-sm no-print ${
+          className={`fixed left-4 right-4 sm:left-auto sm:right-5 bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] md:bottom-5 z-toast sm:max-w-sm no-print ${
             toastTransition.exiting
               ? "animate-out fade-out slide-out-to-bottom-3 duration-180 pointer-events-none"
               : "animate-in fade-in slide-in-from-bottom-3 duration-200"

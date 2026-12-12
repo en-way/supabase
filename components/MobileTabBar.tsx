@@ -50,7 +50,7 @@ export default function MobileTabBar() {
       badgeClass: "",
     },
     {
-      name: "错题集",
+      name: "错题本",
       href: "/mistakes",
       icon: AlertCircle,
       isActive: Boolean(pathname?.startsWith("/mistakes")),
@@ -58,7 +58,7 @@ export default function MobileTabBar() {
       badgeClass: "bg-danger text-primary-fg",
     },
     {
-      name: "生词库",
+      name: "生词本",
       href: "/vocabulary",
       icon: Bookmark,
       isActive: Boolean(pathname?.startsWith("/vocabulary")),

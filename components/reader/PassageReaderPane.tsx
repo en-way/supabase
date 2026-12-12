@@ -275,8 +275,7 @@ export const PassageReaderPane = memo(function PassageReaderPane({
       </div>
 
       {/* Mobile Return to Questions Bar */}
-      <div className="lg:hidden p-3 border-t border-border bg-surface-2/80 flex flex-wrap justify-between items-center gap-2 shrink-0 no-print">
-        <span className="text-xs text-fg-muted">阅读完毕？随时返回作答</span>
+      <div className="lg:hidden p-3 border-t border-border bg-surface-2/80 flex justify-end items-center shrink-0 no-print">
         <button
           type="button"
           onClick={onReturnToQuestions}

@@ -147,7 +147,7 @@ export default function SettingsPage() {
     }
     clearLocalData(wipeScope, { localOnly: true });
     setShowWipeModal(false);
-    showNotice("所选本机缓存数据已清除（云端 V2 档案不受影响）！");
+    showNotice("所选本机数据已清除（不影响云端存档）");
   };
 
   const handleOpenLogoutModal = () => {
@@ -168,14 +168,7 @@ export default function SettingsPage() {
           <div className="w-11 h-11 rounded-2xl bg-brand text-primary-fg shadow-brand flex items-center justify-center shrink-0">
             <Settings className="w-5 h-5" />
           </div>
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-fg">
-              偏好与系统设置
-            </h1>
-            <p className="text-xs text-fg-muted mt-0.5">
-              自定义主题外观、真题阅读排版、快捷操作与本机数据管理
-            </p>
-          </div>
+          <h1 className="text-xl font-extrabold tracking-tight text-fg">设置</h1>
         </div>
 
         <Link
@@ -198,17 +191,12 @@ export default function SettingsPage() {
       )}
 
       {/* Card 1: Appearance & Theme */}
-      <Card accent="brand" className="p-6 sm:p-7 space-y-5">
+      <Card accent="brand" className="p-4 sm:p-7 space-y-5">
         <div className="flex items-center gap-3 pb-4 border-b border-border">
           <div className="w-10 h-10 rounded-xl bg-primary-soft border border-primary/25 text-primary-soft-fg flex items-center justify-center shrink-0">
             <Palette className="w-5 h-5" />
           </div>
-          <div>
-            <h2 className="text-base font-bold text-fg">外观模式与主题配色</h2>
-            <p className="text-xs text-fg-subtle mt-0.5">
-              内置 5 套 WCAG AA 高对比度学术主题色，支持浅色与护眼暗色无缝切换
-            </p>
-          </div>
+          <h2 className="text-base font-bold text-fg">外观与主题配色</h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -216,7 +204,7 @@ export default function SettingsPage() {
             type="button"
             onClick={(e) => applyThemeMode(false, e)}
             aria-pressed={!isDark}
-            className={`p-4 rounded-xl border text-left flex items-center justify-between gap-3 transition-[background-color,border-color] duration-150 ${
+            className={`p-3.5 sm:p-4 rounded-xl border text-left flex items-center justify-between gap-3 transition-[background-color,border-color] duration-150 ${
               !isDark
                 ? "bg-primary-soft/50 border-primary shadow-1"
                 : "bg-surface-2/60 border-border hover:border-border-strong"
@@ -227,10 +215,8 @@ export default function SettingsPage() {
                 <Sun className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-bold text-fg">活力暖白 · 浅色模式</div>
-                <div className="text-[11px] text-fg-muted mt-0.5">
-                  纸感低眩光，适合日间长时精读
-                </div>
+                <div className="text-xs font-bold text-fg">浅色模式</div>
+                <div className="text-[11px] text-fg-muted mt-0.5">适合日间阅读</div>
               </div>
             </div>
             {!isDark && <Badge tone="success">当前</Badge>}
@@ -240,7 +226,7 @@ export default function SettingsPage() {
             type="button"
             onClick={(e) => applyThemeMode(true, e)}
             aria-pressed={isDark}
-            className={`p-4 rounded-xl border text-left flex items-center justify-between gap-3 transition-[background-color,border-color] duration-150 ${
+            className={`p-3.5 sm:p-4 rounded-xl border text-left flex items-center justify-between gap-3 transition-[background-color,border-color] duration-150 ${
               isDark
                 ? "bg-primary-soft/50 border-primary shadow-1"
                 : "bg-surface-2/60 border-border hover:border-border-strong"
@@ -251,34 +237,30 @@ export default function SettingsPage() {
                 <Moon className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-bold text-fg">深邃靛蓝 · 暗色模式</div>
-                <div className="text-[11px] text-fg-muted mt-0.5">
-                  低蓝光护眼，适合夜间晚自习刷题
-                </div>
+                <div className="text-xs font-bold text-fg">深色模式</div>
+                <div className="text-[11px] text-fg-muted mt-0.5">适合夜间阅读</div>
               </div>
             </div>
             {isDark && <Badge tone="success">当前</Badge>}
           </button>
         </div>
 
-        <div className="pt-2 space-y-2">
-          <div className="text-xs font-bold text-fg">全局主题强调色</div>
+        <div className="pt-2 space-y-2.5">
+          <div className="text-xs font-bold text-fg">主题配色</div>
           <ThemeColorPicker />
         </div>
       </Card>
 
-      {/* Card 2: Reading Typography Preferences (Shared with /practice & /exam) */}
-      <Card className="p-6 sm:p-7 space-y-5">
+      {/* Card 2: Reading Typography Preferences */}
+      <Card className="p-4 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border text-primary flex items-center justify-center shrink-0">
               <Type className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-fg">真题阅读排版偏好</h2>
-              <p className="text-xs text-fg-subtle mt-0.5">
-                自动同步应用于「精读研习」与「全真模考」原文阅读区，即时生效
-              </p>
+              <h2 className="text-base font-bold text-fg">阅读排版</h2>
+              <p className="text-xs text-fg-subtle mt-0.5">应用于精读与模考阅读区</p>
             </div>
           </div>
 
@@ -289,7 +271,7 @@ export default function SettingsPage() {
             disabled={isReaderDefault}
             onClick={() => {
               resetReaderPrefs();
-              showNotice("阅读字号与行距已恢复默认设置");
+              showNotice("已恢复默认阅读排版");
             }}
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -299,7 +281,7 @@ export default function SettingsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Font Size Control */}
-          <div className="p-4 rounded-xl bg-surface-2/70 border border-border space-y-3">
+          <div className="p-3.5 sm:p-4 rounded-xl bg-surface-2/70 border border-border space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-fg">正文字号</span>
               <span className="text-xs font-mono font-bold text-primary tabular-nums">
@@ -307,14 +289,14 @@ export default function SettingsPage() {
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {FONT_PRESETS.map((preset) => (
                 <button
                   key={preset.size}
                   type="button"
                   aria-pressed={fontSize === preset.size}
                   onClick={() => updateFontSize(preset.size)}
-                  className={`flex-1 py-1.5 rounded-lg text-xs font-semibold border transition-[background-color,color,border-color] duration-150 ${
+                  className={`py-2 rounded-lg text-xs font-semibold border whitespace-nowrap transition-[background-color,color,border-color] duration-150 ${
                     fontSize === preset.size
                       ? "bg-primary text-primary-fg border-primary shadow-1"
                       : "bg-surface text-fg-muted border-border hover:text-fg"
@@ -337,8 +319,8 @@ export default function SettingsPage() {
                 <Minus className="w-3.5 h-3.5" />
                 <span>A-</span>
               </Button>
-              <span className="text-[11px] text-fg-subtle font-mono">
-                支持精细微调 13–22 px
+              <span className="text-[11px] text-fg-subtle font-mono whitespace-nowrap">
+                13–22 px
               </span>
               <Button
                 type="button"
@@ -355,7 +337,7 @@ export default function SettingsPage() {
           </div>
 
           {/* Line Height Control */}
-          <div className="p-4 rounded-xl bg-surface-2/70 border border-border space-y-3">
+          <div className="p-3.5 sm:p-4 rounded-xl bg-surface-2/70 border border-border space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-fg">段落行距</span>
               <span className="text-xs font-mono font-bold text-primary tabular-nums">
@@ -370,7 +352,7 @@ export default function SettingsPage() {
                   type="button"
                   aria-pressed={lineHeight === opt.value}
                   onClick={() => setLineHeight(opt.value)}
-                  className={`py-2 rounded-lg text-xs font-semibold border transition-[background-color,color,border-color] duration-150 ${
+                  className={`py-2 rounded-lg text-xs font-semibold border whitespace-nowrap transition-[background-color,color,border-color] duration-150 ${
                     lineHeight === opt.value
                       ? "bg-primary text-primary-fg border-primary shadow-1"
                       : "bg-surface text-fg-muted border-border hover:text-fg"
@@ -380,17 +362,13 @@ export default function SettingsPage() {
                 </button>
               ))}
             </div>
-
-            <p className="text-[11px] text-fg-subtle leading-relaxed">
-              较宽行距更方便长难句划分与荧光笔划线批注。
-            </p>
           </div>
         </div>
 
         {/* Real-time Reading Preview */}
         <div className="p-4 rounded-xl bg-surface border border-border space-y-2">
           <div className="flex items-center justify-between text-[11px] text-fg-subtle">
-            <span className="font-semibold">真题原文实时排版预览</span>
+            <span className="font-semibold">排版预览</span>
             <span className="font-mono tabular-nums">
               {fontSize}px / 行高 {lineHeight}
             </span>
@@ -407,9 +385,9 @@ export default function SettingsPage() {
       </Card>
 
       {/* Card 3: Shortcuts & Quick Navigation */}
-      <Card className="p-6 sm:p-7 space-y-3">
+      <Card className="p-4 sm:p-7 space-y-3">
         <h2 className="text-sm font-bold text-fg pb-2 border-b border-border">
-          效率工具与账号直达
+          常用入口
         </h2>
 
         <div className="divide-y divide-border/70">
@@ -424,10 +402,8 @@ export default function SettingsPage() {
             <div className="flex items-center gap-3">
               <Keyboard className="w-4 h-4 text-primary shrink-0" />
               <div>
-                <div className="text-xs font-bold text-fg">刷题键盘快捷键速查</div>
-                <div className="text-[11px] text-fg-subtle mt-0.5">
-                  A–D 选答、J/K 切题、M 答题卡、Z 沉浸模式等完整快捷键
-                </div>
+                <div className="text-xs font-bold text-fg">键盘快捷键</div>
+                <div className="text-[11px] text-fg-subtle mt-0.5">查看全部快捷键</div>
               </div>
             </div>
             <ChevronRight className="w-4 h-4 text-fg-subtle shrink-0" />
@@ -440,10 +416,8 @@ export default function SettingsPage() {
             <div className="flex items-center gap-3">
               <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
               <div>
-                <div className="text-xs font-bold text-fg">账号安全与登录设备管理</div>
-                <div className="text-[11px] text-fg-subtle mt-0.5">
-                  验证原密码即时修改密码、查看在线设备并远程踢下线
-                </div>
+                <div className="text-xs font-bold text-fg">账号与安全</div>
+                <div className="text-[11px] text-fg-subtle mt-0.5">修改密码与管理登录设备</div>
               </div>
             </div>
             <ChevronRight className="w-4 h-4 text-fg-subtle shrink-0" />
@@ -456,10 +430,8 @@ export default function SettingsPage() {
             <div className="flex items-center gap-3">
               <Database className="w-4 h-4 text-primary shrink-0" />
               <div>
-                <div className="text-xs font-bold text-fg">云端档案与多端同步</div>
-                <div className="text-[11px] text-fg-subtle mt-0.5">
-                  一键智能双向同步精读进度、错题、生词、收藏与原文高亮
-                </div>
+                <div className="text-xs font-bold text-fg">云端同步</div>
+                <div className="text-[11px] text-fg-subtle mt-0.5">备份与多设备同步</div>
               </div>
             </div>
             <ChevronRight className="w-4 h-4 text-fg-subtle shrink-0" />
@@ -467,21 +439,19 @@ export default function SettingsPage() {
         </div>
       </Card>
 
-      {/* Card 4: Local Cache & Safe Sign-out (Danger Zone) */}
-      <Card className="p-6 sm:p-7 space-y-4 border-danger/25">
+      {/* Card 4: Local Cache & Sign-out */}
+      <Card className="p-4 sm:p-7 space-y-4 border-danger/25">
         <div className="pb-3 border-b border-border">
-          <h2 className="text-sm font-bold text-danger">本机数据与账号安全退出</h2>
+          <h2 className="text-sm font-bold text-danger">数据与退出</h2>
           <p className="text-[11px] text-fg-subtle mt-0.5">
-            清除本机缓存不会删除云端已备份的 V2 档案；公共设备离开前请务必安全退出
+            清除本机数据不影响云端存档；使用公共设备后请退出登录
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-bold text-fg">清除本机临时学习数据</div>
-            <div className="text-[11px] text-fg-subtle mt-0.5">
-              支持按范围选择清除精读、模考草稿、错题本、生词本或恢复出厂状态
-            </div>
+            <div className="text-xs font-bold text-fg">清除本机数据</div>
+            <div className="text-[11px] text-fg-subtle mt-0.5">按模块清理本机学习记录</div>
           </div>
           <Button
             type="button"
@@ -497,9 +467,9 @@ export default function SettingsPage() {
 
         <div className="pt-3 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-bold text-fg">安全退出当前账号</div>
+            <div className="text-xs font-bold text-fg">退出登录</div>
             <div className="text-[11px] text-fg-subtle mt-0.5">
-              支持退出前先同步档案至云端并隔离清理本终端数据
+              退出前可先同步云端并清除本机缓存
             </div>
           </div>
           <Button
@@ -510,7 +480,7 @@ export default function SettingsPage() {
             className="w-full sm:w-auto shrink-0 text-danger hover:border-danger/40"
           >
             <LogOut className="w-3.5 h-3.5" />
-            <span>安全退出系统</span>
+            <span>退出登录</span>
           </Button>
         </div>
       </Card>

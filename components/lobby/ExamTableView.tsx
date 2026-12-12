@@ -52,11 +52,11 @@ export const ExamTableView = memo(function ExamTableView({
         <table className="w-full text-left text-xs">
           <thead className="bg-surface-2/80 border-b border-border text-[11px] font-bold text-fg-subtle uppercase tracking-wider">
             <tr>
-              <th className="py-3 px-4">真题考卷</th>
-              <th className="py-3 px-3">题量 / 时长</th>
-              <th className="py-3 px-4">精读练习进度</th>
-              <th className="py-3 px-4">限时模考档案</th>
-              <th className="py-3 px-4 text-right">研习操作</th>
+              <th className="py-3 px-3 lg:px-4">真题考卷</th>
+              <th className="py-3 px-2.5 lg:px-3">题量 / 时长</th>
+              <th className="py-3 px-3 lg:px-4">精读进度</th>
+              <th className="py-3 px-3 lg:px-4">模考记录</th>
+              <th className="py-3 px-3 lg:px-4 text-right">操作</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border/70">
@@ -76,22 +76,22 @@ export const ExamTableView = memo(function ExamTableView({
                   onTouchStart={() => prefetchExamDetail(exam.id)}
                   className="hover:bg-surface-2/60 transition-colors group"
                 >
-                  <td className="py-3.5 px-4">
-                    <div className="flex items-center gap-2.5">
+                  <td className="py-3.5 px-3 lg:px-4">
+                    <div className="flex items-center gap-2">
                       <Badge tone="neutral" className="font-mono uppercase shrink-0">
                         {exam.category_id} · {exam.year}
                       </Badge>
-                      <span className="font-bold text-fg group-hover:text-primary transition-colors truncate max-w-xs">
+                      <span className="font-bold text-fg group-hover:text-primary transition-colors truncate max-w-[160px] lg:max-w-xs">
                         {exam.title}
                       </span>
                     </div>
                   </td>
 
-                  <td className="py-3.5 px-3 text-fg-muted font-mono tabular-nums text-[11px] whitespace-nowrap">
+                  <td className="py-3.5 px-2.5 lg:px-3 text-fg-muted font-mono tabular-nums text-[11px] whitespace-nowrap">
                     {qCount} 题 · {exam.duration_minutes} 分钟
                   </td>
 
-                  <td className="py-3.5 px-4">
+                  <td className="py-3.5 px-3 lg:px-4">
                     {stats.hasPracticeRecord ? (
                       <div className="space-y-1.5 min-w-[168px] max-w-[220px]">
                         <div className="flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums whitespace-nowrap">
@@ -110,7 +110,7 @@ export const ExamTableView = memo(function ExamTableView({
                     )}
                   </td>
 
-                  <td className="py-3.5 px-4 font-mono tabular-nums whitespace-nowrap">
+                  <td className="py-3.5 px-3 lg:px-4 font-mono tabular-nums whitespace-nowrap">
                     {stats.hasExamRecord ? (
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-fg text-xs">
@@ -132,7 +132,7 @@ export const ExamTableView = memo(function ExamTableView({
                     )}
                   </td>
 
-                  <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                  <td className="py-3.5 px-3 lg:px-4 text-right whitespace-nowrap">
                     <div className="flex items-center justify-end gap-1.5">
                       <Link
                         href={`/practice?id=${exam.id}`}

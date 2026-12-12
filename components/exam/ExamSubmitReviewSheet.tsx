@@ -160,7 +160,7 @@ export function ExamSubmitReviewSheet({
               <div className="text-xs text-fg">
                 <p className="font-bold">所有题目均已完成作答！</p>
                 <p className="text-[11px] text-fg-muted mt-0.5">
-                  确认交卷后系统将即时生成全真考卷成绩报告与逐题解析。
+                  交卷后即可查看成绩与解析。
                 </p>
               </div>
             </div>

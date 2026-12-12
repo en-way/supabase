@@ -491,7 +491,7 @@ export async function sentinelFetch(
         return new Response(
           JSON.stringify({
             error: "Client Quota Sentinel Tripped",
-            message: "客户端检测到异常死循环或脚本请求，已启动防爆熔断保护，暂停云端通信 30 秒。",
+            message: "请求过于频繁，云端通信已暂停 30 秒，请稍后重试。",
             sentinel_blocked: true,
           }),
           {

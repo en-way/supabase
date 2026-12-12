@@ -20,7 +20,7 @@ export function validateNewPassword(password: string): string | null {
     return "新密码长度至少需要 8 位";
   }
   if (getUtf8ByteLength(password) > MAX_NEW_PASSWORD_BYTES) {
-    return "新密码过长（UTF-8 编码不可超过 72 字节）";
+    return "新密码过长，请控制在 72 个字符以内";
   }
   if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
     return "新密码需同时包含字母和数字";

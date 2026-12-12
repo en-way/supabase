@@ -139,7 +139,7 @@ export function PracticePassageDrawer({
           <div className="flex flex-col items-center mb-2">
             <div className="w-12 h-1.5 bg-border-strong/80 rounded-full" />
             <span className="text-[10px] text-fg-subtle mt-1">
-              上下拖动自由调高 · 双击切换半屏/全屏 · 双击查词/划选高亮
+              拖动调高 · 双击查词 · 划选高亮
             </span>
           </div>
           <div className="flex items-center justify-between pb-2 border-b border-border gap-2">

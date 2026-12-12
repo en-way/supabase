@@ -54,7 +54,7 @@ export default function ExamPrintBar({
           </Button>
           <Link
             href={`/exam?id=${exam.id}`}
-            className="px-3 py-1.5 rounded-xl border border-border bg-surface hover:bg-surface-2 text-fg text-xs font-semibold transition-colors"
+            className="min-h-10 sm:min-h-9 inline-flex items-center px-3 rounded-xl border border-border bg-surface hover:bg-surface-2 text-fg text-xs font-semibold transition-colors whitespace-nowrap"
           >
             切换到限时模考
           </Link>

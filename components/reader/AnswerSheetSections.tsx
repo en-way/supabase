@@ -39,8 +39,8 @@ const AnswerSheetButton = memo(function AnswerSheetButton({
   if (showCorrectness) {
     if (isAns) {
       btnStyle = isCorr
-        ? "bg-success text-white font-bold"
-        : "bg-danger text-white font-bold";
+        ? "bg-success-soft text-success border border-success/45 font-bold"
+        : "bg-danger-soft text-danger border border-danger/45 font-bold";
     }
   } else if (isFocus) {
     btnStyle =

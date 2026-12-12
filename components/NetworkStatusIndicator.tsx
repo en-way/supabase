@@ -155,22 +155,22 @@ export default function NetworkStatusIndicator() {
         role="status"
         aria-live="polite"
         data-exiting={offlineTransition.exiting ? "true" : undefined}
-        className={`fixed left-3 right-3 sm:left-4 sm:right-auto bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] sm:bottom-4 z-toast max-w-md no-print ${
+        className={`fixed left-3 right-3 sm:left-4 sm:right-auto bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] md:bottom-4 z-toast max-w-md no-print ${
           offlineTransition.exiting
             ? "animate-out fade-out slide-out-to-bottom-3 duration-180 pointer-events-none"
             : "animate-in fade-in slide-in-from-bottom-3 duration-200"
         }`}
       >
-        <div className="px-3.5 py-2 bg-warning text-primary-fg shadow-pop rounded-full flex items-center gap-2 text-xs font-semibold border border-border">
-          <WifiOff className="w-4 h-4 shrink-0" />
+        <div className="px-3.5 py-2 bg-surface text-fg shadow-pop rounded-full flex items-center gap-2 text-xs font-semibold border border-warning/50">
+          <WifiOff className="w-4 h-4 text-warning shrink-0" />
           <span className="flex-1 min-w-0 leading-snug">
-            网络已断开 · 离线保护已激活，作答安全保存在本地
+            网络已断开，作答将暂存在本地
           </span>
           <button
             type="button"
             onClick={() => setDismissed(true)}
             aria-label="关闭离线提示"
-            className="p-1 -mr-1 rounded-full hover:bg-primary-fg/15 transition-colors shrink-0"
+            className="p-1 -mr-1 rounded-full text-fg-subtle hover:text-fg hover:bg-surface-2 transition-colors shrink-0"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -185,22 +185,22 @@ export default function NetworkStatusIndicator() {
         role="status"
         aria-live="polite"
         data-exiting={restoredTransition.exiting ? "true" : undefined}
-        className={`fixed left-3 right-3 sm:left-4 sm:right-auto bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] sm:bottom-4 z-toast max-w-md no-print ${
+        className={`fixed left-3 right-3 sm:left-4 sm:right-auto bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] md:bottom-4 z-toast max-w-md no-print ${
           restoredTransition.exiting
             ? "animate-out fade-out slide-out-to-bottom-3 duration-180 pointer-events-none"
             : "animate-in fade-in slide-in-from-bottom-3 duration-200"
         }`}
       >
-        <div className="px-3.5 py-2 bg-success text-primary-fg shadow-pop rounded-full flex items-center gap-2 text-xs font-semibold border border-border">
-          <Wifi className="w-4 h-4 shrink-0" />
+        <div className="px-3.5 py-2 bg-surface text-fg shadow-pop rounded-full flex items-center gap-2 text-xs font-semibold border border-success/50">
+          <Wifi className="w-4 h-4 text-success shrink-0" />
           <span className="flex-1 min-w-0 leading-snug">
-            网络已恢复连接 · 本地答题数据同步就绪
+            网络已恢复
           </span>
           <button
             type="button"
             onClick={() => setShowRestoredNotice(false)}
             aria-label="关闭恢复提示"
-            className="p-1 -mr-1 rounded-full hover:bg-primary-fg/15 transition-colors shrink-0"
+            className="p-1 -mr-1 rounded-full text-fg-subtle hover:text-fg hover:bg-surface-2 transition-colors shrink-0"
           >
             <X className="w-3.5 h-3.5" />
           </button>

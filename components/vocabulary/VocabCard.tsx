@@ -46,8 +46,8 @@ export const VocabCard = memo(function VocabCard({
     >
       <div>
         <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <h3 className="text-base font-bold text-fg capitalize font-reading">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            <h3 className="text-base font-bold text-fg capitalize font-reading break-words min-w-0">
               {item.word}
             </h3>
             <button
@@ -55,13 +55,13 @@ export const VocabCard = memo(function VocabCard({
               onClick={() => onPlayAudio(item.word)}
               title="朗读单词"
               aria-label={`朗读 ${item.word}`}
-              className="p-1 hover:bg-surface-2 text-fg-muted hover:text-primary rounded-lg transition-colors no-print"
+              className="p-1 hover:bg-surface-2 text-fg-muted hover:text-primary rounded-lg transition-colors shrink-0 no-print"
             >
               <Volume2 className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5 no-print">
+          <div className="flex items-center gap-1.5 shrink-0 no-print">
             <button
               type="button"
               onClick={() => onToggleMastery(item.word)}

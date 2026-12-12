@@ -29,12 +29,12 @@ export function WipeLocalDataModal({
   busy = false,
 }: WipeLocalDataModalProps) {
   return (
-    <Modal open={open} onClose={onClose} title="危险操作：清除本地数据">
+    <Modal open={open} onClose={onClose} title="清除本地数据">
       <div className="space-y-4">
         <div className="flex items-start gap-2.5 text-danger text-xs leading-relaxed">
           <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
           <span>
-            清除后本地存储的相关学习记录将被永久抹除。如果有重要进度，请确保已在「我的 → 云端档案」完成云端同步。
+            清除后本机数据无法恢复，如有重要进度请先在个人中心同步至云端。
           </span>
         </div>
 
@@ -46,9 +46,7 @@ export function WipeLocalDataModal({
               checked={wipeScope === "all"}
               onChange={() => onChangeWipeScope("all")}
             />
-            <span className="font-bold text-danger">
-              彻底清空全部本地数据（恢复出厂全新状态）
-            </span>
+            <span className="font-bold text-danger">清空全部本地数据</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
             <input
@@ -57,7 +55,7 @@ export function WipeLocalDataModal({
               checked={wipeScope === "practiceDrafts"}
               onChange={() => onChangeWipeScope("practiceDrafts")}
             />
-            <span>仅清除精读模式做题记录</span>
+            <span>仅清除精读做题记录</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
             <input
@@ -66,7 +64,7 @@ export function WipeLocalDataModal({
               checked={wipeScope === "examDrafts"}
               onChange={() => onChangeWipeScope("examDrafts")}
             />
-            <span>仅清除未交卷的全真模考草稿</span>
+            <span>仅清除未交卷模考草稿</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
             <input
@@ -75,7 +73,7 @@ export function WipeLocalDataModal({
               checked={wipeScope === "mistakes"}
               onChange={() => onChangeWipeScope("mistakes")}
             />
-            <span>仅清除智能错题本记录</span>
+            <span>仅清除错题本记录</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
             <input
@@ -84,7 +82,7 @@ export function WipeLocalDataModal({
               checked={wipeScope === "vocab"}
               onChange={() => onChangeWipeScope("vocab")}
             />
-            <span>仅清除核心生词本记录</span>
+            <span>仅清除生词本记录</span>
           </label>
         </div>
 
@@ -93,7 +91,7 @@ export function WipeLocalDataModal({
             取消
           </Button>
           <Button type="button" variant="danger" size="sm" onClick={onConfirmClear} disabled={busy}>
-            确认永久清除
+            确认清除
           </Button>
         </div>
       </div>

@@ -117,7 +117,7 @@ export async function reconcileLearningState(
         deletedQuestionsCount: 0,
         fixedAnswersCount: 0,
         deletedExamsCount: 0,
-        summaryText: "云端校验响应异常，已触发安全熔断保护本地数据",
+        summaryText: "云端校验异常，已保留本地数据",
       };
     }
 
@@ -185,7 +185,7 @@ export async function reconcileLearningState(
         deletedQuestionsCount: 0,
         fixedAnswersCount: 0,
         deletedExamsCount: 0,
-        summaryText: "校对期间检测到账号状态变更，已安全中止落盘",
+        summaryText: "检测到账号切换，已取消校对",
       };
     }
 

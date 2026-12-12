@@ -147,7 +147,7 @@ export default function SplitPane({
           <button
             type="button"
             onClick={() => updateRatio(50)}
-            title="对称平衡 (5:5 均分左右视野)"
+            title="5:5 分栏"
             className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
               Math.round(leftRatio) === 50
                 ? "bg-surface text-fg shadow-1 font-bold"
@@ -159,7 +159,7 @@ export default function SplitPane({
           <button
             type="button"
             onClick={() => updateRatio(60)}
-            title="黄金标准 (6:4 适中文本与题目对照)"
+            title="6:4 分栏"
             className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
               Math.round(leftRatio) === 60
                 ? "bg-surface text-fg shadow-1 font-bold"
@@ -171,7 +171,7 @@ export default function SplitPane({
           <button
             type="button"
             onClick={() => updateRatio(70)}
-            title="宽幅研读 (7:3 宽幅文章大屏精读)"
+            title="7:3 分栏"
             className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
               Math.round(leftRatio) === 70
                 ? "bg-surface text-fg shadow-1 font-bold"

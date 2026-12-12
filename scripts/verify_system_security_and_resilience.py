@@ -478,8 +478,12 @@ def check_14_turnstile_csp_blind_reset_and_password_policy():
     assert "req.verification_code" not in admin_pwd_code, (
         "AdminPasswordApprovalsTab.tsx 严禁展示明文核验码"
     )
-    assert "盲核 6 位改密核验码" in admin_pwd_code, (
-        "AdminPasswordApprovalsTab.tsx 缺少盲核核验弹窗"
+    assert (
+        "handleBlindConfirmSubmit" in admin_pwd_code
+        and "onReviewPassword(activeBlindReq.id, true, cleaned)" in admin_pwd_code
+        and "核验 6 位重置码" in admin_pwd_code
+    ), (
+        "AdminPasswordApprovalsTab.tsx 缺少 6 位核验码审批弹窗"
     )
 
     return "已验证 Turnstile 精准 CSP、盲核 6 位码零明文存储与 5 次自动作废、fail-closed 注册锁及存量账号登录零阻塞"

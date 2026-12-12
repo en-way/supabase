@@ -5,9 +5,9 @@ import {
   RefreshCw,
   Save,
   Shield,
-  Sparkles,
 } from "lucide-react";
 import type { SentinelStats } from "@/lib/quotaSentinel";
+import { Switch } from "@/components/ui/Field";
 import type { AdminSettingsState, SentinelStatusState } from "./types";
 
 interface AdminSettingsTabProps {
@@ -54,9 +54,9 @@ export function AdminSettingsTab({
               <Activity className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-fg">考务配额水位与准入运行监控</h3>
+              <h3 className="text-base font-bold text-fg">注册配额概览</h3>
               <p className="text-xs text-fg-muted mt-0.5">
-                实时监控全站注册学员总量、配额安全水位与开放注册总准入状态
+                当前注册学员数量与通道状态
               </p>
             </div>
           </div>
@@ -87,8 +87,8 @@ export function AdminSettingsTab({
               <Shield className="w-3.5 h-3.5 text-primary" />
               <span>
                 {sentinelStatus.state === "OPEN"
-                  ? `哨兵熔断中 (${sentinelStatus.remainingCooldown}s)`
-                  : "哨兵监控：健康"}
+                  ? `限流冷却中 (${sentinelStatus.remainingCooldown}s)`
+                  : "限流状态：正常"}
               </span>
             </span>
           </div>
@@ -96,12 +96,12 @@ export function AdminSettingsTab({
 
         {/* Quota Progress Bar */}
         <div className="space-y-2.5 pt-1">
-          <div className="flex items-center justify-between text-xs">
-            <div className="flex items-center space-x-2">
-              <span className="font-bold text-fg">当前已注册学员配额占用</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-bold text-fg">学员配额占用</span>
               {safeLimit === 0 ? (
                 <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-success-soft text-success">
-                  无限准入模式 (不设上限)
+                  不限人数
                 </span>
               ) : (
                 <span
@@ -148,12 +148,12 @@ export function AdminSettingsTab({
             />
           </div>
 
-          <div className="flex items-center justify-between text-[11px] text-fg-subtle pt-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-fg-subtle pt-0.5">
             <span>0 人</span>
             <span>
               {safeLimit === 0
-                ? "全站开放注册中，当前共有 " + totalUsersCount + " 位注册学员"
-                : `安全剩余名额: ${Math.max(0, safeLimit - totalUsersCount)} 人`}
+                ? `当前已注册 ${totalUsersCount} 人`
+                : `剩余名额 ${Math.max(0, safeLimit - totalUsersCount)} 人`}
             </span>
             <span>{safeLimit === 0 ? "无限" : `${safeLimit} 人`}</span>
           </div>
@@ -163,16 +163,16 @@ export function AdminSettingsTab({
       {/* Card 2: System Registration Quota */}
       <div className="bg-surface rounded-2xl border border-border p-5 sm:p-7 space-y-5 shadow-1">
         <div>
-          <h3 className="text-base font-bold text-fg">系统运行与人数配额配置</h3>
+          <h3 className="text-base font-bold text-fg">注册设置</h3>
           <p className="text-xs text-fg-muted mt-0.5">
-            控制全站注册学员人数上限与新用户注册准入开关
+            配置注册人数上限与注册通道开关
           </p>
         </div>
 
         <div className="space-y-4">
           <div>
             <label className="block text-xs font-bold text-fg mb-1">
-              全站学员人数上限 (人)
+              学员人数上限 (人)
             </label>
             <input
               type="number"
@@ -187,24 +187,23 @@ export function AdminSettingsTab({
               className="w-full px-4 py-2.5 bg-surface-2 border border-border text-fg rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
             />
             <p className="text-[11px] text-fg-subtle mt-1">
-              设置为 0 表示不设人数上限（无限注册）。当注册人数达到此数值时，新用户注册将被系统硬校验拦截。
+              填 0 表示不设人数上限；达到上限后将暂停新用户注册。
             </p>
           </div>
 
-          <div className="flex items-center justify-between p-4 bg-surface-2 rounded-xl border border-border">
-            <div>
-              <h4 className="text-xs font-bold text-fg">开放学员注册通道</h4>
+          <div className="flex items-center justify-between gap-3 p-4 bg-surface-2 rounded-xl border border-border">
+            <div className="min-w-0">
+              <h4 className="text-xs font-bold text-fg">开放学员注册</h4>
               <p className="text-[11px] text-fg-muted mt-0.5">
-                若关闭，注册通道将被临时封锁，任何新用户均无法注册
+                关闭后新用户将无法注册
               </p>
             </div>
-            <input
-              type="checkbox"
+            <Switch
               checked={settings.registrationEnabled}
-              onChange={(e) =>
-                onChangeSettings({ ...settings, registrationEnabled: e.target.checked })
+              onChange={(checked) =>
+                onChangeSettings({ ...settings, registrationEnabled: checked })
               }
-              className="w-5 h-5 rounded cursor-pointer"
+              ariaLabel="开放学员注册"
             />
           </div>
 
@@ -271,7 +270,7 @@ export function AdminSettingsTab({
                 <Shield className="w-4 h-4" />
               </div>
               <h3 className="text-base font-bold text-fg">
-                客户端配额熔断哨兵与 API 健康度看板
+                客户端请求限流监控
               </h3>
               <span
                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
@@ -281,12 +280,12 @@ export function AdminSettingsTab({
                 }`}
               >
                 {sentinelStatus.state === "OPEN"
-                  ? `● 熔断冷静期中 (${sentinelStatus.remainingCooldown}s)`
-                  : "● 正常健康运行 (CLOSED)"}
+                  ? `限流冷却中 (${sentinelStatus.remainingCooldown}s)`
+                  : "运行正常"}
               </span>
             </div>
             <p className="text-xs text-fg-muted mt-1">
-              10秒滑动窗口主动削峰退避与防刷硬熔断 · 杜绝死循环消耗 Supabase 免费配额
+              自动对异常高频请求进行退避与冷却保护
             </p>
           </div>
 
@@ -296,60 +295,50 @@ export function AdminSettingsTab({
             className="px-3.5 py-2 rounded-xl bg-surface-2 hover:bg-border/60 border border-border text-fg text-xs font-semibold flex items-center space-x-1.5 transition-colors self-start sm:self-center"
           >
             <RefreshCw className="w-3.5 h-3.5 text-fg-muted" />
-            <span>重置哨兵状态</span>
+            <span>重置状态</span>
           </button>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
           <div className="p-4 bg-surface-2 rounded-xl border border-border">
-            <span className="text-[11px] font-medium text-fg-subtle block">今日客户端请求数</span>
+            <span className="text-[11px] font-medium text-fg-subtle block">今日请求数</span>
             <span className="text-2xl font-bold font-mono text-fg mt-1 block">
               {sentinelStats.totalRequests}
             </span>
             <span className="text-[10px] text-fg-subtle mt-0.5 block">
-              实时滑动: {sentinelStatus.recentRps} req/s
+              当前频率 {sentinelStatus.recentRps}/s
             </span>
           </div>
 
           <div className="p-4 bg-surface-2 rounded-xl border border-border">
-            <span className="text-[11px] font-medium text-fg-subtle block">软限排队削峰次数</span>
+            <span className="text-[11px] font-medium text-fg-subtle block">排队退避次数</span>
             <span className="text-2xl font-bold font-mono text-warning mt-1 block">
               {sentinelStats.throttledRequests}
             </span>
             <span className="text-[10px] text-fg-subtle mt-0.5 block">
-              10s内超12次自适应退避
+              10 秒内超过 12 次触发
             </span>
           </div>
 
           <div className="p-4 bg-surface-2 rounded-xl border border-border">
-            <span className="text-[11px] font-medium text-fg-subtle block">断路硬熔断触发</span>
+            <span className="text-[11px] font-medium text-fg-subtle block">熔断触发次数</span>
             <span className="text-2xl font-bold font-mono text-danger mt-1 block">
               {sentinelStats.trippedCount}
             </span>
             <span className="text-[10px] text-fg-subtle mt-0.5 block">
-              10s内超25次紧急挂起
+              10 秒内超过 25 次触发
             </span>
           </div>
 
           <div className="p-4 bg-surface-2 rounded-xl border border-border">
-            <span className="text-[11px] font-medium text-fg-subtle block">熔断拦截无效请求</span>
+            <span className="text-[11px] font-medium text-fg-subtle block">已拦截请求</span>
             <span className="text-2xl font-bold font-mono text-primary mt-1 block">
               {sentinelStats.blockedRequests}
             </span>
-            <span className="text-[10px] text-fg-subtle mt-0.5 block">0 云端网络消耗</span>
+            <span className="text-[10px] text-fg-subtle mt-0.5 block">
+              本地直接拦截
+            </span>
           </div>
-        </div>
-
-        <div className="p-4 bg-surface-2 rounded-xl border border-border text-xs text-fg-muted space-y-1.5 leading-relaxed">
-          <div className="font-semibold text-fg flex items-center space-x-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
-            <span>防护策略说明</span>
-          </div>
-          <p className="text-[11px]">
-            • <strong>一级软限（10s &gt; 12次）</strong>：自适应延迟 300~1000ms 排队平滑流量脉冲，避免向 Supabase 瞬间迸发高频并发。<br />
-            • <strong>二级断路（10s &gt; 25次）</strong>：断路器开启 30 秒冷静期，前端立即就地拦截并合成 429 响应，彻底切断物理网络消耗。<br />
-            • <strong>特权豁免通道</strong>：账号安全退出（<code>/auth/v1/logout</code>）与正式考场交卷不受断路器影响，优先保障核心业务体验。
-          </p>
         </div>
       </div>
     </div>

@@ -506,7 +506,7 @@ export default function AdminPage() {
       const snap = await refreshAnalyticsSnapshot();
       if (snap) {
         setAnalyticsSnapshot(snap);
-        showNotification("success", "统计大盘快照已成功刷新至云端 Storage 桶！");
+        showNotification("success", "统计快照已刷新");
       }
     } catch (err: unknown) {
       showNotification("error", "刷新快照失败: " + getAdminErrorMessage(err, "未知错误"));
@@ -874,12 +874,12 @@ export default function AdminPage() {
               </span>
             </div>
             <h1 className="text-xl font-extrabold tracking-tight mt-1 text-fg">
-              Enway 考务与真题题库控制台
+              管理后台
             </h1>
             <p className="text-xs text-fg-muted mt-0.5">
               {isSuperAdmin
-                ? "模块化治理 · 试卷审批 · 忘记密码盲核 · 双层通知发布 · 配额与考务监控"
-                : "真题录入与试题维护 · 试卷公开上架需超级管理员审批确认"}
+                ? "管理题库、审批、通知与学员账号"
+                : "真题录入与维护，公开上架需超管审批"}
             </p>
           </div>
         </div>

@@ -22,11 +22,9 @@ import { TimeUpLockBanner } from "@/components/exam/TimeUpLockBanner";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Spinner } from "@/components/ui/Feedback";
-import { Kbd } from "@/components/ui/Kbd";
 import {
   BookOpen,
   FileText,
-  Keyboard,
   ListOrdered,
   Send,
 } from "lucide-react";
@@ -229,7 +227,7 @@ function ExamContent() {
     return (
       <div className="py-24 flex flex-col items-center justify-center gap-3 text-fg-muted">
         <Spinner className="w-8 h-8" />
-        <p className="font-semibold text-sm">正在加载全真考卷数据与答题卡...</p>
+        <p className="font-semibold text-sm">正在加载试卷...</p>
       </div>
     );
   }
@@ -293,7 +291,7 @@ function ExamContent() {
         mobileTab === "questions" || isSubmitted || isPrintMode
           ? "block animate-tab-fade-in lg:animate-none"
           : "hidden"
-      } lg:block w-full space-y-6 pb-28 lg:pb-2 ${
+      } lg:block w-full space-y-6 pb-4 lg:pb-2 ${
         !isPrintMode
           ? isZenMode
             ? "lg:max-h-[calc(100dvh-5.5rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1.5"
@@ -480,22 +478,6 @@ function ExamContent() {
             />
           )}
 
-          {!isSubmitted && !isPrintMode && (
-            <div className="hidden lg:flex items-center justify-between px-3.5 py-2 bg-surface-2/80 border border-border rounded-xl text-xs text-fg-muted no-print">
-              <div className="flex items-center gap-2">
-                <Keyboard className="w-3.5 h-3.5 text-fg-subtle" />
-                <span className="font-semibold text-fg">键盘快捷键：</span>
-                <span className="flex items-center gap-1">
-                  键入 <Kbd>A</Kbd> <Kbd>B</Kbd> <Kbd>C</Kbd> <Kbd>D</Kbd> 瞬选答案，方向键{" "}
-                  <Kbd>←</Kbd> <Kbd>→</Kbd> 切题
-                </span>
-              </div>
-              <span className="text-[11px] text-fg-subtle font-mono tabular-nums">
-                当前聚焦：第 {focusedIndex + 1} 题
-              </span>
-            </div>
-          )}
-
           {!isZenMode && mobileTabSwitcher}
 
           {isPrintMode ? (
@@ -611,7 +593,7 @@ export default function ExamPage() {
       fallback={
         <div className="py-24 flex flex-col items-center justify-center gap-3 text-fg-muted">
           <Spinner className="w-8 h-8" />
-          <p className="font-semibold text-sm">正在载入全真考场环境...</p>
+          <p className="font-semibold text-sm">正在加载试卷...</p>
         </div>
       }
     >

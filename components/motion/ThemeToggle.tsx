@@ -106,9 +106,9 @@ export function ThemeToggleButton({
     <button
       type="button"
       onClick={onToggle}
-      title={isDark ? "切换为暖白浅色模式" : "切换为深邃暗色模式"}
-      aria-label={isDark ? "切换为暖白浅色模式" : "切换为深邃暗色模式"}
-      className={`group relative p-2 rounded-md border border-border bg-surface text-fg-muted hover:text-fg hover:border-primary/40 hover:bg-surface-2 shadow-1 active:scale-[0.94] transition-[transform,background-color,border-color,color] duration-200 ease-spring ${className}`}
+      title={isDark ? "切换为浅色模式" : "切换为深色模式"}
+      aria-label={isDark ? "切换为浅色模式" : "切换为深色模式"}
+      className={`group relative w-9 h-9 inline-flex items-center justify-center p-0 rounded-md border border-border bg-surface text-fg-muted hover:text-fg hover:border-primary/40 hover:bg-surface-2 shadow-1 active:scale-[0.94] transition-[transform,background-color,border-color,color] duration-200 ease-spring shrink-0 ${className}`}
     >
       {isDark ? (
         <Sun className="w-4 h-4 text-warning transition-transform duration-300 ease-bounce-subtle group-hover:rotate-45" />

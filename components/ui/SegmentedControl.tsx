@@ -59,7 +59,9 @@ export function SegmentedControl<T extends string>({
     <div
       ref={containerRef}
       role="tablist"
-      className={`relative inline-flex items-center rounded-md bg-surface-2 p-1 border border-border [contain:layout_style] ${className}`}
+      className={`relative inline-flex items-center rounded-md bg-surface-2 p-1 border border-border [contain:layout_style] ${
+        size === "sm" ? "min-h-10 sm:min-h-9" : ""
+      } ${className}`}
     >
       {pill && (
         <span

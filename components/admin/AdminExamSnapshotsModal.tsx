@@ -227,7 +227,7 @@ export function AdminExamSnapshotsModal({
       if (res && res.sync_ok === false) {
         onNotify(
           "warning",
-          `已安全回滚至槽位 ${restoreTargetSlot}（原题目 UUID 已 100% 保留），但边缘同步未触发或异常：${res.sync_message || "请手动重试边缘同步"}`,
+          `已回滚至槽位 ${restoreTargetSlot}，但边缘同步未触发或异常：${res.sync_message || "请手动重试边缘同步"}`,
           onRetrySync
             ? {
                 actionLabel: "重试边缘同步",
@@ -242,7 +242,7 @@ export function AdminExamSnapshotsModal({
           : "";
         onNotify(
           "success",
-          `已安全回滚至槽位 ${restoreTargetSlot}（原题目 UUID 已 100% 保留）${syncHint}`
+          `已回滚至槽位 ${restoreTargetSlot}${syncHint}`
         );
       }
       setRestoreTargetSlot(null);
@@ -351,7 +351,7 @@ export function AdminExamSnapshotsModal({
                     </span>
                   </div>
                   <p className="text-[11px] text-fg-subtle">
-                    每套试卷最多保留 3 个时间点存档槽位；回滚时 100% 保留原有题目与篇章 UUID 并自动联动 Cloudflare 同步。
+                    每套试卷最多保留 3 个手动存档槽位，回滚时保留学员既有记录并自动同步线上版本。
                   </p>
                 </div>
 
@@ -611,9 +611,9 @@ export function AdminExamSnapshotsModal({
           <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-warning flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="font-bold">回滚操作将原子覆盖当前线上真题数据</p>
+              <p className="font-bold">回滚操作将覆盖当前线上真题数据</p>
               <p className="text-[11px] opacity-90">
-                将调用 `admin_save_exam_payload` 完整还原所有原有篇章与题目 UUID（不影响学员既有错题本与模考记录），并在恢复后自动触发 Cloudflare 静态镜像同步。
+                回滚后会完整还原对应存档的篇章与题目（不影响学员既有错题本与模考记录），并自动触发静态镜像同步。
               </p>
             </div>
           </div>

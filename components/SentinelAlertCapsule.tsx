@@ -87,8 +87,8 @@ export default function SentinelAlertCapsule() {
               <ShieldAlert className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-bold tracking-wide text-fg">流量防刷保护生效中</h4>
-              <p className="text-[11px] text-fg-muted">检测到短时间高频请求，已暂停云端同步</p>
+              <h4 className="text-xs font-bold tracking-wide text-fg">请求过于频繁</h4>
+              <p className="text-[11px] text-fg-muted">已暂时暂停云端同步</p>
             </div>
           </div>
 
@@ -98,11 +98,10 @@ export default function SentinelAlertCapsule() {
         </div>
 
         <p className="text-[11px] text-fg-muted leading-relaxed">
-          为杜绝异常死循环或脚本消耗免费配额，系统已临时阻断非关键 API。您的本地作答进度完好无损，{countdown} 秒后自动恢复。
+          本地作答记录不受影响，{countdown} 秒后自动恢复同步。
         </p>
 
-        <div className="pt-2 flex items-center justify-between border-t border-border text-[10px] text-fg-subtle">
-          <span className="font-mono">峰值速率: {displayAlert.currentWindowRps} req/s</span>
+        <div className="pt-2 flex items-center justify-end border-t border-border text-[10px] text-fg-subtle">
           <button
             type="button"
             onClick={() => {
@@ -112,7 +111,7 @@ export default function SentinelAlertCapsule() {
             className="text-warning hover:underline font-semibold inline-flex items-center gap-1 transition-colors"
           >
             <RotateCcw className="w-3 h-3" />
-            <span>立即解除限制</span>
+            <span>立即恢复</span>
           </button>
         </div>
       </div>

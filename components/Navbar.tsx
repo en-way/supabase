@@ -16,7 +16,6 @@ import { runWithHighPriority } from "@/lib/quotaSentinel";
 import { THEME_MODE_EVENT_NAME } from "@/lib/themeColor";
 import { useDismiss } from "@/hooks/useDismiss";
 import { useMountTransition } from "@/components/motion/useMountTransition";
-import { ThemeColorPicker } from "@/components/motion/ThemeColorPicker";
 import { ThemeToggleButton, toggleThemeWithTransition } from "@/components/motion/ThemeToggle";
 import { NotificationCenterPopover } from "@/components/NotificationCenterPopover";
 import {
@@ -26,9 +25,7 @@ import {
   FileText,
   AlertCircle,
   Bookmark,
-  X,
   Bell,
-  Palette,
   Settings,
 } from "lucide-react";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
@@ -69,18 +66,14 @@ export default function Navbar() {
   const [readAllBeforeMs, setReadAllBeforeMs] = useState<number>(0);
   const [showAnnouncementDetail, setShowAnnouncementDetail] = useState(false);
   const [notifMobileTopPx, setNotifMobileTopPx] = useState<number | null>(null);
-  const [showMotionMenu, setShowMotionMenu] = useState(false);
   const announcementRef = useRef<HTMLDivElement>(null);
-  const motionMenuRef = useRef<HTMLDivElement>(null);
   const refreshNotifsRef = useRef<(() => Promise<void>) | null>(null);
   const desktopNavRef = useRef<HTMLElement>(null);
   const navLinkRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
   const [navPill, setNavPill] = useState<{ left: number; width: number } | null>(null);
 
   useDismiss(showAnnouncementDetail, () => setShowAnnouncementDetail(false), announcementRef);
-  useDismiss(showMotionMenu, () => setShowMotionMenu(false), motionMenuRef);
 
-  const motionMenuTransition = useMountTransition(showMotionMenu, 160);
   const announcementDetailTransition = useMountTransition(showAnnouncementDetail, 160);
 
   useEffect(() => {
@@ -712,10 +705,10 @@ export default function Navbar() {
           className="absolute inset-0 -z-10 bg-surface/80 backdrop-blur-md pointer-events-none"
         />
         <div aria-hidden="true" className="absolute bottom-0 inset-x-0 h-[2px] bg-brand-wide opacity-55 pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 h-16">
           {/* Brand Logo + Desktop Nav */}
-          <div className="flex items-center gap-7">
-            <Link href="/" className="flex items-center gap-2.5 group">
+          <div className="flex items-center gap-3 lg:gap-6 min-w-0">
+            <Link href="/" className="flex items-center gap-2.5 group shrink-0">
               <div className="w-9 h-9 rounded-lg bg-brand text-primary-fg flex items-center justify-center font-bold shadow-brand group-hover:scale-105 group-hover:shadow-brand-lg transition-transform duration-200 ease-spring">
                 <BookOpen className="w-4 h-4" />
               </div>
@@ -723,8 +716,8 @@ export default function Navbar() {
                 <span className="text-base font-extrabold tracking-tight text-brand-gradient leading-none">
                   ENWAY
                 </span>
-                <span className="text-[10px] text-fg-subtle font-semibold tracking-wider mt-0.5">
-                  真题研习 · 全真模考
+                <span className="hidden xl:block text-[10px] text-fg-subtle font-semibold tracking-wider mt-0.5 whitespace-nowrap">
+                  考研英语真题
                 </span>
               </div>
             </Link>
@@ -749,14 +742,14 @@ export default function Navbar() {
                   if (el) navLinkRefs.current.set("/", el);
                   else navLinkRefs.current.delete("/");
                 }}
-                className={`relative z-10 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-200 ${
+                className={`relative z-10 px-2.5 lg:px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-colors duration-200 ${
                   activeNavKey === "/"
                     ? "text-primary-fg"
                     : "text-fg-muted hover:text-fg"
                 }`}
               >
                 <span className="flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5" />
+                  <FileText className="w-3.5 h-3.5 shrink-0" />
                   <span>真题大厅</span>
                 </span>
               </Link>
@@ -767,15 +760,15 @@ export default function Navbar() {
                   if (el) navLinkRefs.current.set("/mistakes", el);
                   else navLinkRefs.current.delete("/mistakes");
                 }}
-                className={`relative z-10 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-200 ${
+                className={`relative z-10 px-2.5 lg:px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-colors duration-200 ${
                   activeNavKey === "/mistakes"
                     ? "text-primary-fg"
                     : "text-fg-muted hover:text-fg"
                 }`}
               >
                 <span className="flex items-center gap-1.5">
-                  <AlertCircle className={`w-3.5 h-3.5 ${activeNavKey === "/mistakes" ? "text-primary-fg" : "text-accent-coral"}`} />
-                  <span>智能错题集</span>
+                  <AlertCircle className={`w-3.5 h-3.5 shrink-0 ${activeNavKey === "/mistakes" ? "text-primary-fg" : "text-accent-coral"}`} />
+                  <span>错题本</span>
                 </span>
               </Link>
 
@@ -785,15 +778,15 @@ export default function Navbar() {
                   if (el) navLinkRefs.current.set("/vocabulary", el);
                   else navLinkRefs.current.delete("/vocabulary");
                 }}
-                className={`relative z-10 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-200 ${
+                className={`relative z-10 px-2.5 lg:px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-colors duration-200 ${
                   activeNavKey === "/vocabulary"
                     ? "text-primary-fg"
                     : "text-fg-muted hover:text-fg"
                 }`}
               >
                 <span className="flex items-center gap-1.5">
-                  <Bookmark className={`w-3.5 h-3.5 ${activeNavKey === "/vocabulary" ? "text-primary-fg" : "text-accent-sky"}`} />
-                  <span>核心词汇库</span>
+                  <Bookmark className={`w-3.5 h-3.5 shrink-0 ${activeNavKey === "/vocabulary" ? "text-primary-fg" : "text-accent-sky"}`} />
+                  <span>生词本</span>
                 </span>
               </Link>
 
@@ -804,15 +797,15 @@ export default function Navbar() {
                     if (el) navLinkRefs.current.set("/admin", el);
                     else navLinkRefs.current.delete("/admin");
                   }}
-                  className={`relative z-10 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-200 ${
+                  className={`relative z-10 px-2.5 lg:px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-colors duration-200 ${
                     activeNavKey === "/admin"
                       ? "text-primary-fg"
                       : "text-primary hover:text-primary-hover"
                   }`}
                 >
                   <span className="flex items-center gap-1.5">
-                    <Shield className="w-3.5 h-3.5" />
-                    <span>考务与题库</span>
+                    <Shield className="w-3.5 h-3.5 shrink-0" />
+                    <span>管理后台</span>
                   </span>
                 </Link>
               )}
@@ -820,54 +813,7 @@ export default function Navbar() {
           </div>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2">
-            {/* Appearance (Theme Color) Quick Switcher (Desktop) */}
-            <div ref={motionMenuRef} className="relative hidden sm:block">
-              <button
-                type="button"
-                onClick={() => setShowMotionMenu((prev) => !prev)}
-                aria-expanded={showMotionMenu}
-                title="自定义主题配色"
-                aria-label="自定义主题配色"
-                className={`p-2 rounded-md border transition-[transform,background-color,border-color,color] duration-150 ease-spring active:scale-[0.94] shadow-1 ${
-                  showMotionMenu
-                    ? "bg-brand text-primary-fg border-transparent shadow-brand"
-                    : "bg-surface border-border text-fg-muted hover:text-primary hover:border-primary/40 hover:bg-surface-2"
-                }`}
-              >
-                <Palette className="w-4 h-4" />
-              </button>
-              {motionMenuTransition.mounted && (
-                <div
-                  role="dialog"
-                  aria-label="主题配色选择"
-                  data-exiting={motionMenuTransition.exiting ? "true" : undefined}
-                  className={`absolute right-0 mt-2 w-56 bg-surface border border-border rounded-xl shadow-pop p-3.5 z-dropdown space-y-2.5 ${
-                    motionMenuTransition.exiting
-                      ? "animate-modal-out pointer-events-none"
-                      : "animate-modal-in"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-fg flex items-center gap-1.5">
-                      <Palette className="w-3.5 h-3.5 text-primary" />
-                      <span>主题配色</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setShowMotionMenu(false)}
-                      aria-label="关闭配色菜单"
-                      className="p-0.5 text-fg-subtle hover:text-fg rounded-sm"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-
-                  <ThemeColorPicker compact className="w-full justify-between pt-0.5" />
-                </div>
-              )}
-            </div>
-
+          <div className="flex items-center gap-2 shrink-0">
             {/* Theme Toggle with View Transition circular reveal */}
             <ThemeToggleButton isDark={isDark} onToggle={(e) => toggleTheme(e)} />
 
@@ -893,7 +839,7 @@ export default function Navbar() {
                 }}
                 aria-expanded={showAnnouncementDetail}
                 aria-label="打开通知中心"
-                className={`relative p-2 rounded-md border transition-[transform,background-color,border-color,color] duration-150 ease-spring active:scale-[0.94] shadow-1 ${
+                className={`relative w-9 h-9 inline-flex items-center justify-center p-0 rounded-md border transition-[transform,background-color,border-color,color] duration-150 ease-spring active:scale-[0.94] shadow-1 ${
                   showAnnouncementDetail
                     ? "bg-primary text-primary-fg border-primary"
                     : "bg-surface border-border text-fg-muted hover:text-fg hover:bg-surface-2"
@@ -937,9 +883,9 @@ export default function Navbar() {
             {user && (
               <Link
                 href="/settings"
-                aria-label="系统设置"
-                title="偏好与系统设置"
-                className={`hidden sm:inline-flex p-2 rounded-md border transition-[transform,background-color,border-color,color] duration-150 ease-spring active:scale-[0.94] shadow-1 ${
+                aria-label="设置"
+                title="设置"
+                className={`hidden lg:inline-flex w-9 h-9 items-center justify-center p-0 rounded-md border transition-[transform,background-color,border-color,color] duration-150 ease-spring active:scale-[0.94] shadow-1 ${
                   isSettingsPage
                     ? "bg-brand text-primary-fg border-transparent shadow-brand"
                     : "bg-surface border-border text-fg-muted hover:text-primary hover:border-primary/40 hover:bg-surface-2"
@@ -957,20 +903,20 @@ export default function Navbar() {
                 <div className="hidden md:flex items-center gap-1.5">
                   <Link
                     href="/profile"
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-border hover:border-border-strong shadow-1 transition-colors duration-150"
+                    className="h-9 flex items-center gap-2 px-3 rounded-full bg-surface border border-border hover:border-border-strong shadow-1 transition-colors duration-150"
                   >
-                    <div className="w-5 h-5 rounded-full bg-primary text-primary-fg flex items-center justify-center text-[10px] font-bold">
+                    <div className="w-5 h-5 rounded-full bg-primary text-primary-fg flex items-center justify-center text-[10px] font-bold shrink-0">
                       {avatarInitial}
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-semibold text-fg leading-tight truncate max-w-[140px]">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="text-xs font-semibold text-fg leading-tight truncate max-w-[88px] lg:max-w-[140px]">
                         {displayName}
                       </span>
                       {profile?.role === "super_admin" && (
-                        <span className="text-[10px] text-fg-muted font-mono">超管</span>
+                        <span className="text-[10px] text-fg-muted font-mono shrink-0">超管</span>
                       )}
                       {profile?.role === "admin" && (
-                        <span className="text-[10px] text-fg-muted font-mono">管理</span>
+                        <span className="text-[10px] text-fg-muted font-mono shrink-0">管理</span>
                       )}
                     </div>
                   </Link>
@@ -981,15 +927,15 @@ export default function Navbar() {
                     onPointerEnter={() => {
                       void import("@/components/NavbarOverlays").catch(() => {});
                     }}
-                    title="安全退出系统"
-                    aria-label="安全退出系统"
-                    className="p-2 text-fg-subtle hover:text-danger hover:bg-danger-soft rounded-full transition-colors"
+                    title="退出登录"
+                    aria-label="退出登录"
+                    className="w-9 h-9 inline-flex items-center justify-center text-fg-subtle hover:text-danger hover:bg-danger-soft rounded-full transition-colors shrink-0"
                   >
                     <LogOut className="w-4 h-4" />
                   </button>
                 </div>
 
-                {/* Mobile User Trigger (opens BottomSheet with /admin access for admins) */}
+                {/* Mobile User Trigger (opens BottomSheet) */}
                 <button
                   type="button"
                   onClick={() => setShowMobileUserMenu(true)}
@@ -997,9 +943,9 @@ export default function Navbar() {
                     void import("@/components/NavbarOverlays").catch(() => {});
                   }}
                   aria-label="打开账户菜单"
-                  className="md:hidden min-h-[38px] flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-surface border border-border shadow-1 active:scale-[0.97] transition-transform"
+                  className="md:hidden h-9 flex items-center gap-1.5 px-2.5 rounded-full bg-surface border border-border shadow-1 active:scale-[0.97] transition-transform shrink-0"
                 >
-                  <div className="w-5 h-5 rounded-full bg-primary text-primary-fg flex items-center justify-center text-[10px] font-bold">
+                  <div className="w-5 h-5 rounded-full bg-primary text-primary-fg flex items-center justify-center text-[10px] font-bold shrink-0">
                     {avatarInitial}
                   </div>
                   <span className="text-xs font-semibold text-fg max-w-[72px] truncate">
@@ -1010,9 +956,9 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className="px-4 py-1.5 bg-primary hover:bg-primary-hover text-primary-fg text-xs font-semibold rounded-full shadow-1 active:scale-[0.98] transition-colors duration-150"
+                className="h-9 inline-flex items-center px-3 sm:px-4 bg-primary hover:bg-primary-hover text-primary-fg text-xs font-semibold rounded-full shadow-1 active:scale-[0.98] transition-colors duration-150 whitespace-nowrap shrink-0"
               >
-                考生登录 / 注册
+                登录 / 注册
               </Link>
             )}
           </div>
@@ -1034,8 +980,6 @@ export default function Navbar() {
           displayName={displayName}
           profile={profile}
           isAnyAdmin={isAnyAdmin}
-          isDark={isDark}
-          onToggleTheme={toggleTheme}
         />
       )}
     </>

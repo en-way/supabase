@@ -52,7 +52,7 @@ function ExamTimerBadge({
   const remainingSeconds = useExamRemainingSeconds(timerStore);
   return (
     <div
-      className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono tabular-nums text-xs sm:text-sm font-bold border transition-colors duration-200 ${
+      className={`relative min-h-10 sm:min-h-9 inline-flex items-center gap-1.5 px-3 rounded-xl font-mono tabular-nums text-xs sm:text-sm font-bold border transition-colors duration-200 ${
         isTimeUp
           ? "bg-danger-soft border-danger/50 text-danger"
           : remainingSeconds <= 300
@@ -101,7 +101,7 @@ export function ExamTopBar({
           />
         </div>
       )}
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-3 min-w-0 flex-1">
         <Link
           href="/"
           className="p-2 hover:bg-surface-2 rounded-xl text-fg-muted hover:text-fg transition-colors shrink-0"
@@ -146,9 +146,9 @@ export function ExamTopBar({
             )}
 
             {!isSubmitted && !isPrintMode && !isTimeUp && (
-              <Badge tone="primary" className="hidden lg:inline-flex">
+              <Badge tone="primary" className="hidden xl:inline-flex">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                <span>实时草稿保全</span>
+                <span>自动保存</span>
               </Badge>
             )}
           </div>
@@ -159,7 +159,7 @@ export function ExamTopBar({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 self-end sm:self-center shrink-0">
+      <div className="flex flex-wrap lg:flex-nowrap items-center justify-start sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto pt-2.5 border-t border-border/60 sm:pt-0 sm:border-t-0 shrink-0">
         {!isPrintMode && (
           <Button
             variant="secondary"
@@ -189,12 +189,12 @@ export function ExamTopBar({
             ) : (
               <Maximize2 className="w-3.5 h-3.5" />
             )}
-            <span className="hidden sm:inline">
+            <span className="hidden xl:inline">
               {isZenMode ? "退出专注" : "专注模式"}
             </span>
             <Kbd
               variant={isZenMode ? "onPrimary" : "default"}
-              className="hidden lg:inline-flex"
+              className="hidden xl:inline-flex"
             >
               Z
             </Kbd>
@@ -206,8 +206,8 @@ export function ExamTopBar({
             variant="secondary"
             size="sm"
             onClick={onOpenShortcuts}
-            title="PC 快捷键速查表 (快捷键 ? 或 H)"
-            aria-label="PC 快捷键速查表"
+            title="快捷键 (?)"
+            aria-label="快捷键"
             className="hidden sm:inline-flex px-2.5"
           >
             <Keyboard className="w-3.5 h-3.5" />
@@ -218,7 +218,7 @@ export function ExamTopBar({
           <div className="flex items-center gap-2">
             <Link
               href={`/exam?id=${exam.id}`}
-              className="px-3.5 py-1.5 rounded-xl border border-border bg-surface hover:bg-surface-2 text-fg text-xs font-semibold transition-colors"
+              className="min-h-10 sm:min-h-9 inline-flex items-center px-3.5 rounded-xl border border-border bg-surface hover:bg-surface-2 text-fg text-xs font-semibold transition-colors whitespace-nowrap"
             >
               切换到限时模考
             </Link>

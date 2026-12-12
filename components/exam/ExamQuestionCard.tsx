@@ -67,7 +67,7 @@ export const ExamQuestionCard = memo(function ExamQuestionCard({
   return (
     <div
       ref={handleRef}
-      className={isPrintMode ? "scroll-mt-36" : "scroll-mt-36 cv-auto"}
+      className={isPrintMode ? "scroll-mt-40 lg:scroll-mt-44" : "scroll-mt-40 lg:scroll-mt-44 cv-auto"}
     >
       <Card
         onClick={handleCardClick}

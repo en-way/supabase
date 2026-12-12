@@ -192,7 +192,7 @@ function PracticeContent() {
           href="/"
           className="inline-flex px-4 py-2 bg-primary text-primary-fg rounded-xl text-xs font-semibold"
         >
-          返回试卷大厅
+          返回真题大厅
         </Link>
       </Card>
     );
@@ -202,7 +202,7 @@ function PracticeContent() {
     return (
       <div className="py-24 flex flex-col items-center justify-center gap-3 text-fg-muted">
         <Spinner className="w-8 h-8" />
-        <p className="font-medium text-sm">正在加载随做随练题库...</p>
+        <p className="font-medium text-sm">正在加载试卷...</p>
       </div>
     );
   }
@@ -215,7 +215,7 @@ function PracticeContent() {
           href="/"
           className="inline-flex px-4 py-2 bg-primary text-primary-fg rounded-xl text-sm font-semibold"
         >
-          返回试卷大厅
+          返回真题大厅
         </Link>
       </Card>
     );

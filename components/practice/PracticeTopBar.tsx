@@ -63,7 +63,7 @@ export function PracticeTopBar({
           style={{ transform: `scaleX(${Math.max(0, Math.min(100, progressPercent)) / 100})` }}
         />
       </div>
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-3 min-w-0 flex-1">
         <Link
           href="/"
           className="p-2 text-fg-muted hover:text-fg hover:bg-surface-2 rounded-xl transition-colors shrink-0"
@@ -75,7 +75,7 @@ export function PracticeTopBar({
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <Badge tone="violet" className="font-mono tracking-wide shrink-0">
-              精读逐题练
+              精读
             </Badge>
             <h2 className="text-sm sm:text-base font-bold text-fg truncate">
               {exam?.title}
@@ -107,30 +107,30 @@ export function PracticeTopBar({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 self-end sm:self-center shrink-0">
+      <div className="flex flex-wrap lg:flex-nowrap items-center justify-start sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto pt-2.5 border-t border-border/60 sm:pt-0 sm:border-t-0 shrink-0">
         <Button
           variant={isZenMode ? "primary" : "secondary"}
           size="sm"
           onClick={onToggleZen}
-          title="专注全屏模式 (快捷键 Z)"
+          title="专注模式 (Z)"
         >
           {isZenMode ? (
             <Minimize2 className="w-3.5 h-3.5" />
           ) : (
             <Maximize2 className="w-3.5 h-3.5" />
           )}
-          <span className="hidden sm:inline">
+          <span className="hidden xl:inline">
             {isZenMode ? "退出专注" : "专注模式"}
           </span>
-          <Kbd className="hidden lg:inline-flex">Z</Kbd>
+          <Kbd className="hidden xl:inline-flex">Z</Kbd>
         </Button>
 
         <Button
           variant="secondary"
           size="sm"
           onClick={onOpenShortcuts}
-          title="PC 快捷键速查表 (快捷键 ? 或 H)"
-          aria-label="PC 快捷键速查表"
+          title="快捷键 (?)"
+          aria-label="快捷键"
           className="hidden lg:inline-flex px-2.5"
         >
           <Keyboard className="w-3.5 h-3.5" />
@@ -173,7 +173,7 @@ export function PracticeTopBar({
           <span className="font-mono tabular-nums text-[11px]">{fontSize}px</span>
         </Button>
 
-        <div className="text-xs font-bold text-fg bg-surface-2 border border-border px-2.5 py-1.5 rounded-xl font-mono tabular-nums">
+        <div className="min-h-10 sm:min-h-9 inline-flex items-center text-xs font-bold text-fg bg-surface-2 border border-border px-2.5 rounded-xl font-mono tabular-nums whitespace-nowrap">
           {currentIndex + 1}/{totalQuestions}
         </div>
       </div>

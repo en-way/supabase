@@ -74,7 +74,7 @@ export function AdminExamsTab({
           )}
           <button
             onClick={onSwitchToImport}
-            className="px-3.5 py-2 rounded-xl bg-primary hover:opacity-95 text-primary-fg text-xs font-bold flex items-center space-x-1.5 shadow-sm"
+            className="px-3.5 py-2 rounded-xl bg-primary hover:opacity-95 text-primary-fg text-xs font-bold flex items-center space-x-1.5 shadow-1"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>导入新试卷</span>
@@ -82,19 +82,19 @@ export function AdminExamsTab({
         </div>
       </div>
 
-      <div className="bg-surface rounded-2xl border border-border overflow-hidden shadow-sm">
+      <div className="bg-surface rounded-2xl border border-border overflow-hidden shadow-1">
         {/* Desktop Table View */}
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs text-fg">
             <thead className="bg-surface-2 border-b border-border text-fg-muted font-semibold">
               <tr>
-                <th className="p-4">试卷标题</th>
-                <th className="p-4">科目</th>
-                <th className="p-4">篇章 / 题数</th>
-                <th className="p-4">满分 / 及格</th>
-                <th className="p-4">审核状态</th>
-                <th className="p-4">上架状态</th>
-                <th className="p-4 text-right">操作</th>
+                <th className="px-3 py-3 xl:p-4">试卷标题</th>
+                <th className="px-3 py-3 xl:p-4">科目</th>
+                <th className="px-3 py-3 xl:p-4">篇章 / 题数</th>
+                <th className="px-3 py-3 xl:p-4">满分 / 及格</th>
+                <th className="px-3 py-3 xl:p-4">审核状态</th>
+                <th className="px-3 py-3 xl:p-4">上架状态</th>
+                <th className="px-3 py-3 xl:p-4 text-right">操作</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -105,13 +105,13 @@ export function AdminExamsTab({
 
                 return (
                   <tr key={e.id} className="hover:bg-surface-2 transition-colors">
-                    <td className="p-4 font-bold text-fg max-w-xs truncate">{e.title}</td>
-                    <td className="p-4 uppercase font-semibold text-primary">{e.category_id}</td>
-                    <td className="p-4 text-fg-muted">
+                    <td className="px-3 py-3 xl:p-4 font-bold text-fg max-w-[200px] xl:max-w-xs truncate">{e.title}</td>
+                    <td className="px-3 py-3 xl:p-4 uppercase font-semibold text-primary whitespace-nowrap">{e.category_id}</td>
+                    <td className="px-3 py-3 xl:p-4 text-fg-muted whitespace-nowrap">
                       {e.passages?.[0]?.count || 0} 篇 / {e.questions?.[0]?.count || 0} 题
                     </td>
-                    <td className="p-4">{e.total_score}分 / {e.pass_score}分</td>
-                    <td className="p-4">
+                    <td className="px-3 py-3 xl:p-4 whitespace-nowrap">{e.total_score}分 / {e.pass_score}分</td>
+                    <td className="px-3 py-3 xl:p-4 whitespace-nowrap">
                       {isPendingUpload ? (
                         <span className="px-2 py-0.5 rounded-md font-bold text-[10px] bg-warning-soft text-warning border border-transparent flex items-center w-fit space-x-1">
                           <Clock className="w-3 h-3" />
@@ -132,7 +132,7 @@ export function AdminExamsTab({
                         </span>
                       )}
                     </td>
-                    <td className="p-4">
+                    <td className="px-3 py-3 xl:p-4 whitespace-nowrap">
                       <span
                         className={`px-2 py-0.5 rounded-md font-bold text-[10px] ${
                           e.is_published
@@ -143,7 +143,7 @@ export function AdminExamsTab({
                         {e.is_published ? "公开可见" : "隐藏未发布"}
                       </span>
                     </td>
-                    <td className="p-4 text-right space-x-2 whitespace-nowrap">
+                    <td className="px-3 py-3 xl:p-4 text-right space-x-2 whitespace-nowrap">
                       {(() => {
                         const { canEdit, isProposalEdit, disabledReason } = getEditCapability(e);
                         return (
@@ -182,7 +182,7 @@ export function AdminExamsTab({
                         <button
                           onClick={() => onTogglePublish(e)}
                           title={e.is_published ? "点击下架隐藏" : "点击上架公开"}
-                          className="p-1.5 text-fg-subtle hover:text-indigo-600 rounded-lg transition-colors"
+                          className="p-1.5 text-fg-subtle hover:text-primary rounded-lg transition-colors"
                         >
                           {e.is_published ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -196,12 +196,12 @@ export function AdminExamsTab({
                             onClick={() => canDelete && onDeleteExam(e)}
                             title={
                               isSuperAdmin
-                                ? "彻底物理删除"
+                                ? "彻底删除"
                                 : canDelete
                                   ? "申请删除(需超管审批)"
                                   : "仅已通过审核的试卷支持提交删除申请"
                             }
-                            className="p-1.5 text-fg-subtle hover:text-rose-600 disabled:opacity-35 disabled:cursor-not-allowed rounded-lg transition-colors"
+                            className="p-1.5 text-fg-subtle hover:text-danger disabled:opacity-35 disabled:cursor-not-allowed rounded-lg transition-colors"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -321,10 +321,10 @@ export function AdminExamsTab({
                           type="button"
                           disabled={!canDelete}
                           onClick={() => canDelete && onDeleteExam(e)}
-                          className="p-2 text-danger bg-danger-soft hover:bg-rose-100 disabled:opacity-35 disabled:cursor-not-allowed rounded-lg border border-danger/30 transition-colors"
+                          className="p-2 text-danger bg-danger-soft hover:bg-danger/20 disabled:opacity-35 disabled:cursor-not-allowed rounded-lg border border-danger/30 transition-colors"
                           title={
                             isSuperAdmin
-                              ? "彻底物理删除"
+                              ? "彻底删除"
                               : canDelete
                                 ? "申请删除(需超管审批)"
                                 : "仅已通过审核的试卷支持提交删除申请"

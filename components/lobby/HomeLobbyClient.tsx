@@ -458,14 +458,14 @@ function ExamLobbyContent({
             <div>
               <Badge tone="violet" className="mb-3 animate-pop">
                 <Flame className="w-3.5 h-3.5 text-accent-coral" />
-                <span>全国统考硕士研招 · 考研英语一与英语二权威真题</span>
+                <span>考研英语一 · 英语二</span>
               </Badge>
 
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-fg leading-tight">
-                <span className="text-brand-gradient">权威真题研习</span> · 全真限时模考
+                <span className="text-brand-gradient">历年真题</span> · 限时模考
               </h1>
               <p className="mt-2 text-xs sm:text-sm text-fg-muted leading-relaxed max-w-2xl">
-                严谨还原官方试卷结构，长篇仔细阅读与客观题左右分栏对照；实时单词即查与形态还原，客观题即刻反馈精析与考点定位，做题状态本地可靠暂存。
+                分栏阅读对照、即时查词与解析，作答进度自动保存。
               </p>
             </div>
 
@@ -761,7 +761,7 @@ function ExamLobbyContent({
                 size="sm"
                 onClick={handleForceRefresh}
                 disabled={refreshing}
-                title="清除本地短期缓存，秒级同步最新发布的真题与考卷"
+                title="刷新题库"
                 className="hidden sm:inline-flex shrink-0"
               >
                 <RefreshCw
@@ -833,8 +833,8 @@ function ExamLobbyContent({
                   <button
                     type="button"
                     onClick={() => handleViewModeChange("grid")}
-                    title="网格卡片视图"
-                    aria-label="网格卡片视图"
+                    title="卡片视图"
+                    aria-label="卡片视图"
                     aria-pressed={viewMode === "grid"}
                     className={`p-1.5 rounded-md transition-colors ${
                       viewMode === "grid"
@@ -847,8 +847,8 @@ function ExamLobbyContent({
                   <button
                     type="button"
                     onClick={() => handleViewModeChange("table")}
-                    title="紧凑高密列表视图"
-                    aria-label="紧凑高密列表视图"
+                    title="列表视图"
+                    aria-label="列表视图"
                     aria-pressed={viewMode === "table"}
                     className={`p-1.5 rounded-md transition-colors ${
                       viewMode === "table"
@@ -954,15 +954,16 @@ function ExamLobbyContent({
             第 {safePage} / {totalPages} 页 · 每页 {PAGE_SIZE} 套 · 共 {filteredExams.length} 套试卷
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
             <Button
               variant="secondary"
               size="sm"
               onClick={() => handlePageChange(safePage - 1)}
               disabled={safePage <= 1}
+              aria-label="上一页"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
-              <span>上一页</span>
+              <span className="hidden sm:inline">上一页</span>
             </Button>
 
             <div className="flex items-center gap-1">
@@ -1007,8 +1008,9 @@ function ExamLobbyContent({
               size="sm"
               onClick={() => handlePageChange(safePage + 1)}
               disabled={safePage >= totalPages}
+              aria-label="下一页"
             >
-              <span>下一页</span>
+              <span className="hidden sm:inline">下一页</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </Button>
           </div>

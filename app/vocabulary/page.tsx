@@ -50,7 +50,7 @@ const VocabFlashcardStudio = dynamic(
     loading: () => (
       <div className="py-16 flex flex-col items-center justify-center gap-3 text-fg-muted">
         <Spinner className="w-7 h-7" />
-        <p className="text-xs font-medium">正在加载 3D 抽认卡工作台...</p>
+        <p className="text-xs font-medium">正在加载抽认卡...</p>
       </div>
     ),
   }
@@ -309,8 +309,8 @@ export default function VocabularyPage() {
     <div className="space-y-6">
       <PageHeader
         icon={<Bookmark className="w-5 h-5 text-primary" />}
-        title="真题研读核心词汇库"
-        description="真题篇章双击查词收录 · 双模沉浸背诵与考场高频语境强化"
+        title="生词本"
+        description="双击原文单词即可收录，支持清单与抽认卡复习"
         badge={<Badge tone="primary">掌握率 {masteryPercentage}%</Badge>}
         actions={
           <div className="flex flex-wrap items-center gap-2">
@@ -324,7 +324,7 @@ export default function VocabularyPage() {
                   label: (
                     <span className="inline-flex items-center gap-1">
                       <LayoutList className="w-3.5 h-3.5" />
-                      <span>清单模式</span>
+                      <span>清单</span>
                     </span>
                   ),
                 },
@@ -333,7 +333,7 @@ export default function VocabularyPage() {
                   label: (
                     <span className="inline-flex items-center gap-1">
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>3D 抽认卡</span>
+                      <span>抽认卡</span>
                     </span>
                   ),
                 },

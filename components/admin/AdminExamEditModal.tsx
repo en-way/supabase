@@ -443,7 +443,7 @@ export function AdminExamEditModal({
       });
       if (rpcErr) throw rpcErr;
 
-      onNotify("success", "试卷与篇章材料已原子事务保存更新（保留原 UUID）！");
+      onNotify("success", "试卷与篇章材料已保存更新");
       onClose();
       onSaved();
     } catch (err: unknown) {
@@ -479,7 +479,7 @@ export function AdminExamEditModal({
         normalizedPayload.passages.reduce((sum, p) => sum + p.questions.length, 0);
       onNotify(
         "success",
-        `已事务原子保存 ${pCount} 篇材料与 ${qCount} 道试题（保留现有题目 UUID）！`
+        `已保存 ${pCount} 篇材料与 ${qCount} 道试题`
       );
       onClose();
       onSaved();
@@ -608,7 +608,7 @@ export function AdminExamEditModal({
                 <Info className="w-4 h-4 text-warning shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
                   <p className="font-bold">
-                    该试卷已审核上架，您的修改将提交至独立提案队列，经超级管理员 Diff 核验批准后才会写入主表并同步上线。
+                    该试卷已上架，您的修改将提交审批，经超级管理员核验批准后同步上线。
                   </p>
                   {existingPendingReq && (
                     <p className="text-[11px] text-warning font-semibold">
@@ -625,7 +625,7 @@ export function AdminExamEditModal({
                     // Preserve original proposal base_hash so concurrent live changes are never masked
                     setBaseHash(existingPendingReq.base_hash || "");
                     setChangeSummary(existingPendingReq.change_summary || "");
-                    onNotify("success", "已载入您上次提交的待审提案内容（保留原基线指纹）");
+                    onNotify("success", "已载入您上次提交的待审提案内容");
                   }}
                   className="px-2.5 py-1 rounded-lg bg-surface border border-warning/40 text-warning text-[11px] font-bold hover:bg-surface-2 transition-colors shrink-0"
                 >
@@ -666,15 +666,15 @@ export function AdminExamEditModal({
         )}
 
         {/* Sub-Header Tabs */}
-        <div className="flex items-center justify-between px-5 pt-3 pb-2 border-b border-border shrink-0 bg-surface">
-          <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-3 pb-2 border-b border-border shrink-0 bg-surface">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               disabled={editLoading || loadFailed}
               onClick={() => handleSwitchTab("form")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-[background-color,color] flex items-center space-x-1.5 disabled:opacity-50 ${
                 editTab === "form"
-                  ? "bg-primary text-primary-fg shadow-sm"
+                  ? "bg-primary text-primary-fg shadow-1"
                   : "text-fg-muted hover:text-fg hover:bg-surface-2"
               }`}
             >
@@ -688,17 +688,17 @@ export function AdminExamEditModal({
               onClick={() => handleSwitchTab("json")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-[background-color,color] flex items-center space-x-1.5 disabled:opacity-50 ${
                 editTab === "json"
-                  ? "bg-primary text-primary-fg shadow-sm"
+                  ? "bg-primary text-primary-fg shadow-1"
                   : "text-fg-muted hover:text-fg hover:bg-surface-2"
               }`}
             >
               <Code2 className="w-3.5 h-3.5" />
-              <span>完整 JSON / 试题与文件修改</span>
+              <span>完整 JSON 编辑</span>
             </button>
           </div>
 
           {editTab === "json" && (
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleFormatJson}
@@ -893,10 +893,10 @@ export function AdminExamEditModal({
               <div className="p-3 bg-info-soft border border-info/25 rounded-2xl text-xs text-fg flex items-start space-x-2">
                 <Info className="w-4 h-4 shrink-0 mt-0.5 text-info" />
                 <p className="leading-relaxed">
-                  <strong>试卷完整 JSON 代码编辑器</strong>：可在此对试卷元数据、篇章及所有试题、选项、答案、解析进行修改。
+                  <strong>完整 JSON 编辑器</strong>：可直接修改试卷信息、篇章、题目、选项与解析。
                   {isProposalMode
-                    ? " 请勿擅自改动既有 id (UUID)，提交后将生成结构化 Diff 供超管审批。"
-                    : " 保存时将按 UUID 事务原子更新数据库。"}
+                    ? " 请勿修改既有题目 ID，提交后将由超管核验差异并审批。"
+                    : " 保存后将保留既有题目 ID 并直接更新线上数据。"}
                 </p>
               </div>
 

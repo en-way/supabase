@@ -180,7 +180,7 @@ export function AdminApprovalsTab({
       if (res && res.sync_ok === false) {
         onNotify(
           "warning",
-          `已批准修改提案并写入主表（保留原 UUID），但边缘同步未触发或异常：${res.sync_message || "请手动重试边缘同步"}`,
+          `已批准修改提案，但边缘同步未触发或异常：${res.sync_message || "请手动重试边缘同步"}`,
           onRetrySync
             ? {
                 actionLabel: "重试边缘同步",
@@ -195,7 +195,7 @@ export function AdminApprovalsTab({
           : "";
         onNotify(
           "success",
-          `已批准修改提案并写入主表（保留原 UUID）${syncHint}`
+          `已批准修改提案并更新线上版本${syncHint}`
         );
       }
       if (mountedRef.current) {
@@ -287,24 +287,24 @@ export function AdminApprovalsTab({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 className="text-base font-bold text-fg">
-            {isSuperAdmin ? "考务与真题修改审批大厅" : "我的真题修改提案"}
+            {isSuperAdmin ? "考务审批" : "我的修改提案"}
           </h3>
           <p className="text-xs text-fg-muted mt-0.5">
             {isSuperAdmin
-              ? "核验普通管理员提交的真题结构化 Diff 修改提案、新试卷上架及删除申请"
-              : "查看您提交的已发布真题修订提案与审批反馈，待审提案支持对比差异或撤回"}
+              ? "核验修改提案、新试卷上架及删除申请"
+              : "查看已提交的真题修订提案与审批结果"}
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {isSuperAdmin && (
-            <div className="flex items-center gap-1 p-1 rounded-xl bg-surface-2 border border-border text-xs">
+            <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-surface-2 border border-border text-xs">
               <button
                 type="button"
                 onClick={() => setSubTab("edits")}
                 className={`px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition-colors ${
                   subTab === "edits"
-                    ? "bg-primary text-primary-fg shadow-sm"
+                    ? "bg-primary text-primary-fg shadow-1"
                     : "text-fg-muted hover:text-fg"
                 }`}
               >
@@ -321,7 +321,7 @@ export function AdminApprovalsTab({
                 onClick={() => setSubTab("exams")}
                 className={`px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition-colors ${
                   subTab === "exams"
-                    ? "bg-primary text-primary-fg shadow-sm"
+                    ? "bg-primary text-primary-fg shadow-1"
                     : "text-fg-muted hover:text-fg"
                 }`}
               >
@@ -377,8 +377,8 @@ export function AdminApprovalsTab({
               </p>
               <p className="text-xs text-fg-subtle mt-1">
                 {isSuperAdmin
-                  ? "普通管理员修改已发布试卷提交后，将在此展示字段级 Diff 对比"
-                  : "在试卷列表中点击「提审修改」即可提交真题勘误提案"}
+                  ? "普通管理员提交真题修订后，将在此展示内容差异对比"
+                  : "在试卷列表中点击「提审修改」即可提交修订提案"}
               </p>
             </div>
           ) : (
@@ -397,7 +397,7 @@ export function AdminApprovalsTab({
                 return (
                   <div
                     key={req.id}
-                    className="bg-surface rounded-2xl border border-border shadow-sm overflow-hidden"
+                    className="bg-surface rounded-2xl border border-border shadow-1 overflow-hidden"
                   >
                     <div className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                       <div className="space-y-1.5 min-w-0">
@@ -459,7 +459,7 @@ export function AdminApprovalsTab({
                           ) : (
                             <ChevronDown className="w-3.5 h-3.5" />
                           )}
-                          <span>{isExpanded ? "收起对比" : "查看 Diff 对比"}</span>
+                          <span>{isExpanded ? "收起对比" : "查看差异"}</span>
                         </Button>
 
                         {isSuperAdmin && req.status === "pending" && (
@@ -504,7 +504,7 @@ export function AdminApprovalsTab({
                         {isLoadingBundle ? (
                           <div className="py-8 flex items-center justify-center gap-2 text-xs text-fg-subtle">
                             <Loader2 className="w-4 h-4 animate-spin text-primary" />
-                            <span>正在拉取当前线上主表内容进行字段级 Diff 对比...</span>
+                            <span>正在加载线上内容进行对比...</span>
                           </div>
                         ) : bundle?.payload ? (
                           <ExamDiffViewer
@@ -544,7 +544,7 @@ export function AdminApprovalsTab({
                 return (
                   <div
                     key={item.id}
-                    className="p-5 bg-surface rounded-2xl border border-border shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    className="p-5 bg-surface rounded-2xl border border-border shadow-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center space-x-2">
@@ -570,16 +570,16 @@ export function AdminApprovalsTab({
                       </p>
                     </div>
 
-                    <div className="flex items-center space-x-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                       {isUpload ? (
                         <>
                           <button
                             type="button"
                             onClick={() => onApprovalAction(item.id, "approve_upload")}
-                            className="px-3.5 py-2 bg-primary hover:opacity-95 disabled:opacity-50 text-primary-fg rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-sm transition-colors"
+                            className="px-3.5 py-2 bg-primary hover:opacity-95 disabled:opacity-50 text-primary-fg rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-1 transition-colors"
                           >
                             <Check className="w-3.5 h-3.5" />
-                            <span>批准发布上架</span>
+                            <span>批准发布</span>
                           </button>
                           <button
                             type="button"
@@ -587,7 +587,7 @@ export function AdminApprovalsTab({
                             className="px-3.5 py-2 bg-surface-2 hover:bg-surface-3 text-fg rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition-colors border border-border"
                           >
                             <X className="w-3.5 h-3.5" />
-                            <span>驳回上传</span>
+                            <span>驳回</span>
                           </button>
                         </>
                       ) : (
@@ -595,10 +595,10 @@ export function AdminApprovalsTab({
                           <button
                             type="button"
                             onClick={() => onApprovalAction(item.id, "approve_delete")}
-                            className="px-3.5 py-2 bg-danger hover:opacity-95 text-primary-fg rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-sm transition-colors"
+                            className="px-3.5 py-2 bg-danger hover:opacity-95 text-primary-fg rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-1 transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
-                            <span>批准彻底删除</span>
+                            <span>批准删除</span>
                           </button>
                           <button
                             type="button"
@@ -606,7 +606,7 @@ export function AdminApprovalsTab({
                             className="px-3.5 py-2 bg-surface-2 hover:bg-surface-3 text-fg rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition-colors border border-border"
                           >
                             <X className="w-3.5 h-3.5" />
-                            <span>驳回删除申请</span>
+                            <span>驳回</span>
                           </button>
                         </>
                       )}
@@ -649,14 +649,14 @@ export function AdminApprovalsTab({
               onClick={handleConfirmApprove}
             >
               <Check className="w-3.5 h-3.5" />
-              <span>确认批准写入主表</span>
+              <span>确认批准并更新</span>
             </Button>
           </>
         }
       >
         <div className="space-y-3.5 text-xs">
           <div className="p-3 rounded-xl bg-info-soft border border-info/25 text-fg leading-relaxed">
-            将复用原子 RPC `admin_save_exam_payload` 写入主表（100% 保留原有篇章与题目 UUID），并触发 Cloudflare 静态镜像同步。
+            批准后将更新线上试卷内容（保留学员既有作答与错题记录），并自动触发静态镜像同步。
           </div>
 
           {approvingHasConflict && (
@@ -666,7 +666,7 @@ export function AdminApprovalsTab({
                 <div>
                   <p className="font-bold">检测到并发修改冲突</p>
                   <p className="text-[11px] opacity-90">
-                    该提案提交后线上主表已发生变化，直接批准将覆盖最新线上修订。
+                    该提案提交后线上内容已发生变化，直接批准将覆盖最新修订。
                   </p>
                 </div>
               </div>
@@ -676,7 +676,7 @@ export function AdminApprovalsTab({
                   checked={forceOverwrite}
                   onChange={(e) => setForceOverwrite(e.target.checked)}
                 />
-                <span>我已核对最新 Diff 差异，确认强制覆盖当前线上版本</span>
+                <span>我已核对最新内容差异，确认覆盖当前线上版本</span>
               </label>
             </div>
           )}

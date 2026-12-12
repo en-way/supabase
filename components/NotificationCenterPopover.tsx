@@ -102,12 +102,7 @@ export function NotificationCenterPopover({
           <div className="w-7 h-7 rounded-lg bg-primary-soft text-primary-soft-fg flex items-center justify-center shrink-0">
             <Bell className="w-3.5 h-3.5" />
           </div>
-          <div>
-            <h4 className="text-xs font-bold text-fg leading-none">通知中心</h4>
-            <span className="text-[10px] text-fg-subtle">
-              系统公告 · 站内消息 · 安全提醒
-            </span>
-          </div>
+          <h4 className="text-xs font-bold text-fg leading-none">通知中心</h4>
         </div>
 
         <div className="flex items-center gap-1">
@@ -355,7 +350,7 @@ export function NotificationCenterPopover({
             </div>
             <p className="text-xs font-semibold text-fg-muted">暂无新通知</p>
             <p className="text-[11px] text-fg-subtle">
-              管理员发布的站内通知与系统公告将实时汇聚于此
+              系统公告和站内消息会显示在这里
             </p>
           </div>
         )}
