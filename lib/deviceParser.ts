@@ -22,7 +22,7 @@ export function parseUserAgent(ua?: string | null): ParsedDeviceInfo {
   }
 
   let os = "未知系统";
-  let kind: DeviceKind = "desktop";
+  let kind: DeviceKind = "unknown";
 
   if (/iPad/i.test(raw) || (/Macintosh/i.test(raw) && /Mobile/i.test(raw))) {
     os = "iPadOS";
@@ -53,23 +53,28 @@ export function parseUserAgent(ua?: string | null): ParsedDeviceInfo {
     kind = "desktop";
   }
 
-  let browser = "浏览器";
+  let browser = "客户端";
   if (/MicroMessenger/i.test(raw)) {
     browser = "微信内置浏览器";
   } else if (/Quark/i.test(raw)) {
     browser = "夸克浏览器";
-  } else if (/EdgA?|Edge/i.test(raw)) {
+  } else if (/\b(?:Edg|EdgA|EdgiOS|Edge)\//i.test(raw)) {
     browser = "Microsoft Edge";
-  } else if (/OPR|Opera/i.test(raw)) {
+  } else if (/\bOPR\/|\bOpera(?:\/|\s)/i.test(raw)) {
     browser = "Opera";
-  } else if (/Firefox|FxiOS/i.test(raw)) {
+  } else if (/\b(?:Firefox|FxiOS)\//i.test(raw)) {
     browser = "Firefox";
-  } else if (/CriOS|Chrome/i.test(raw) && !/Chromium/i.test(raw)) {
+  } else if (/\b(?:CriOS|Chrome)\//i.test(raw) && !/\bChromium\//i.test(raw)) {
     browser = "Chrome";
-  } else if (/Safari/i.test(raw) && !/Chrome|Chromium/i.test(raw)) {
+  } else if (/\bSafari\//i.test(raw) && !/\b(?:Chrome|Chromium)\//i.test(raw)) {
     browser = "Safari";
-  } else if (/Chromium/i.test(raw)) {
+  } else if (/\bChromium\//i.test(raw)) {
     browser = "Chromium";
+  } else if (/^(?:curl|wget|python-requests|Go-http-client|node|Undici)\b/i.test(raw)) {
+    browser = "脚本/API 客户端";
+    kind = "unknown";
+  } else if (/Mozilla\//i.test(raw)) {
+    browser = "浏览器";
   }
 
   return {

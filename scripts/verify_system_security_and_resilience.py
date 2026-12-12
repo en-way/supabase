@@ -624,6 +624,59 @@ def check_16_self_service_password_devices_and_notifications():
     return "已验证全员原密码自助改密(含长度DoS防线)、无假码忘记密码、幽灵会话过滤、跨账号通知清理与零直写 RLS"
 
 
+def check_17_round2_active_session_acl_and_local_wipe_safety():
+    """断言 17：验证第二轮深度加固（已踢会话实时拦截、表级 TRUNCATE 权限回收、纯本机清理无墓碑、Modal 滚动与主题同步）"""
+    mig4_path = os.path.join(
+        REPO_ROOT,
+        "supabase",
+        "migrations",
+        "20261211000004_round2_deep_security_hardening.sql",
+    )
+    assert os.path.exists(mig4_path), "缺少 20261211000004_round2_deep_security_hardening.sql 迁移"
+    with open(mig4_path, "r", encoding="utf-8") as fp:
+        mig4_sql = fp.read()
+
+    assert "REVOKE ALL ON TABLE public.site_notifications FROM PUBLIC, anon, authenticated;" in mig4_sql, (
+        "未回收 site_notifications 冗余表写与 TRUNCATE 权限"
+    )
+    assert "CREATE OR REPLACE FUNCTION public.is_current_session_active()" in mig4_sql, (
+        "缺少实时会话存活校验函数 is_current_session_active"
+    )
+    assert "SESSION_REVOKED" in mig4_sql, "高敏 RPC 缺少 SESSION_REVOKED 阻断码"
+    assert "'authenticated', NULL, v_code_hash" in mig4_sql, (
+        "submit_authenticated_forgot_password_request 未将来源独立为 authenticated"
+    )
+    assert "position('\\' in v_link_url)" in mig4_sql and "position('\\' in v_clean_url)" in mig4_sql, (
+        "通知/公告 URL 校验缺少反斜杠拦截"
+    )
+
+    modal_path = os.path.join(REPO_ROOT, "components", "ui", "Modal.tsx")
+    with open(modal_path, "r", encoding="utf-8") as fp:
+        modal_code = fp.read()
+    assert "max-h-[90dvh]" in modal_code and "overflow-y-auto" in modal_code, (
+        "通用 Modal 缺少 max-h-[90dvh] 内部滚动防视口裁切"
+    )
+
+    settings_path = os.path.join(REPO_ROOT, "app", "settings", "page.tsx")
+    with open(settings_path, "r", encoding="utf-8") as fp:
+        settings_code = fp.read()
+    assert "localOnly: true" in settings_code, (
+        "app/settings/page.tsx 分项清理未启用 localOnly: true，可能导致误删云端 V2 存档"
+    )
+
+    navbar_path = os.path.join(REPO_ROOT, "components", "Navbar.tsx")
+    with open(navbar_path, "r", encoding="utf-8") as fp:
+        navbar_code = fp.read()
+    assert "window.dispatchEvent(new CustomEvent(THEME_MODE_EVENT_NAME))" in navbar_code, (
+        "Navbar.toggleTheme 缺少 THEME_MODE_EVENT_NAME 广播"
+    )
+    assert "expires_at.gt." in navbar_code, (
+        "Navbar 未过滤已过期的未登录改密告警"
+    )
+
+    return "已验证实时会话存活守卫、TRUNCATE 权限回收、纯本机清理防误删云端、Modal 视口滚动与主题双向同步"
+
+
 def run_all_assertions():
     assertions = [
         ("1. 存储桶 RLS InitPlan 优化", check_1_storage_rls_initplan),
@@ -642,6 +695,7 @@ def run_all_assertions():
         ("14. Turnstile 精准 CSP、盲核审批与温和强密码防线", check_14_turnstile_csp_blind_reset_and_password_policy),
         ("15. 认证红队纵深加固（@enway.invalid/吊销会话/撤回清哈希/超时恢复）", check_15_auth_redteam_domain_session_and_resilience),
         ("16. 自助验密改密、登录设备管理与多消息通知零直写防线", check_16_self_service_password_devices_and_notifications),
+        ("17. 第二轮深层防线（实时会话守卫/ACL收紧/纯本机清理/Modal滚动）", check_17_round2_active_session_acl_and_local_wipe_safety),
     ]
 
     print("=" * 70)

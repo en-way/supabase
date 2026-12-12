@@ -187,13 +187,26 @@ export function AdminExamsTab({
                           {e.is_published ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
                       )}
-                      <button
-                        onClick={() => onDeleteExam(e)}
-                        title={isSuperAdmin ? "彻底物理删除" : "申请删除(需超管审批)"}
-                        className="p-1.5 text-fg-subtle hover:text-rose-600 rounded-lg transition-colors"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      {(() => {
+                        const canDelete = isSuperAdmin || e.approval_status === "approved";
+                        return (
+                          <button
+                            type="button"
+                            disabled={!canDelete}
+                            onClick={() => canDelete && onDeleteExam(e)}
+                            title={
+                              isSuperAdmin
+                                ? "彻底物理删除"
+                                : canDelete
+                                  ? "申请删除(需超管审批)"
+                                  : "仅已通过审核的试卷支持提交删除申请"
+                            }
+                            className="p-1.5 text-fg-subtle hover:text-rose-600 disabled:opacity-35 disabled:cursor-not-allowed rounded-lg transition-colors"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        );
+                      })()}
                     </td>
                   </tr>
                 );
@@ -301,13 +314,26 @@ export function AdminExamsTab({
                         {e.is_published ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                       </button>
                     )}
-                    <button
-                      onClick={() => onDeleteExam(e)}
-                      className="p-2 text-danger bg-danger-soft hover:bg-rose-100 rounded-lg border border-danger/30 transition-colors"
-                      title={isSuperAdmin ? "彻底物理删除" : "申请删除(需超管审批)"}
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    {(() => {
+                      const canDelete = isSuperAdmin || e.approval_status === "approved";
+                      return (
+                        <button
+                          type="button"
+                          disabled={!canDelete}
+                          onClick={() => canDelete && onDeleteExam(e)}
+                          className="p-2 text-danger bg-danger-soft hover:bg-rose-100 disabled:opacity-35 disabled:cursor-not-allowed rounded-lg border border-danger/30 transition-colors"
+                          title={
+                            isSuperAdmin
+                              ? "彻底物理删除"
+                              : canDelete
+                                ? "申请删除(需超管审批)"
+                                : "仅已通过审核的试卷支持提交删除申请"
+                          }
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      );
+                    })()}
                   </div>
                 </div>
               );

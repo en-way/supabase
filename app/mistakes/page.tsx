@@ -103,6 +103,7 @@ export default function MistakesPage() {
   const fetchSeqRef = useRef(0);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rowExitTimersRef = useRef<Map<ReturnType<typeof setTimeout>, () => void>>(new Map());
+  const inFlightExitIdsRef = useRef<Set<string>>(new Set());
 
   const showToast = useCallback((msg: string) => {
     if (!mountedRef.current) return;
@@ -379,12 +380,15 @@ export default function MistakesPage() {
       action();
       return;
     }
+    if (inFlightExitIdsRef.current.has(qId)) return;
+    inFlightExitIdsRef.current.add(qId);
     setExitingIds((prev) => {
       const next = new Set(prev);
       next.add(qId);
       return next;
     });
     const runAction = () => {
+      inFlightExitIdsRef.current.delete(qId);
       action();
     };
     const timer = setTimeout(() => {

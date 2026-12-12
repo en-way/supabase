@@ -9,6 +9,7 @@ export interface DictEntry {
   usAudioUrl?: string; // US pronunciation audio
   ukAudioUrl?: string; // UK pronunciation audio
   isOnline?: boolean;
+  isErrorFallback?: boolean;
 }
 
 export interface FormattedDefinitionLine {
@@ -621,6 +622,7 @@ export async function lookupWordAsync(rawWord: string): Promise<DictEntry | null
       usAudioUrl: audio.us,
       ukAudioUrl: audio.uk,
       isOnline: false,
+      isErrorFallback: true,
     };
   }
 
@@ -662,6 +664,7 @@ export async function lookupWordAsync(rawWord: string): Promise<DictEntry | null
           usAudioUrl: audio.us,
           ukAudioUrl: audio.uk,
           isOnline: false,
+          isErrorFallback: true,
         };
       }
     }

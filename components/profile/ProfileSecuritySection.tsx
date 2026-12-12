@@ -90,6 +90,8 @@ export function ProfileSecuritySection({
     verificationCode?: string;
   } | null>(null);
   const [copiedCode, setCopiedCode] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [withdrawing, setWithdrawing] = useState(false);
   const [showWithdrawConfirm, setShowWithdrawConfirm] = useState(false);
 
   // Login devices management state
@@ -106,8 +108,19 @@ export function ProfileSecuritySection({
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
+      if (copyTimerRef.current !== null) {
+        clearTimeout(copyTimerRef.current);
+      }
     };
   }, []);
+
+  const triggerRevokedSignOut = useCallback(
+    (msg?: string) => {
+      onNotify("error", msg || "当前设备登录会话已失效或已被远程下线，请重新登录");
+      void supabase.auth.signOut({ scope: "local" }).catch(() => {});
+    },
+    [onNotify]
+  );
 
   const loadLoginSessions = useCallback(async () => {
     if (!userId) return;
@@ -117,16 +130,32 @@ export function ProfileSecuritySection({
       const { data, error } = await supabase.rpc("get_my_login_sessions");
       if (error) throw error;
       if (!mountedRef.current) return;
-      const parsed = data as { success?: boolean; sessions?: LoginSessionItem[] } | null;
+      const parsed = data as {
+        success?: boolean;
+        error_code?: string;
+        message?: string;
+        sessions?: LoginSessionItem[];
+      } | null;
+      if (parsed?.error_code === "SESSION_REVOKED") {
+        setSessions([]);
+        setSessionsError(parsed.message || "当前设备登录会话已失效或已被远程下线，请重新登录");
+        triggerRevokedSignOut(parsed.message);
+        return;
+      }
       setSessions(Array.isArray(parsed?.sessions) ? parsed.sessions : []);
     } catch (err: unknown) {
       if (mountedRef.current) {
-        setSessionsError(getErrorMessage(err, "获取登录设备列表失败，请稍后刷新重试"));
+        const msg = getErrorMessage(err, "获取登录设备列表失败，请稍后刷新重试");
+        if (/SESSION_REVOKED/i.test(msg)) {
+          triggerRevokedSignOut();
+          return;
+        }
+        setSessionsError(msg);
       }
     } finally {
       if (mountedRef.current) setLoadingSessions(false);
     }
-  }, [userId]);
+  }, [userId, triggerRevokedSignOut]);
 
   useEffect(() => {
     if (userId) {
@@ -174,6 +203,10 @@ export function ProfileSecuritySection({
 
       const res = (data as ChangePasswordOutcome | null) ?? { success: false };
       if (!res.success) {
+        if (res.error_code === "SESSION_REVOKED") {
+          triggerRevokedSignOut(res.message);
+          return;
+        }
         setPwdNotice({
           type: "error",
           text: res.message || "原密码校验未通过，请核对后重试",
@@ -233,9 +266,15 @@ export function ProfileSecuritySection({
       const res =
         (data as {
           success?: boolean;
+          error_code?: string;
           message?: string;
           verification_code?: string;
         } | null) ?? { success: false };
+
+      if (res.error_code === "SESSION_REVOKED") {
+        triggerRevokedSignOut(res.message);
+        return;
+      }
 
       if (!res.success || !res.verification_code) {
         setForgotNotice({
@@ -269,7 +308,7 @@ export function ProfileSecuritySection({
 
   const handleConfirmWithdraw = async () => {
     setShowWithdrawConfirm(false);
-    setPwdLoading(true);
+    setWithdrawing(true);
     setPwdNotice(null);
     try {
       const { error } = await supabase.rpc("cancel_own_password_reset_request");
@@ -279,15 +318,20 @@ export function ProfileSecuritySection({
       if (userId) await onRefreshPwdRequest(userId);
       dispatchPwdRequestChanged();
     } catch (err: unknown) {
-      onNotify("error", getErrorMessage(err, "撤回申请失败，请重试"));
+      const msg = getErrorMessage(err, "撤回申请失败，请重试");
+      if (/SESSION_REVOKED/i.test(msg)) {
+        triggerRevokedSignOut();
+        return;
+      }
+      onNotify("error", msg);
     } finally {
-      if (mountedRef.current) setPwdLoading(false);
+      if (mountedRef.current) setWithdrawing(false);
     }
   };
 
   const handleConfirmRevokeSession = async () => {
     const target = revokeConfirmTarget;
-    if (!target) return;
+    if (!target || revokingId !== null) return;
     setRevokeConfirmTarget(null);
     const key = target.kind === "all_others" ? "__all__" : target.session.id;
     setRevokingId(key);
@@ -299,7 +343,13 @@ export function ProfileSecuritySection({
           : { p_session_id: target.session.id, p_revoke_all_others: false }
       );
       if (error) throw error;
-      const res = (data as RevokeSessionOutcome | null) ?? { success: false };
+      const res = (data as (RevokeSessionOutcome & { error_code?: string }) | null) ?? {
+        success: false,
+      };
+      if (res.error_code === "SESSION_REVOKED") {
+        triggerRevokedSignOut(res.message);
+        return;
+      }
       if (!res.success) {
         onNotify("error", res.message || "下线设备失败，请重试");
       } else {
@@ -307,7 +357,12 @@ export function ProfileSecuritySection({
       }
       await loadLoginSessions();
     } catch (err: unknown) {
-      onNotify("error", getErrorMessage(err, "下线设备发生异常，请重试"));
+      const msg = getErrorMessage(err, "下线设备发生异常，请重试");
+      if (/SESSION_REVOKED/i.test(msg)) {
+        triggerRevokedSignOut();
+        return;
+      }
+      onNotify("error", msg);
     } finally {
       if (mountedRef.current) setRevokingId(null);
     }
@@ -315,7 +370,12 @@ export function ProfileSecuritySection({
 
   const otherSessionsCount = sessions.filter((s) => !s.is_current).length;
   const isSuperAdmin = profile?.role === "super_admin";
-  const hasPendingReset = activePwdRequest?.status === "pending";
+  const isPwdReqExpired = Boolean(
+    activePwdRequest?.expires_at &&
+      Number.isFinite(Date.parse(activePwdRequest.expires_at)) &&
+      Date.parse(activePwdRequest.expires_at) <= Date.now()
+  );
+  const hasPendingReset = Boolean(activePwdRequest?.status === "pending" && !isPwdReqExpired);
 
   const renderDeviceIcon = (kind: ReturnType<typeof parseUserAgent>["kind"]) => {
     if (kind === "mobile") return <Smartphone className="w-4 h-4" />;
@@ -365,10 +425,10 @@ export function ProfileSecuritySection({
               variant="secondary"
               size="sm"
               onClick={() => setShowWithdrawConfirm(true)}
-              disabled={pwdLoading}
+              disabled={withdrawing}
               className="shrink-0"
             >
-              撤回此申请
+              {withdrawing ? "撤回中..." : "撤回此申请"}
             </Button>
           </div>
         </Card>
@@ -520,7 +580,16 @@ export function ProfileSecuritySection({
                               if (!forgotNotice.verificationCode) return;
                               navigator.clipboard
                                 ?.writeText(forgotNotice.verificationCode)
-                                .then(() => setCopiedCode(true))
+                                .then(() => {
+                                  setCopiedCode(true);
+                                  if (copyTimerRef.current !== null) {
+                                    clearTimeout(copyTimerRef.current);
+                                  }
+                                  copyTimerRef.current = setTimeout(() => {
+                                    copyTimerRef.current = null;
+                                    if (mountedRef.current) setCopiedCode(false);
+                                  }, 3000);
+                                })
                                 .catch(() => {});
                             }}
                           >
@@ -700,7 +769,7 @@ export function ProfileSecuritySection({
                       type="button"
                       variant="secondary"
                       size="sm"
-                      disabled={isBusy}
+                      disabled={revokingId !== null}
                       onClick={() =>
                         setRevokeConfirmTarget({ kind: "single", session: s })
                       }

@@ -415,7 +415,7 @@ export default function DictionaryPopover() {
   };
 
   const handleAddToVocab = () => {
-    if (!selectedWord || !dictEntry) return;
+    if (!selectedWord || !dictEntry || dictEntry.isErrorFallback) return;
 
     if (typeof window !== "undefined" && "vibrate" in navigator) {
       try {
@@ -545,7 +545,8 @@ export default function DictionaryPopover() {
         <button
           type="button"
           onClick={handleAddToVocab}
-          disabled={isAdded || isLoading || !dictEntry}
+          disabled={isAdded || isLoading || !dictEntry || Boolean(dictEntry.isErrorFallback)}
+          title={dictEntry?.isErrorFallback ? "词典分片暂未加载成功，请检查网络后重试" : undefined}
           className={`px-3 py-1.5 rounded-md font-semibold flex items-center gap-1 transition-colors duration-150 ${
             isAdded
               ? "bg-success-soft text-success border border-success/25"

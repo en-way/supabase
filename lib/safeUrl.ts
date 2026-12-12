@@ -1,4 +1,4 @@
-const KNOWN_STATIC_ROUTES = /^\/(mistakes|vocabulary|profile|exam|practice|login|admin)$/;
+const KNOWN_STATIC_ROUTES = /^\/(mistakes|vocabulary|profile|settings|exam|practice|login|admin)$/;
 
 export function normalizeRouteTrailingSlash(pathname: string): string {
   return KNOWN_STATIC_ROUTES.test(pathname) ? `${pathname}/` : pathname;

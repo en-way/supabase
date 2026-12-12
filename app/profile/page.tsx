@@ -168,9 +168,15 @@ export default function ProfilePage() {
   }, []);
 
   const isSyncBusy = uploading || downloading || smartSyncing || reconciling;
+  const isPwdReqExpired = Boolean(
+    activePwdRequest?.expires_at &&
+      Number.isFinite(Date.parse(activePwdRequest.expires_at)) &&
+      Date.parse(activePwdRequest.expires_at) <= Date.now()
+  );
   const hasUnauthResetAlert = Boolean(
     activePwdRequest?.status === "pending" &&
-      activePwdRequest.request_source === "unauthenticated"
+      activePwdRequest.request_source === "unauthenticated" &&
+      !isPwdReqExpired
   );
 
   const showTimedNotice = useCallback(

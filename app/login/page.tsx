@@ -259,14 +259,15 @@ export default function LoginPage() {
       };
     };
 
-    const clearCrossAccountClientCaches = () => {
+    const clearCrossAccountClientCaches = async () => {
       clearAllUserSessionArtifacts();
       try {
         localStorage.removeItem("enway_offline_submission_tasks");
       } catch {}
-      import("@/lib/submissionQueue")
-        .then((m) => m.clearPendingSubmissionTasks())
-        .catch(() => {});
+      try {
+        const m = await import("@/lib/submissionQueue");
+        m.clearPendingSubmissionTasks();
+      } catch {}
     };
 
     try {
@@ -305,7 +306,7 @@ export default function LoginPage() {
           throw new Error("注册已完成但未能自动建立会话，请切换登录页面直接登录");
         }
 
-        clearCrossAccountClientCaches();
+        await clearCrossAccountClientCaches();
         setLastLocalUserId(activeUser.id);
 
         try {
@@ -340,7 +341,7 @@ export default function LoginPage() {
           null;
 
         if (signedInUserId && (!prevUserIdBeforeAuth || prevUserIdBeforeAuth !== signedInUserId)) {
-          clearCrossAccountClientCaches();
+          await clearCrossAccountClientCaches();
         }
         if (signedInUserId) {
           setLastLocalUserId(signedInUserId);
@@ -630,6 +631,7 @@ export default function LoginPage() {
                 if (!isRegister || loading) return;
                 setIsRegister(false);
                 setErrorMsg("");
+                setSuccessMsg("");
                 setCaptchaToken(null);
                 setTurnstileResetSeq((s) => s + 1);
               }}
@@ -646,6 +648,7 @@ export default function LoginPage() {
                 if (isRegister || loading || isRegistrationBlocked) return;
                 setIsRegister(true);
                 setErrorMsg("");
+                setSuccessMsg("");
                 setCaptchaToken(null);
                 setTurnstileResetSeq((s) => s + 1);
               }}
@@ -689,6 +692,7 @@ export default function LoginPage() {
                   compact
                   type="text"
                   required
+                  autoComplete="username"
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}
@@ -710,6 +714,7 @@ export default function LoginPage() {
                   compact
                   type="password"
                   required
+                  autoComplete={isRegister ? "new-password" : "current-password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={isRegister ? NEW_PASSWORD_HINT : "请输入账号密码"}
@@ -871,6 +876,7 @@ export default function LoginPage() {
                 compact
                 type="text"
                 required
+                autoComplete="username"
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
@@ -888,6 +894,7 @@ export default function LoginPage() {
                 compact
                 type="password"
                 required
+                autoComplete="new-password"
                 value={forgotNewPassword}
                 onChange={(e) => setForgotNewPassword(e.target.value)}
                 placeholder={NEW_PASSWORD_HINT}
@@ -902,6 +909,7 @@ export default function LoginPage() {
                 compact
                 type="password"
                 required
+                autoComplete="new-password"
                 value={forgotConfirmPassword}
                 onChange={(e) => setForgotConfirmPassword(e.target.value)}
                 placeholder="再次输入新密码"
@@ -913,7 +921,11 @@ export default function LoginPage() {
                 type="button"
                 variant="secondary"
                 size="sm"
-                onClick={() => setShowForgotModal(false)}
+                onClick={() => {
+                  clearCopyCodeTimer();
+                  setCopiedCode(false);
+                  setShowForgotModal(false);
+                }}
               >
                 关闭
               </Button>

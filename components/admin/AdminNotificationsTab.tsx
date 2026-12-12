@@ -79,7 +79,7 @@ export function AdminNotificationsTab({
   const [editorOpen, setEditorOpen] = useState(false);
   const [draft, setDraft] = useState<EditorDraft>(EMPTY_DRAFT);
   const [savingDraft, setSavingDraft] = useState(false);
-  const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [togglingIds, setTogglingIds] = useState<Set<string>>(() => new Set());
   const [deleteTarget, setDeleteTarget] = useState<SiteNotificationItem | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [showClearPinnedModal, setShowClearPinnedModal] = useState(false);
@@ -119,6 +119,7 @@ export function AdminNotificationsTab({
 
   const handleSaveDraft = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (savingDraft) return;
     const cleanTitle = draft.title.trim();
     const cleanContent = draft.content.trim();
     const cleanLinkText = draft.linkText.trim();
@@ -135,8 +136,8 @@ export function AdminNotificationsTab({
       onNotify("error", "填写了跳转按钮文案时，请同时填写有效的跳转链接地址");
       return;
     }
-    if (cleanLinkUrl && (/[\s\x00-\x1F\x7F]/.test(cleanLinkUrl) || !getSafeAnnouncementHref(cleanLinkUrl))) {
-      onNotify("error", "跳转链接格式无效，仅支持无空白的站内 / 路径或 http(s):// 网址");
+    if (cleanLinkUrl && (/[\s\x00-\x1F\x7F\\]/.test(cleanLinkUrl) || !getSafeAnnouncementHref(cleanLinkUrl))) {
+      onNotify("error", "跳转链接格式无效，仅支持无空白/反斜杠的站内 / 路径或 http(s):// 网址");
       return;
     }
     const effectiveLinkText = cleanLinkUrl ? cleanLinkText || "查看详情" : "";
@@ -168,7 +169,12 @@ export function AdminNotificationsTab({
   };
 
   const handleTogglePublish = async (item: SiteNotificationItem) => {
-    setTogglingId(item.id);
+    if (togglingIds.has(item.id)) return;
+    setTogglingIds((prev) => {
+      const next = new Set(prev);
+      next.add(item.id);
+      return next;
+    });
     try {
       const { error } = await supabase.rpc("super_admin_toggle_notification", {
         p_id: item.id,
@@ -184,12 +190,16 @@ export function AdminNotificationsTab({
     } catch (err: unknown) {
       onNotify("error", `状态切换失败: ${getAdminErrorMessage(err, "未知错误")}`);
     } finally {
-      setTogglingId(null);
+      setTogglingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(item.id);
+        return next;
+      });
     }
   };
 
   const handleConfirmDelete = async () => {
-    if (!deleteTarget) return;
+    if (!deleteTarget || deleting) return;
     setDeleting(true);
     try {
       const { error } = await supabase.rpc("super_admin_delete_notification", {
@@ -331,7 +341,7 @@ export function AdminNotificationsTab({
           ) : (
             <div className="space-y-3">
               {filteredNotifications.map((item) => {
-                const isToggling = togglingId === item.id;
+                const isToggling = togglingIds.has(item.id);
                 return (
                   <div
                     key={item.id}
@@ -498,6 +508,7 @@ export function AdminNotificationsTab({
               </label>
               <textarea
                 rows={3}
+                maxLength={500}
                 value={announcementSettings.text}
                 onChange={(e) =>
                   onChangeAnnouncement({
@@ -566,9 +577,9 @@ export function AdminNotificationsTab({
                   }`}
                 >
                   <span className="leading-snug">{announcementSettings.text.trim()}</span>
-                  {announcementSettings.linkText.trim() && (
+                  {Boolean(getSafeAnnouncementHref(announcementSettings.linkUrl)) && (
                     <span className="px-2.5 py-1 rounded-md bg-surface text-fg text-[11px] font-bold shrink-0">
-                      {announcementSettings.linkText.trim()}
+                      {announcementSettings.linkText.trim() || "查看详情"}
                     </span>
                   )}
                 </div>

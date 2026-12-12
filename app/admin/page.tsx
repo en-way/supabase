@@ -151,7 +151,15 @@ export default function AdminPage() {
   const processingRequestIdsRef = useRef<Set<string>>(new Set());
   const [roleLoadError, setRoleLoadError] = useState<string | null>(null);
   const [roleCheckNonce, setRoleCheckNonce] = useState(0);
-  const pendingPasswordRequests = passwordRequests.filter((r) => r.status === "pending");
+  const [settingsLoaded, setSettingsLoaded] = useState(false);
+  const [settingsLoadError, setSettingsLoadError] = useState<string | null>(null);
+  const pendingPasswordRequests = passwordRequests.filter(
+    (r) =>
+      r.status === "pending" &&
+      (!r.expires_at ||
+        !Number.isFinite(Date.parse(r.expires_at)) ||
+        Date.parse(r.expires_at) > Date.now())
+  );
 
   const [notice, setNotice] = useState<AdminNotice | null>(null);
   const noticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -379,13 +387,20 @@ export default function AdminPage() {
   }, []);
 
   const loadSettings = useCallback(async () => {
-    const { data } = await supabase
+    setSettingsLoadError(null);
+    const { data, error } = await supabase
       .from("system_settings")
       .select(
         "max_students_limit, registration_enabled, announcement_enabled, announcement_text, announcement_type, announcement_link_text, announcement_link_url, announcement_updated_at"
       )
       .eq("id", 1)
       .maybeSingle();
+    if (error) {
+      if (mountedRef.current) {
+        setSettingsLoadError(getAdminErrorMessage(error, "读取系统配额配置失败，已暂停保存以防误覆盖"));
+      }
+      return;
+    }
     if (data && mountedRef.current) {
       const row = data as SystemAnnouncementRow & {
         max_students_limit?: number | null;
@@ -397,6 +412,7 @@ export default function AdminPage() {
       };
       setSettings(s);
       setServerSettings(s);
+      setSettingsLoaded(true);
 
       const a: AdminAnnouncementState = {
         enabled: Boolean(row.announcement_enabled),
@@ -622,6 +638,10 @@ export default function AdminPage() {
   };
 
   const handleSaveSettings = async () => {
+    if (!settingsLoaded) {
+      showNotification("error", "云端配额尚未加载成功，请先刷新重试，避免默认值误覆盖线上配额！");
+      return;
+    }
     if (isSettingsClean) {
       showNotification("success", "当前考务配额设置与云端一致，无需重复保存！");
       return;
@@ -654,6 +674,7 @@ export default function AdminPage() {
       });
       if (error) throw error;
       setAnnouncementSettings(DEFAULT_ANNOUNCEMENT);
+      setServerAnnouncement(DEFAULT_ANNOUNCEMENT);
       showNotification("success", "全站置顶横幅公告已成功清空并下架！");
       await loadSettings();
       window.dispatchEvent(new CustomEvent("enway_announcement_updated"));
@@ -669,29 +690,40 @@ export default function AdminPage() {
       showNotification("success", "当前全站公告与云端一致，无需重复发布！");
       return;
     }
-    if (announcementSettings.enabled && !announcementSettings.text.trim()) {
+    const cleanText = announcementSettings.text.trim();
+    const cleanLinkText = announcementSettings.linkText.trim();
+    const rawLinkUrl = announcementSettings.linkUrl.trim();
+    if (announcementSettings.enabled && !cleanText) {
       showNotification("error", "公告正文不能为空！无法发布开启中的全站公告。若需清空下架，请点击【一键清空并下架】。");
       return;
     }
-    const rawLinkUrl = announcementSettings.linkUrl.trim();
-    if (rawLinkUrl && !getSafeAnnouncementHref(rawLinkUrl)) {
-      showNotification("error", "公告跳转链接格式无效，仅支持以 / 开头的站内路径或 http(s):// 外链。");
+    if (cleanText.length > 500) {
+      showNotification("error", "全站置顶公告正文不可超过 500 个字符。");
       return;
     }
+    if (cleanLinkText && !rawLinkUrl) {
+      showNotification("error", "填写了公告按钮文案时，请同时填写有效的跳转链接地址。");
+      return;
+    }
+    if (rawLinkUrl && (/[\s\x00-\x1F\x7F\\]/.test(rawLinkUrl) || !getSafeAnnouncementHref(rawLinkUrl))) {
+      showNotification("error", "公告跳转链接格式无效，仅支持无空白/反斜杠的站内 / 路径或 http(s):// 外链。");
+      return;
+    }
+    const effectiveLinkText = rawLinkUrl ? cleanLinkText || "查看详情" : "";
     setIsSavingAnnouncement(true);
     try {
       const { error } = await supabase.rpc("super_admin_update_announcement", {
         p_enabled: announcementSettings.enabled,
-        p_text: announcementSettings.text.trim(),
+        p_text: cleanText,
         p_type: announcementSettings.type,
-        p_link_text: announcementSettings.linkText.trim(),
+        p_link_text: effectiveLinkText,
         p_link_url: rawLinkUrl,
       });
       if (error) throw error;
       showNotification("success", "全站公告已成功保存并同步！");
       await loadSettings();
       window.dispatchEvent(new CustomEvent("enway_announcement_updated"));
-      if (announcementSettings.enabled && announcementSettings.text.trim()) {
+      if (announcementSettings.enabled && cleanText) {
         window.dispatchEvent(new CustomEvent("enway_reopen_announcement"));
       }
     } catch (err: unknown) {
@@ -980,6 +1012,9 @@ export default function AdminPage() {
           settings={settings}
           isSettingsClean={isSettingsClean}
           isSavingSettings={isSavingSettings}
+          settingsLoaded={settingsLoaded}
+          settingsLoadError={settingsLoadError}
+          onRetryLoadSettings={() => void loadSettings()}
           onChangeSettings={setSettings}
           onSaveSettings={handleSaveSettings}
           sentinelStats={sentinelStats}

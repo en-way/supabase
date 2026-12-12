@@ -16,7 +16,7 @@ function getUtf8ByteLength(value: string): number {
 }
 
 export function validateNewPassword(password: string): string | null {
-  if (!password || password.length < MIN_NEW_PASSWORD_LENGTH) {
+  if (!password || Array.from(password).length < MIN_NEW_PASSWORD_LENGTH) {
     return "新密码长度至少需要 8 位";
   }
   if (getUtf8ByteLength(password) > MAX_NEW_PASSWORD_BYTES) {

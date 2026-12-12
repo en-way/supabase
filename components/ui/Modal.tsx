@@ -66,13 +66,13 @@ export function Modal({
       />
       <div
         ref={panelRef}
-        className={`relative z-modal w-full ${maxWidthClass} rounded-xl bg-surface text-fg border border-border shadow-pop overflow-hidden ${
+        className={`relative z-modal w-full ${maxWidthClass} max-h-[90dvh] flex flex-col rounded-xl bg-surface text-fg border border-border shadow-pop overflow-hidden ${
           exiting ? "animate-modal-out" : "animate-modal-in"
         }`}
       >
-        <div aria-hidden="true" className="h-[3px] w-full bg-brand-wide" />
+        <div aria-hidden="true" className="h-[3px] w-full bg-brand-wide shrink-0" />
         {(title || !disableClose) && (
-          <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-border">
+          <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-border shrink-0">
             <div className="min-w-0">
               {title && <h3 className="text-sm sm:text-base font-bold text-fg">{title}</h3>}
               {subtitle && <p className="text-xs text-fg-muted mt-0.5">{subtitle}</p>}
@@ -89,9 +89,9 @@ export function Modal({
             )}
           </div>
         )}
-        <div className="p-5">{children}</div>
+        <div className="p-5 flex-1 min-h-0 overflow-y-auto overscroll-contain">{children}</div>
         {footer && (
-          <div className="px-5 py-3.5 border-t border-border bg-surface-2 flex items-center justify-end gap-2">
+          <div className="px-5 py-3.5 border-t border-border bg-surface-2 flex items-center justify-end gap-2 shrink-0">
             {footer}
           </div>
         )}

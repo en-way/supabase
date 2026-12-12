@@ -31,7 +31,7 @@ export function AddVocabModal({ open, onClose }: AddVocabModalProps) {
       if (!definition) {
         try {
           const lookup = await lookupWordAsync(trimmedWord);
-          if (lookup?.definition) {
+          if (lookup?.definition && !lookup.isErrorFallback) {
             definition = lookup.definition;
             phonetic = lookup.phonetic || "";
           }

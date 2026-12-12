@@ -949,6 +949,10 @@ async function executeUploadBackupToCloud(
       );
 
       if (prepErr) {
+        if (/SESSION_REVOKED/i.test(prepErr.message || "")) {
+          void supabase.auth.signOut({ scope: "local" }).catch(() => {});
+          return { success: false, error: "当前设备登录会话已失效或已被远程下线，请重新登录" };
+        }
         return { success: false, error: `云端上传预检失败: ${prepErr.message}` };
       }
 
@@ -1152,6 +1156,10 @@ async function executeUploadBackupToCloud(
       }
 
       commitErrMsg = dbErr?.message || "云端摘要同步失败";
+      if (/SESSION_REVOKED/i.test(commitErrMsg)) {
+        void supabase.auth.signOut({ scope: "local" }).catch(() => {});
+        return { success: false, error: "当前设备登录会话已失效或已被远程下线，请重新登录" };
+      }
       if (commitAttempt < MAX_COMMIT_ATTEMPTS - 1) {
         const backoffMs = (commitAttempt + 1) * 800;
         if (Date.now() - leaseAcquiredAt + backoffMs < CLIENT_LEASE_DEADLINE_MS) {

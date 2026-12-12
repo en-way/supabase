@@ -15,6 +15,9 @@ interface AdminSettingsTabProps {
   settings: AdminSettingsState;
   isSettingsClean: boolean;
   isSavingSettings: boolean;
+  settingsLoaded?: boolean;
+  settingsLoadError?: string | null;
+  onRetryLoadSettings?: () => void;
   onChangeSettings: (next: AdminSettingsState) => void;
   onSaveSettings: () => void;
   sentinelStats: SentinelStats;
@@ -27,6 +30,9 @@ export function AdminSettingsTab({
   settings,
   isSettingsClean,
   isSavingSettings,
+  settingsLoaded = true,
+  settingsLoadError = null,
+  onRetryLoadSettings,
   onChangeSettings,
   onSaveSettings,
   sentinelStats,
@@ -202,25 +208,42 @@ export function AdminSettingsTab({
             />
           </div>
 
+          {settingsLoadError && (
+            <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-xs text-danger flex items-center justify-between gap-2">
+              <span>{settingsLoadError}</span>
+              {onRetryLoadSettings && (
+                <button
+                  type="button"
+                  onClick={onRetryLoadSettings}
+                  className="px-2.5 py-1 rounded-lg bg-surface border border-danger/30 font-semibold hover:bg-surface-2 shrink-0"
+                >
+                  重试读取
+                </button>
+              )}
+            </div>
+          )}
+
           <div className="pt-2 flex justify-end">
             <button
               type="button"
               onClick={onSaveSettings}
-              disabled={isSavingSettings || isSettingsClean}
+              disabled={isSavingSettings || isSettingsClean || !settingsLoaded}
               className={`px-5 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 transition-colors ${
-                isSettingsClean
+                isSettingsClean || !settingsLoaded
                   ? "bg-surface-2 text-fg-subtle cursor-not-allowed border border-border"
                   : "bg-primary hover:opacity-95 text-primary-fg shadow-brand"
               }`}
               title={
-                isSettingsClean
-                  ? "当前人数上限与注册开关与云端完全一致，无需重复保存"
-                  : "保存系统配置"
+                !settingsLoaded
+                  ? "云端配额尚未读取成功，已禁止保存以防默认值覆盖线上设置"
+                  : isSettingsClean
+                    ? "当前人数上限与注册开关与云端完全一致，无需重复保存"
+                    : "保存系统配置"
               }
             >
               {isSavingSettings ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
-              ) : isSettingsClean ? (
+              ) : isSettingsClean && settingsLoaded ? (
                 <Check className="w-4 h-4 text-success" />
               ) : (
                 <Save className="w-4 h-4" />
@@ -228,9 +251,11 @@ export function AdminSettingsTab({
               <span>
                 {isSavingSettings
                   ? "正在保存..."
-                  : isSettingsClean
-                    ? "配额与云端一致 (无需保存)"
-                    : "保存系统配置"}
+                  : !settingsLoaded
+                    ? "等待云端配额加载..."
+                    : isSettingsClean
+                      ? "配额与云端一致 (无需保存)"
+                      : "保存系统配置"}
               </span>
             </button>
           </div>

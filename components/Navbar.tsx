@@ -68,6 +68,7 @@ export default function Navbar() {
   const [readNotificationIds, setReadNotificationIds] = useState<Set<string>>(() => new Set());
   const [readAllBeforeMs, setReadAllBeforeMs] = useState<number>(0);
   const [showAnnouncementDetail, setShowAnnouncementDetail] = useState(false);
+  const [notifMobileTopPx, setNotifMobileTopPx] = useState<number | null>(null);
   const [showMotionMenu, setShowMotionMenu] = useState(false);
   const announcementRef = useRef<HTMLDivElement>(null);
   const motionMenuRef = useRef<HTMLDivElement>(null);
@@ -89,6 +90,12 @@ export default function Navbar() {
     syncDark();
     const handleStorage = (e: StorageEvent) => {
       if (e.key === null || e.key === "enway_theme") {
+        try {
+          const saved = e.key === "enway_theme" ? e.newValue : localStorage.getItem("enway_theme");
+          if (saved === "dark" || saved === "light") {
+            document.documentElement.classList.toggle("dark", saved === "dark");
+          }
+        } catch {}
         syncDark();
       }
     };
@@ -117,6 +124,9 @@ export default function Navbar() {
             localStorage.setItem("enway_theme", "light");
           } catch {}
         }
+        try {
+          window.dispatchEvent(new CustomEvent(THEME_MODE_EVENT_NAME));
+        } catch {}
       },
       e
     );
@@ -215,12 +225,14 @@ export default function Navbar() {
         } catch {}
       }
       try {
+        const nowIso = new Date().toISOString();
         const { data, error } = await supabase
           .from("password_reset_requests")
-          .select("id, status, request_source")
+          .select("id, status, request_source, expires_at")
           .eq("user_id", uid)
           .eq("status", "pending")
           .eq("request_source", "unauthenticated")
+          .or(`expires_at.is.null,expires_at.gt.${nowIso}`)
           .limit(1);
         if (error) return;
         const hasAlert = Boolean(data && data.length > 0);
@@ -392,6 +404,8 @@ export default function Navbar() {
           try {
             sessionStorage.removeItem("enway_login_sync_warning");
             sessionStorage.removeItem("enway_cached_nav_site_notifications");
+            sessionStorage.removeItem("enway_cached_nav_announcement");
+            sessionStorage.removeItem("enway_last_silent_backup");
             Object.keys(sessionStorage).forEach((k) => {
               if (
                 k.startsWith("enway_cached_nav_profile_") ||
@@ -432,6 +446,16 @@ export default function Navbar() {
     const handleOpenLogout = () => {
       setShowLogoutModal(true);
     };
+    const handleNotifStorageSync = (e: StorageEvent) => {
+      if (
+        e.key === null ||
+        e.key === "enway_read_notification_ids" ||
+        e.key === "enway_read_notifications_before" ||
+        e.key === "enway_read_announcement_ts"
+      ) {
+        syncLocalReadMarkersAndWarning();
+      }
+    };
 
     refreshNotifsRef.current = async () => {
       setRefreshingNotifs(true);
@@ -459,6 +483,7 @@ export default function Navbar() {
     window.addEventListener("enway_sync_warning_updated", handleSyncWarningUpdate);
     window.addEventListener("enway_pwd_request_changed", handlePwdRequestChanged);
     window.addEventListener("enway_open_logout_modal", handleOpenLogout);
+    window.addEventListener("storage", handleNotifStorageSync);
 
     return () => {
       isMounted = false;
@@ -470,6 +495,7 @@ export default function Navbar() {
       window.removeEventListener("enway_sync_warning_updated", handleSyncWarningUpdate);
       window.removeEventListener("enway_pwd_request_changed", handlePwdRequestChanged);
       window.removeEventListener("enway_open_logout_modal", handleOpenLogout);
+      window.removeEventListener("storage", handleNotifStorageSync);
     };
   }, []);
 
@@ -610,9 +636,13 @@ export default function Navbar() {
     activeAnnouncement?.announcement_enabled &&
       activeAnnouncement?.announcement_text?.trim()
   );
-  const pinnedUpdatedAt = activeAnnouncement?.announcement_updated_at || "";
+  const pinnedReadKey =
+    activeAnnouncement?.announcement_updated_at ||
+    (activeAnnouncement?.announcement_text?.trim()
+      ? `text:${activeAnnouncement.announcement_text.trim().slice(0, 64)}`
+      : "");
   const hasUnreadPinned = Boolean(
-    hasPinnedAnnouncement && (!pinnedUpdatedAt || readAnnouncementTs !== pinnedUpdatedAt)
+    hasPinnedAnnouncement && pinnedReadKey && readAnnouncementTs !== pinnedReadKey
   );
   const unreadInboxCount = siteNotifications.filter((item) => {
     if (readNotificationIds.has(item.id)) return false;
@@ -625,10 +655,10 @@ export default function Navbar() {
   );
 
   const markPinnedAsRead = () => {
-    if (!pinnedUpdatedAt) return;
-    setReadAnnouncementTs(pinnedUpdatedAt);
+    if (!pinnedReadKey) return;
+    setReadAnnouncementTs(pinnedReadKey);
     try {
-      localStorage.setItem("enway_read_announcement_ts", pinnedUpdatedAt);
+      localStorage.setItem("enway_read_announcement_ts", pinnedReadKey);
     } catch {}
   };
 
@@ -646,11 +676,28 @@ export default function Navbar() {
   };
 
   const handleMarkAllRead = () => {
-    const nowMs = Date.now();
-    setReadAllBeforeMs(nowMs);
+    let maxNotifMs = Date.now();
+    for (const item of siteNotifications) {
+      const ts = Date.parse(item.created_at);
+      if (Number.isFinite(ts) && ts > maxNotifMs) {
+        maxNotifMs = ts;
+      }
+    }
+    setReadAllBeforeMs(maxNotifMs);
     markPinnedAsRead();
+    setReadNotificationIds((prev) => {
+      const next = new Set(prev);
+      for (const item of siteNotifications) {
+        next.add(item.id);
+      }
+      const arr = Array.from(next).slice(-100);
+      try {
+        localStorage.setItem("enway_read_notification_ids", JSON.stringify(arr));
+      } catch {}
+      return next;
+    });
     try {
-      localStorage.setItem("enway_read_notifications_before", String(nowMs));
+      localStorage.setItem("enway_read_notifications_before", String(maxNotifMs));
     } catch {}
   };
 
@@ -830,6 +877,10 @@ export default function Navbar() {
                 type="button"
                 onClick={() => {
                   const nextOpen = !showAnnouncementDetail;
+                  if (nextOpen && announcementRef.current) {
+                    const rect = announcementRef.current.getBoundingClientRect();
+                    setNotifMobileTopPx(Math.max(56, Math.round(rect.bottom + 8)));
+                  }
                   setShowAnnouncementDetail(nextOpen);
                   if (nextOpen) {
                     markPinnedAsRead();
@@ -863,6 +914,7 @@ export default function Navbar() {
               {announcementDetailTransition.mounted && (
                 <NotificationCenterPopover
                   exiting={announcementDetailTransition.exiting}
+                  mobileTopPx={notifMobileTopPx}
                   activeAnnouncement={activeAnnouncement}
                   notifications={siteNotifications}
                   readNotificationIds={readNotificationIds}

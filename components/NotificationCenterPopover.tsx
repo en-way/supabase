@@ -18,6 +18,7 @@ import {
 
 interface NotificationCenterPopoverProps {
   exiting: boolean;
+  mobileTopPx?: number | null;
   activeAnnouncement: SystemAnnouncementRow | null;
   notifications: SiteNotificationItem[];
   readNotificationIds: Set<string>;
@@ -45,6 +46,7 @@ function formatNotifTime(iso?: string | null): string {
 
 export function NotificationCenterPopover({
   exiting,
+  mobileTopPx = null,
   activeAnnouncement,
   notifications,
   readNotificationIds,
@@ -83,7 +85,12 @@ export function NotificationCenterPopover({
       role="dialog"
       aria-label="通知中心"
       data-exiting={exiting ? "true" : undefined}
-      className={`fixed inset-x-3 top-[calc(var(--nav-h)+0.5rem)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-[24rem] sm:max-w-[calc(100vw-1.5rem)] bg-surface border border-border rounded-xl shadow-pop text-fg z-dropdown text-left overflow-hidden flex flex-col max-h-[min(34rem,calc(100dvh-var(--nav-h)-2rem))] ${
+      style={
+        mobileTopPx
+          ? ({ ["--notif-mobile-top"]: `${mobileTopPx}px` } as React.CSSProperties)
+          : undefined
+      }
+      className={`fixed inset-x-3 top-[var(--notif-mobile-top,calc(var(--nav-h)+0.5rem))] sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-[24rem] sm:max-w-[calc(100vw-1.5rem)] bg-surface border border-border rounded-xl shadow-pop text-fg z-dropdown text-left overflow-hidden flex flex-col max-h-[min(34rem,calc(100dvh-var(--notif-mobile-top,var(--nav-h))-1.5rem))] sm:max-h-[min(34rem,calc(100dvh-var(--nav-h)-2rem))] ${
         exiting
           ? "animate-out fade-out zoom-out-95 duration-150 pointer-events-none"
           : "animate-in fade-in zoom-in-95 duration-150"
@@ -264,12 +271,20 @@ export function NotificationCenterPopover({
                 return (
                   <div
                     key={item.id}
+                    role={unread ? "button" : undefined}
+                    tabIndex={unread ? 0 : undefined}
                     onClick={() => {
                       if (unread) onMarkItemRead(item.id);
                     }}
+                    onKeyDown={(e) => {
+                      if (unread && (e.key === "Enter" || e.key === " ")) {
+                        e.preventDefault();
+                        onMarkItemRead(item.id);
+                      }
+                    }}
                     className={`p-3 rounded-xl border transition-colors space-y-1.5 ${
                       unread
-                        ? "bg-surface-2 border-primary/30 cursor-pointer"
+                        ? "bg-surface-2 border-primary/30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                         : "bg-surface border-border/80"
                     }`}
                   >

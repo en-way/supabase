@@ -64,6 +64,7 @@ export function AdminUsersTab({
       return;
     }
     const seq = ++searchSeqRef.current;
+    setServerSearchResults(null);
     setIsSearchingServer(true);
     const timer = setTimeout(() => {
       void onSearchUsers(trimmed)
@@ -81,7 +82,7 @@ export function AdminUsersTab({
     return () => {
       clearTimeout(timer);
     };
-  }, [userSearchTerm, isTruncatedList, onSearchUsers]);
+  }, [userSearchTerm, isTruncatedList, onSearchUsers, userList]);
 
   const filteredUsers = useMemo(() => {
     const term = userSearchTerm.trim().toLowerCase();

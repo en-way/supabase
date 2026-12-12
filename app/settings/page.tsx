@@ -46,9 +46,10 @@ const KeyboardShortcutsModal = dynamic(
 );
 
 const FONT_PRESETS: Array<{ label: string; size: number }> = [
-  { label: "标准", size: 15 },
-  { label: "舒适", size: 17 },
-  { label: "大号", size: 19 },
+  { label: "紧凑", size: 15 },
+  { label: "标准", size: 16 },
+  { label: "舒适", size: 18 },
+  { label: "大号", size: 20 },
 ];
 
 const LINE_HEIGHT_OPTIONS: Array<{ label: string; value: ReaderLineHeight }> = [
@@ -81,6 +82,12 @@ export default function SettingsPage() {
     syncDark();
     const handleStorage = (e: StorageEvent) => {
       if (e.key === null || e.key === "enway_theme") {
+        try {
+          const saved = e.key === "enway_theme" ? e.newValue : localStorage.getItem("enway_theme");
+          if (saved === "dark" || saved === "light") {
+            document.documentElement.classList.toggle("dark", saved === "dark");
+          }
+        } catch {}
         syncDark();
       }
     };
@@ -138,9 +145,9 @@ export default function SettingsPage() {
     if (wipeScope === "all") {
       clearPendingSubmissionTasks();
     }
-    clearLocalData(wipeScope);
+    clearLocalData(wipeScope, { localOnly: true });
     setShowWipeModal(false);
-    showNotice("所选本机缓存数据已彻底清除！");
+    showNotice("所选本机缓存数据已清除（云端 V2 档案不受影响）！");
   };
 
   const handleOpenLogoutModal = () => {
@@ -305,6 +312,7 @@ export default function SettingsPage() {
                 <button
                   key={preset.size}
                   type="button"
+                  aria-pressed={fontSize === preset.size}
                   onClick={() => updateFontSize(preset.size)}
                   className={`flex-1 py-1.5 rounded-lg text-xs font-semibold border transition-[background-color,color,border-color] duration-150 ${
                     fontSize === preset.size
@@ -360,6 +368,7 @@ export default function SettingsPage() {
                 <button
                   key={opt.value}
                   type="button"
+                  aria-pressed={lineHeight === opt.value}
                   onClick={() => setLineHeight(opt.value)}
                   className={`py-2 rounded-lg text-xs font-semibold border transition-[background-color,color,border-color] duration-150 ${
                     lineHeight === opt.value
@@ -387,7 +396,7 @@ export default function SettingsPage() {
             </span>
           </div>
           <p
-            className="text-fg font-serif select-text"
+            className="text-fg reading-prose select-text"
             style={{ fontSize: `${fontSize}px`, lineHeight: String(lineHeight) }}
           >
             In an era defined by rapid technological change, the ability to read

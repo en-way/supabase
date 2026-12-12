@@ -1475,11 +1475,12 @@ export function clearAllUserSessionArtifacts(): void {
 }
 
 export function clearLocalData(
-  scope: "all" | "mistakes" | "vocab" | "examDrafts" | "practiceDrafts" | "drafts"
+  scope: "all" | "mistakes" | "vocab" | "examDrafts" | "practiceDrafts" | "drafts",
+  options?: { localOnly?: boolean }
 ) {
-  flushPendingDrafts();
-  const state = getLocalState();
+  const isLocalOnly = Boolean(options?.localOnly);
   if (scope === "all") {
+    cancelPendingDraftFlush();
     clearAllPassageHighlights(false);
     clearLastSyncedCloudHash();
     saveLocalState({ mistakes: [], vocabulary: [], favorites: [], examResults: {}, examDrafts: {}, practiceDrafts: {} });
@@ -1487,50 +1488,75 @@ export function clearLocalData(
       window.dispatchEvent(new CustomEvent("enway_highlights_updated"));
     }
     bumpLocalSyncEpoch(true);
-  } else if (scope === "mistakes") {
-    for (const m of state.mistakes || []) {
-      if (m?.questionId) {
-        setStateTombstone(state, "mistakes", m.questionId, nextMonotonicIso(m.updatedAt, m.lastWrongAt), true);
+    return;
+  }
+
+  flushPendingDrafts();
+  const state = getLocalState();
+  if (scope === "mistakes") {
+    if (!isLocalOnly) {
+      for (const m of state.mistakes || []) {
+        if (m?.questionId) {
+          setStateTombstone(state, "mistakes", m.questionId, nextMonotonicIso(m.updatedAt, m.lastWrongAt), true);
+        }
       }
+      if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
+    } else {
+      clearLastSyncedCloudHash();
     }
-    if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
     state.mistakes = [];
     saveLocalState(state);
     bumpLocalSyncEpoch(true);
   } else if (scope === "vocab") {
-    for (const v of state.vocabulary || []) {
-      if (v?.word) {
-        setStateTombstone(state, "vocabulary", v.word.trim().toLowerCase(), nextMonotonicIso(v.lastReviewedAt, v.addedAt), true);
+    if (!isLocalOnly) {
+      for (const v of state.vocabulary || []) {
+        if (v?.word) {
+          setStateTombstone(state, "vocabulary", v.word.trim().toLowerCase(), nextMonotonicIso(v.lastReviewedAt, v.addedAt), true);
+        }
       }
+      if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
+    } else {
+      clearLastSyncedCloudHash();
     }
-    if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
     state.vocabulary = [];
     saveLocalState(state);
     bumpLocalSyncEpoch(true);
   } else if (scope === "examDrafts") {
-    for (const [examId, draft] of Object.entries(state.examDrafts || {})) {
-      setStateTombstone(state, "examDrafts", examId, nextMonotonicIso(draft?.lastUpdated), true);
+    if (!isLocalOnly) {
+      for (const [examId, draft] of Object.entries(state.examDrafts || {})) {
+        setStateTombstone(state, "examDrafts", examId, nextMonotonicIso(draft?.lastUpdated), true);
+      }
+      if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
+    } else {
+      clearLastSyncedCloudHash();
     }
-    if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
     state.examDrafts = {};
     saveLocalState(state);
     bumpLocalSyncEpoch(true);
   } else if (scope === "practiceDrafts") {
-    for (const [examId, draft] of Object.entries(state.practiceDrafts || {})) {
-      setStateTombstone(state, "practiceDrafts", examId, nextMonotonicIso(draft?.lastUpdated), true);
+    if (!isLocalOnly) {
+      for (const [examId, draft] of Object.entries(state.practiceDrafts || {})) {
+        setStateTombstone(state, "practiceDrafts", examId, nextMonotonicIso(draft?.lastUpdated), true);
+      }
+      if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
+    } else {
+      clearLastSyncedCloudHash();
     }
-    if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
     state.practiceDrafts = {};
     saveLocalState(state);
     bumpLocalSyncEpoch(true);
   } else if (scope === "drafts") {
-    for (const [examId, draft] of Object.entries(state.examDrafts || {})) {
-      setStateTombstone(state, "examDrafts", examId, nextMonotonicIso(draft?.lastUpdated), true);
+    if (!isLocalOnly) {
+      for (const [examId, draft] of Object.entries(state.examDrafts || {})) {
+        setStateTombstone(state, "examDrafts", examId, nextMonotonicIso(draft?.lastUpdated), true);
+      }
+      for (const [examId, draft] of Object.entries(state.practiceDrafts || {})) {
+        setStateTombstone(state, "practiceDrafts", examId, nextMonotonicIso(draft?.lastUpdated), true);
+      }
+      if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
+    } else {
+      clearLastSyncedCloudHash();
     }
-    for (const [examId, draft] of Object.entries(state.practiceDrafts || {})) {
-      setStateTombstone(state, "practiceDrafts", examId, nextMonotonicIso(draft?.lastUpdated), true);
-    }
-    if (state.tombstones) state.tombstones = normalizeTombstones(state.tombstones);
     state.examDrafts = {};
     state.practiceDrafts = {};
     saveLocalState(state);

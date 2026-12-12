@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { QuestionRecord } from "@/types/exam";
 import { normalizeOptions } from "@/lib/storage/local";
 import { QuestionOptionList } from "@/components/reader/QuestionOptionList";
@@ -48,9 +48,41 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
   const opts = useMemo(() => normalizeOptions(question.options), [question.options]);
 
   const [draftNote, setDraftNote] = useState(noteValue);
+  const draftNoteRef = useRef(noteValue);
+  const savedNoteRef = useRef(noteValue);
+  const onSaveNoteRef = useRef(onSaveNote);
+  onSaveNoteRef.current = onSaveNote;
+
   useEffect(() => {
     setDraftNote(noteValue);
+    draftNoteRef.current = noteValue;
+    savedNoteRef.current = noteValue;
   }, [question.id, noteValue]);
+
+  const flushNoteIfChanged = useCallback(() => {
+    if (draftNoteRef.current !== savedNoteRef.current) {
+      savedNoteRef.current = draftNoteRef.current;
+      onSaveNoteRef.current(draftNoteRef.current);
+    }
+  }, []);
+
+  useEffect(() => {
+    draftNoteRef.current = draftNote;
+    if (draftNote === savedNoteRef.current) return;
+    const timer = setTimeout(() => {
+      flushNoteIfChanged();
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [draftNote, flushNoteIfChanged]);
+
+  useEffect(() => {
+    const handleBeforeUnload = () => flushNoteIfChanged();
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+      flushNoteIfChanged();
+    };
+  }, [flushNoteIfChanged]);
 
   const qTypeLabel =
     question.q_type === "reading_item"
@@ -60,9 +92,7 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
         : "客观题";
 
   const commitNoteIfChanged = () => {
-    if (draftNote !== noteValue) {
-      onSaveNote(draftNote);
-    }
+    flushNoteIfChanged();
   };
 
   return (
