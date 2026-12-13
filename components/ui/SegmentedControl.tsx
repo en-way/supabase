@@ -13,6 +13,7 @@ export interface SegmentedControlProps<T extends string> {
   options: Array<SegmentedOption<T>>;
   className?: string;
   size?: "sm" | "md";
+  fullWidthOnMobile?: boolean;
 }
 
 export function SegmentedControl<T extends string>({
@@ -21,6 +22,7 @@ export function SegmentedControl<T extends string>({
   options,
   className = "",
   size = "sm",
+  fullWidthOnMobile = false,
 }: SegmentedControlProps<T>) {
   const containerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
@@ -59,7 +61,9 @@ export function SegmentedControl<T extends string>({
     <div
       ref={containerRef}
       role="tablist"
-      className={`relative inline-flex items-center rounded-md bg-surface-2 p-1 border border-border [contain:layout_style] ${
+      className={`relative ${
+        fullWidthOnMobile ? "flex w-full sm:inline-flex sm:w-auto" : "inline-flex"
+      } items-center rounded-md bg-surface-2 p-1 border border-border [contain:layout_style] ${
         size === "sm" ? "min-h-10 sm:min-h-9" : ""
       } ${className}`}
     >
@@ -86,7 +90,9 @@ export function SegmentedControl<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(opt.value)}
-            className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-sm font-semibold transition-colors duration-200 whitespace-nowrap ${
+            className={`relative z-10 ${
+              fullWidthOnMobile ? "flex-1 sm:flex-initial min-h-[34px] sm:min-h-[28px]" : ""
+            } inline-flex items-center justify-center gap-1.5 rounded-sm font-semibold transition-colors duration-200 whitespace-nowrap ${
               size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-xs sm:text-sm"
             } ${active ? "text-primary-fg" : "text-fg-muted hover:text-fg"}`}
           >

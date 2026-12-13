@@ -53,7 +53,7 @@ export function PracticeTopBar({
   onCycleFontSize,
 }: PracticeTopBarProps) {
   return (
-    <div className="relative overflow-hidden lg:sticky lg:top-16 lg:z-sticky flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-surface/80 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-border shadow-card transition-colors duration-200">
+    <div className="relative overflow-hidden lg:sticky lg:top-16 lg:z-sticky flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3 bg-surface/80 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-border shadow-card transition-colors duration-200">
       <div
         aria-hidden="true"
         className="absolute bottom-0 left-0 right-0 h-[3px] bg-surface-3/70"
@@ -63,17 +63,17 @@ export function PracticeTopBar({
           style={{ transform: `scaleX(${Math.max(0, Math.min(100, progressPercent)) / 100})` }}
         />
       </div>
-      <div className="flex items-center gap-3 min-w-0 flex-1">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
         <Link
           href="/"
-          className="p-2 text-fg-muted hover:text-fg hover:bg-surface-2 rounded-xl transition-colors shrink-0"
+          className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center p-2 text-fg-muted hover:text-fg hover:bg-surface-2 rounded-xl transition-colors shrink-0"
           title="返回真题大厅"
           aria-label="返回真题大厅"
         >
           <ArrowLeft className="w-4 h-4" />
         </Link>
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <Badge tone="violet" className="font-mono tracking-wide shrink-0">
               精读
             </Badge>
@@ -82,7 +82,19 @@ export function PracticeTopBar({
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs font-mono tabular-nums">
+          {/* Mobile Single-Line Compact Stats Summary (< sm) */}
+          <div className="flex sm:hidden items-center gap-2 mt-1 text-[11px] font-mono tabular-nums text-fg-muted truncate">
+            <span>
+              已练 <strong className="text-fg">{answeredCount}</strong>/{totalQuestions}
+            </span>
+            <span className="text-border-strong">·</span>
+            <span className="text-warning font-semibold">{currentScore}分</span>
+            <span className="text-border-strong">·</span>
+            <span className="text-success font-semibold">正确率 {accuracy}%</span>
+          </div>
+
+          {/* Desktop Badges (sm+) */}
+          <div className="hidden sm:flex flex-wrap items-center gap-2 mt-1.5 text-xs font-mono tabular-nums">
             <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-surface-2 text-fg-muted border border-border">
               <Target className="w-3 h-3 text-primary" />
               <span>
@@ -107,7 +119,7 @@ export function PracticeTopBar({
         </div>
       </div>
 
-      <div className="flex flex-wrap lg:flex-nowrap items-center justify-start sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto pt-2.5 border-t border-border/60 sm:pt-0 sm:border-t-0 shrink-0">
+      <div className="flex flex-nowrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto pt-2 border-t border-border/60 sm:pt-0 sm:border-t-0 shrink-0 overflow-x-auto no-scrollbar">
         <Button
           variant={isZenMode ? "primary" : "secondary"}
           size="sm"
@@ -173,7 +185,7 @@ export function PracticeTopBar({
           <span className="font-mono tabular-nums text-[11px]">{fontSize}px</span>
         </Button>
 
-        <div className="min-h-10 sm:min-h-9 inline-flex items-center text-xs font-bold text-fg bg-surface-2 border border-border px-2.5 rounded-xl font-mono tabular-nums whitespace-nowrap">
+        <div className="hidden sm:inline-flex min-h-9 items-center text-xs font-bold text-fg bg-surface-2 border border-border px-2.5 rounded-xl font-mono tabular-nums whitespace-nowrap">
           {currentIndex + 1}/{totalQuestions}
         </div>
       </div>

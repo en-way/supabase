@@ -187,11 +187,18 @@ function PassageHighlighterInner({
         setHighlights(getPassageHighlights(passageId));
       }
     };
+    const handleDictionaryOpened = () => {
+      setTooltipPos(null);
+      setSelectedText("");
+      setPendingRemove(null);
+    };
     window.addEventListener("storage", handleStorage);
     window.addEventListener("enway_highlights_updated", handleHighlightsUpdated);
+    window.addEventListener("enway_dictionary_opened", handleDictionaryOpened);
     return () => {
       window.removeEventListener("storage", handleStorage);
       window.removeEventListener("enway_highlights_updated", handleHighlightsUpdated);
+      window.removeEventListener("enway_dictionary_opened", handleDictionaryOpened);
     };
   }, [passageId]);
 

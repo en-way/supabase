@@ -507,7 +507,7 @@ export default function LoginPage() {
     settings && (!settings.registrationEnabled || settings.isFull);
 
   return (
-    <div className="relative min-h-[calc(100dvh-3rem)] flex items-center justify-center px-0 sm:px-4 py-3 sm:py-10 overflow-hidden">
+    <div className="relative min-h-[calc(100dvh-2rem)] flex items-start lg:items-center justify-center px-0 sm:px-4 py-2 sm:py-10 overflow-hidden">
       {/* Decorative floating gradient orbs (full motion mode only) */}
       <div
         aria-hidden="true"
@@ -523,24 +523,28 @@ export default function LoginPage() {
       />
 
       <div className="relative z-10 w-full max-w-4xl grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] rounded-xl border border-border bg-surface shadow-pop overflow-hidden animate-modal-in">
-        {/* Left Brand Showcase Panel */}
-        <div className="relative bg-brand text-primary-fg p-5 sm:p-8 flex flex-col justify-between overflow-hidden">
+        {/* Left Brand Showcase Panel (compact single-row header on <lg, full showcase on lg+) */}
+        <div className="relative bg-brand text-primary-fg px-4 py-3.5 lg:p-8 flex flex-col justify-between overflow-hidden">
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-brand-wide opacity-90"
           />
-          <div className="relative z-10 space-y-6">
-            <div className="inline-flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-surface/20 backdrop-blur-md border border-primary-fg/25 flex items-center justify-center font-black font-reading text-base shadow-1">
+          <div className="relative z-10 space-y-0 lg:space-y-6">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-surface/20 backdrop-blur-md border border-primary-fg/25 flex items-center justify-center font-black font-reading text-sm lg:text-base shadow-1 shrink-0">
                 EW
               </div>
-              <div>
-                <div className="text-sm font-extrabold tracking-wide">ENWAY 考研英语</div>
-                <div className="text-[11px] opacity-85">考研英语真题系统</div>
+              <div className="min-w-0">
+                <div className="text-sm font-extrabold tracking-wide leading-tight">
+                  ENWAY 考研英语
+                </div>
+                <div className="text-[11px] opacity-85 truncate">
+                  历年真题精读与模考 · 多端自动同步
+                </div>
               </div>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="hidden lg:block space-y-2.5">
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
                 沉浸研习历年真题
                 <br />
@@ -591,15 +595,15 @@ export default function LoginPage() {
         </div>
 
         {/* Right Form Panel */}
-        <div className="p-5 sm:p-8 bg-surface flex flex-col justify-center">
+        <div className="px-4 py-4 sm:p-8 bg-surface flex flex-col justify-center">
           <div
             key={isRegister ? "register-head" : "login-head"}
-            className="mb-6 animate-tab-fade-in"
+            className="mb-4 sm:mb-6 animate-tab-fade-in"
           >
-            <h2 className="text-xl font-extrabold text-fg tracking-tight">
+            <h2 className="text-lg sm:text-xl font-extrabold text-fg tracking-tight">
               {isRegister ? "创建学员账号" : "欢迎回到 Enway"}
             </h2>
-            <p className="text-xs text-fg-muted mt-1">
+            <p className="text-xs text-fg-muted mt-0.5 sm:mt-1">
               {isRegister
                 ? "注册后即可开始刷题并同步学习进度"
                 : "输入用户名或学号登录"}
@@ -621,7 +625,7 @@ export default function LoginPage() {
             </div>
           )}
 
-          <div className="relative grid grid-cols-2 p-1 bg-surface-2 border border-border rounded-xl mb-5">
+          <div className="relative grid grid-cols-2 p-1 bg-surface-2 border border-border rounded-xl mb-4 sm:mb-5">
             <span
               aria-hidden="true"
               className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-lg bg-brand shadow-brand transition-transform duration-250 ease-spring will-change-transform ${
@@ -684,7 +688,7 @@ export default function LoginPage() {
           <form
             key={isRegister ? "register" : "login"}
             onSubmit={handleSubmit}
-            className="space-y-4 animate-tab-fade-in"
+            className="space-y-3.5 sm:space-y-4 animate-tab-fade-in"
           >
             <div>
               <label className="block text-xs font-semibold text-fg mb-1.5">

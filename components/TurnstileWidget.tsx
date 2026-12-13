@@ -256,8 +256,8 @@ export function TurnstileWidget({
         )}
       </div>
 
-      <div className="min-h-[65px] w-full rounded-xl bg-surface-2/60 border border-border/80 flex items-center justify-center p-1 overflow-hidden">
-        <div ref={containerRef} className="w-full" />
+      <div className="min-h-[65px] w-full rounded-lg bg-surface-2/40 flex items-center justify-center overflow-x-auto">
+        <div ref={containerRef} className="w-full flex justify-center" />
       </div>
 
       {status === "error" && (

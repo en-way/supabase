@@ -273,8 +273,8 @@ export default function VocabFlashcardStudio({
   );
 
   return (
-    <div className="space-y-4 animate-tab-fade-in no-print">
-      <Card className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div className="space-y-3 sm:space-y-4 animate-tab-fade-in no-print">
+      <Card className="p-2.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
         <SegmentedControl
           value={masteryFilter}
           onChange={(val) => {
@@ -283,6 +283,7 @@ export default function VocabFlashcardStudio({
             setIsFlipped(false);
           }}
           size="sm"
+          fullWidthOnMobile
           options={[
             { value: "all", label: `全部 (${totalWords})` },
             { value: "unmastered", label: `待复习 (${unmasteredCount})` },
@@ -290,12 +291,13 @@ export default function VocabFlashcardStudio({
           ]}
         />
 
-        <div className="flex items-center gap-2 justify-start sm:justify-end flex-wrap">
+        <div className="flex items-center gap-2 justify-between sm:justify-end">
           <Button
             variant={isShuffled ? "primary" : "secondary"}
             size="sm"
             onClick={handleToggleShuffle}
             title={isShuffled ? "乱序抽查中" : "按收录时间顺序"}
+            className="flex-1 sm:flex-initial"
           >
             <Shuffle className="w-3.5 h-3.5" />
             <span className="sm:hidden">乱序</span>
@@ -307,6 +309,7 @@ export default function VocabFlashcardStudio({
             size="sm"
             onClick={() => setAutoPronounce(!autoPronounce)}
             title="切换卡片时自动朗读"
+            className="flex-1 sm:flex-initial"
           >
             <Volume2 className="w-3.5 h-3.5" />
             <span className="sm:hidden">自动读</span>
@@ -370,7 +373,7 @@ export default function VocabFlashcardStudio({
           />
         </Card>
       ) : (
-        <div className="max-w-2xl mx-auto space-y-4">
+        <div className="max-w-2xl mx-auto space-y-3 sm:space-y-4">
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs text-fg-muted font-medium px-1">
               <span className="font-mono tabular-nums">
@@ -412,7 +415,7 @@ export default function VocabFlashcardStudio({
           >
             <div
               key={`${currentCard.word}-${cardNavTransition.seq}`}
-              className={`relative w-full h-[440px] sm:h-[450px] perspective-1000 select-none ${
+              className={`relative w-full h-[310px] sm:h-[450px] perspective-1000 select-none ${
                 cardNavTransition.dir === "next"
                   ? "animate-q-slide-next"
                   : cardNavTransition.dir === "prev"
@@ -436,7 +439,7 @@ export default function VocabFlashcardStudio({
               {/* FRONT SIDE */}
               <div
                 aria-hidden={isFlipped}
-                className={`absolute inset-0 w-full h-full backface-hidden bg-surface bg-mesh rounded-3xl border border-border shadow-brand p-6 sm:p-8 flex flex-col justify-between hover:border-primary/50 transition-[transform,border-color] duration-[380ms] ease-spring will-change-transform overflow-hidden ${
+                className={`absolute inset-0 w-full h-full backface-hidden bg-surface bg-mesh rounded-3xl border border-border shadow-brand p-4 sm:p-8 flex flex-col justify-between hover:border-primary/50 transition-[transform,border-color] duration-[380ms] ease-spring will-change-transform overflow-hidden ${
                   isFlipped ? "-rotate-y-180 pointer-events-none z-0" : "rotate-y-0 z-10"
                 }`}
               >
@@ -494,7 +497,7 @@ export default function VocabFlashcardStudio({
               {/* BACK SIDE */}
               <div
                 aria-hidden={!isFlipped}
-                className={`absolute inset-0 w-full h-full backface-hidden bg-surface bg-mesh rounded-3xl border border-primary/50 shadow-brand-lg p-6 sm:p-8 flex flex-col justify-between transition-transform duration-[380ms] ease-spring will-change-transform overflow-hidden ${
+                className={`absolute inset-0 w-full h-full backface-hidden bg-surface bg-mesh rounded-3xl border border-primary/50 shadow-brand-lg p-4 sm:p-8 flex flex-col justify-between transition-transform duration-[380ms] ease-spring will-change-transform overflow-hidden ${
                   isFlipped ? "rotate-y-0 z-10" : "rotate-y-180 pointer-events-none z-0"
                 }`}
               >

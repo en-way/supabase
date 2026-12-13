@@ -24,7 +24,7 @@ export const QuestionOptionList = memo(function QuestionOptionList({
   showCheckIcons = false,
 }: QuestionOptionListProps) {
   const isGrid = options.length > 5;
-  const isLongGrid = isGrid && options.some((opt) => (opt.text || "").length > 16);
+  const isLongGrid = isGrid && options.some((opt) => (opt.text || "").length > 10);
 
   return (
     <div
@@ -88,10 +88,10 @@ export const QuestionOptionList = memo(function QuestionOptionList({
             <span
               className={`text-xs min-w-0 ${
                 isLongGrid
-                  ? "sm:text-sm pt-0.5 leading-relaxed font-medium"
+                  ? "sm:text-sm pt-0.5 leading-relaxed font-medium break-words"
                   : isGrid
-                    ? "truncate font-medium"
-                    : "sm:text-sm pt-0.5 leading-relaxed"
+                    ? "leading-snug font-medium break-words"
+                    : "sm:text-sm pt-0.5 leading-relaxed break-words"
               } flex-1`}
             >
               {opt.text}

@@ -344,7 +344,7 @@ function PracticeContent() {
       <button
         type="button"
         onClick={() => setPracticeMobileTab("passage")}
-        className={`relative z-10 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
+        className={`relative z-10 min-h-[38px] py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
           practiceMobileTab === "passage" ? "text-primary" : "text-fg-muted"
         }`}
       >
@@ -354,7 +354,7 @@ function PracticeContent() {
       <button
         type="button"
         onClick={() => setPracticeMobileTab("question")}
-        className={`relative z-10 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
+        className={`relative z-10 min-h-[38px] py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
           practiceMobileTab === "question" ? "text-primary" : "text-fg-muted"
         }`}
       >

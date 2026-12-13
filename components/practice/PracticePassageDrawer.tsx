@@ -123,7 +123,8 @@ export function PracticePassageDrawer({
       {/* Fixed 92dvh shell driven 100% by GPU translate3d — zero CSS height reflow & zero release jump */}
       <div
         ref={panelRef}
-        className="relative bg-surface rounded-t-3xl border-t border-border shadow-pop h-[92dvh] max-h-[92dvh] flex flex-col overflow-hidden"
+        tabIndex={-1}
+        className="relative bg-surface rounded-t-3xl border-t border-border shadow-pop h-[92dvh] max-h-[92dvh] flex flex-col overflow-hidden focus:outline-none"
       >
         <div aria-hidden="true" className="h-[3px] w-full bg-brand-wide shrink-0" />
 

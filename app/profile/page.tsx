@@ -740,7 +740,7 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       onClick={() => setIsEditingNick(true)}
-                      className="text-primary-fg/80 hover:text-primary-fg hover:bg-surface/15 p-1.5 rounded-md transition-colors shrink-0"
+                      className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center text-primary-fg/80 hover:text-primary-fg hover:bg-surface/15 p-1.5 rounded-lg transition-colors shrink-0"
                       title="修改昵称"
                       aria-label="修改昵称"
                     >
@@ -871,7 +871,7 @@ export default function ProfilePage() {
             role="tab"
             aria-selected={activeSection === "archive"}
             onClick={() => switchSection("archive")}
-            className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-[background-color,color] duration-150 ${
+            className={`min-h-[38px] px-3 sm:px-4 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-[background-color,color] duration-150 ${
               activeSection === "archive"
                 ? "bg-brand text-primary-fg shadow-brand"
                 : "text-fg-muted hover:text-fg"
@@ -886,7 +886,7 @@ export default function ProfilePage() {
             role="tab"
             aria-selected={activeSection === "security"}
             onClick={() => switchSection("security")}
-            className={`relative px-3 sm:px-4 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-[background-color,color] duration-150 ${
+            className={`relative min-h-[38px] px-3 sm:px-4 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-[background-color,color] duration-150 ${
               activeSection === "security"
                 ? "bg-brand text-primary-fg shadow-brand"
                 : "text-fg-muted hover:text-fg"
@@ -1088,7 +1088,7 @@ export default function ProfilePage() {
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-fg">本机数据</span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
+                  <div className="grid grid-cols-2 gap-x-2.5 gap-y-1 sm:gap-x-3 sm:gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
                     <div>
                       精读进度：<strong className="text-fg">{localSummary.practiceExamsCount}</strong> 卷 /{" "}
                       <strong className="text-fg">{localSummary.practiceAnsweredCount}</strong> 题
@@ -1123,7 +1123,7 @@ export default function ProfilePage() {
                     </Badge>
                   </div>
                   {cloudInfo?.exists && !isLegacyV1 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
+                    <div className="grid grid-cols-2 gap-x-2.5 gap-y-1 sm:gap-x-3 sm:gap-y-1.5 text-[11px] text-fg-muted font-mono tabular-nums">
                       <div>
                         精读进度：
                         <strong className="text-fg">{cloudInfo.summary?.practiceExamsCount ?? 0}</strong> 卷 /{" "}

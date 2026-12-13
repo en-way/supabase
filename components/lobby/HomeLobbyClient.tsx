@@ -443,7 +443,7 @@ function ExamLobbyContent({
   return (
     <div className="relative space-y-6 sm:space-y-8">
       {/* Vivid Learning Dashboard Hero & Quick Resume */}
-      <Card accent="brand" className="relative overflow-hidden p-5 sm:p-8 bg-mesh shadow-card">
+      <Card accent="brand" className="relative overflow-hidden p-3.5 sm:p-8 bg-mesh shadow-card">
         <div
           aria-hidden="true"
           className="orb orb-indigo decor-loop animate-float-slow w-64 h-64 -top-24 -left-16"
@@ -453,25 +453,72 @@ function ExamLobbyContent({
           className="orb orb-sky decor-loop animate-float-slow-alt w-64 h-64 -bottom-24 right-1/4"
         />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-6 items-stretch">
-          <div className="min-w-0 flex flex-col justify-between gap-5">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-3 sm:gap-6 items-stretch">
+          <div className="min-w-0 flex flex-col justify-between gap-2.5 sm:gap-5">
             <div>
-              <Badge tone="violet" className="mb-3 animate-pop">
+              <Badge tone="violet" className="hidden sm:inline-flex mb-3 animate-pop">
                 <Flame className="w-3.5 h-3.5 text-accent-coral" />
                 <span>考研英语一 · 英语二</span>
               </Badge>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-fg leading-tight">
+              <h1 className="text-lg sm:text-3xl font-extrabold tracking-tight text-fg leading-tight">
                 <span className="text-brand-gradient">历年真题</span> · 限时模考
               </h1>
-              <p className="mt-2 text-xs sm:text-sm text-fg-muted leading-relaxed max-w-2xl">
+              <p className="hidden sm:block mt-2 text-xs sm:text-sm text-fg-muted leading-relaxed max-w-2xl">
                 分栏阅读对照、即时查词与解析，作答进度自动保存。
               </p>
             </div>
 
-            {/* Vivid Learning Dashboard Metrics + Completion Ring */}
+            {/* Mobile Compact 1-Row 4-Cell Metrics Strip (< sm) */}
             {localState && (
-              <div className="pt-4 border-t border-border/80 flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="grid sm:hidden grid-cols-4 gap-1.5 pt-2.5 border-t border-border/70">
+                <div className="bg-surface/90 px-2 py-1.5 rounded-xl border border-border shadow-1 text-center min-w-0">
+                  <span className="text-[10px] text-fg-subtle block font-semibold truncate">
+                    已模考
+                  </span>
+                  <span className="text-xs font-extrabold font-mono tabular-nums text-fg mt-0.5 block">
+                    {completedExamCount}/{exams.length || 41}
+                  </span>
+                </div>
+                <Link
+                  href="/mistakes"
+                  className="bg-surface/90 px-2 py-1.5 rounded-xl border border-border shadow-1 text-center min-w-0 active:scale-[0.97] transition-transform"
+                >
+                  <span className="text-[10px] text-fg-subtle block font-semibold truncate">
+                    错题
+                  </span>
+                  <span className="text-xs font-extrabold font-mono tabular-nums text-accent-coral-strong mt-0.5 block">
+                    {unmasteredMistakes}
+                  </span>
+                </Link>
+                <Link
+                  href="/vocabulary"
+                  className="bg-surface/90 px-2 py-1.5 rounded-xl border border-border shadow-1 text-center min-w-0 active:scale-[0.97] transition-transform"
+                >
+                  <span className="text-[10px] text-fg-subtle block font-semibold truncate">
+                    生词
+                  </span>
+                  <span className="text-xs font-extrabold font-mono tabular-nums text-accent-sky-strong mt-0.5 block">
+                    {vocabCount}
+                  </span>
+                </Link>
+                <Link
+                  href="/profile"
+                  className="bg-surface/90 px-2 py-1.5 rounded-xl border border-border shadow-1 text-center min-w-0 active:scale-[0.97] transition-transform"
+                >
+                  <span className="text-[10px] text-fg-subtle block font-semibold truncate">
+                    精读题
+                  </span>
+                  <span className="text-xs font-extrabold font-mono tabular-nums text-primary mt-0.5 block">
+                    {totalPracticedQuestions}
+                  </span>
+                </Link>
+              </div>
+            )}
+
+            {/* Desktop Vivid Learning Dashboard Metrics + Completion Ring (sm+) */}
+            {localState && (
+              <div className="hidden sm:flex pt-4 border-t border-border/80 flex-row items-center gap-4">
                 <div className="flex items-center gap-3.5 shrink-0 bg-surface/90 px-3.5 py-2.5 rounded-xl border border-border shadow-1">
                   <RingProgress value={overallExamPct} max={100} size={58} strokeWidth={6} tone="brand">
                     <span className="text-xs font-extrabold font-mono text-primary">
@@ -533,7 +580,7 @@ function ExamLobbyContent({
             )}
           </div>
 
-          {/* Right Column: Vivid Continue Learning Hero Card */}
+          {/* Right Column: Vivid Continue Learning Hero Card (compact single-row bar on <lg, full card on lg+) */}
           <div
             onPointerEnter={() => {
               if (resumeExamId) prefetchExamDetail(resumeExamId);
@@ -541,88 +588,90 @@ function ExamLobbyContent({
             onTouchStart={() => {
               if (resumeExamId) prefetchExamDetail(resumeExamId);
             }}
-            className="relative overflow-hidden rounded-2xl p-5 flex flex-col justify-between gap-4 bg-brand text-primary-fg shadow-brand"
+            className="relative overflow-hidden rounded-2xl p-3 sm:p-4 lg:p-5 flex flex-row lg:flex-col items-center lg:items-stretch justify-between gap-3 lg:gap-4 bg-brand text-primary-fg shadow-brand"
           >
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-brand-wide opacity-90"
             />
             {loading && !resumeTarget ? (
-              <div className="relative z-10 space-y-3">
+              <div className="relative z-10 w-full space-y-2.5 lg:space-y-3">
                 <Skeleton className="h-4 w-24 opacity-40" />
                 <Skeleton className="h-5 w-full opacity-40" />
-                <Skeleton className="h-3 w-36 opacity-40" />
-                <Skeleton className="h-9 w-full rounded-xl opacity-40" />
+                <Skeleton className="hidden lg:block h-3 w-36 opacity-40" />
+                <Skeleton className="hidden lg:block h-9 w-full rounded-xl opacity-40" />
               </div>
             ) : resumeTarget ? (
               <>
-                <div className="relative z-10 space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-surface/20 backdrop-blur-md border border-primary-fg/25">
+                <div className="relative z-10 min-w-0 flex-1 space-y-1 lg:space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-full text-[10px] lg:text-[11px] font-bold bg-surface/20 backdrop-blur-md border border-primary-fg/25">
                       {resumeTarget.kind === "exam-draft" ? (
                         <>
                           <Clock className="w-3 h-3" />
-                          <span>继续上次模考</span>
+                          <span>继续模考</span>
                         </>
                       ) : resumeTarget.kind === "practice-draft" ? (
                         <>
                           <BookOpen className="w-3 h-3" />
-                          <span>继续上次精读</span>
+                          <span>继续精读</span>
                         </>
                       ) : (
                         <>
                           <Sparkles className="w-3 h-3" />
-                          <span>推荐最新真题</span>
+                          <span>推荐真题</span>
                         </>
                       )}
                     </span>
-                    <span className="text-[11px] font-mono opacity-85 uppercase">
+                    <span className="text-[10px] lg:text-[11px] font-mono opacity-85 uppercase">
                       {resumeTarget.exam.category_id} · {resumeTarget.exam.year}
                     </span>
                   </div>
 
-                  <h2 className="text-base font-extrabold leading-snug line-clamp-2">
+                  <h2 className="text-sm lg:text-base font-extrabold leading-snug truncate lg:whitespace-normal lg:line-clamp-2">
                     {resumeTarget.exam.title}
                   </h2>
 
-                  <p className="text-xs opacity-90 font-mono tabular-nums">
+                  <p className="text-[11px] lg:text-xs opacity-90 font-mono tabular-nums truncate">
                     {resumeTarget.kind === "exam-draft"
-                      ? `已作答 ${resumeTarget.answeredCount} 题 · ${formatRemainingMinutes(
+                      ? `已答 ${resumeTarget.answeredCount} 题 · ${formatRemainingMinutes(
                           resumeTarget.remainingSeconds
                         )}`
                       : resumeTarget.kind === "practice-draft"
-                        ? `已精读作答 ${resumeTarget.answeredCount} 题`
+                        ? `已精读 ${resumeTarget.answeredCount} 题`
                         : `限时 ${resumeTarget.exam.duration_minutes} 分钟 · 满分 ${resumeTarget.exam.total_score} 分`}
                   </p>
                 </div>
 
-                <div className="relative z-10">
+                <div className="relative z-10 shrink-0 lg:w-full">
                   {resumeTarget.kind === "exam-draft" ? (
                     <Link
                       href={`/exam?id=${resumeTarget.exam.id}`}
                       onFocus={() => prefetchExamDetail(resumeTarget.exam.id)}
-                      className="group w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-[transform,opacity] duration-200 active:scale-[0.98]"
+                      className="group min-h-[38px] lg:w-full inline-flex items-center justify-center gap-1.5 px-3 lg:px-4 py-2 lg:py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-[transform,opacity] duration-200 active:scale-[0.98] whitespace-nowrap"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>恢复模考现场</span>
+                      <span className="lg:hidden">继续</span>
+                      <span className="hidden lg:inline">恢复模考现场</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </Link>
                   ) : resumeTarget.kind === "practice-draft" ? (
                     <Link
                       href={`/practice?id=${resumeTarget.exam.id}`}
                       onFocus={() => prefetchExamDetail(resumeTarget.exam.id)}
-                      className="group w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-[transform,opacity] duration-200 active:scale-[0.98]"
+                      className="group min-h-[38px] lg:w-full inline-flex items-center justify-center gap-1.5 px-3 lg:px-4 py-2 lg:py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-[transform,opacity] duration-200 active:scale-[0.98] whitespace-nowrap"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
-                      <span>继续逐题精读</span>
+                      <span className="lg:hidden">继续</span>
+                      <span className="hidden lg:inline">继续逐题精读</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </Link>
                   ) : (
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 lg:gap-2">
                       <Link
                         href={`/practice?id=${resumeTarget.exam.id}`}
                         onFocus={() => prefetchExamDetail(resumeTarget.exam.id)}
-                        className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl text-xs font-bold bg-surface/15 hover:bg-surface/25 text-primary-fg border border-primary-fg/25 transition-colors duration-200"
+                        className="hidden lg:inline-flex flex-1 items-center justify-center gap-1 px-3 py-2.5 rounded-xl text-xs font-bold bg-surface/15 hover:bg-surface/25 text-primary-fg border border-primary-fg/25 transition-colors duration-200"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>精读练习</span>
@@ -630,10 +679,11 @@ function ExamLobbyContent({
                       <Link
                         href={`/exam?id=${resumeTarget.exam.id}`}
                         onFocus={() => prefetchExamDetail(resumeTarget.exam.id)}
-                        className="group flex-1 inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-opacity duration-200"
+                        className="group min-h-[38px] lg:flex-1 inline-flex items-center justify-center gap-1 px-3 py-2 lg:py-2.5 rounded-xl text-xs font-extrabold bg-surface text-primary-soft-fg hover:opacity-95 shadow-2 transition-opacity duration-200 whitespace-nowrap"
                       >
                         <Play className="w-3 h-3 fill-current" />
-                        <span>开始模考</span>
+                        <span className="lg:hidden">开始</span>
+                        <span className="hidden lg:inline">开始模考</span>
                       </Link>
                     </div>
                   )}
@@ -697,7 +747,7 @@ function ExamLobbyContent({
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => handleCatChange(item.id)}
-                        className={`relative z-10 py-1.5 px-2 rounded-lg text-xs font-bold truncate transition-colors duration-200 ${
+                        className={`relative z-10 min-h-[38px] py-2 px-2 rounded-lg text-xs font-bold truncate transition-colors duration-200 ${
                           isActive ? "text-primary-fg" : "text-fg-muted hover:text-fg"
                         }`}
                       >

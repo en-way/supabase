@@ -96,14 +96,16 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
   };
 
   return (
-    <Card className="p-5 sm:p-7 space-y-5">
+    <Card className="p-4 sm:p-7 space-y-4 sm:space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
           <Badge tone="primary" className="font-mono font-bold whitespace-nowrap shrink-0">
             题号 {index + 1}
           </Badge>
-          <span className="text-xs text-fg-subtle font-medium whitespace-nowrap shrink-0">
-            {qTypeLabel}（{question.points} 分）
+          <span className="text-[11px] sm:text-xs text-fg-subtle font-medium whitespace-nowrap shrink-0">
+            <span className="hidden sm:inline">{qTypeLabel}（</span>
+            {question.points} 分
+            <span className="hidden sm:inline">）</span>
           </span>
         </div>
 
@@ -115,11 +117,11 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
               onClick={onOpenPassageDrawer}
               onTouchStart={onPrewarmPassageDrawer}
               onPointerEnter={onPrewarmPassageDrawer}
-              className="lg:hidden min-h-[38px] px-3 py-2 rounded-lg bg-primary-soft text-primary border border-primary/25 text-xs font-bold inline-flex items-center gap-1.5 active:scale-[0.97] transition-transform whitespace-nowrap shrink-0"
+              className="lg:hidden min-h-[36px] px-2.5 py-1.5 rounded-lg bg-primary-soft text-primary border border-primary/25 text-xs font-bold inline-flex items-center gap-1 active:scale-[0.97] transition-transform whitespace-nowrap shrink-0"
               title="查看原文"
             >
               <BookOpen className="w-3.5 h-3.5 shrink-0" />
-              <span>查看原文</span>
+              <span>看原文</span>
             </button>
           )}
 
@@ -128,7 +130,7 @@ export const PracticeQuestionCard = memo(function PracticeQuestionCard({
             data-no-swipe="true"
             onClick={onToggleFavorite}
             title="收藏本题 (快捷键 F)"
-            className={`min-h-[38px] sm:min-h-[34px] px-3 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
+            className={`min-h-[36px] sm:min-h-[34px] px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center gap-1 sm:gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
               isFavorited
                 ? "bg-warning-soft border-warning/40 text-warning font-semibold"
                 : "bg-surface border-border text-fg-muted hover:text-fg"

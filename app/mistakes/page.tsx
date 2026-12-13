@@ -33,6 +33,7 @@ import { useMountTransition } from "@/components/motion/useMountTransition";
 import {
   AlertCircle,
   CheckCircle2,
+  ChevronDown,
   RotateCcw,
   Printer,
   Download,
@@ -95,6 +96,7 @@ export default function MistakesPage() {
     seq: number;
   }>({ dir: "none", seq: 0 });
   const [printWithAnswers, setPrintWithAnswers] = useState(true);
+  const [showMobileTools, setShowMobileTools] = useState(false);
   const [visibleCount, setVisibleCount] = useState(LIST_BATCH_SIZE);
   const [isPrinting, setIsPrinting] = useState(false);
   const [exitingIds, setExitingIds] = useState<Set<string>>(() => new Set());
@@ -647,7 +649,7 @@ export default function MistakesPage() {
   const activeStudioItem = sideBySideItem || lastStudioItemRef.current;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {toastTransition.mounted && displayToastMsg && (
         <div
           data-exiting={toastTransition.exiting ? "true" : undefined}
@@ -675,55 +677,116 @@ export default function MistakesPage() {
           ) : undefined
         }
         actions={
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={handleManualReconcile}
-              disabled={isReconciling}
-              title="核对最新题目"
-            >
-              <RotateCcw
-                className={`w-3.5 h-3.5 ${isReconciling ? "animate-spin" : ""}`}
-              />
-              <span>{isReconciling ? "核对中..." : "核对题目"}</span>
-            </Button>
-            <Button variant="secondary" size="sm" onClick={handleExportTxt}>
-              <Download className="w-3.5 h-3.5" />
-              <span>导出 TXT</span>
-            </Button>
-            <Button size="sm" onClick={handlePrint}>
-              <Printer className="w-3.5 h-3.5" />
-              <span>打印 / 导出 PDF</span>
-            </Button>
+          <div className="w-full sm:w-auto">
+            {/* Mobile Compact Utility Toggle (< sm) */}
+            <div className="flex sm:hidden items-center gap-2">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handleManualReconcile}
+                disabled={isReconciling}
+                title="核对最新题目"
+              >
+                <RotateCcw
+                  className={`w-3.5 h-3.5 ${isReconciling ? "animate-spin" : ""}`}
+                />
+                <span>{isReconciling ? "核对中..." : "核对题目"}</span>
+              </Button>
+              <Button
+                variant={showMobileTools ? "primary" : "secondary"}
+                size="sm"
+                onClick={() => setShowMobileTools((prev) => !prev)}
+                aria-expanded={showMobileTools}
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>导出 / 打印</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    showMobileTools ? "rotate-180" : ""
+                  }`}
+                />
+              </Button>
+            </div>
+
+            {/* Desktop Full Action Row (sm+) */}
+            <div className="hidden sm:flex flex-wrap items-center gap-2">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handleManualReconcile}
+                disabled={isReconciling}
+                title="核对最新题目"
+              >
+                <RotateCcw
+                  className={`w-3.5 h-3.5 ${isReconciling ? "animate-spin" : ""}`}
+                />
+                <span>{isReconciling ? "核对中..." : "核对题目"}</span>
+              </Button>
+              <Button variant="secondary" size="sm" onClick={handleExportTxt}>
+                <Download className="w-3.5 h-3.5" />
+                <span>导出 TXT</span>
+              </Button>
+              <Button size="sm" onClick={handlePrint}>
+                <Printer className="w-3.5 h-3.5" />
+                <span>打印 / 导出 PDF</span>
+              </Button>
+            </div>
           </div>
         }
       />
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-3 no-print">
+      {showMobileTools && (
+        <div className="sm:hidden p-3 rounded-2xl bg-surface border border-border shadow-card space-y-2.5 animate-in fade-in duration-150 no-print">
+          <div className="grid grid-cols-2 gap-2">
+            <Button variant="secondary" size="sm" onClick={handleExportTxt} className="w-full">
+              <Download className="w-3.5 h-3.5" />
+              <span>导出 TXT</span>
+            </Button>
+            <Button size="sm" onClick={handlePrint} className="w-full">
+              <Printer className="w-3.5 h-3.5" />
+              <span>打印 / 导出 PDF</span>
+            </Button>
+          </div>
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/70 text-xs">
+            <span className="text-fg-subtle">打印视图：</span>
+            <Button
+              variant={printWithAnswers ? "secondary" : "ghost"}
+              size="sm"
+              onClick={() => setPrintWithAnswers(!printWithAnswers)}
+              className="h-9 min-h-9 text-xs border border-border whitespace-nowrap"
+            >
+              {printWithAnswers ? "含答案与解析" : "仅题目（做题卷）"}
+            </Button>
+          </div>
+        </div>
+      )}
+
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 border-b border-border pb-3 no-print">
         <SegmentedControl
           value={activeTab}
           onChange={setActiveTab}
           size="sm"
+          fullWidthOnMobile
           options={[
             { value: "unmastered", label: `待复习 (${unmasteredCount})` },
             { value: "mastered", label: `已掌握归档 (${masteredCount})` },
           ]}
         />
 
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 text-xs text-fg-muted w-full sm:w-auto">
-          <div className="flex items-center gap-1.5 w-full sm:w-auto">
-            <span className="text-fg-subtle whitespace-nowrap shrink-0">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 sm:gap-3 text-xs text-fg-muted w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 min-w-0 sm:w-auto">
+            <span className="hidden sm:inline text-fg-subtle whitespace-nowrap shrink-0">
               科目：
             </span>
             <Select
               compact
+              aria-label="筛选科目"
               value={categoryFilter}
               onChange={(e) => {
                 setCategoryFilter(e.target.value);
                 setSelectedExamId("all");
               }}
-              className="h-9 text-xs flex-1 min-w-0 sm:flex-initial sm:w-auto sm:min-w-[140px] truncate"
+              className="h-9 text-xs w-full min-w-0 sm:w-auto sm:min-w-[140px] truncate"
             >
               <option value="all">全部科目</option>
               <option value="ky1">考研英语一 (KY-1)</option>
@@ -731,15 +794,16 @@ export default function MistakesPage() {
             </Select>
           </div>
 
-          <div className="flex items-center gap-1.5 w-full sm:w-auto">
-            <span className="text-fg-subtle whitespace-nowrap shrink-0">
+          <div className="flex items-center gap-1.5 min-w-0 sm:w-auto">
+            <span className="hidden sm:inline text-fg-subtle whitespace-nowrap shrink-0">
               试卷：
             </span>
             <Select
               compact
+              aria-label="筛选试卷"
               value={selectedExamId}
               onChange={(e) => setSelectedExamId(e.target.value)}
-              className="h-9 text-xs flex-1 min-w-0 sm:flex-initial sm:w-auto sm:min-w-[180px] sm:max-w-[260px] truncate"
+              className="h-9 text-xs w-full min-w-0 sm:w-auto sm:min-w-[180px] sm:max-w-[260px] truncate"
             >
               <option value="all">全部试卷 ({categoryMistakes.length}题)</option>
               {examOptions.map((opt) => (
@@ -750,7 +814,7 @@ export default function MistakesPage() {
             </Select>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="hidden sm:flex items-center gap-1.5 shrink-0">
             <span className="text-fg-subtle whitespace-nowrap shrink-0">
               打印视图：
             </span>

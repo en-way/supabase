@@ -207,6 +207,9 @@ export default function DictionaryPopover() {
 
   useEffect(() => {
     if (!isOpen || !selectedWord) return;
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("enway_dictionary_opened"));
+    }
     const targetWordLower = selectedWord.toLowerCase();
     return subscribeLocalState((state) => {
       const exists = (state.vocabulary || []).some(

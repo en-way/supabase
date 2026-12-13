@@ -364,7 +364,7 @@ function ExamContent() {
       <button
         type="button"
         onClick={() => setMobileTab("passage")}
-        className={`relative z-10 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
+        className={`relative z-10 min-h-[38px] py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
           mobileTab === "passage" ? "text-primary" : "text-fg-muted"
         }`}
       >
@@ -374,7 +374,7 @@ function ExamContent() {
       <button
         type="button"
         onClick={() => setMobileTab("questions")}
-        className={`relative z-10 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
+        className={`relative z-10 min-h-[38px] py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
           mobileTab === "questions" ? "text-primary" : "text-fg-muted"
         }`}
       >

@@ -731,15 +731,15 @@ export function ProfileSecuritySection({
               return (
                 <div
                   key={s.id}
-                  className={`p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
+                  className={`p-3 sm:p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 transition-colors ${
                     s.is_current
                       ? "bg-primary-soft/45 border-primary/30"
                       : "bg-surface-2/65 border-border hover:border-border-strong"
                   }`}
                 >
-                  <div className="flex items-start gap-3 min-w-0">
+                  <div className="flex items-start gap-2.5 sm:gap-3 min-w-0">
                     <div
-                      className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 ${
+                      className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 ${
                         s.is_current
                           ? "bg-primary text-primary-fg border-primary"
                           : "bg-surface text-fg-muted border-border"
@@ -747,7 +747,7 @@ export function ProfileSecuritySection({
                     >
                       {renderDeviceIcon(info.kind)}
                     </div>
-                    <div className="min-w-0 space-y-1">
+                    <div className="min-w-0 space-y-0.5 sm:space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-xs font-bold text-fg truncate">
                           {info.label}
@@ -758,7 +758,7 @@ export function ProfileSecuritySection({
                           </Badge>
                         )}
                       </div>
-                      <div className="flex items-center gap-2.5 flex-wrap text-[11px] text-fg-muted font-mono tabular-nums">
+                      <div className="flex items-center gap-x-2 gap-y-0.5 flex-wrap text-[11px] text-fg-muted font-mono tabular-nums">
                         <span>IP：{s.masked_ip}</span>
                         <span>·</span>
                         <span>活跃：{formatSessionTime(lastActive)}</span>
@@ -782,7 +782,7 @@ export function ProfileSecuritySection({
                       onClick={() =>
                         setRevokeConfirmTarget({ kind: "single", session: s })
                       }
-                      className="shrink-0 text-danger hover:border-danger/40"
+                      className="shrink-0 self-end sm:self-auto text-danger hover:border-danger/40"
                     >
                       {isBusy ? (
                         <Spinner className="w-3.5 h-3.5" />

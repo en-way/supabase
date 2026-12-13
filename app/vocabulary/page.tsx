@@ -313,7 +313,7 @@ export default function VocabularyPage() {
         description="双击原文单词即可收录，支持清单与抽认卡复习"
         badge={<Badge tone="primary">掌握率 {masteryPercentage}%</Badge>}
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
             <SegmentedControl
               value={viewMode}
               onChange={handleSwitchMode}
@@ -344,20 +344,29 @@ export default function VocabularyPage() {
               variant="secondary"
               size="sm"
               onClick={() => setShowAddModal(true)}
+              className="shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>手动添加</span>
+              <span className="sm:hidden">添加</span>
+              <span className="hidden sm:inline">手动添加</span>
             </Button>
 
-            <Button variant="secondary" size="sm" onClick={handleExportTxt}>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={handleExportTxt}
+              title="导出 TXT"
+              aria-label="导出 TXT"
+              className="px-2.5 sm:px-3 shrink-0"
+            >
               <Download className="w-3.5 h-3.5" />
-              <span>导出 TXT</span>
+              <span className="hidden sm:inline">导出 TXT</span>
             </Button>
 
             <Button
               size="sm"
               onClick={handlePrint}
-              className="hidden sm:inline-flex"
+              className="hidden sm:inline-flex shrink-0"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>打印</span>
@@ -397,11 +406,12 @@ export default function VocabularyPage() {
               />
             </div>
 
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
               <SegmentedControl
                 value={masteryFilter}
                 onChange={setMasteryFilter}
                 size="sm"
+                fullWidthOnMobile
                 options={[
                   { value: "all", label: `全部 (${totalWords})` },
                   { value: "unmastered", label: `待复习 (${unmasteredCount})` },

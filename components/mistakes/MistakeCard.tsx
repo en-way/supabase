@@ -56,34 +56,38 @@ export const MistakeCard = memo(function MistakeCard({
     <Card
       accent={item.isMastered ? "lime" : "coral"}
       style={{ "--i": Math.min(index, 12) } as CSSProperties}
-      className={`p-5 sm:p-6 print-card space-y-4 ${
+      className={`p-4 sm:p-6 print-card space-y-3.5 sm:space-y-4 ${
         isExiting ? "row-exiting" : "stagger-item cv-auto-lg"
       }`}
     >
-      <div className="flex items-center justify-between flex-wrap gap-2">
-        <div className="flex items-center flex-wrap gap-2">
-          <Badge tone="neutral" className="font-mono font-bold">
-            错题 #{index + 1}
-          </Badge>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="space-y-1.5 min-w-0 flex-1">
+          <div className="flex items-center flex-wrap gap-1.5 sm:gap-2">
+            <Badge tone="neutral" className="font-mono font-bold">
+              错题 #{index + 1}
+            </Badge>
+            <Badge tone="danger">做错 {item.wrongCount} 次</Badge>
+            <span className="text-xs text-fg-subtle">
+              {item.wrongAnswer && item.wrongAnswer !== "未作答" ? (
+                <>
+                  上次选错：
+                  <strong className="text-danger font-mono">
+                    {item.wrongAnswer}
+                  </strong>
+                </>
+              ) : (
+                <span className="text-fg-muted font-medium">上次未作答</span>
+              )}
+            </span>
+          </div>
           {detail?.exams?.title && (
-            <Badge tone="neutral">{detail.exams.title}</Badge>
+            <p className="text-[11px] sm:text-xs text-fg-muted truncate">
+              {detail.exams.title}
+            </p>
           )}
-          <Badge tone="danger">做错 {item.wrongCount} 次</Badge>
-          <span className="text-xs text-fg-subtle">
-            {item.wrongAnswer && item.wrongAnswer !== "未作答" ? (
-              <>
-                上次选错：
-                <strong className="text-danger font-mono">
-                  {item.wrongAnswer}
-                </strong>
-              </>
-            ) : (
-              <span className="text-fg-muted font-medium">上次未作答</span>
-            )}
-          </span>
         </div>
 
-        <div className="flex items-center gap-2 no-print">
+        <div className="flex items-center gap-2 shrink-0 no-print">
           {hasPassage && (
             <Button
               variant="secondary"
@@ -109,7 +113,7 @@ export const MistakeCard = memo(function MistakeCard({
             onClick={() => onDelete(item.questionId)}
             title="彻底删除"
             aria-label="彻底删除该错题"
-            className="p-1.5 text-fg-subtle hover:text-danger rounded-lg hover:bg-danger-soft transition-colors"
+            className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-2 text-fg-subtle hover:text-danger rounded-lg hover:bg-danger-soft transition-colors"
           >
             <Trash2 className="w-4 h-4" />
           </button>
