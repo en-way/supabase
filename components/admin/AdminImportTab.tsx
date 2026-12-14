@@ -47,7 +47,7 @@ export function AdminImportTab({
       category_id: "ky1",
       year: 2025,
       exam_type: "mock",
-      duration_minutes: 75,
+      duration_minutes: 120,
       total_score: 60,
       pass_score: 36,
       passages: [
@@ -192,7 +192,7 @@ export function AdminImportTab({
       }
 
       const yearNum = Number(data.year ?? new Date().getFullYear());
-      const durationNum = Number(data.duration_minutes ?? 75);
+      const durationNum = Number(data.duration_minutes ?? 120);
       const totalScoreNum = Number(data.total_score ?? 60);
       const passScoreNum = Number(data.pass_score ?? 36);
       if (!Number.isInteger(yearNum) || yearNum < 1900 || yearNum > 2100) {

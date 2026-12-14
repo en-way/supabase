@@ -99,22 +99,37 @@ def main() -> int:
     empty_orphan_hits: List[str] = []
     bad_phonetic_hits: List[str] = []
     broken_base_links: List[str] = []
+    empty_after_1_hop: List[str] = []
+    base_cycles: List[str] = []
+    fake_comparatives: List[str] = []
 
     for w, raw in all_dict.items():
         if isinstance(raw, str):
-            d, p, b = raw, "", ""
+            d, p, b, m = raw, "", "", ""
         elif isinstance(raw, dict):
             d = str(raw.get("d") or "")
             p = str(raw.get("p") or "")
             b = str(raw.get("b") or "")
+            m = str(raw.get("m") or "")
         else:
             failures.append(f"Invalid entry type for {w}")
             continue
 
         if not d and not b:
             empty_orphan_hits.append(w)
-        if b and b not in all_dict:
-            broken_base_links.append(f"{w}->{b}")
+        if b:
+            if b not in all_dict:
+                broken_base_links.append(f"{w}->{b}")
+            else:
+                braw = all_dict[b]
+                bd = braw if isinstance(braw, str) else str(braw.get("d") or "")
+                bb = "" if isinstance(braw, str) else str(braw.get("b") or "")
+                if bb == w:
+                    base_cycles.append(f"{w}<->{b}")
+                if not d and not bd:
+                    empty_after_1_hop.append(f"{w}->{b}")
+                if m in ("比较级", "最高级") and bd and not re.search(r"(?:^|\n)(?:adj|adv)\.", bd):
+                    fake_comparatives.append(f"{w}->{b}")
         if p and BAD_PHONETIC_RE.search(p):
             bad_phonetic_hits.append(f"{w}:{p}")
         if d:
@@ -139,6 +154,12 @@ def main() -> int:
         failures.append(f"Empty orphan entries without baseWord: {len(empty_orphan_hits)}: {empty_orphan_hits[:8]}")
     if broken_base_links:
         failures.append(f"Broken baseWord links: {len(broken_base_links)}: {broken_base_links[:8]}")
+    if empty_after_1_hop:
+        failures.append(f"2-hop empty base chains (empty after 1 hop): {len(empty_after_1_hop)}: {empty_after_1_hop[:8]}")
+    if base_cycles:
+        failures.append(f"Circular baseWord links: {len(base_cycles)}: {base_cycles[:8]}")
+    if fake_comparatives:
+        failures.append(f"Fake comparative/superlative links (non-adj/adv base): {len(fake_comparatives)}: {fake_comparatives[:8]}")
     if bad_phonetic_hits:
         failures.append(f"Unnormalized/corrupt IPA phonetics: {len(bad_phonetic_hits)}: {bad_phonetic_hits[:8]}")
 
@@ -204,6 +225,16 @@ def main() -> int:
         ("e-commerce", lambda r: "电子商务" in r["d"]),
         ("found", lambda r: "建立" in r["own_d"] and "发现" in r["base_d"] and r["b"] == "find"),
         ("went", lambda r: "去" in r["d"] and r["b"] == "go"),
+        ("bits", lambda r: "一点" in r["d"] and r["b"] == "bit"),
+        ("bit", lambda r: "一点" in r["own_d"] and "咬" in r["base_d"] and r["b"] == "bite"),
+        ("bores", lambda r: "厌烦" in r["d"] and r["b"] == "bore"),
+        ("bore", lambda r: "厌烦" in r["own_d"] and r["b"] == "bear"),
+        ("bent", lambda r: "弯曲" in r["own_d"] and r["b"] == "bend"),
+        ("camper", lambda r: "露营" in r["d"] and r["m"] != "比较级"),
+        ("banter", lambda r: bool(r["d"]) and r["m"] != "比较级"),
+        ("lives", lambda r: "居住" in r["own_d"] and "生命" in r["base_d"] and r["b"] == "life"),
+        ("leaves", lambda r: "叶子" in r["own_d"] and "离开" in r["base_d"] and r["b"] == "leave"),
+        ("sales", lambda r: "销售额" in r["own_d"] and r["b"] == "sale"),
     ]
     for w, pred in golden_checks:
         r = resolve_entry(all_dict, w)
@@ -217,9 +248,10 @@ def main() -> int:
         return 1
 
     print(
-        f"✅ Dictionary v3 Quality Gate: {len(all_dict):,} entries ({total_mb:.2f} MB, max {max_shard[0]} "
+        f"✅ Dictionary v4 Quality Gate: {len(all_dict):,} entries ({total_mb:.2f} MB, max {max_shard[0]} "
         f"{max_shard[1]/1024:.1f} KB) | 41-exam coverage {cov_pct:.2f}% | IPA phonetics {ph_pct:.2f}% | "
-        f"0 DOS/ellipsis/dangling-POS/bare-redirect defects | {len(golden_checks)}/{len(golden_checks)} golden checks passed"
+        f"0 DOS/ellipsis/dangling-POS/bare-redirect/2-hop-empty/cycle/fake-comparative defects | "
+        f"{len(golden_checks)}/{len(golden_checks)} golden checks passed"
     )
     return 0
 

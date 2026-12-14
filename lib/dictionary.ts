@@ -235,9 +235,9 @@ const SINGLE_LETTER_COMPOUND_PREFIXES: Record<string, string> = {
 // Lightweight LRU cache + persistent offline CacheStorage bucket
 const MAX_RESOLVED_WORDS = 500;
 const MAX_LOADED_PACKS = 10;
-const DICT_SHARD_VERSION = "v3";
+const DICT_SHARD_VERSION = "v4";
 const DICT_CACHE_NAME = `enway-dict-${DICT_SHARD_VERSION}`;
-const LEGACY_DICT_CACHE_NAMES = ["enway-dict-v1", "enway-dict-v2"];
+const LEGACY_DICT_CACHE_NAMES = ["enway-dict-v1", "enway-dict-v2", "enway-dict-v3"];
 let legacyCacheCleaned = false;
 
 const resolvedWordCache = new Map<string, DictEntry>();
@@ -926,9 +926,7 @@ export async function lookupWordAsync(rawWord: string): Promise<DictEntry | null
   }
 
   // 4.5 Hyphenated compound fallback (e.g. high-volume, self-sliding, e-learning, x-factor)
-  // Only run synchronous compound fallback when the primary first-letter shard is already loaded,
-  // so exact hyphenated entries like "e-commerce" in e.json are never bypassed by sub-word splits.
-  if (pack && clean.includes("-")) {
+  if (clean.includes("-")) {
     const rawParts = clean.split("-").filter(Boolean);
     if (rawParts.length >= 2) {
       let hasFailedShard = false;

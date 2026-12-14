@@ -18,7 +18,11 @@ import {
   resetAllVocabMastery,
 } from "@/lib/storage/local";
 import type { VocabItem } from "@/types/storage";
-import { getAudioUrls } from "@/lib/dictionary";
+import {
+  getAudioUrls,
+  speakWordFallback,
+  stopSpeechFallback,
+} from "@/lib/dictionary";
 import { downloadTextFile } from "@/lib/downloadText";
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
 import { VocabCard } from "@/components/vocabulary/VocabCard";
@@ -133,6 +137,7 @@ export default function VocabularyPage() {
           activeAudioRef.current.pause();
         } catch {}
       }
+      stopSpeechFallback();
       // Flush pending destructive/mutation actions synchronously on unmount so fast route changes never drop user edits
       timers.forEach((flushAction, t) => {
         clearTimeout(t);
@@ -164,10 +169,11 @@ export default function VocabularyPage() {
       } catch {}
       activeAudioRef.current = null;
     }
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {}
+    stopSpeechFallback();
+
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      speakWordFallback(word, "us");
+      return;
     }
 
     try {
@@ -177,19 +183,19 @@ export default function VocabularyPage() {
       audio.onended = () => {
         if (activeAudioRef.current === audio) activeAudioRef.current = null;
       };
+      audio.onerror = () => {
+        if (activeAudioRef.current !== audio) return;
+        activeAudioRef.current = null;
+        speakWordFallback(word, "us");
+      };
       audio.play().catch(() => {
-        if (typeof window !== "undefined" && "speechSynthesis" in window) {
-          const u = new SpeechSynthesisUtterance(word);
-          u.lang = "en-US";
-          window.speechSynthesis.speak(u);
-        }
+        if (activeAudioRef.current !== audio) return;
+        activeAudioRef.current = null;
+        speakWordFallback(word, "us");
       });
     } catch {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        const u = new SpeechSynthesisUtterance(word);
-        u.lang = "en-US";
-        window.speechSynthesis.speak(u);
-      }
+      activeAudioRef.current = null;
+      speakWordFallback(word, "us");
     }
   }, []);
 
@@ -248,9 +254,11 @@ export default function VocabularyPage() {
 
     let content = `Enway 英语专属生词复习表 (${new Date().toLocaleDateString()})\n\n`;
     vocabList.forEach((v, idx) => {
-      content += `${idx + 1}. ${v.word} ${v.phonetic ? `[${v.phonetic}]` : ""}\n`;
+      const cleanPh = v.phonetic ? v.phonetic.replace(/[/\[\]]/g, "").trim() : "";
+      const cleanTrans = (v.translation || "").replace(/\n+/g, "；");
+      content += `${idx + 1}. ${v.word}${cleanPh ? ` /${cleanPh}/` : ""}\n`;
       content += `   掌握状态: ${v.mastered ? "已掌握" : "待复习"}\n`;
-      content += `   释义: ${v.translation}\n`;
+      content += `   释义: ${cleanTrans}\n`;
       if (v.context) content += `   例句/上下文: ${v.context}\n`;
       content += `\n`;
     });

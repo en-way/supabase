@@ -30,7 +30,7 @@ function loadStaticLobbySnapshot(): {
           title: String(e.title || ""),
           year: Number(e.year) || 0,
           exam_type: typeof e.exam_type === "string" ? e.exam_type : undefined,
-          duration_minutes: Number(e.duration_minutes) || 75,
+          duration_minutes: Number(e.duration_minutes) || 120,
           total_score: Number(e.total_score) || 60,
           pass_score: typeof e.pass_score === "number" ? e.pass_score : undefined,
           questions: Array.isArray(e.questions) ? e.questions : undefined,

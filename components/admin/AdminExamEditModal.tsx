@@ -49,7 +49,7 @@ const DEFAULT_EDIT_FORM_DATA: EditExamFormData = {
   category_id: "ky1",
   year: 2024,
   exam_type: "real",
-  duration_minutes: 75,
+  duration_minutes: 120,
   total_score: 60,
   pass_score: 36,
   passages: [],
@@ -122,7 +122,7 @@ export function AdminExamEditModal({
       category_id: payload.category_id || "ky1",
       year: Number(payload.year || 2024),
       exam_type: payload.exam_type || "real",
-      duration_minutes: Number(payload.duration_minutes || 75),
+      duration_minutes: Number(payload.duration_minutes || 120),
       total_score: Number(payload.total_score || 60),
       pass_score: Number(payload.pass_score ?? 36),
       passages: formPassages,
@@ -157,7 +157,7 @@ export function AdminExamEditModal({
       category_id: targetExam.category_id || "ky1",
       year: targetExam.year || 2024,
       exam_type: targetExam.exam_type || "real",
-      duration_minutes: targetExam.duration_minutes || 75,
+      duration_minutes: targetExam.duration_minutes || 120,
       total_score: targetExam.total_score || 60,
       pass_score: targetExam.pass_score ?? 36,
       passages: [],
@@ -370,7 +370,7 @@ export function AdminExamEditModal({
       throw new Error("试卷年份 year 必须为 1900 至 2100 的整数");
     }
 
-    const duration = Number(parsed.duration_minutes ?? 75);
+    const duration = Number(parsed.duration_minutes ?? 120);
     const totalScore = Number(parsed.total_score ?? 60);
     const passScore =
       parsed.pass_score !== undefined && parsed.pass_score !== null

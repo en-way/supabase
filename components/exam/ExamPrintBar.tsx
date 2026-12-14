@@ -65,7 +65,7 @@ export default function ExamPrintBar({
       <div className="hidden print-only border-b border-border pb-3 mb-4">
         <h1 className="text-xl font-bold">{exam.title}</h1>
         <p className="text-xs text-fg-muted mt-1">
-          {exam.category_id} · {exam.year} 年 · 限时 {exam.duration_minutes || 75} 分钟 · 满分{" "}
+          {exam.category_id} · {exam.year} 年 · 限时 {exam.duration_minutes || 120} 分钟 · 满分{" "}
           {exam.total_score || 60} 分
         </p>
       </div>

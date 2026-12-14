@@ -158,7 +158,7 @@ async function main() {
 
   const standardizedExams = exams.map((e) => ({
     ...e,
-    duration_minutes: e.duration_minutes || 75,
+    duration_minutes: e.duration_minutes || 120,
     passages: e.year === 2001 && e.category_id === "ky1" && e.passages?.[0]
       ? [{ count: 6 }]
       : e.passages,
@@ -241,7 +241,7 @@ async function main() {
         title: exam.title,
         year: exam.year,
         exam_type: exam.exam_type,
-        duration_minutes: exam.duration_minutes || 75,
+        duration_minutes: exam.duration_minutes || 120,
         total_score: exam.total_score,
         pass_score: exam.pass_score,
       },

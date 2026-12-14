@@ -29,7 +29,7 @@ import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useKeyboardGuard, hasActiveModalOrPopover } from "@/hooks/useKeyboardGuard";
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
 
-const DEFAULT_EXAM_DURATION_MINUTES = 75;
+const DEFAULT_EXAM_DURATION_MINUTES = 120;
 const DESKTOP_SPLIT_MEDIA_QUERY = "(min-width: 1024px)";
 const PROGRAMMATIC_SCROLL_LOCK_MS = 480;
 
@@ -82,7 +82,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
 
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const timerStateRef = useRef<{ value: number; listeners: Set<() => void> }>({
-    value: 3600,
+    value: DEFAULT_EXAM_DURATION_MINUTES * 60,
     listeners: new Set(),
   });
   const timerStoreRef = useRef<ExamTimerStore | null>(null);
