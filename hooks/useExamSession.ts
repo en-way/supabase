@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import {
   clearExamDraft,
   clearExamResult,
@@ -23,6 +30,36 @@ import { useKeyboardGuard, hasActiveModalOrPopover } from "@/hooks/useKeyboardGu
 import { triggerHaptic } from "@/hooks/useReaderPrefs";
 
 const DEFAULT_EXAM_DURATION_MINUTES = 75;
+const DESKTOP_SPLIT_MEDIA_QUERY = "(min-width: 1024px)";
+const PROGRAMMATIC_SCROLL_LOCK_MS = 480;
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+type PendingScrollAction =
+  | { type: "question"; qId: string }
+  | { type: "restoreQuestionsY"; top: number }
+  | { type: "passage"; passageId: string };
+
+function getMobileStickyBottomOffset(): number {
+  if (typeof document === "undefined") return 120;
+  let bottom = 0;
+  const header = document.querySelector<HTMLElement>("header");
+  if (header && getComputedStyle(header).display !== "none") {
+    const r = header.getBoundingClientRect();
+    if (r.height > 0 && r.top <= 4) {
+      bottom = Math.max(bottom, r.bottom);
+    }
+  }
+  const stickyBar = document.querySelector<HTMLElement>('[data-exam-sticky-bar="true"]');
+  if (stickyBar && stickyBar.offsetParent !== null) {
+    const r = stickyBar.getBoundingClientRect();
+    if (r.height > 0 && r.top <= bottom + 12) {
+      bottom = Math.max(bottom, r.bottom);
+    }
+  }
+  return bottom > 0 ? bottom : 72;
+}
 
 export interface ExamTimerStore {
   subscribe: (listener: () => void) => () => void;
@@ -82,6 +119,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
   const [isZenMode, setIsZenMode] = useState<boolean>(false);
   const [showShortcutsModal, setShowShortcutsModal] = useState<boolean>(false);
   const [timerEpoch, setTimerEpoch] = useState<number>(0);
+  const [scrollTick, setScrollTick] = useState<number>(0);
 
   const hasAutoPrintedRef = useRef<string | null>(null);
   const questionRefs = useRef<Record<string, HTMLDivElement | null>>({});
@@ -91,6 +129,16 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
   const autoSubmitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const jumpScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const syncEpochRef = useRef<number>(getLocalSyncEpoch());
+
+  // Unified scroll memory & bidirectional navigation sync refs
+  const passageScrollMapRef = useRef<Map<string, number>>(new Map());
+  const questionsMobileScrollYRef = useRef<number>(0);
+  const mobileQuestionsDirtyRef = useRef<boolean>(false);
+  const programmaticScrollLockUntilRef = useRef<number>(0);
+  const pendingScrollActionRef = useRef<PendingScrollAction | null>(null);
+  const prevCommittedPassageIdRef = useRef<string>("");
+  const mobileTabRef = useRef<"questions" | "passage">(mobileTab);
+  mobileTabRef.current = mobileTab;
 
   useEffect(() => {
     return () => {
@@ -121,6 +169,12 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
         jumpScrollTimerRef.current = null;
       }
       questionRefs.current = {};
+      passageScrollMapRef.current.clear();
+      questionsMobileScrollYRef.current = 0;
+      mobileQuestionsDirtyRef.current = false;
+      programmaticScrollLockUntilRef.current = 0;
+      pendingScrollActionRef.current = null;
+      prevCommittedPassageIdRef.current = "";
       setFocusedIndex(0);
       setIsTimeUp(false);
       setReportOnlyMode(false);
@@ -140,8 +194,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       const examData = detail?.exam || null;
       const passageData = detail?.passages || [];
       const questionData = detail?.questions || [];
-
-      setActivePassageId(passageData.length > 0 ? passageData[0].id : "");
+      const fallbackPassageId = passageData.length > 0 ? passageData[0].id : "";
 
       const isRetake = modeParam === "retake";
       const isPrint = modeParam === "print";
@@ -150,6 +203,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       const defaultDuration = (examData?.duration_minutes || DEFAULT_EXAM_DURATION_MINUTES) * 60;
 
       if (isPrint) {
+        setActivePassageId(fallbackPassageId);
         setHasActiveDraft(Boolean(draft && !pastResult));
         if (draft && !pastResult) {
           setShowPrintAnswers(false);
@@ -169,18 +223,23 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
             : defaultDuration;
         setRemainingSeconds(restoredSec);
         setIsTimeUp(restoredSec <= 0);
-        if (
+        const restoredIdx =
           typeof draft.focusedIndex === "number" &&
           draft.focusedIndex >= 0 &&
           draft.focusedIndex < questionData.length
-        ) {
-          setFocusedIndex(draft.focusedIndex);
-        } else {
-          setFocusedIndex(0);
+            ? draft.focusedIndex
+            : 0;
+        const restoredQ = questionData[restoredIdx];
+        setFocusedIndex(restoredIdx);
+        setActivePassageId(restoredQ?.passage_id || fallbackPassageId);
+        if (restoredIdx > 0 && restoredQ?.id) {
+          pendingScrollActionRef.current = { type: "question", qId: restoredQ.id };
+          setScrollTick((n) => n + 1);
         }
         setIsSubmitted(false);
         setResult(null);
       } else if (pastResult && !isRetake) {
+        setActivePassageId(fallbackPassageId);
         const restoredAnswers: Record<string, string> = {};
         if (pastResult.answers) {
           Object.entries(pastResult.answers).forEach(([qId, val]) => {
@@ -196,6 +255,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
         setIsTimeUp(false);
         setRemainingSeconds(0);
       } else {
+        setActivePassageId(fallbackPassageId);
         setAnswers({});
         setIsSubmitted(false);
         setReportOnlyMode(false);
@@ -548,49 +608,72 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     return () => clearTimeout(timer);
   }, [isPrintMode, loading, exam]);
 
-  const scrollToQuestion = useCallback((qId?: string) => {
-    if (!qId) return;
-    const alignOnce = (behavior: ScrollBehavior) => {
-      const el = questionRefs.current[qId];
-      if (!el) return;
+  const isDesktopSplitMode = useCallback(() => {
+    if (isPrintMode || typeof window === "undefined") return false;
+    return window.matchMedia(DESKTOP_SPLIT_MEDIA_QUERY).matches;
+  }, [isPrintMode]);
 
-      const container = questionListContainerRef.current;
-      if (container && container.scrollHeight > container.clientHeight + 8) {
-        const containerRect = container.getBoundingClientRect();
-        const elRect = el.getBoundingClientRect();
-        const targetTop =
-          container.scrollTop +
-          (elRect.top - containerRect.top) -
-          Math.max(12, (container.clientHeight - elRect.height) / 3);
-        container.scrollTo({ top: Math.max(0, targetTop), behavior: "auto" });
-        return;
-      }
+  const lockProgrammaticScrollSpy = useCallback(() => {
+    if (typeof performance !== "undefined") {
+      programmaticScrollLockUntilRef.current =
+        performance.now() + PROGRAMMATIC_SCROLL_LOCK_MS;
+    }
+  }, []);
 
-      el.scrollIntoView({ behavior, block: "start" });
-    };
+  const scrollToQuestion = useCallback(
+    (qId?: string) => {
+      if (!qId || typeof window === "undefined") return;
+      lockProgrammaticScrollSpy();
 
-    alignOnce("auto");
-    // Second-pass settle after cv-auto cards materialize real heights along long jumps
-    if (typeof window !== "undefined") {
-      window.requestAnimationFrame(() => {
+      const alignOnce = () => {
         const el = questionRefs.current[qId];
-        if (!el) return;
-        const container = questionListContainerRef.current;
-        if (container && container.scrollHeight > container.clientHeight + 8) {
-          const cRect = container.getBoundingClientRect();
-          const eRect = el.getBoundingClientRect();
-          if (eRect.top < cRect.top || eRect.top > cRect.bottom - 64) {
-            alignOnce("auto");
+        if (!el || el.offsetParent === null) return false;
+
+        if (isDesktopSplitMode()) {
+          const container = questionListContainerRef.current;
+          if (!container) return false;
+          if (container.scrollHeight <= container.clientHeight + 4) return true;
+          const containerRect = container.getBoundingClientRect();
+          const elRect = el.getBoundingClientRect();
+          const comfortOffset = Math.min(36, Math.max(12, (container.clientHeight - elRect.height) * 0.2));
+          const targetTop =
+            container.scrollTop + (elRect.top - containerRect.top) - comfortOffset;
+          container.scrollTo({ top: Math.max(0, targetTop), behavior: "auto" });
+          return true;
+        }
+
+        const stickyOffset = getMobileStickyBottomOffset();
+        const elRect = el.getBoundingClientRect();
+        const targetTop = Math.max(0, elRect.top + window.scrollY - stickyOffset - 12);
+        window.scrollTo({ top: targetTop, behavior: "auto" });
+        return true;
+      };
+
+      alignOnce();
+      window.requestAnimationFrame(() => {
+        lockProgrammaticScrollSpy();
+        const el = questionRefs.current[qId];
+        if (!el || el.offsetParent === null) return;
+        if (isDesktopSplitMode()) {
+          const container = questionListContainerRef.current;
+          if (container && container.scrollHeight > container.clientHeight + 4) {
+            const cRect = container.getBoundingClientRect();
+            const eRect = el.getBoundingClientRect();
+            if (eRect.top < cRect.top + 4 || eRect.top > cRect.bottom - 72) {
+              alignOnce();
+            }
           }
           return;
         }
+        const stickyOffset = getMobileStickyBottomOffset();
         const rect = el.getBoundingClientRect();
-        if (rect.top < 72 || rect.top > window.innerHeight * 0.6) {
-          alignOnce("auto");
+        if (rect.top < stickyOffset + 4 || rect.top > stickyOffset + 120) {
+          alignOnce();
         }
       });
-    }
-  }, []);
+    },
+    [isDesktopSplitMode, lockProgrammaticScrollSpy]
+  );
 
   const handleSelectAnswer = useCallback(
     (qId: string, optionKey: string) => {
@@ -756,14 +839,200 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
   const activePassageIdRef = useRef(activePassageId);
   activePassageIdRef.current = activePassageId;
 
-  // Two-way auto-synchronization: switch left reading canvas when question changes
+  const saveCurrentPassageScroll = useCallback(
+    (passageIdOverride?: string) => {
+      const pid = passageIdOverride ?? activePassageIdRef.current;
+      if (!pid || typeof window === "undefined" || isPrintMode) return;
+      if (isDesktopSplitMode()) {
+        const container = passageContainerRef.current;
+        if (container) {
+          passageScrollMapRef.current.set(pid, container.scrollTop);
+        }
+      } else if (
+        mobileTabRef.current === "passage" &&
+        !latestRef.current.isSubmitted
+      ) {
+        passageScrollMapRef.current.set(pid, window.scrollY);
+      }
+    },
+    [isDesktopSplitMode, isPrintMode]
+  );
+
+  const detectMobileViewportQuestionIndex = useCallback((): number => {
+    const qs = latestRef.current.questions;
+    if (qs.length === 0 || typeof window === "undefined") {
+      return latestRef.current.focusedIndex;
+    }
+    const stickyBottom = getMobileStickyBottomOffset();
+    const anchorY = stickyBottom + 72;
+    let bestIdx = -1;
+    let bestDist = Number.POSITIVE_INFINITY;
+
+    for (let i = 0; i < qs.length; i += 1) {
+      const el = questionRefs.current[qs[i].id];
+      if (!el || el.offsetParent === null) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= anchorY && rect.bottom >= anchorY) {
+        return i;
+      }
+      if (rect.bottom > stickyBottom + 16) {
+        const dist = Math.abs(rect.top - anchorY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      }
+    }
+    return bestIdx >= 0 ? bestIdx : latestRef.current.focusedIndex;
+  }, []);
+
+  const findTargetQuestionForPassage = useCallback((passageId: string): number => {
+    const { questions: qs, answers: curAnswers, focusedIndex: curIdx } =
+      latestRef.current;
+    if (qs.length === 0 || !passageId) return -1;
+    if (qs[curIdx]?.passage_id === passageId) {
+      return curIdx;
+    }
+    let firstInPassage = -1;
+    for (let i = 0; i < qs.length; i += 1) {
+      if (qs[i].passage_id !== passageId) continue;
+      if (firstInPassage === -1) firstInPassage = i;
+      if (!curAnswers[qs[i].id]) {
+        return i;
+      }
+    }
+    return firstInPassage;
+  }, []);
+
+  const executePendingScrollAction = useCallback(
+    (action: PendingScrollAction) => {
+      if (typeof window === "undefined") return;
+      if (action.type === "question") {
+        scrollToQuestion(action.qId);
+      } else if (action.type === "restoreQuestionsY") {
+        window.scrollTo({ top: Math.max(0, action.top), behavior: "auto" });
+        window.requestAnimationFrame(() => {
+          if (mobileTabRef.current === "questions" && !isDesktopSplitMode()) {
+            const diff = Math.abs(window.scrollY - Math.max(0, action.top));
+            if (diff > 24) {
+              window.scrollTo({ top: Math.max(0, action.top), behavior: "auto" });
+            }
+          }
+        });
+      } else if (action.type === "passage") {
+        const savedTop = passageScrollMapRef.current.get(action.passageId) ?? 0;
+        if (isDesktopSplitMode()) {
+          const container = passageContainerRef.current;
+          if (container) {
+            container.scrollTop = Math.max(0, savedTop);
+          }
+        } else if (
+          mobileTabRef.current === "passage" &&
+          !latestRef.current.isSubmitted &&
+          !isPrintMode
+        ) {
+          window.scrollTo({ top: Math.max(0, savedTop), behavior: "auto" });
+        }
+      }
+    },
+    [isDesktopSplitMode, isPrintMode, scrollToQuestion]
+  );
+
+  const isOverlayScrollLocked =
+    showMobileAnswerSheet || showSubmitReviewSheet || showShortcutsModal;
+
+  // Pre-paint restoration of per-passage scroll position & non-modal pending scroll actions
+  useIsomorphicLayoutEffect(() => {
+    if (loading || isPrintMode || typeof window === "undefined") return;
+
+    if (activePassageId && prevCommittedPassageIdRef.current !== activePassageId) {
+      const hadPrev = prevCommittedPassageIdRef.current !== "";
+      prevCommittedPassageIdRef.current = activePassageId;
+      if (hadPrev) {
+        const savedTop = passageScrollMapRef.current.get(activePassageId) ?? 0;
+        if (isDesktopSplitMode()) {
+          const container = passageContainerRef.current;
+          if (container) {
+            container.scrollTop = Math.max(0, savedTop);
+          }
+        } else if (mobileTab === "passage" && !isSubmitted) {
+          window.scrollTo({ top: Math.max(0, savedTop), behavior: "auto" });
+        }
+      }
+    }
+
+    const pending = pendingScrollActionRef.current;
+    if (!pending) return;
+    if (isOverlayScrollLocked || document.body.style.overflow === "hidden") return;
+    if (pending.type === "question" && !isDesktopSplitMode() && !isSubmitted && mobileTab !== "questions") {
+      return;
+    }
+    if (pending.type === "restoreQuestionsY" && !isDesktopSplitMode() && !isSubmitted && mobileTab !== "questions") {
+      return;
+    }
+    if (pending.type === "passage" && !isDesktopSplitMode() && !isSubmitted && mobileTab !== "passage") {
+      return;
+    }
+
+    pendingScrollActionRef.current = null;
+    executePendingScrollAction(pending);
+  }, [
+    activePassageId,
+    mobileTab,
+    loading,
+    isPrintMode,
+    isSubmitted,
+    isOverlayScrollLocked,
+    reportOnlyMode,
+    scrollTick,
+    isDesktopSplitMode,
+    executePendingScrollAction,
+  ]);
+
+  useBodyScrollLock(showMobileAnswerSheet || showSubmitReviewSheet || showShortcutsModal);
+
+  // Flush any pending scroll action right after useBodyScrollLock releases body overflow on drawer/modal close
   useEffect(() => {
-    if (questions.length === 0 || passages.length === 0) return;
+    if (loading || isPrintMode || isOverlayScrollLocked || typeof window === "undefined") {
+      return;
+    }
+    const pending = pendingScrollActionRef.current;
+    if (!pending) return;
+    if (pending.type === "question" && !isDesktopSplitMode() && !isSubmitted && mobileTab !== "questions") {
+      return;
+    }
+    if (pending.type === "restoreQuestionsY" && !isDesktopSplitMode() && !isSubmitted && mobileTab !== "questions") {
+      return;
+    }
+    if (pending.type === "passage" && !isDesktopSplitMode() && !isSubmitted && mobileTab !== "passage") {
+      return;
+    }
+
+    pendingScrollActionRef.current = null;
+    executePendingScrollAction(pending);
+  }, [
+    loading,
+    isPrintMode,
+    isOverlayScrollLocked,
+    isSubmitted,
+    mobileTab,
+    reportOnlyMode,
+    scrollTick,
+    isDesktopSplitMode,
+    executePendingScrollAction,
+  ]);
+
+  // Right-to-left sync: switch reading canvas when focused question belongs to a different passage
+  useEffect(() => {
+    if (questions.length === 0 || passages.length === 0 || isPrintMode) return;
     const currentQ = questions[focusedIndex];
     const currentActiveId = activePassageIdRef.current;
     if (currentQ?.passage_id && currentQ.passage_id !== currentActiveId) {
+      saveCurrentPassageScroll(currentActiveId);
+      activePassageIdRef.current = currentQ.passage_id;
       setActivePassageId(currentQ.passage_id);
     }
+
     const targetPassageId = currentQ?.passage_id || currentActiveId;
     const curP = passages.find((p) => p.id === targetPassageId);
     const isCloze =
@@ -771,35 +1040,264 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       (curP.title.includes("Use of English") ||
         curP.title.includes("完型") ||
         curP.content.includes("[1]"));
-    if (isCloze && focusedIndex < 20) {
+    if (isCloze && focusedIndex < 20 && isDesktopSplitMode()) {
       const timer = setTimeout(() => {
         const blankEl = document.getElementById(`cloze-blank-${focusedIndex + 1}`);
         const container = passageContainerRef.current;
         if (blankEl && container && container.scrollHeight > container.clientHeight) {
           const cRect = container.getBoundingClientRect();
           const bRect = blankEl.getBoundingClientRect();
-          const targetTop =
-            container.scrollTop + (bRect.top - cRect.top) - container.clientHeight / 2 + bRect.height / 2;
-          container.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+          const topComfort = cRect.top + cRect.height * 0.15;
+          const bottomComfort = cRect.bottom - cRect.height * 0.15;
+          if (bRect.top < topComfort || bRect.bottom > bottomComfort) {
+            const targetTop =
+              container.scrollTop +
+              (bRect.top - cRect.top) -
+              container.clientHeight / 2 +
+              bRect.height / 2;
+            container.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+          }
         }
-      }, 50);
+      }, 60);
       return () => clearTimeout(timer);
     }
-  }, [focusedIndex, questions, passages]);
+  }, [focusedIndex, questions, passages, isPrintMode, isDesktopSplitMode, saveCurrentPassageScroll]);
 
-  useBodyScrollLock(showMobileAnswerSheet || showSubmitReviewSheet || showShortcutsModal);
+  // PC right-pane scroll-spy: scrolling through questions automatically syncs left reading passage
+  useEffect(() => {
+    if (loading || isPrintMode || passages.length <= 1 || questions.length === 0) return;
+    const container = questionListContainerRef.current;
+    if (!container) return;
+
+    let rafId: number | null = null;
+    const handleScroll = () => {
+      if (!isDesktopSplitMode()) return;
+      if (
+        typeof performance !== "undefined" &&
+        performance.now() < programmaticScrollLockUntilRef.current
+      ) {
+        return;
+      }
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        if (!isDesktopSplitMode()) return;
+        if (
+          typeof performance !== "undefined" &&
+          performance.now() < programmaticScrollLockUntilRef.current
+        ) {
+          return;
+        }
+        const cRect = container.getBoundingClientRect();
+        if (cRect.height <= 0) return;
+        const anchorY = cRect.top + Math.min(180, cRect.height * 0.28);
+        const qs = latestRef.current.questions;
+
+        let anchorIdx = -1;
+        let bestDist = Number.POSITIVE_INFINITY;
+        for (let i = 0; i < qs.length; i += 1) {
+          const el = questionRefs.current[qs[i].id];
+          if (!el) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= anchorY && rect.bottom >= anchorY) {
+            anchorIdx = i;
+            break;
+          }
+          if (rect.bottom > cRect.top + 16 && rect.top < cRect.bottom) {
+            const dist = Math.abs(rect.top - anchorY);
+            if (dist < bestDist) {
+              bestDist = dist;
+              anchorIdx = i;
+            }
+          }
+        }
+        if (anchorIdx < 0) return;
+
+        const anchorQ = qs[anchorIdx];
+        if (anchorQ?.passage_id && anchorQ.passage_id !== activePassageIdRef.current) {
+          saveCurrentPassageScroll(activePassageIdRef.current);
+          activePassageIdRef.current = anchorQ.passage_id;
+          setActivePassageId(anchorQ.passage_id);
+        }
+
+        const curFocused = latestRef.current.focusedIndex;
+        const focusedEl = qs[curFocused] ? questionRefs.current[qs[curFocused].id] : null;
+        const focusedRect = focusedEl?.getBoundingClientRect();
+        const focusedOutOfView =
+          !focusedRect ||
+          focusedRect.bottom < cRect.top + 16 ||
+          focusedRect.top > cRect.bottom - 16;
+        const passageChanged =
+          Boolean(anchorQ?.passage_id) &&
+          anchorQ.passage_id !== qs[curFocused]?.passage_id;
+
+        if ((focusedOutOfView || passageChanged) && curFocused !== anchorIdx) {
+          latestRef.current.focusedIndex = anchorIdx;
+          keydownRef.current.focusedIndex = anchorIdx;
+          setFocusedIndex(anchorIdx);
+        }
+      });
+    };
+
+    container.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      container.removeEventListener("scroll", handleScroll);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, [loading, isPrintMode, passages.length, questions.length, isDesktopSplitMode, saveCurrentPassageScroll]);
+
+  const handleSelectPassage = useCallback(
+    (nextPassageId: string) => {
+      if (!nextPassageId || nextPassageId === activePassageIdRef.current) return;
+      saveCurrentPassageScroll(activePassageIdRef.current);
+      activePassageIdRef.current = nextPassageId;
+      setActivePassageId(nextPassageId);
+
+      const targetIdx = findTargetQuestionForPassage(nextPassageId);
+      if (targetIdx >= 0 && targetIdx !== latestRef.current.focusedIndex) {
+        const targetQ = latestRef.current.questions[targetIdx];
+        latestRef.current.focusedIndex = targetIdx;
+        keydownRef.current.focusedIndex = targetIdx;
+        setFocusedIndex(targetIdx);
+
+        if (isDesktopSplitMode()) {
+          scrollToQuestion(targetQ?.id);
+        } else if (!latestRef.current.isSubmitted && !isPrintMode) {
+          mobileQuestionsDirtyRef.current = true;
+        }
+      }
+    },
+    [
+      saveCurrentPassageScroll,
+      findTargetQuestionForPassage,
+      isDesktopSplitMode,
+      scrollToQuestion,
+      isPrintMode,
+    ]
+  );
+
+  const handleSwitchMobileTab = useCallback(
+    (nextTab: "questions" | "passage") => {
+      if (nextTab === mobileTabRef.current || isDesktopSplitMode() || isPrintMode) {
+        setMobileTab(nextTab);
+        return;
+      }
+
+      if (nextTab === "passage") {
+        questionsMobileScrollYRef.current = window.scrollY;
+        const visibleIdx = detectMobileViewportQuestionIndex();
+        const visibleQ = latestRef.current.questions[visibleIdx];
+        let targetPassageId = activePassageIdRef.current;
+
+        if (visibleIdx >= 0 && visibleIdx !== latestRef.current.focusedIndex) {
+          latestRef.current.focusedIndex = visibleIdx;
+          keydownRef.current.focusedIndex = visibleIdx;
+          setFocusedIndex(visibleIdx);
+        }
+        if (visibleQ?.passage_id && visibleQ.passage_id !== targetPassageId) {
+          targetPassageId = visibleQ.passage_id;
+          activePassageIdRef.current = targetPassageId;
+          setActivePassageId(targetPassageId);
+        }
+
+        mobileQuestionsDirtyRef.current = false;
+        pendingScrollActionRef.current = {
+          type: "passage",
+          passageId: targetPassageId,
+        };
+        setScrollTick((n) => n + 1);
+        setMobileTab("passage");
+        return;
+      }
+
+      // Switching from "passage" -> "questions"
+      saveCurrentPassageScroll(activePassageIdRef.current);
+      if (mobileQuestionsDirtyRef.current) {
+        const targetQ = latestRef.current.questions[latestRef.current.focusedIndex];
+        mobileQuestionsDirtyRef.current = false;
+        if (targetQ?.id) {
+          pendingScrollActionRef.current = { type: "question", qId: targetQ.id };
+        }
+      } else {
+        pendingScrollActionRef.current = {
+          type: "restoreQuestionsY",
+          top: questionsMobileScrollYRef.current,
+        };
+      }
+      setScrollTick((n) => n + 1);
+      setMobileTab("questions");
+    },
+    [
+      isDesktopSplitMode,
+      isPrintMode,
+      detectMobileViewportQuestionIndex,
+      saveCurrentPassageScroll,
+    ]
+  );
+
+  const handleInspectPassage = useCallback(
+    (passageId: string, questionIdx?: number) => {
+      if (!passageId) return;
+      if (typeof questionIdx === "number" && questionIdx >= 0) {
+        latestRef.current.focusedIndex = questionIdx;
+        keydownRef.current.focusedIndex = questionIdx;
+        setFocusedIndex(questionIdx);
+      }
+
+      if (!isDesktopSplitMode() && !latestRef.current.isSubmitted && !isPrintMode) {
+        if (mobileTabRef.current === "questions") {
+          questionsMobileScrollYRef.current = window.scrollY;
+          mobileQuestionsDirtyRef.current = false;
+        } else if (activePassageIdRef.current !== passageId) {
+          saveCurrentPassageScroll(activePassageIdRef.current);
+        }
+        activePassageIdRef.current = passageId;
+        setActivePassageId(passageId);
+        pendingScrollActionRef.current = { type: "passage", passageId };
+        setScrollTick((n) => n + 1);
+        setMobileTab("passage");
+        return;
+      }
+
+      if (activePassageIdRef.current !== passageId) {
+        saveCurrentPassageScroll(activePassageIdRef.current);
+        activePassageIdRef.current = passageId;
+        setActivePassageId(passageId);
+      }
+    },
+    [isDesktopSplitMode, isPrintMode, saveCurrentPassageScroll]
+  );
 
   const handleBlankClick = useCallback(
     (blankNum: number) => {
       const qIdx = blankNum - 1;
       const qs = latestRef.current.questions;
-      if (qIdx >= 0 && qIdx < qs.length) {
-        setFocusedIndex(qIdx);
-        scrollToQuestion(qs[qIdx]?.id);
-        setMobileTab((prev) => (prev === "passage" ? "questions" : prev));
+      const targetQ = qs[qIdx];
+      if (!targetQ) return;
+
+      latestRef.current.focusedIndex = qIdx;
+      keydownRef.current.focusedIndex = qIdx;
+      setFocusedIndex(qIdx);
+
+      if (
+        !isDesktopSplitMode() &&
+        !latestRef.current.isSubmitted &&
+        !isPrintMode &&
+        mobileTabRef.current === "passage"
+      ) {
+        saveCurrentPassageScroll(activePassageIdRef.current);
+        mobileQuestionsDirtyRef.current = false;
+        pendingScrollActionRef.current = { type: "question", qId: targetQ.id };
+        setScrollTick((n) => n + 1);
+        setMobileTab("questions");
+        return;
       }
+
+      scrollToQuestion(targetQ.id);
     },
-    [scrollToQuestion]
+    [isDesktopSplitMode, isPrintMode, saveCurrentPassageScroll, scrollToQuestion]
   );
 
   const requestSubmit = () => {
@@ -825,6 +1323,13 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
         clearExamDraft(examId);
         clearExamResult(examId);
       }
+      passageScrollMapRef.current.clear();
+      questionsMobileScrollYRef.current = 0;
+      mobileQuestionsDirtyRef.current = false;
+      pendingScrollActionRef.current = null;
+      const firstPassageId = passages.length > 0 ? passages[0].id : "";
+      activePassageIdRef.current = firstPassageId;
+      setActivePassageId(firstPassageId);
       setAnswers({});
       setIsSubmitted(false);
       setReportOnlyMode(false);
@@ -832,7 +1337,10 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
       setResult(null);
       setRemainingSeconds((exam?.duration_minutes || DEFAULT_EXAM_DURATION_MINUTES) * 60);
       setFocusedIndex(0);
+      setMobileTab("questions");
       isSubmittingRef.current = false;
+      passageContainerRef.current?.scrollTo({ top: 0, behavior: "auto" });
+      questionListContainerRef.current?.scrollTo({ top: 0, behavior: "auto" });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
@@ -848,23 +1356,59 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     (idx: number, closeDrawer = false) => {
       const targetQ = latestRef.current.questions[idx];
       if (!targetQ) return;
+
+      lockProgrammaticScrollSpy();
+      if (
+        !isDesktopSplitMode() &&
+        !latestRef.current.isSubmitted &&
+        !isPrintMode &&
+        mobileTabRef.current === "passage"
+      ) {
+        saveCurrentPassageScroll(activePassageIdRef.current);
+      }
+
+      if (targetQ.passage_id && targetQ.passage_id !== activePassageIdRef.current) {
+        saveCurrentPassageScroll(activePassageIdRef.current);
+        activePassageIdRef.current = targetQ.passage_id;
+        setActivePassageId(targetQ.passage_id);
+      }
+
+      latestRef.current.focusedIndex = idx;
+      keydownRef.current.focusedIndex = idx;
+      mobileQuestionsDirtyRef.current = false;
       setReportOnlyMode(false);
       setFocusedIndex(idx);
-      if (closeDrawer) {
-        setMobileTab("questions");
-        setShowMobileAnswerSheet(false);
-        if (jumpScrollTimerRef.current) {
-          clearTimeout(jumpScrollTimerRef.current);
+
+      const needsTabSwitch =
+        !isDesktopSplitMode() &&
+        !latestRef.current.isSubmitted &&
+        !isPrintMode &&
+        mobileTabRef.current !== "questions";
+      const needsOverlayClose =
+        closeDrawer || showMobileAnswerSheet || showSubmitReviewSheet;
+
+      if (needsTabSwitch || needsOverlayClose) {
+        pendingScrollActionRef.current = { type: "question", qId: targetQ.id };
+        setScrollTick((n) => n + 1);
+        if (closeDrawer || needsTabSwitch) {
+          setMobileTab("questions");
         }
-        jumpScrollTimerRef.current = setTimeout(() => {
-          jumpScrollTimerRef.current = null;
-          scrollToQuestion(targetQ.id);
-        }, 50);
+        if (closeDrawer) {
+          setShowMobileAnswerSheet(false);
+        }
       } else {
         scrollToQuestion(targetQ.id);
       }
     },
-    [scrollToQuestion]
+    [
+      lockProgrammaticScrollSpy,
+      isDesktopSplitMode,
+      isPrintMode,
+      saveCurrentPassageScroll,
+      showMobileAnswerSheet,
+      showSubmitReviewSheet,
+      scrollToQuestion,
+    ]
   );
 
   return {
@@ -882,6 +1426,7 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     result,
     activePassageId,
     setActivePassageId,
+    handleSelectPassage,
     showPrintAnswers,
     setShowPrintAnswers,
     hasActiveDraft,
@@ -889,6 +1434,8 @@ export function useExamSession(examId: string | null, modeParam: string | null) 
     setFocusedIndex,
     mobileTab,
     setMobileTab,
+    handleSwitchMobileTab,
+    handleInspectPassage,
     showMobileAnswerSheet,
     setShowMobileAnswerSheet,
     showSubmitReviewSheet,

@@ -22,7 +22,7 @@ export interface ExamQuestionCardProps {
   hasPassages: boolean;
   onFocus: (idx: number) => void;
   onSelectAnswer: (questionId: string, key: string, idx: number) => void;
-  onInspectPassage: (passageId: string) => void;
+  onInspectPassage: (passageId: string, questionIdx: number) => void;
   setCardRef: (questionId: string, el: HTMLDivElement | null) => void;
 }
 
@@ -65,10 +65,7 @@ export const ExamQuestionCard = memo(function ExamQuestionCard({
   );
 
   return (
-    <div
-      ref={handleRef}
-      className={isPrintMode ? "scroll-mt-40 lg:scroll-mt-44" : "scroll-mt-40 lg:scroll-mt-44 cv-auto"}
-    >
+    <div ref={handleRef} className="scroll-mt-40 lg:scroll-mt-44">
       <Card
         onClick={handleCardClick}
         className={`p-5 sm:p-6 transition-[border-color,background-color] duration-150 print-card cursor-pointer ${
@@ -110,7 +107,7 @@ export const ExamQuestionCard = memo(function ExamQuestionCard({
               data-no-swipe="true"
               onClick={(e) => {
                 e.stopPropagation();
-                if (q.passage_id) onInspectPassage(q.passage_id);
+                if (q.passage_id) onInspectPassage(q.passage_id, idx);
               }}
               className="lg:hidden min-h-[36px] text-xs font-semibold text-primary bg-primary-soft border border-primary/25 px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 active:scale-[0.97] transition-transform shrink-0 whitespace-nowrap"
             >

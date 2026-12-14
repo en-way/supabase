@@ -89,14 +89,15 @@ function ExamContent() {
     setReportOnlyMode,
     result,
     activePassageId,
-    setActivePassageId,
+    handleSelectPassage,
     showPrintAnswers,
     setShowPrintAnswers,
     hasActiveDraft,
     focusedIndex,
     setFocusedIndex,
     mobileTab,
-    setMobileTab,
+    handleSwitchMobileTab,
+    handleInspectPassage,
     showMobileAnswerSheet,
     setShowMobileAnswerSheet,
     showSubmitReviewSheet,
@@ -187,8 +188,8 @@ function ExamContent() {
   );
 
   const handleReturnToQuestions = useCallback(() => {
-    setMobileTab("questions");
-  }, [setMobileTab]);
+    handleSwitchMobileTab("questions");
+  }, [handleSwitchMobileTab]);
 
   const handleCardSelectAnswer = useCallback(
     (questionId: string, key: string, idx: number) => {
@@ -196,14 +197,6 @@ function ExamContent() {
       handleSelectAnswer(questionId, key);
     },
     [setFocusedIndex, handleSelectAnswer]
-  );
-
-  const handleInspectPassage = useCallback(
-    (passageId: string) => {
-      setActivePassageId(passageId);
-      setMobileTab("passage");
-    },
-    [setActivePassageId, setMobileTab]
   );
 
   const setCardRef = useCallback(
@@ -261,7 +254,7 @@ function ExamContent() {
     <PassageReaderPane
       passages={passages}
       activePassageId={activePassageId}
-      onSelectPassage={setActivePassageId}
+      onSelectPassage={handleSelectPassage}
       questions={questions}
       answers={activePassageIsCloze ? answers : EMPTY_ANSWERS}
       focusedIndex={activePassageIsCloze ? focusedIndex : -1}
@@ -363,7 +356,7 @@ function ExamContent() {
       />
       <button
         type="button"
-        onClick={() => setMobileTab("passage")}
+        onClick={() => handleSwitchMobileTab("passage")}
         className={`relative z-10 min-h-[38px] py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
           mobileTab === "passage" ? "text-primary" : "text-fg-muted"
         }`}
@@ -373,7 +366,7 @@ function ExamContent() {
       </button>
       <button
         type="button"
-        onClick={() => setMobileTab("questions")}
+        onClick={() => handleSwitchMobileTab("questions")}
         className={`relative z-10 min-h-[38px] py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors duration-200 ${
           mobileTab === "questions" ? "text-primary" : "text-fg-muted"
         }`}
@@ -391,7 +384,10 @@ function ExamContent() {
       ? isZenMode
         ? <div className="lg:hidden">{tabPillContent}</div>
         : (
-          <div className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/80 backdrop-blur-md border-b border-border/50 no-print">
+          <div
+            data-exam-sticky-bar="true"
+            className="lg:hidden sticky top-16 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 py-1.5 bg-bg/80 backdrop-blur-md border-b border-border/50 no-print"
+          >
             {tabPillContent}
           </div>
         )
@@ -400,7 +396,10 @@ function ExamContent() {
   return (
     <div className="space-y-6 pb-24 lg:pb-6 animate-in fade-in duration-200">
       {isZenMode && !isPrintMode ? (
-        <div className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/80 backdrop-blur-md border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print">
+        <div
+          data-exam-sticky-bar="true"
+          className="sticky top-0 z-sticky -mx-4 px-4 sm:-mx-6 sm:px-6 pt-2 pb-1.5 bg-bg/80 backdrop-blur-md border-b border-border/50 lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none lg:mx-0 lg:px-0 lg:top-2 lg:py-0 space-y-2 lg:space-y-0 no-print"
+        >
           <ZenFloatingBar
             sticky={false}
             modeLabel="专注考场"
@@ -519,7 +518,9 @@ function ExamContent() {
                     variant="secondary"
                     size="sm"
                     onClick={() =>
-                      setMobileTab(mobileTab === "questions" ? "passage" : "questions")
+                      handleSwitchMobileTab(
+                        mobileTab === "questions" ? "passage" : "questions"
+                      )
                     }
                   >
                     <BookOpen className="w-3.5 h-3.5" />
