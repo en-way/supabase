@@ -853,7 +853,9 @@ export function lookupWord(rawWord: string): DictEntry | null {
     if (direct) return direct;
   }
 
-  if (clean.includes("-")) {
+  // Only run synchronous compound fallback when the primary first-letter shard is already loaded,
+  // so exact hyphenated entries like "e-commerce" in e.json are never bypassed by sub-word splits.
+  if (pack && clean.includes("-")) {
     const rawParts = clean.split("-").filter(Boolean);
     if (rawParts.length >= 2) {
       const resolvedParts: Array<{ part: string; definition: string }> = [];
@@ -924,7 +926,9 @@ export async function lookupWordAsync(rawWord: string): Promise<DictEntry | null
   }
 
   // 4.5 Hyphenated compound fallback (e.g. high-volume, self-sliding, e-learning, x-factor)
-  if (clean.includes("-")) {
+  // Only run synchronous compound fallback when the primary first-letter shard is already loaded,
+  // so exact hyphenated entries like "e-commerce" in e.json are never bypassed by sub-word splits.
+  if (pack && clean.includes("-")) {
     const rawParts = clean.split("-").filter(Boolean);
     if (rawParts.length >= 2) {
       let hasFailedShard = false;
