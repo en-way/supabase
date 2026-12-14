@@ -6,6 +6,8 @@ import {
   lookupWordAsync,
   cleanEnglishWord,
   parseFormattedDefinition,
+  speakWordFallback,
+  stopSpeechFallback,
   DictEntry,
 } from "@/lib/dictionary";
 import { addVocab, getLocalState, subscribeLocalState } from "@/lib/storage/local";
@@ -19,6 +21,8 @@ import {
   Sparkles,
   Loader2,
   Volume1,
+  ArrowRight,
+  ArrowLeft,
 } from "lucide-react";
 
 interface PopoverPosition {
@@ -39,7 +43,7 @@ function isInsideHighlighterToolbar(target: EventTarget | null): boolean {
 }
 
 function computeDesktopPosition(rect: DOMRect): PopoverPosition {
-  const popoverWidth = 340;
+  const popoverWidth = 352;
   const padding = 12;
 
   const wordCenterX = rect.left + rect.width / 2;
@@ -68,13 +72,15 @@ export default function DictionaryPopover() {
   const [position, setPosition] = useState<PopoverPosition>({
     x: 0,
     y: 0,
-    arrowX: 170,
+    arrowX: 176,
     isAbove: true,
   });
   const [selectedWord, setSelectedWord] = useState<string>("");
+  const [previousWord, setPreviousWord] = useState<string | null>(null);
   const [dictEntry, setDictEntry] = useState<DictEntry | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [isAdded, setIsAdded] = useState(false);
+  const [isWordAdded, setIsWordAdded] = useState(false);
+  const [isBaseAdded, setIsBaseAdded] = useState(false);
   const [contextSentence, setContextSentence] = useState<string>("");
   const [playingType, setPlayingType] = useState<"us" | "uk" | null>(null);
 
@@ -101,12 +107,14 @@ export default function DictionaryPopover() {
         prev.currentTime = 0;
       } catch {}
     }
+    stopSpeechFallback();
     setPlayingType(null);
   }, []);
 
   const handleClose = useCallback(() => {
     stopActiveAudio();
     activeRangeRef.current = null;
+    setPreviousWord(null);
     setIsOpen(false);
     if (window.getSelection()?.toString().trim()) {
       window.getSelection()?.removeAllRanges();
@@ -126,6 +134,7 @@ export default function DictionaryPopover() {
         } catch {}
         currentAudioRef.current = null;
       }
+      stopSpeechFallback();
     };
   }, []);
 
@@ -205,19 +214,46 @@ export default function DictionaryPopover() {
     };
   }, [isOpen, isMobile, handleClose]);
 
+  const activeBaseWord = dictEntry?.baseWord || "";
+
   useEffect(() => {
     if (!isOpen || !selectedWord) return;
     if (typeof window !== "undefined") {
       window.dispatchEvent(new Event("enway_dictionary_opened"));
     }
-    const targetWordLower = selectedWord.toLowerCase();
-    return subscribeLocalState((state) => {
-      const exists = (state.vocabulary || []).some(
-        (v) => v.word.toLowerCase() === targetWordLower
+    const wordLower = selectedWord.toLowerCase();
+    const baseLower = activeBaseWord.toLowerCase();
+
+    const syncVocabState = (vocabList: Array<{ word: string }> | undefined) => {
+      const list = vocabList || [];
+      setIsWordAdded(list.some((v) => v.word.toLowerCase() === wordLower));
+      setIsBaseAdded(
+        Boolean(baseLower) && list.some((v) => v.word.toLowerCase() === baseLower)
       );
-      setIsAdded(exists);
+    };
+
+    syncVocabState(getLocalState().vocabulary);
+    return subscribeLocalState((state) => {
+      syncVocabState(state.vocabulary);
     });
-  }, [isOpen, selectedWord]);
+  }, [isOpen, selectedWord, activeBaseWord]);
+
+  const loadWordEntry = useCallback(async (clean: string) => {
+    activeWordRef.current = clean;
+    const instant = lookupWord(clean);
+    if (instant) {
+      setDictEntry(instant);
+      setIsLoading(false);
+      return;
+    }
+    setDictEntry(null);
+    setIsLoading(true);
+    const edgeEntry = await lookupWordAsync(clean);
+    if (activeWordRef.current === clean) {
+      setDictEntry(edgeEntry ?? null);
+      setIsLoading(false);
+    }
+  }, []);
 
   const triggerWordLookup = useCallback(
     async (clean: string, rect: DOMRect | null, context: string, range: Range | null) => {
@@ -225,13 +261,8 @@ export default function DictionaryPopover() {
       stopActiveAudio();
 
       setSelectedWord(clean);
+      setPreviousWord(null);
       setContextSentence(context);
-
-      const state = getLocalState();
-      const exists = (state.vocabulary || []).some(
-        (v) => v.word.toLowerCase() === clean.toLowerCase()
-      );
-      setIsAdded(exists);
 
       const mobileCheck = typeof window !== "undefined" && window.innerWidth < 640;
       setIsMobile(mobileCheck);
@@ -256,23 +287,21 @@ export default function DictionaryPopover() {
         } catch {}
       }, 20);
 
-      activeWordRef.current = clean;
-
-      const instant = lookupWord(clean);
-      if (instant) {
-        setDictEntry(instant);
-        setIsLoading(false);
-      } else {
-        setDictEntry(null);
-        setIsLoading(true);
-        const edgeEntry = await lookupWordAsync(clean);
-        if (activeWordRef.current === clean) {
-          setDictEntry(edgeEntry ?? null);
-          setIsLoading(false);
-        }
-      }
+      await loadWordEntry(clean);
     },
-    [stopActiveAudio]
+    [stopActiveAudio, loadWordEntry]
+  );
+
+  const handleJumpInPopover = useCallback(
+    async (targetWord: string, saveAsReturn: boolean) => {
+      const clean = cleanEnglishWord(targetWord);
+      if (!clean) return;
+      stopActiveAudio();
+      setPreviousWord(saveAsReturn ? selectedWordRef.current : null);
+      setSelectedWord(clean);
+      await loadWordEntry(clean);
+    },
+    [stopActiveAudio, loadWordEntry]
   );
 
   // Selection & Double-click / Touch listener
@@ -388,11 +417,21 @@ export default function DictionaryPopover() {
   const handlePlayAudio = (type: "us" | "uk") => {
     if (!selectedWord) return;
     const url = type === "uk" ? dictEntry?.ukAudioUrl : dictEntry?.usAudioUrl;
-    if (!url) return;
 
     stopActiveAudio();
-
     setPlayingType(type);
+
+    const triggerFallbackTTS = () => {
+      speakWordFallback(selectedWord, type, () => {
+        setPlayingType((curr) => (curr === type ? null : curr));
+      });
+    };
+
+    if (!url || (typeof navigator !== "undefined" && navigator.onLine === false)) {
+      triggerFallbackTTS();
+      return;
+    }
+
     try {
       const audio = new Audio(url);
       currentAudioRef.current = audio;
@@ -404,39 +443,76 @@ export default function DictionaryPopover() {
       audio.onerror = () => {
         if (currentAudioRef.current !== audio) return;
         currentAudioRef.current = null;
-        setPlayingType(null);
+        triggerFallbackTTS();
       };
       audio.play().catch(() => {
         if (currentAudioRef.current !== audio) return;
         currentAudioRef.current = null;
-        setPlayingType(null);
+        triggerFallbackTTS();
       });
     } catch {
       currentAudioRef.current = null;
-      setPlayingType(null);
+      triggerFallbackTTS();
     }
   };
 
-  const handleAddToVocab = () => {
-    if (!selectedWord || !dictEntry || dictEntry.isErrorFallback) return;
-
+  const triggerVocabHaptic = () => {
     if (typeof window !== "undefined" && "vibrate" in navigator) {
       try {
         navigator.vibrate([10, 25, 10]);
       } catch {}
     }
+  };
 
+  const handleAddBaseToVocab = () => {
+    if (
+      !dictEntry ||
+      dictEntry.isErrorFallback ||
+      dictEntry.isNotFound ||
+      !dictEntry.baseWord
+    ) {
+      return;
+    }
+    triggerVocabHaptic();
+    const baseDef = dictEntry.baseDefinition || dictEntry.definition;
+    const basePh = dictEntry.basePhonetic || dictEntry.phonetic;
+    addVocab(dictEntry.baseWord, baseDef, basePh, contextSentence);
+    setIsBaseAdded(true);
+  };
+
+  const handleAddCurrentToVocab = () => {
+    if (!selectedWord || !dictEntry || dictEntry.isErrorFallback || dictEntry.isNotFound) {
+      return;
+    }
+    triggerVocabHaptic();
     addVocab(selectedWord, dictEntry.definition, dictEntry.phonetic, contextSentence);
-    setIsAdded(true);
+    setIsWordAdded(true);
   };
 
   const parsedLines = useMemo(
     () => (dictEntry?.definition ? parseFormattedDefinition(dictEntry.definition) : []),
     [dictEntry?.definition]
   );
+
+  const parsedBaseLines = useMemo(
+    () =>
+      dictEntry?.ownDefinition && dictEntry?.baseDefinition
+        ? parseFormattedDefinition(dictEntry.baseDefinition)
+        : [],
+    [dictEntry?.ownDefinition, dictEntry?.baseDefinition]
+  );
+
   const hasInlinePos = useMemo(
     () => parsedLines.some((line) => Boolean(line.pos)),
     [parsedLines]
+  );
+
+  const hasPreferBaseSave = Boolean(
+    dictEntry?.baseWord &&
+      dictEntry.baseWord.toLowerCase() !== selectedWord.toLowerCase() &&
+      dictEntry.baseDefinition &&
+      !dictEntry.isErrorFallback &&
+      !dictEntry.isNotFound
   );
 
   const lastWordRef = useRef(selectedWord);
@@ -446,7 +522,6 @@ export default function DictionaryPopover() {
   const desktopOpen = !isMobile && isOpen && Boolean(selectedWord);
   const desktopTransition = useMountTransition(desktopOpen, 160);
 
-  // Keep mobile BottomSheet & desktop Popover mounted briefly during exit so animations complete cleanly
   if (!isMobile && !desktopTransition.mounted) return null;
   if (isMobile && !isOpen && !displayWord) return null;
 
@@ -460,9 +535,13 @@ export default function DictionaryPopover() {
             ? "bg-primary text-primary-fg"
             : "text-fg-muted hover:text-fg hover:bg-surface-2"
         }`}
-        title="美音标准发音"
+        title="美音朗读（离线自动降级本地语音）"
       >
-        {playingType === "us" ? <Volume1 className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+        {playingType === "us" ? (
+          <Volume1 className="w-3.5 h-3.5" />
+        ) : (
+          <Volume2 className="w-3.5 h-3.5" />
+        )}
         <span>美</span>
       </button>
 
@@ -474,9 +553,13 @@ export default function DictionaryPopover() {
             ? "bg-primary text-primary-fg"
             : "text-fg-muted hover:text-fg hover:bg-surface-2"
         }`}
-        title="英音标准发音"
+        title="英音朗读（离线自动降级本地语音）"
       >
-        {playingType === "uk" ? <Volume1 className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+        {playingType === "uk" ? (
+          <Volume1 className="w-3.5 h-3.5" />
+        ) : (
+          <Volume2 className="w-3.5 h-3.5" />
+        )}
         <span>英</span>
       </button>
     </div>
@@ -484,7 +567,18 @@ export default function DictionaryPopover() {
 
   const bodyAndFooter = (
     <>
-      <div className="py-3 space-y-2 text-xs">
+      <div className="py-3 space-y-2.5 text-xs">
+        {previousWord && (
+          <button
+            type="button"
+            onClick={() => handleJumpInPopover(previousWord, false)}
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary-hover transition-colors"
+          >
+            <ArrowLeft className="w-3 h-3" />
+            <span>返回 {previousWord}</span>
+          </button>
+        )}
+
         {isLoading ? (
           <div className="flex items-center gap-2 text-fg-muted py-2">
             <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
@@ -492,7 +586,7 @@ export default function DictionaryPopover() {
           </div>
         ) : (
           <>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               {(dictEntry?.baseWord || (dictEntry?.pos && !hasInlinePos)) && (
                 <div className="flex flex-wrap items-center gap-1.5">
                   {dictEntry?.pos && !hasInlinePos && (
@@ -501,9 +595,19 @@ export default function DictionaryPopover() {
                     </span>
                   )}
                   {dictEntry?.baseWord && (
-                    <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-bold font-mono bg-warning-soft text-warning border border-warning/20 shrink-0">
-                      原形: {dictEntry.baseWord}
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleJumpInPopover(dictEntry.baseWord!, true)}
+                      className="px-2 py-0.5 rounded-sm text-[11px] font-semibold bg-warning-soft text-warning border border-warning/25 hover:border-warning/50 transition-colors inline-flex items-center gap-1 shrink-0"
+                      title={`点击查看原形 ${dictEntry.baseWord}`}
+                    >
+                      <span>
+                        {dictEntry.morphLabel
+                          ? `${dictEntry.baseWord} 的${dictEntry.morphLabel}`
+                          : `原形: ${dictEntry.baseWord}`}
+                      </span>
+                      <ArrowRight className="w-3 h-3" />
+                    </button>
                   )}
                 </div>
               )}
@@ -528,46 +632,122 @@ export default function DictionaryPopover() {
                   暂未收录该词释义
                 </p>
               )}
-            </div>
 
-            {dictEntry?.enDefinition && (
-              <p className="text-[11px] text-fg-muted italic leading-snug select-text line-clamp-2 pt-1 border-t border-border">
-                &ldquo;{dictEntry.enDefinition}&rdquo;
-              </p>
-            )}
+              {parsedBaseLines.length > 0 && dictEntry?.baseWord && (
+                <div className="pt-2 mt-1 border-t border-border/80 space-y-1.5 select-text">
+                  <div className="flex items-center justify-between text-[11px] text-fg-subtle">
+                    <span className="font-semibold">
+                      原形 <span className="font-mono text-fg">{dictEntry.baseWord}</span> 释义
+                      {dictEntry.basePhonetic ? (
+                        <span className="ml-1.5 font-mono text-fg-muted">
+                          {dictEntry.basePhonetic}
+                        </span>
+                      ) : null}
+                    </span>
+                  </div>
+                  {parsedBaseLines.map((line, idx) => (
+                    <div key={`base-${idx}`} className="flex items-start gap-2">
+                      {line.pos && (
+                        <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-bold font-mono bg-surface-2 text-fg-muted border border-border shrink-0 mt-0.5">
+                          {line.pos}
+                        </span>
+                      )}
+                      <p className="text-fg-muted font-medium leading-relaxed flex-1 min-w-0">
+                        {line.meaning}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </>
         )}
       </div>
 
-      <div className="pt-2.5 border-t border-border flex items-center justify-between text-[11px]">
-        <div className="flex items-center gap-1 text-fg-subtle">
+      <div className="pt-2.5 border-t border-border flex items-center justify-between gap-2 text-[11px]">
+        <div className="flex items-center gap-1 text-fg-subtle shrink-0">
           <Sparkles className="w-3 h-3 text-primary" />
           <span>离线词典</span>
         </div>
 
-        <button
-          type="button"
-          onClick={handleAddToVocab}
-          disabled={isAdded || isLoading || !dictEntry || Boolean(dictEntry.isErrorFallback)}
-          title={dictEntry?.isErrorFallback ? "词典加载失败，请检查网络后重试" : undefined}
-          className={`px-3 py-1.5 rounded-md font-semibold flex items-center gap-1 transition-colors duration-150 ${
-            isAdded
-              ? "bg-success-soft text-success border border-success/25"
-              : "bg-primary hover:bg-primary-hover text-primary-fg shadow-1 disabled:opacity-50 disabled:cursor-not-allowed"
-          }`}
-        >
-          {isAdded ? (
+        <div className="flex items-center gap-1.5">
+          {hasPreferBaseSave ? (
             <>
-              <Check className="w-3.5 h-3.5" />
-              <span>已入生词本</span>
+              <button
+                type="button"
+                onClick={handleAddCurrentToVocab}
+                disabled={isWordAdded || isLoading}
+                className={`px-2 py-1.5 rounded-md font-semibold transition-colors duration-150 ${
+                  isWordAdded
+                    ? "text-success bg-success-soft/70 border border-success/20"
+                    : "text-fg-muted hover:text-fg bg-surface-2 border border-border"
+                }`}
+                title={`仅收藏当前词形 ${selectedWord}`}
+              >
+                {isWordAdded ? "已存此词形" : "存此词形"}
+              </button>
+              <button
+                type="button"
+                onClick={handleAddBaseToVocab}
+                disabled={isBaseAdded || isLoading}
+                className={`px-2.5 py-1.5 rounded-md font-semibold flex items-center gap-1 transition-colors duration-150 ${
+                  isBaseAdded
+                    ? "bg-success-soft text-success border border-success/25"
+                    : "bg-primary hover:bg-primary-hover text-primary-fg shadow-1 disabled:opacity-50 disabled:cursor-not-allowed"
+                }`}
+                title={`收藏原形 ${dictEntry?.baseWord} 及完整释义`}
+              >
+                {isBaseAdded ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" />
+                    <span>原形已入本</span>
+                  </>
+                ) : (
+                  <>
+                    <Bookmark className="w-3.5 h-3.5" />
+                    <span>收藏原形</span>
+                  </>
+                )}
+              </button>
             </>
           ) : (
-            <>
-              <Bookmark className="w-3.5 h-3.5" />
-              <span>加入生词本</span>
-            </>
+            <button
+              type="button"
+              onClick={handleAddCurrentToVocab}
+              disabled={
+                isWordAdded ||
+                isLoading ||
+                !dictEntry ||
+                Boolean(dictEntry.isErrorFallback) ||
+                Boolean(dictEntry.isNotFound)
+              }
+              title={
+                dictEntry?.isErrorFallback
+                  ? "词典加载失败，请检查网络后重试"
+                  : dictEntry?.isNotFound
+                  ? "该词暂未收录，可在生词本手动添加"
+                  : undefined
+              }
+              className={`px-3 py-1.5 rounded-md font-semibold flex items-center gap-1 transition-colors duration-150 ${
+                isWordAdded
+                  ? "bg-success-soft text-success border border-success/25"
+                  : "bg-primary hover:bg-primary-hover text-primary-fg shadow-1 disabled:opacity-50 disabled:cursor-not-allowed"
+              }`}
+            >
+              {isWordAdded ? (
+                <>
+                  <Check className="w-3.5 h-3.5" />
+                  <span>已入生词本</span>
+                </>
+              ) : (
+                <>
+                  <Bookmark className="w-3.5 h-3.5" />
+                  <span>加入生词本</span>
+                </>
+              )}
+            </button>
           )}
-        </button>
+        </div>
       </div>
     </>
   );
@@ -581,10 +761,10 @@ export default function DictionaryPopover() {
         zIndexClass="z-popover"
         className="dictionary-popover-container no-print pb-[env(safe-area-inset-bottom)]"
         title={
-          <span className="flex items-center gap-2 truncate">
+          <span className="flex items-center gap-2 min-w-0">
             <span className="text-base font-bold text-fg truncate">{displayWord}</span>
             {dictEntry?.phonetic && (
-              <span className="text-xs text-primary-soft-fg font-mono font-medium bg-primary-soft border border-primary/20 px-1.5 py-0.5 rounded-sm">
+              <span className="text-xs text-primary-soft-fg font-mono font-medium bg-primary-soft border border-primary/20 px-1.5 py-0.5 rounded-sm shrink-0">
                 {dictEntry.phonetic}
               </span>
             )}
@@ -614,7 +794,7 @@ export default function DictionaryPopover() {
           ? { bottom: `${position.y}px` }
           : { top: `${position.y}px` }),
       }}
-      className={`dictionary-popover-container z-popover w-[340px] bg-surface rounded-lg border border-border shadow-pop text-fg select-none text-left no-print ${
+      className={`dictionary-popover-container z-popover w-[352px] bg-surface rounded-lg border border-border shadow-pop text-fg select-none text-left no-print ${
         desktopTransition.exiting
           ? `animate-out fade-out zoom-out-95 duration-150 pointer-events-none ${
               position.isAbove ? "slide-out-to-bottom-2" : "slide-out-to-top-2"
@@ -638,10 +818,12 @@ export default function DictionaryPopover() {
         className="overflow-y-auto overscroll-contain p-4 rounded-lg"
       >
         <div className="flex items-center justify-between gap-2 border-b border-border pb-2.5">
-          <div className="flex items-center gap-2 truncate">
-            <h4 className="text-base font-bold text-fg tracking-tight truncate">{displayWord}</h4>
+          <div className="flex items-center gap-2 min-w-0">
+            <h4 className="text-base font-bold text-fg tracking-tight truncate">
+              {displayWord}
+            </h4>
             {dictEntry?.phonetic && (
-              <span className="text-xs text-primary-soft-fg font-mono font-medium bg-primary-soft border border-primary/20 px-1.5 py-0.5 rounded-sm">
+              <span className="text-xs text-primary-soft-fg font-mono font-medium bg-primary-soft border border-primary/20 px-1.5 py-0.5 rounded-sm shrink-0">
                 {dictEntry.phonetic}
               </span>
             )}
