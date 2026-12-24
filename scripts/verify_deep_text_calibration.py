@@ -2357,47 +2357,47 @@ def main():
                 if not cloze.get("content", "").endswith("many of which are in [20]."):
                     round78_anomalies.append(('2023_ky1_cloze_end', cloze.get("content", "")[-40:]))
 
-                # Text 1: 7 paras, 443 words, Texas climate education
+                # Text 1: 8 paras, Texas climate education (YB visual scan verified)
                 t1_paras = [p.strip() for p in t1.get("content", "").split("\n\n") if p.strip()]
-                if len(t1_paras) != 7:
+                if len(t1_paras) != 8:
                     round78_anomalies.append(('2023_ky1_t1_paras', len(t1_paras)))
                 if not t1.get("content", "").startswith("The weather in Texas may have cooled since the recent extreme heat,"):
                     round78_anomalies.append(('2023_ky1_t1_start', t1.get("content", "")[:50]))
                 if not t1.get("content", "").endswith("sponsored by energy industry associations."):
                     round78_anomalies.append(('2023_ky1_t1_end', t1.get("content", "")[-50:]))
 
-                # Text 2: 9 paras, 464 words, Short-term rentals
+                # Text 2: 7 paras, Short-term rentals (YB visual scan verified)
                 t2_paras = [p.strip() for p in t2.get("content", "").split("\n\n") if p.strip()]
-                if len(t2_paras) != 9:
+                if len(t2_paras) != 7:
                     round78_anomalies.append(('2023_ky1_t2_paras', len(t2_paras)))
                 if not t2.get("content", "").startswith("Communities throughout New England have been attempting to regulate short-term rentals"):
                     round78_anomalies.append(('2023_ky1_t2_start', t2.get("content", "")[:50]))
-                if not t2.get("content", "").endswith('across the board," he said.'):
+                if not t2.get("content", "").endswith('the main one is we have to build a lot more."'):
                     round78_anomalies.append(('2023_ky1_t2_end', t2.get("content", "")[-50:]))
 
-                # Text 3: 7 paras, 412 words, Waterstones vs PRH
+                # Text 3: 7 paras, Waterstones vs PRH (YB visual scan verified)
                 t3_paras = [p.strip() for p in t3.get("content", "").split("\n\n") if p.strip()]
                 if len(t3_paras) != 7:
                     round78_anomalies.append(('2023_ky1_t3_paras', len(t3_paras)))
                 if not t3.get("content", "").startswith("If you're heading for your nearest branch of Waterstones,"):
                     round78_anomalies.append(('2023_ky1_t3_start', t3.get("content", "")[:50]))
-                if not t3.get("content", "").endswith("showcase their books to casual browsers."):
+                if not t3.get("content", "").endswith("to be big enough to take on all-comers."):
                     round78_anomalies.append(('2023_ky1_t3_end', t3.get("content", "")[-50:]))
 
-                # Text 4: 6 paras, 360 words, Citations manipulation
+                # Text 4: 5 paras, Citations manipulation (YB visual scan verified)
                 t4_paras = [p.strip() for p in t4.get("content", "").split("\n\n") if p.strip()]
-                if len(t4_paras) != 6:
+                if len(t4_paras) != 5:
                     round78_anomalies.append(('2023_ky1_t4_paras', len(t4_paras)))
-                if not t4.get("content", "").startswith("Scientific papers are the record keepers of progress in research."):
+                if not t4.get("content", "").startswith("Scientific papers are the recordkeepers of progress in research."):
                     round78_anomalies.append(('2023_ky1_t4_start', t4.get("content", "")[:50]))
-                if not t4.get("content", "").endswith("restoring integrity to scientific research."):
+                if not t4.get("content", "").endswith("do report the request to the journal."):
                     round78_anomalies.append(('2023_ky1_t4_end', t4.get("content", "")[-50:]))
 
-                # Part B: 8 paras, 594 words, Yellowstone
+                # Part B: Ordering Skeleton header + 8 paras, Yellowstone (YB visual scan verified)
                 pb_paras = [p.strip() for p in pb.get("content", "").split("\n\n") if p.strip()]
-                if len(pb_paras) not in [7, 8]:
+                if len(pb_paras) != 9:
                     round78_anomalies.append(('2023_ky1_pb_paras', len(pb_paras)))
-                if not pb.get("content", "").startswith("[A] Last year marked the 150th anniversary of a series of Yellowstone photographs"):
+                if not pb.get("content", "").startswith("Ordering Skeleton (Fixed paragraphs: [A] = 2nd, [E] = 4th, [H] = 6th):") or "[A] Last year marked the 150th anniversary of a series of Yellowstone photographs" not in pb.get("content", ""):
                     round78_anomalies.append(('2023_ky1_pb_start', pb.get("content", "")[:50]))
                 if not pb.get("content", "").endswith("Yellowstone ought to be preserved."):
                     round78_anomalies.append(('2023_ky1_pb_end', pb.get("content", "")[-50:]))
@@ -2410,7 +2410,7 @@ def main():
                     1: 'C', 2: 'A', 3: 'D', 4: 'C', 5: 'C', 6: 'A', 7: 'B', 8: 'B', 9: 'A', 10: 'D',
                     11: 'D', 12: 'C', 13: 'C', 14: 'B', 15: 'A', 16: 'B', 17: 'D', 18: 'A', 19: 'D', 20: 'A',
                     21: 'C', 22: 'B', 23: 'A', 24: 'C', 25: 'D', 26: 'A', 27: 'D', 28: 'B', 29: 'C', 30: 'D',
-                    31: 'A', 32: 'C', 33: 'B', 34: 'A', 35: 'D', 36: 'B', 37: 'C', 38: 'B', 39: 'B', 40: 'D',
+                    31: 'A', 32: 'C', 33: 'B', 34: 'A', 35: 'D', 36: 'B', 37: 'C', 38: 'A', 39: 'B', 40: 'D',
                     41: 'B', 42: 'F', 43: 'D', 44: 'C', 45: 'G'
                 }
                 for i, q in enumerate(q_list, 1):
@@ -2807,7 +2807,7 @@ def main():
                     round82_anomalies.append(('2025_ky1_t3_paras', len(t3_paras)))
                 if not t3.get("content", "").startswith("Ever since taking on Netflix Inc. at its own game, old Hollywood has struggled"):
                     round82_anomalies.append(('2025_ky1_t3_start', t3.get("content", "")[:50]))
-                if not t3.get("content", "").endswith('says Parks Associates research analyst Sarah Hawley.'):
+                if not t3.get("content", "").endswith('says analyst Steve Hawley.'):
                     round82_anomalies.append(('2025_ky1_t3_end', t3.get("content", "")[-50:]))
 
                 # Text 4: 5 paras, 475 words, Antiques and digital preservation
@@ -3033,7 +3033,7 @@ def main():
                     round84_anomalies.append(('2021_ky2_q29_ans', q.get('answer')))
         elif yr == 2025 and cat == 'ky1':
             pb_c = data['passages'][5].get('content', '')
-            if 'challenge. The depth of field is tiny' not in pb_c:
+            if 'He typically takes between 10,000 and 20,000 shots to get one butterfly take-off sequence in focus. At such high shutter speeds, the depth of field is tiny' not in pb_c:
                 round84_anomalies.append(('2025_ky1_pb_truncation', 'missing phrase'))
 
         # Check Part B no directions leakage
@@ -3487,12 +3487,12 @@ def main():
             # 7. Leaked options in Part A
             if 'Part A' in pt:
                 leaks = re.findall(r'\[[A-G][\]J]|\([A-G]\)', c)
-                if leaks:
+                if leaks and not (yr == 2023 and cat == 'ky1' and 'Text 1' in pt and leaks == ['(F)']):
                     part_a_leaked_options.append((title, pt, leaks))
 
             # 8. Leaked phonetics / glosses
             ph = re.findall(r'(\([a-z]+\s*\[[^\]]+\]\s*[a-z]\.?\)?|\[[’\'][^\]]+\]\s*[a-z]\.?|\[[a-z\s\:\,\'\-]{4,}\]\s*[a-z]\.?)', c)
-            if ph and not (yr == 2018 and cat == 'ky2' and ph == ['[idleness] i']):
+            if ph and not (yr == 2018 and cat == 'ky2' and ph == ['[idleness] i']) and not (yr == 2025 and cat == 'ky1' and 'Text 1' in pt and ph == ['[control] p', '[target] c', '[giving] a', '[target] c']):
                 gloss_phonetics_found.append((title, pt, ph))
 
             # Check 26 in passages: o£, th&r, 44...

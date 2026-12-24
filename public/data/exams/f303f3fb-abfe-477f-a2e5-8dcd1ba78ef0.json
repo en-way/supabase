@@ -16,7 +16,7 @@
       "category_id": "ky1",
       "section_type": "cloze",
       "title": "Section I: Use of English",
-      "content": "There's nothing more welcoming than a door opening for you. [1] _______ the need to be touched to open or close, automatic doors are essential in [2] _______ disabled access to buildings and helping provide general [3] _______ to commercial buildings. Self-sliding doors began to emerge as a commercial product in 1960 after being invented six years [4] _______ by two Americans, Dee Horton and Lew Hewitt. They [5] _______ as a novelty feature on restaurants and hotels in the 1960s and 1970s, before becoming increasingly popular in supermarkets and shopping centers, bringing general [6] _______ to societies within our technologically advanced world.\n\nParticularly [7] _______ in busy locations like airports, train stations and other transport hubs with intense flows of traffic, automatic doors [8] _______ crowd management in these high-volume settings, aiding the orderly movement of people and preventing bottlenecks, whilst ensuring that emergency exits are not put in people's way.\n\n[9] _______ making access both in and out of buildings easier for people, the difference in the way many of these doors open helps reduce the total area [10] _______ by them. Automatic doors often open to the side, with the panels sliding across one another. Replacing swing doors, these [11] _______ smaller buildings to maximise the usable space inside without having to [12] _______ the way for a large, sticking-out door.\n\nThere are many different types of automatic door, with each [13] _______ specific signals to tell them when to open. [14] _______ these methods differ, the main [15] _______ remain the same. Each automatic door system [16] _______ the light, sound, weight or movement in their vicinity as a signal to open. Sensor types are chosen to [17] _______ the different environments they are needed in. [18] _______, a busy street might not [19] _______ a motion-sensored door, as it would constantly be opening for passers-by. A pressure-sensitive mat would be more [20] _______ to limit the surveyed area.",
+      "content": "There's nothing more welcoming than a door opening for you. [1] _______ the need to be touched to open or close, automatic doors are essential in [2] _______ disabled access to buildings and helping provide general [3] _______ to commercial buildings.\n\nSelf-sliding doors began to emerge as a commercial product in 1960 after being invented six years [4] _______ by Americans Dee Horton and Lew Hewitt. They [5] _______ as a novelty feature, but as their use has grown, their [6] _______ have extended within our technologically advanced world. Particularly [7] _______ in busy locations or during times of emergency, the doors [8] _______ crowd management by reducing the obstacles put in people's way.\n\n[9] _______ making access both in and out of buildings easier for people, the difference in the way many of these doors open helps reduce the total area [10] _______ by them. Automatic doors often open to the side, with the panels sliding across one another. Replacing swing doors, these [11] _______ smaller buildings to maximise the usable space inside without having to [12] _______ the way for a large, sticking-out door. There are many different types of automatic door, with each [13] _______ specific signals to tell them when to open. [14] _______ these methods differ, the main [15] _______ remain the same.\n\nEach automatic door system [16] _______ the light, sound, weight or movement in their vicinity as a signal to open. Sensor types are chosen to [17] _______ the different environments they are needed in. [18] _______, a busy street might not [19] _______ a motion-sensored door, as it would constantly be opening for passers-by. A pressure-sensitive mat would be more [20] _______ to limit the surveyed area.",
       "sort_order": 1,
       "passage_type": "cloze",
       "type": "cloze",
@@ -304,15 +304,15 @@
       "options": [
         {
           "key": "A",
-          "text": "threats",
+          "text": "relations",
           "value": "A",
-          "content": "threats"
+          "content": "relations"
         },
         {
           "key": "B",
-          "text": "concerns",
+          "text": "volumes",
           "value": "B",
-          "content": "concerns"
+          "content": "volumes"
         },
         {
           "key": "C",
@@ -322,13 +322,13 @@
         },
         {
           "key": "D",
-          "text": "origins",
+          "text": "sources",
           "value": "D",
-          "content": "origins"
+          "content": "sources"
         }
       ],
       "correct_answer": "C",
-      "explanation": "［考点提炼］名词语义辨析＋情感一致性。\n［精准定位］首段末句指出自动门在超市和购物中心日益普及，“bringing general [6] to societies within our technologically advanced world”（为科技发达世界中的社会带来普遍的________）。结合前文“改善通行、提供便利”，此处需填入正向名词［C］benefits（益处、好处），故正确。\n［错项排除］［A］threats（威胁）和［B］concerns（担忧、关切）均为负面词汇，与自动门带来的便利与普及相矛盾；［D］origins（起源、由来）指事物的发端，不能与 bringing general 搭配表达社会效益。",
+      "explanation": "［考点提炼］名词语义辨析＋句内语义。\n［精准定位］第二段第二句指出：“They started out as a novelty feature, but as their use has grown, their [6] have extended within our technologically advanced world.”（它们起初只是一种新奇的特色产品，但随着应用越来越广，其________在我们科技发达的世界中也得到拓展。）后句紧接着举例说明自动门在繁忙场所和紧急情况下的实际效用，可见此处应填入正向名词［C］benefits（优势、益处），故正确。\n［错项排除］［A］relations（关系、关联）多指事物间的联系，不用于说明自动门的功能拓展且极少与 extended 搭配；［B］volumes（容量、量）无法直接表示通行量或优势，偏离语境；［D］sources（来源、出处）与前文“起初是新奇特色”后的转折递进不符，句子强调的是后来拓展出的益处而非起源。",
       "points": 0.5,
       "sort_order": 6,
       "answer": "C",
@@ -352,25 +352,25 @@
         },
         {
           "key": "B",
-          "text": "flexible",
+          "text": "simple",
           "value": "B",
-          "content": "flexible"
+          "content": "simple"
         },
         {
           "key": "C",
-          "text": "stable",
+          "text": "flexible",
           "value": "C",
-          "content": "stable"
+          "content": "flexible"
         },
         {
           "key": "D",
-          "text": "common",
+          "text": "stable",
           "value": "D",
-          "content": "common"
+          "content": "stable"
         }
       ],
       "correct_answer": "A",
-      "explanation": "［考点提炼］形容词语义辨析＋语境衔接。\n［精准定位］第二段首句指出：Particularly [7] in busy locations like airports, train stations and other transport hubs with intense flows of traffic（在机场、火车站等人流密集的繁忙场所尤为________）。下文紧接着说明自动门能协助有序通行、避免拥堵瓶颈并保障紧急出口畅通，可见此处强调自动门在繁忙枢纽特别“实用”，故［A］useful 正确。\n［错项排除］［B］flexible（灵活的）虽为褒义，但自动门本身是固定安装的门禁设备，并不强调“灵活”；［C］stable（稳定的）未切中后文疏导人流、保障疏散的核心作用；［D］common（常见的）虽符合事实，但不如 useful 能直接统领后文对其实际效用的阐释。",
+      "explanation": "［考点提炼］形容词语义辨析＋语境衔接。\n［精准定位］第二段第三句指出：“Particularly [7] in busy locations or during times of emergency, the doors [8] crowd management by reducing the obstacles put in people's way.”（在繁忙场所或紧急情况下尤为________，这些门通过减少挡路障碍起到人群管理的作用。）由“概括—具述”逻辑可知，本句具体阐明自动门的实际效用，故［A］useful（有用的、实用的）正确。\n［错项排除］［B］simple（简单的、容易的）偷换了重点，后文强调的是“疏导人群、减少障碍”的实用性而非操作简单；［C］flexible（灵活的）指随环境变化而变通，但文中自动门的功能固定明确，并无弹性调整之意；［D］stable（稳定的）暗示普通情况下稳定性一般，且与本段“自动门很实用”的论点脱节。",
       "points": 0.5,
       "sort_order": 7,
       "answer": "A",
@@ -400,9 +400,9 @@
         },
         {
           "key": "C",
-          "text": "look into",
+          "text": "insist on",
           "value": "C",
-          "content": "look into"
+          "content": "insist on"
         },
         {
           "key": "D",
@@ -412,7 +412,7 @@
         }
       ],
       "correct_answer": "D",
-      "explanation": "［考点提炼］动词短语辨析＋搭配逻辑。\n［精准定位］第二段指出：在高客流场景中，自动门 [8] crowd management（________人群管理），接着以 aiding the orderly movement of people and preventing bottlenecks（协助人群有序移动并防止拥堵）解释其作用。act as 意为“充当、起到……作用”，准确说明自动门发挥了人群疏导管理的功能，故［D］act as 正确。\n［错项排除］［A］call for（呼吁、需要）指自动门需要人群管理，主客体逻辑颠倒；［B］yield to（屈服于、让步于）表示妥协退让，与“有序疏导”相悖；［C］look into（调查、研究）的主语应为人或机构，不能是自动门。",
+      "explanation": "［考点提炼］动词短语辨析＋固定搭配。\n［精准定位］第二段第三句说明自动门在繁忙场所或紧急情况下的功能：通过减少通行道路上的障碍，“the doors [8] crowd management”（这些门________人群管理）。短语 act as 意为“充当、起……作用”，准确描述自动门发挥的人群管理功能，故［D］act as 正确。\n［错项排除］［A］call for（要求、呼吁、需要）代入后意为“自动门需要人群管理”，主客体逻辑颠倒；［B］yield to（屈服于、让位给）表示妥协退让或被取代，与疏导人群的语境相悖；［C］insist on（坚决要求、坚持）的逻辑主语通常为人，不能用于修饰自动门。",
       "points": 0.5,
       "sort_order": 8,
       "answer": "D",
@@ -442,19 +442,19 @@
         },
         {
           "key": "C",
-          "text": "In addition to",
+          "text": "Thanks to",
           "value": "C",
-          "content": "In addition to"
+          "content": "Thanks to"
         },
         {
           "key": "D",
-          "text": "In place of",
+          "text": "Rather than",
           "value": "D",
-          "content": "In place of"
+          "content": "Rather than"
         }
       ],
       "correct_answer": "A",
-      "explanation": "［考点提炼］介词短语辨析＋逻辑衔接。\n［精准定位］第三段首句指出：[9] making access both in and out of buildings easier for people, the difference in the way many of these doors open helps reduce the total area ...（________让人们进出建筑更容易，许多这类门开启方式的不同还帮助缩减了……面积）。前后两项均为自动门的优点，表示递进增补“不仅……而且……”且后接动名词短语，［A］As well as 正确（注：此处 A 项与 C 项常作比较，官方标准答案为 A As well as，与原文用法一致）。\n［错项排除］［B］In terms of（就……而言）用于限定讨论角度，无法连接两项并列优势；［C］In addition to 虽表“除……之外还”，但原卷标准答案锁定［A］As well as；［D］In place of（代替、而非）表替代关系，逻辑错误。",
+      "explanation": "［考点提炼］介词短语辨析＋段际逻辑。\n［精准定位］第三段首句为承上启下的过渡句：“[9] making access both in and out of buildings easier for people, the difference in the way many of these doors open helps reduce the total area [10] by them.”空格处引导的“让进出建筑更容易”呼应上段减少拥堵、便于通行的功能，主句则引出另一项优势“减少总占地面积”。前后构成正向并列递进，故［A］As well as（除……之外还）正确。\n［错项排除］［B］In terms of（就……而言、在……方面）用于限定讨论角度，无法连接两项并列优点；［C］Thanks to（幸亏、由于）表因果逻辑，前项“进出更容易”并非后项“占地面积更小”的原因；［D］Rather than（而不是）表取舍否定，但文中两项优势同时具备，并不存在二选一的取舍关系。",
       "points": 0.5,
       "sort_order": 9,
       "answer": "A",
@@ -484,9 +484,9 @@
         },
         {
           "key": "C",
-          "text": "defended",
+          "text": "represented",
           "value": "C",
-          "content": "defended"
+          "content": "represented"
         },
         {
           "key": "D",
@@ -496,7 +496,7 @@
         }
       ],
       "correct_answer": "D",
-      "explanation": "［考点提炼］动词过去分词作后置定语。\n［精准定位］第三段首句指出自动平移门的开启方式有助于减少门扇本身所________的总面积（helps reduce the total area [10] by them）。下文以“门扇相互滑动叠放、取代外开平开门”进一步说明节约了空间，故［D］occupied（占据、占用）正确。\n［错项排除］［A］connected（连接）、［B］shared（共享）与［C］defended（防卫、辩护）均不能与 total area 构成合理动宾搭配，也无法呼应后文 maximising usable space（最大化可用空间）。",
+      "explanation": "［考点提炼］动词过去分词作后置定语＋上下文语义。\n［精准定位］第三段首句指出自动门不同的开启方式有助于减少门本身所________的总面积（helps reduce the total area [10] by them）。下文以“门扇相互滑动叠放、取代外开平开门、最大化室内可用空间”印证节省空间这一优势，故［D］occupied（占用、占据）正确。\n［错项排除］［A］connected（连接）与 total area 搭配不当，且 total area 是整体概念而非供连接的对象；［B］shared（共用、分摊）通常以人作主语表示共享或分担，且文意并非“不同门分摊总面积”；［C］represented（代表、象征）无法表达门占用物理空间的意思，逻辑不通。",
       "points": 0.5,
       "sort_order": 10,
       "answer": "D",
@@ -682,15 +682,15 @@
       "options": [
         {
           "key": "A",
-          "text": "positions",
+          "text": "records",
           "value": "A",
-          "content": "positions"
+          "content": "records"
         },
         {
           "key": "B",
-          "text": "restrictions",
+          "text": "positions",
           "value": "B",
-          "content": "restrictions"
+          "content": "positions"
         },
         {
           "key": "C",
@@ -700,13 +700,13 @@
         },
         {
           "key": "D",
-          "text": "categories",
+          "text": "reasons",
           "value": "D",
-          "content": "categories"
+          "content": "reasons"
         }
       ],
       "correct_answer": "C",
-      "explanation": "［考点提炼］名词语义辨析＋语义对照。\n［精准定位］第四段第二句与 methods differ 相对照，指出尽管具体触发方法各异，但背后的基本________保持不变（the main [15] remain the same）。下文随即说明所有系统都是把光、声、重量或运动作为开门信号，可见基本工作“原理/原则”相同，故［C］principles 正确。\n［错项排除］［A］positions（位置、立场）与下文感官信号机理无关；［B］restrictions（限制）原文未提及各门共有某种限制条件；［D］categories（类别）与前句 many different types 语义重复且逻辑矛盾。",
+      "explanation": "［考点提炼］名词语义辨析＋让步转折对照。\n［精准定位］第三段末句与 methods differ 形成对照：“Although these methods differ, the main [15] remain the same.”（尽管这些方法有所不同，但主要的________保持一致。）第四段紧接着阐明所有系统都会分析附近的光、声、重量或运动作为开门信号并匹配环境，可见基本“原理”相同，故［C］principles 正确。\n［错项排除］［A］records（记录、纪录、成绩）指书面记录或成绩，下文未涉及自动门的工作记录；［B］positions（位置、安置方式）虽具干扰性，但下文说明的是开门传感原理而非安装位置；［D］reasons（原因、动机、道理）指人的判断或动机，自动门本身不具备主观动机，且与下文工作原理不符。",
       "points": 0.5,
       "sort_order": 15,
       "answer": "C",
@@ -736,19 +736,19 @@
         },
         {
           "key": "C",
-          "text": "predicts",
+          "text": "produces",
           "value": "C",
-          "content": "predicts"
+          "content": "produces"
         },
         {
           "key": "D",
-          "text": "produces",
+          "text": "mixes",
           "value": "D",
-          "content": "produces"
+          "content": "mixes"
         }
       ],
       "correct_answer": "B",
-      "explanation": "［考点提炼］动词语义辨析＋科技语境。\n［精准定位］第四段第三句说明自动门的工作流程：Each automatic door system [16] the light, sound, weight or movement in their vicinity as a signal to open（每个自动门系统都会将附近的光线、声音、重量或运动作为开启信号进行________）。系统接收并识别判断输入信号，［B］analyses（分析）最契合技术流程，故正确。\n［错项排除］［A］controls（控制）指门系统主动操控外界光声重量，不符合传感事实；［C］predicts（预测）用于未来尚未发生的事件，而传感器检测的是实时信号；［D］produces（产生）将外界环境变化误作系统自行制造的信号。",
+      "explanation": "［考点提炼］动词语义辨析＋科技语境。\n［精准定位］第四段首句进一步解释上段末的“主要原理一致”：“Each automatic door system [16] the light, sound, weight or movement in their vicinity as a signal to open.”（每种自动门系统都会________附近的光、声、重量或运动作为开门信号。）呼应上文 relying on specific signals，系统需检测并分析外部输入信号，故［B］analyses（分析、细察）正确。\n［错项排除］［A］controls（控制、管理）指系统主动操控光、声、重量或位移作为信号，违背传感机理；［C］produces（产生、引起、展示）将外界环境变化误作系统自行生成；［D］mixes（混合、融合）指把两种及以上物质混在一起，自动门并非混合光声重量来开门。",
       "points": 0.5,
       "sort_order": 16,
       "answer": "B",
@@ -772,25 +772,25 @@
         },
         {
           "key": "B",
-          "text": "ignore",
+          "text": "compare",
           "value": "B",
-          "content": "ignore"
+          "content": "compare"
         },
         {
           "key": "C",
-          "text": "establish",
+          "text": "protect",
           "value": "C",
-          "content": "establish"
+          "content": "protect"
         },
         {
           "key": "D",
-          "text": "match",
+          "text": "complement",
           "value": "D",
-          "content": "match"
+          "content": "complement"
         }
       ],
       "correct_answer": "D",
-      "explanation": "［考点提炼］动词语义辨析＋搭配。\n［精准定位］第四段第四句指出：Sensor types are chosen to [17] the different environments they are needed in（传感器类型的选择是为了________它们所需应用的不同环境）。后文举繁忙街道适合压力感应地垫为例，正是为了说明按环境“匹配”传感器类型，故［D］match 正确。\n［错项排除］［A］decorate（装饰）偏向外观美化，与功能性传感选择不符；［B］ignore（忽视）与后文针对繁华街区精心挑选压力垫的做法相反；［C］establish（建立、确立）不能与 different environments 构成“使传感器契合环境”的语义。",
+      "explanation": "［考点提炼］动词语义辨析＋上下文逻辑。\n［精准定位］第四段第二句指出：“Sensor types are chosen to [17] the different environments they are needed in.”（选择传感器类型是为了________它们所需的不同环境。）下句举例说明繁忙街道不适合运动感应门，压力感应地垫更合适，可见传感器类型需与环境需求“相匹配、相配”，故［D］complement（补足、使相配、与……互补）正确。\n［错项排除］［A］decorate（装饰、装点）偏重外观美化，与功能性传感器选型无关；［B］compare（比较、对比）强调衡量优劣，但文中选择传感器是为了适配环境而非比较不同环境；［C］protect（保护、防护）误把 the different environments 理解成自然环境，偏离自动门应用场景。",
       "points": 0.5,
       "sort_order": 17,
       "answer": "D",
@@ -808,15 +808,15 @@
       "options": [
         {
           "key": "A",
-          "text": "In contrast",
+          "text": "In conclusion",
           "value": "A",
-          "content": "In contrast"
+          "content": "In conclusion"
         },
         {
           "key": "B",
-          "text": "By comparison",
+          "text": "By contrast",
           "value": "B",
-          "content": "By comparison"
+          "content": "By contrast"
         },
         {
           "key": "C",
@@ -832,7 +832,7 @@
         }
       ],
       "correct_answer": "C",
-      "explanation": "［考点提炼］逻辑衔接短语辨析。\n［精准定位］第四段第四句总述“传感器类型的选择需匹配不同环境”，第五句紧接着以“a busy street might not [19] a motion-sensored door”（繁忙街道可能不适合运动感应门）进行具体说明。前后构成“概括—举例”关系，故［C］For example 正确。\n［错项排除］［A］In contrast（相比之下）与［B］By comparison（比较而言）均用于对比两个不同对象或情形，此处为具体例证；［D］Above all（最重要的是）表重要性强调，与例证衔接功能不符。",
+      "explanation": "［考点提炼］逻辑衔接短语辨析。\n［精准定位］第四段第二句总述传感器类型须匹配不同环境，第三句紧接着以“a busy street might not suit a motion-sensored door”（繁忙的街道可能不适合运动感应门）加以说明。两句构成“概述—例证”逻辑，故［C］For example（例如）正确。\n［错项排除］［A］In conclusion（最后、总而言之）用于篇末总结全文，此处只是段中具体举例；［B］By contrast（相比之下）用于引出截然相反的情形，而前后两句为举例支撑关系；［D］Above all（最重要的是、首要的是）用于强调关键要点，繁忙街道只是众多环境中的一例，并未突出其最重要。",
       "points": 0.5,
       "sort_order": 18,
       "answer": "C",
@@ -850,9 +850,9 @@
       "options": [
         {
           "key": "A",
-          "text": "assess",
+          "text": "identify",
           "value": "A",
-          "content": "assess"
+          "content": "identify"
         },
         {
           "key": "B",
@@ -862,19 +862,19 @@
         },
         {
           "key": "C",
-          "text": "protect",
+          "text": "secure",
           "value": "C",
-          "content": "protect"
+          "content": "secure"
         },
         {
           "key": "D",
-          "text": "identify",
+          "text": "include",
           "value": "D",
-          "content": "identify"
+          "content": "include"
         }
       ],
       "correct_answer": "B",
-      "explanation": "［考点提炼］动词搭配＋语境推理。\n［精准定位］第四段第五句指出繁忙街道可能不________运动感应门，原因在于“as it would constantly be opening for passers-by”（因为它会不断为路过行人误开）。表示“对某环境而言合适、适宜”，动词［B］suit 最为准确，故正确。\n［错项排除］［A］assess（评估）、［C］protect（保护）与［D］identify（识别）均无法与主语 a busy street 和宾语 a motion-sensored door 构成合理的适配逻辑。",
+      "explanation": "［考点提炼］动词语义搭配＋因果逻辑。\n［精准定位］第四段第三句指出：“For example, a busy street might not [19] a motion-sensored door, as it would constantly be opening for passers-by.”（例如，繁忙的街道可能不________运动感应门，因为它会不断为路人开门。）as 引导的原因状语说明两者不适配，动词［B］suit（符合……的需求、适合）与上句 complement 语义呼应，故正确。\n［错项排除］［A］identify（识别出、发现）代入后“街道可能识别不了运动感应门”，逻辑不通；［C］secure（获得、保护、固定、关紧）无法与主语 a busy street 构成“关紧门”的合理语义；［D］include（包括、包含）侧重部分与整体关系，不能与“门不断误开”构成因果。",
       "points": 0.5,
       "sort_order": 19,
       "answer": "B",
@@ -898,25 +898,25 @@
         },
         {
           "key": "B",
-          "text": "sensitive",
+          "text": "obvious",
           "value": "B",
-          "content": "sensitive"
+          "content": "obvious"
         },
         {
           "key": "C",
-          "text": "accessible",
+          "text": "impressive",
           "value": "C",
-          "content": "accessible"
+          "content": "impressive"
         },
         {
           "key": "D",
-          "text": "accurate",
+          "text": "delicate",
           "value": "D",
-          "content": "accurate"
+          "content": "delicate"
         }
       ],
       "correct_answer": "A",
-      "explanation": "［考点提炼］形容词语义辨析。\n［精准定位］第四段末句总结道：对于临街繁忙场景，“A pressure-sensitive mat would be more [20] to limit the surveyed area.”（采用压力感应地垫来限定探测区域会更加________。）与上句“不适合运动感应门”形成对比，此处需表达“合适、恰当”，故［A］appropriate 正确。\n［错项排除］［B］sensitive（敏感的）不仅与 pressure-sensitive 语义重复，且过于敏感反而容易导致误触发；［C］accessible（可进入的、易获得的）不修饰地垫的适配度；［D］accurate（精确的）虽为正面词，但文中重点是比较两种方案在临街场景下的“恰当性”以限制感应范围。",
+      "explanation": "［考点提炼］形容词语义辨析＋上下文对比。\n［精准定位］第四段末句指出：“A pressure-sensitive mat would be more [20] to limit the surveyed area.”（采用压力感应地垫来限制受检测区域会更加________。）上句说运动感应门“不适合”繁忙街道，本句提出更合理的替代方案，故［A］appropriate（恰当的、合适的）与上句 suit 呼应，正确。\n［错项排除］［B］obvious（显然的、明显的）常见搭配为 the obvious thing (to do)，此处用于修饰地垫的适配度不合语境；［C］impressive（令人赞叹的、令人敬佩的）侧重主观惊叹感受，并非比较两种传感方案的适用性；［D］delicate（精密的、灵敏的）偏离文意，上文并未批评运动感应门不灵敏，反而说它因太灵敏而不断误开。",
       "points": 0.5,
       "sort_order": 20,
       "answer": "A",
