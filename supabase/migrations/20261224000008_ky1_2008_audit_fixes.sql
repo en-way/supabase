@@ -1,0 +1,21 @@
+-- Round 8: ky1 2008 full audit fixes (enrich 9 short Cloze explanations)
+BEGIN;
+UPDATE public.questions SET explanation = $q$［精准定位］空格所在从句“某人类族群比其他族群智商更高”与文章首句观点相吻合，指出 Cochran 在其论文中提出并解释了这一观点；句中 but explains 对应“（而且）解释”，空格处对应“（不仅）提出”，选项中只有［B］suggests 可用于“引出观点或看法（表明、提出）”，符合学术论述语境。
+［错项排除］［A］advises（建议、劝告）用于引出行动建议，而“某一族群比其他族群智商更高”属于阐释性判断，而非建议性内容；［C］protests（抗议、反对）与［D］objects（反对、异议）均含反对之意，与后文 but explains 所体现的递进认同逻辑相悖。$q$ WHERE id = '5776b29c-40c2-5df8-b59d-6e28c2614e29'::uuid AND exam_id = 'd80926ab-1841-5d1f-a999-56773986c46d'::uuid;
+UPDATE public.questions SET explanation = $q$［精准定位］空格部分说明这一族群在智商测试中得分比 100 的平均值高出 12 至 15 分。前文提及该族群比其他族群智商更高，即其得分高于群体平均水平，［C］mean 作形容词后接名词 value 可表示“平均的”，等同于 average，准确对应智商测验的群体基准值 100。
+［错项排除］［A］normal（正常的、标准的）与 value 搭配多指“正常值、标准范围”，表示区间而非确定均数；［B］common（共同的、常见的）修饰 value 指“共同价值观”或“常见价值”，不合语境；［D］total（总的、全部的）修饰 value 指“总价值”，与“得分高于 100”的统计学比较违背逻辑。$q$ WHERE id = '301cad2f-35bc-5b53-8696-71c0f1ca48e6'::uuid AND exam_id = 'd80926ab-1841-5d1f-a999-56773986c46d'::uuid;
+UPDATE public.questions SET explanation = $q$［精准定位］as 引导非限定性定语从句，对主句“该族群对西方知识文化生活贡献巨大”进行补充说明，从句主语为 careers of their elites（精英们的职业成就），此处［D］careers 取其引申义“（事业的）成功、辉煌成就”，与前文“对知识文化生活的巨大贡献”形成前后呼应与佐证。
+［错项排除］［A］missions 强调“任务或使命”，仅表达肩负的职责，不涉及是否最终取得成就；［B］fortunes 强调“财富或运气”，属于物质或偶然层面，不足以直接证明“知识文化生活上的贡献”；［C］interests 指“兴趣”或“利益”，与证明精英群体杰出成就的论述目的不符。$q$ WHERE id = '83c44fb7-9b12-5974-9dfd-5a092907f4cf'::uuid AND exam_id = 'd80926ab-1841-5d1f-a999-56773986c46d'::uuid;
+UPDATE public.questions SET explanation = $q$［精准定位］①②句先后指出该族群智商超出常人、对知识文化贡献巨大，但同时也比常人更容易罹患严重遗传疾病；③句指出“这些事实先前被认为并无关联”，而 Cochran 的研究恰恰要揭示二者的内在联系。转折副词［C］however（然而）准确衔接了“两项并存的客观事实”与“人们此前认为无关”之间的语义转折。
+［错项排除］［A］moreover（而且、此外）表递进补充，无法体现前后认知与新论点的对立；［B］therefore（因此）表因果推导，但“事实并存”推不出“先前认为无关”；［D］meanwhile（与此同时）表时间同步或对比并行，均不符合句间逻辑转折关系。$q$ WHERE id = '028095f4-4356-5e7a-b7a6-1fa6762d96ad'::uuid AND exam_id = 'd80926ab-1841-5d1f-a999-56773986c46d'::uuid;
+UPDATE public.questions SET explanation = $q$［精准定位］空格上文指出人们先前认为两项事实互不相关，④⑤句紧接着分别解释原因：智商高被归因于社会影响，患病则被看作遗传隔离的结果。固定短语 put down to 意为“把……归因于……”，此处为被动语态 are put down to，引出高智商的成因解释，与后文 are viewed as 形成工整平行，故［D］put down 正确。
+［错项排除］［A］given up（放弃）后接 to 表示“把时间或地点让给……”，语义不通；［B］got over（克服；讲清楚）常用于 get sth. over to sb.（向某人解释清楚），不适用于“归因”逻辑；［C］carried on（继续开展）与介词 to 不能构成表示“归因”的固定搭配。$q$ WHERE id = '4d89517f-1637-513b-9ac0-681444e816cd'::uuid AND exam_id = 'd80926ab-1841-5d1f-a999-56773986c46d'::uuid;
+UPDATE public.questions SET explanation = $q$［精准定位］句中 such as 引出对 social effects（社会影响因素）的举例说明。由“重视教育的传统”以及段首“对西方知识文化生活贡献巨大”可知，该族群之所以在智商测试和学术成就上表现突出，源于其在教育层面倾注了极大关注，这一文化传统应是“重视教育”，故［D］valuing（重视、珍视）最符合文意。
+［错项排除］［A］assessing（评估、评定）、［B］supervising（监督、指导）与［C］administering（管理、执行）三者均从教育管理者或机构职能角度出发，无法用来修饰家庭或族群的文化传统，也不能合理说明其“贡献巨大、智商更高”的深层动因。$q$ WHERE id = '4ea642f1-11c8-558d-83c8-d16efe8cff0a'::uuid AND exam_id = 'd80926ab-1841-5d1f-a999-56773986c46d'::uuid;
+UPDATE public.questions SET explanation = $q$［精准定位］上文指出人们此前普遍认为高智商与遗传疾病并无关联（unrelated）；本句通过转折引出 Cochran 的核心相反观点：高智商与这类遗传疾病实际上密切相关，与上文 unrelated 形成精准反义对应，且 linked to 为固定搭配，意为“与……有联系”，故［A］linked 正确。
+［错项排除］［B］integrated（整合的、融为一体的）强调使不同部分合并成一个统一整体；［C］woven（编织的）强调手工交织或虚构故事；［D］combined（结合的、联合的）强调外在或物理上的组合。三项均侧重“合为一体”，而非统计学与生物学意义上的“存在内在关联”。$q$ WHERE id = '8a934c1e-7e67-5870-b613-521a5647a8c6'::uuid AND exam_id = 'd80926ab-1841-5d1f-a999-56773986c46d'::uuid;
+UPDATE public.questions SET explanation = $q$［精准定位］Cochran 认为该族群不同寻常的历史环境致使他们承受了独特的进化压力，固定搭配 subject sb. to sth. 意为“使某人遭受、承受某种压力或考验”，此处作谓语动词表示历史使该族群经受了特殊的进化选择压力，故［B］subjected 符合语法结构与上下文语义。
+［错项排除］［A］limited sb. to sth. 意为“把某人限制在某种范围内”，强调数量或范围约束，与“承受进化压力”语义不符；［C］converted（转变、改变信仰）通常与 into 搭配，不能体现“经受压力”；［D］directed（指导、指向）侧重指明方向，均无法与 unusual evolutionary pressures 构成合理搭配。$q$ WHERE id = '2bfd5156-cf13-5e93-938f-c3afdf189264'::uuid AND exam_id = 'd80926ab-1841-5d1f-a999-56773986c46d'::uuid;
+UPDATE public.questions SET explanation = $q$［精准定位］this state of affairs 回指上文所揭示的“高智商与易患严重遗传疾病密切相关”这一特殊状况。此前人们普遍认为二者风马牛不相及，而 Cochran 却证实这种“表面看似自相矛盾、实则很可能为真”的状态是客观存在的，［A］paradoxical（似非而是的、矛盾的）最贴切。
+［错项排除］［B］incompatible（不相容的、互斥的）强调绝对不能并存，与文章已知“二者同时出现于同一族群”的客观事实相违背；［C］inevitable（必然发生的）强调不可避免，原文并未表达这种进化结果注定发生；［D］continuous（连续不断的）强调时间上的持续性，均不合文意。$q$ WHERE id = '875b534a-283f-5fb3-93cf-97ea99ccea86'::uuid AND exam_id = 'd80926ab-1841-5d1f-a999-56773986c46d'::uuid;
+COMMIT;

@@ -3416,15 +3416,15 @@ def main():
                     'transformation', 'transformations', 'disproportionate', 'incomprehensible',
                     'instrumentation', 'environmentalist', 'environmentalists', 'misunderstandings',
                     'advertisements', 'nationalisation', 'responsibility', 'accomplishments',
-                    'aggressiveness', 'alphabetically', 'anthropologist', 'collaborations',
+                    'aggressiveness', 'alphabetically', 'anthropologist', 'anthropologists', 'archaeologists', 'collaborations',
                     'commercialized', 'considerations', 'controversialist', 'correspondence',
-                    'disappointment', 'discrimination', 'distinguishing', 'environmentally',
+                    'digitalization', 'disappointment', 'discrimination', 'distinguishing', 'environmentally',
                     'evolutionarily', 'generalization', 'generalizations', 'homogenization',
-                    'infrastructure', 'instantaneously', 'irresponsibility', 'miniaturization',
-                    'misinterpretation', 'neurotransmitters', 'parliamentarian', 'professionalisation',
+                    'infrastructure', 'implementation', 'instantaneously', 'intergenerational', 'interprovincial', 'irresponsibility', 'miniaturization',
+                    'misinterpretation', 'neurotransmitters', 'parliamentarian', 'pharmaceutical', 'professionalisation',
                     'professionalization', 'reinterpretation', 'representation', 'simultaneously',
-                    'specialisation', 'susceptibility', 'transferability', 'transportation',
-                    'underestimated', 'understatements', 'undertreatment', 'vulnerabilities'
+                    'specialisation', 'supercomputers', 'susceptibility', 'sustainability', 'technologically', 'transferability', 'transportation',
+                    'underestimated', 'underperformance', 'understatements', 'undertreatment', 'undervaluation', 'vulnerabilities'
                 }
                 qn = q.get('question_number')
                 expl = q.get('explanation', '')
@@ -4267,11 +4267,11 @@ def main():
                     if stem not in ['We can learn from the last paragraph that the author believes', 'We can learn from the last paragraph that the author believes ________.'] or opt_map.get('D') != 'the anti-happy art flourishes when economy booms' or opt_map.get('B') != 'the anti-happy art is distasteful but refreshing':
                         round23_anomalies.append(('2006_ky1_q39', stem, opt_map))
             if yr == 2005 and cat == 'ky1':
-                if so == 21 and stem != 'In the opening paragraph, the author introduces his topic by':
+                if so == 21 and stem not in ('In the opening paragraph, the author introduces his topic by', 'In the opening paragraph, the author introduces his topic by ________.'):
                     round23_anomalies.append(('2005_ky1_q21_stem', stem))
-                elif so == 23 and stem != 'Female capuchin monkeys were chosen for the research most probably because they are':
+                elif so == 23 and stem not in ('Female capuchin monkeys were chosen for the research most probably because they are', 'Female capuchin monkeys were chosen for the research most probably because they are ________.'):
                     round23_anomalies.append(('2005_ky1_q23_stem', stem))
-                elif so == 24 and (stem != 'Dr. Brosnan and Dr. de Waal have eventually found in their study that the monkeys' or opt_map.get('C') != 'will not be cooperative if feeling cheated'):
+                elif so == 24 and (stem not in ('Dr. Brosnan and Dr. de Waal have eventually found in their study that the monkeys', 'Dr. Brosnan and Dr. de Waal have eventually found in their study that the monkeys ________.') or opt_map.get('C') != 'will not be cooperative if feeling cheated'):
                     round23_anomalies.append(('2005_ky1_q24', stem, opt_map.get('C')))
                 elif so == 26:
                     if opt_map.get('A') != 'there was no scientific evidence of the correlation between smoking and death' or opt_map.get('B') != 'the number of early deaths of smokers in the past decades was insignificant' or opt_map.get('C') != 'people had the freedom to choose their own way of life':
@@ -4284,9 +4284,9 @@ def main():
                     if stem != 'According to the author, what should the Administration do about global warming?' or opt_map.get('A') != 'Offer aid to build cleaner power plants.':
                         round23_anomalies.append(('2005_ky1_q29', stem, opt_map.get('A')))
                 elif so == 30:
-                    if stem != 'The author associates the issue of global warming with that of smoking because' or opt_map.get('B') != 'a lesson from the latter is applicable to the former' or opt_map.get('C') != 'the outcome of the latter aggravates the former':
+                    if stem not in ('The author associates the issue of global warming with that of smoking because', 'The author associates the issue of global warming with that of smoking because ________.') or opt_map.get('B') != 'a lesson from the latter is applicable to the former' or opt_map.get('C') != 'the outcome of the latter aggravates the former':
                         round23_anomalies.append(('2005_ky1_q30', stem, opt_map))
-                elif so == 32 and stem != 'By referring to the limbic system, the author intends to show':
+                elif so == 32 and stem not in ('By referring to the limbic system, the author intends to show', 'By referring to the limbic system, the author intends to show ________.'):
                     round23_anomalies.append(('2005_ky1_q32_stem', stem))
                 elif so == 33 and (opt_map.get('A') != 'aggravate in our unconscious mind' or opt_map.get('C') != 'persist till the time we fall asleep' or opt_map.get('D') != 'show up in dreams early at night'):
                     round23_anomalies.append(('2005_ky1_q33_opts', opt_map))
@@ -4346,7 +4346,7 @@ def main():
             if yr == 2020 and cat == 'ky1':
                 if so == 37 and (expl.startswith('37.') or '根据第二段可知' in expl):
                     round24_anomalies.append(('2020_ky1_q37_expl', expl[:40]))
-                elif so == 38 and (stem != 'The countries adopting the unilateral measures share the opinion that' or opt_map.get('C') != "tech multinationals' monopoly should be prevented" or expl.startswith('38.')):
+                elif so == 38 and (stem not in ('The countries adopting the unilateral measures share the opinion that', 'The countries adopting the unilateral measures share the opinion that ________.') or opt_map.get('C') != "tech multinationals' monopoly should be prevented" or expl.startswith('38.')):
                     round24_anomalies.append(('2020_ky1_q38', stem, opt_map.get('C'), expl[:40]))
                 elif so == 39 and (expl.startswith('39.') or '根据第五段可知' in expl):
                     round24_anomalies.append(('2020_ky1_q39_expl', expl[:40]))
@@ -4423,9 +4423,9 @@ def main():
             if yr == 2019 and cat == 'ky1' and so in range(36, 41):
                 if so == 36 and (opt_map.get('A') != "better businesses' relations with states" or opt_map.get('D') != "force some states to cut sales tax" or expl.startswith('36.')):
                     round25_anomalies.append(('2019_ky1_q36', opt_map, expl[:40]))
-                elif so == 37 and (stem != "It can be learned from paragraphs 2 and 3 that the overruled decisions" or opt_map.get('D') != "were considered unfavorable by states" or '［精准定位］' not in expl):
+                elif so == 37 and (stem not in ("It can be learned from paragraphs 2 and 3 that the overruled decisions", "It can be learned from paragraphs 2 and 3 that the overruled decisions ________.") or opt_map.get('D') != "were considered unfavorable by states" or '［精准定位］' not in expl):
                     round25_anomalies.append(('2019_ky1_q37', stem, opt_map.get('D')))
-                elif so == 38 and (stem != "According to Justice Anthony Kennedy, the physical presence rule has" or opt_map.get('C') != "harmed fair market competition" or '［精准定位］' not in expl):
+                elif so == 38 and (stem not in ("According to Justice Anthony Kennedy, the physical presence rule has", "According to Justice Anthony Kennedy, the physical presence rule has ________.") or opt_map.get('C') != "harmed fair market competition" or '［精准定位］' not in expl):
                     round25_anomalies.append(('2019_ky1_q38', stem, opt_map.get('C')))
                 elif so == 39 and (opt_map.get('B') != "Big-chain owners." or '［精准定位］' not in expl or len(expl) < 400):
                     round25_anomalies.append(('2019_ky1_q39', opt_map.get('B'), len(expl)))
