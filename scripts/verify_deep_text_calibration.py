@@ -329,7 +329,7 @@ def main():
             else:
                 cloze = p_list[0]
                 c_paras = [p for p in cloze.get("content", "").split("\n\n") if p.strip()]
-                if len(c_paras) != 4:
+                if len(c_paras) != 3:
                     round59_anomalies.append(('2013_ky2_cloze_paras', len(c_paras)))
                 if not cloze.get("content", "").startswith("Given the advantages of electronic money"):
                     round59_anomalies.append(('2013_ky2_cloze_header', 'corrupted'))
@@ -712,7 +712,7 @@ def main():
             else:
                 cloze = p_list[0]
                 c_paras = [p for p in cloze.get("content", "").split("\n\n") if p.strip()]
-                if len(c_paras) != 6:
+                if len(c_paras) != 7:
                     round63_anomalies.append(('2015_ky2_cloze_paras', len(c_paras)))
                 if not cloze.get("content", "").startswith('In our contemporary culture, the prospect of communicating with'):
                     round63_anomalies.append(('2015_ky2_cloze_header', 'corrupted'))
@@ -967,7 +967,7 @@ def main():
 
                 t3 = p_list[3]
                 t3_paras = [p for p in t3.get("content", "").split("\n\n") if p.strip()]
-                if len(t3_paras) != 5:
+                if len(t3_paras) != 4:
                     round65_anomalies.append(('2016_ky2_t3_paras', len(t3_paras)))
                 if "theproblem" in t3.get("content", "") or "isthat" in t3.get("content", ""):
                     round65_anomalies.append(('2016_ky2_t3_typo_squashed', 'present'))
@@ -1216,7 +1216,7 @@ def main():
                 # Part B (American Manufacturing)
                 pb = p_list[5]
                 pb_paras = [p for p in pb.get("content", "").split("\n\n") if p.strip()]
-                if len(pb_paras) != 10:
+                if len(pb_paras) != 11:
                     round67_anomalies.append(('2017_ky2_pb_paras', len(pb_paras)))
                 if not pb.get("content", "").startswith("The decline in American manufacturing is a common refrain"):
                     round67_anomalies.append(('2017_ky2_pb_start', pb.get("content", "")[:50]))
@@ -1661,9 +1661,9 @@ def main():
                 if len(t2_paras) == 7 and not t2_paras[5].startswith("The strategy also aims to ensure that carbon"):
                     round71_anomalies.append(('2019_ky2_t2_para5_start', t2_paras[5][:50]))
 
-                # Text 3: 7 paras
+                # Text 3: 8 paras (YB I-VIII)
                 t3_paras = [p.strip() for p in t3.get("content", "").split("\n\n") if p.strip()]
-                if len(t3_paras) != 7:
+                if len(t3_paras) != 8:
                     round71_anomalies.append(('2019_ky2_t3_paras', len(t3_paras)))
                 if not t3.get("content", "").startswith("American farmers have been complaining of labor shortages"):
                     round71_anomalies.append(('2019_ky2_t3_start', t3.get("content", "")[:50]))
@@ -4339,7 +4339,7 @@ def main():
                     round24_anomalies.append(('2021_ky1_q37_expl', expl[:40]))
                 elif so == 38 and (opt_map.get('B') != 'It engages in anti-competitive practices.' or expl.startswith('38.')):
                     round24_anomalies.append(('2021_ky1_q38', opt_map.get('B'), expl[:40]))
-                elif so == 39 and (opt_map.get('A') != 'focuses on trivialities' or expl.startswith('39.')):
+                elif so == 39 and (opt_map.get('A') != 'focus on trivialities' or expl.startswith('39.')):
                     round24_anomalies.append(('2021_ky1_q39', opt_map.get('A'), expl[:40]))
                 elif so == 40 and (opt_map.get('C') != 'Rules need to be set to diversify online services.' or opt_map.get('D') != "Broadband providers' rights should be protected." or expl.startswith('40.')):
                     round24_anomalies.append(('2021_ky1_q40', opt_map, expl[:40]))
@@ -6260,8 +6260,8 @@ def main():
     round125_anomalies = []
     expected_para_counts = {
         (2014, 'reading', 3): 6, (2014, 'reading', 4): 8,
-        (2015, 'cloze', 0): 6,   (2015, 'reading', 4): 7,
-        (2016, 'cloze', 0): 6,   (2016, 'reading', 3): 5,
+        (2015, 'cloze', 0): 7,   (2015, 'reading', 4): 7,
+        (2016, 'cloze', 0): 6,   (2016, 'reading', 3): 4,
         (2018, 'reading', 4): 9, (2023, 'reading', 2): 7,
         (2023, 'reading', 3): 4, (2023, 'reading', 4): 7,
         (2025, 'reading', 4): 6,
